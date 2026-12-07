@@ -11072,6 +11072,23 @@ footer.wrap p {
   width: 100%;
   margin-top: 12px;
 }
+/* Invicta 13.3: diagnóstico */
+.snapr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.snapr b {
+  display: block;
+  font-size: 14px;
+}
+.snapr small {
+  color: var(--mut);
+  font-size: 12px;
+}
 
 </style>
 </head>
@@ -11312,6 +11329,7 @@ footer.wrap p {
   </div>
   <div class="cfgc"><h3>📤 Copiar progresso em texto</h3><p class="cfgn">Outra forma de levar o progresso: copia um código de texto aqui e cola-o em “Restaurar progresso” do outro lado. Não leva os retratos.</p><div class="bkrow"><button id="bkOut" class="bkb">📤 Copiar progresso</button><button id="bkIn" class="bkb">📥 Restaurar progresso</button></div></div>
   <div class="cfgc"><h3>🧭 Ajuda</h3><p class="cfgn" id="cfgFpN"></p><div class="bkrow"><button class="bkb" data-cfgo="fp">🧭 Primeiros passos</button><button class="bkb" data-cfgo="guia">📖 Guia do jogo</button><button class="bkb" data-cfgo="wel">🌉 Boas-vindas</button></div></div>
+  <div class="cfgc" id="diagC"><h3>🧰 Diagnóstico e cópias locais</h3><p class="cfgn" id="diagN"></p><div class="bkrow"><button class="bkb" data-diag="copy">📋 Copiar relatório</button><button class="bkb" data-diag="clear">🧹 Limpar erros</button></div><div id="snapL"></div></div>
   <div class="cfgc cfgd"><h3>🗑️ Recomeçar do zero</h3><p class="cfgn">Apaga a coleção, o dinheiro e todo o progresso deste aparelho. A cópia na nuvem não é apagada.</p><button id="reset" class="bkb">Recomeçar coleção</button></div>
   </div>
   <p class="cfgv" id="cfgV"></p>
@@ -11392,6 +11410,29 @@ footer.wrap p {
 
 <script>
 {
+  /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
+  const APPV = "13.3";
+  let errShown = false;
+  function errLog(m, st) {
+    try {
+      const l = JSON.parse(localStorage.getItem("invictaErros") || "[]");
+      l.push({ t: Date.now(), v: APPV, m: String(m || "").slice(0, 300), s: String(st || "").slice(0, 600) });
+      localStorage.setItem("invictaErros", JSON.stringify(l.slice(-20)));
+    } catch (e) {}
+    if (!errShown && typeof toast === "function") {
+      errShown = true;
+      setTimeout(() => {
+        try {
+          toast("⚠️ Aconteceu um erro na app. Em ⚙️ Definições → Diagnóstico podes copiar o relatório e enviá-lo ao Rui.");
+        } catch (e) {}
+      }, 1500);
+    }
+  }
+  window.addEventListener("error", (e) => errLog(e.message, (e.error && e.error.stack) || `${e.filename}:${e.lineno}:${e.colno}`));
+  window.addEventListener("unhandledrejection", (e) => {
+    const r = e.reason;
+    errLog("Promessa: " + ((r && r.message) || r), r && r.stack);
+  });
   const F = {
     V: {
       n: "A Dupla Venera",
@@ -18809,8 +18850,22 @@ footer.wrap p {
     CFG = { ap: "sistema" },
     OB = { ev: [], et: 0, mo: null, mt: 0, cr: null, ct: 0, rt: [], rc: {}, vc: {}, lk: {}, log: [], s: {} },
     DG = { base: null, g: null, cv: {} };
+  /* ---------- versão do progresso: antes de mudar de versão, guarda uma cópia ---------- */
+  const SAVE_V = 14;
+  function svMigrate(r) {
+    if (!r || typeof r !== "object") return r;
+    const v = r.sv || 0;
+    if (v < SAVE_V) {
+      try {
+        localStorage.setItem("invictaCartas.antes", JSON.stringify({ t: Date.now(), v, d: JSON.stringify(r) }));
+      } catch (e) {}
+      /* migrações, da mais antiga para a mais recente; até à 14 nada mudou de forma, os campos novos ganham valores por omissão */
+      r.sv = SAVE_V;
+    }
+    return r;
+  }
   try {
-    const r = JSON.parse(localStorage.getItem("invictaCartas") || "null");
+    const r = svMigrate(JSON.parse(localStorage.getItem("invictaCartas") || "null"));
     if (r) {
       cnt = r.c || {};
       packs = r.p || 0;
@@ -19303,11 +19358,23 @@ footer.wrap p {
           jt: JT,
           xm: XM,
           vg: VG,
+          sv: SAVE_V,
         }),
       );
+      snapDay();
     } catch (e) {}
     bkMark();
   };
+  /* cópia local por dia: guarda a de hoje e a de ontem, para voltar atrás se algo correr mal */
+  function snapDay() {
+    try {
+      const d = new Date().toLocaleDateString("sv"),
+        cur = JSON.parse(localStorage.getItem("invictaCartas.d1") || "null");
+      if (cur && cur.dia === d) return;
+      if (cur) localStorage.setItem("invictaCartas.d2", JSON.stringify(cur));
+      localStorage.setItem("invictaCartas.d1", JSON.stringify({ dia: d, t: Date.now(), d: localStorage.getItem("invictaCartas") }));
+    } catch (e) {}
+  }
   function stats() {
     hud();
   }
@@ -27647,7 +27714,8 @@ footer.wrap p {
     const fp = fpList(),
       fd = fp.filter((x) => x[3]()).length;
     $("cfgFpN").textContent = FP.done ? "🧭 Primeiros passos concluídos." : `🧭 Primeiros passos: ${fd} de ${fp.length}. Prémio no fim: 1 Pacote Dourado e 2 000 €.`;
-    $("cfgV").textContent = "Invicta 11 · " + D.length + " cartas";
+    $("cfgV").textContent = `Invicta ${APPV} · Temporada 1 · ${D.length} cartas`;
+    diagUI();
     cfgBkUI();
   }
   function cfgBkUI() {
@@ -30924,6 +30992,104 @@ footer.wrap p {
   xmGift();
   xmUI();
   vgUI();
+  /* ================= Invicta 13.3: diagnóstico e cópias locais ================= */
+  function diagErrs() {
+    try {
+      return JSON.parse(localStorage.getItem("invictaErros") || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+  function snapList() {
+    const out = [];
+    const rd = (k) => {
+      try {
+        return JSON.parse(localStorage.getItem(k) || "null");
+      } catch (e) {
+        return null;
+      }
+    };
+    const a = rd("invictaCartas.antes"),
+      d1 = rd("invictaCartas.d1"),
+      d2 = rd("invictaCartas.d2");
+    const when = (t) => new Date(t).toLocaleString("pt-PT", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    if (d1 && d1.d) out.push({ k: "invictaCartas.d1", n: "Início do dia", w: when(d1.t), d: d1.d });
+    if (d2 && d2.d) out.push({ k: "invictaCartas.d2", n: "Início do dia anterior", w: when(d2.t), d: d2.d });
+    if (a && a.d) out.push({ k: "invictaCartas.antes", n: "Antes da última atualização", w: when(a.t), d: a.d });
+    return out;
+  }
+  function diagUI() {
+    const n = $("diagN");
+    if (!n) return;
+    const e = diagErrs();
+    n.textContent = e.length
+      ? `Houve ${e.length} erro${e.length > 1 ? "s" : ""} registado${e.length > 1 ? "s" : ""} neste aparelho. O último: ${e[e.length - 1].m}`
+      : "Sem erros registados neste aparelho. Se algo correr mal, o relatório fica aqui para o copiares e enviares.";
+    const L = snapList();
+    $("snapL").innerHTML = L.length
+      ? `<p class="cfgn">Cópias guardadas neste aparelho. Repor substitui o progresso atual pelo da cópia.</p>${L.map(
+          (x) =>
+            `<div class="snapr"><div><b>${esc(x.n)}</b><small>${esc(x.w)}</small></div><button class="bkb" data-snap="${x.k}">${diagUI.arm === x.k ? "Toca outra vez para repor" : "⏪ Repor"}</button></div>`,
+        ).join("")}`
+      : "";
+  }
+  document.addEventListener("click", async (ev) => {
+    const t = ev.target;
+    const dg = t.closest("[data-diag]");
+    if (dg) {
+      if (dg.dataset.diag === "clear") {
+        try {
+          localStorage.removeItem("invictaErros");
+        } catch (e) {}
+        diagUI();
+        toast("🧹 Erros apagados.");
+        return;
+      }
+      const rel = {
+        app: APPV,
+        quando: new Date().toISOString(),
+        cartas: D.filter((c) => cnt[c.i]).length + "/" + D.length,
+        ecra: `${innerWidth}x${innerHeight} @${devicePixelRatio}`,
+        standalone: !!(navigator.standalone || matchMedia("(display-mode: standalone)").matches),
+        ua: navigator.userAgent,
+        erros: diagErrs(),
+      };
+      const txt = "Relatório Invicta\n" + JSON.stringify(rel, null, 1);
+      try {
+        await navigator.clipboard.writeText(txt);
+        toast("📋 Relatório copiado. Cola-o numa mensagem para o Rui.", "ok");
+      } catch (e) {
+        prompt("Copia o relatório:", txt);
+      }
+      return;
+    }
+    const sn = t.closest("[data-snap]");
+    if (sn) {
+      const k = sn.dataset.snap;
+      if (diagUI.arm !== k) {
+        diagUI.arm = k;
+        diagUI();
+        setTimeout(() => {
+          if (diagUI.arm === k) {
+            diagUI.arm = "";
+            diagUI();
+          }
+        }, 4000);
+        return;
+      }
+      const x = snapList().find((y) => y.k === k);
+      if (!x) return;
+      try {
+        localStorage.setItem("invictaCartas.desfazer", JSON.stringify({ t: Date.now(), d: localStorage.getItem("invictaCartas") }));
+        localStorage.setItem("invictaCartas", x.d);
+      } catch (e) {
+        toast("❌ Não foi possível repor esta cópia.");
+        return;
+      }
+      toast("⏪ Cópia reposta. A abrir…", "ok");
+      setTimeout(() => location.reload(), 700);
+    }
+  });
   loadPH().then(() => {
     if (PH.size) {
       album();

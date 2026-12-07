@@ -1,0 +1,28 @@
+name: Testes
+on:
+  push:
+  pull_request:
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Montar a app
+        run: python3 app/build.py
+      - name: A versão no repositório está montada
+        run: git diff --exit-code -- app/dist/index.html src/index.js
+      - name: Instalar os testes
+        run: |
+          pip install -r requirements-dev.txt
+          python3 -m playwright install --with-deps chromium
+      - name: Testes do Worker
+        run: node --test tests/worker.test.mjs
+      - name: Testes da app no Chromium
+        run: python3 -m pytest -q tests
