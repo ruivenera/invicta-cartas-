@@ -134,7 +134,8 @@
     if (!famOn() || !v.code || FAMBUSY) return false;
     FAMBUSY = true;
     const seen = v.seen.slice(0, 80);
-    const r = await famPost(v.code + "/sync", { ...famAuth(), nm: v.nm, av: v.av, pub: famPub(), seen });
+    const av = avLoad(),
+      r = await famPost(v.code + "/sync", { ...famAuth(), nm: v.nm, av: v.av, pub: famPub(), seen, did: av.on && av.did ? av.did : null });
     FAMBUSY = false;
     if (r.j && r.j.ok) {
       v.seen = v.seen.filter((t) => !seen.includes(t));
@@ -360,7 +361,7 @@
             G.got ? `<p class="famnote">✅ Prémio desta semana recebido. Para a semana há outra meta.</p>` : G.ok ? `<button class="hgo" data-fgoal>🎁 Receber: 1 Pacote Dourado + 2 pacotes</button>` : `<small>Prémio: 1 Pacote Dourado e 2 pacotes para cada um.</small>`
           }</div>`
         : ""
-    }<h3 class="hq">🔄 Trocas</h3><p class="famnote">Só se trocam cartas repetidas: fica sempre uma contigo. A carta que ofereces fica guardada até a outra pessoa responder. A Velha Guarda, as cartas do passe, os troféus e os segredos não se trocam.</p><button class="hgo" data-ftrade ${j.ms.length < 2 ? "disabled" : ""}>🔄 Propor uma troca ou dar uma prenda</button>${j.ms.length < 2 ? `<p class="famnote">Convida alguém com o código para poderem trocar.</p>` : ""}${
+    }${avState() === "on" ? "" : `<div data-avbox></div>`}<h3 class="hq">🔄 Trocas</h3><p class="famnote">Só se trocam cartas repetidas: fica sempre uma contigo. A carta que ofereces fica guardada até a outra pessoa responder. A Velha Guarda, as cartas do passe, os troféus e os segredos não se trocam.</p><button class="hgo" data-ftrade ${j.ms.length < 2 ? "disabled" : ""}>🔄 Propor uma troca ou dar uma prenda</button>${j.ms.length < 2 ? `<p class="famnote">Convida alguém com o código para poderem trocar.</p>` : ""}${
       inc.length ? `<h4 class="famh4">📥 Propostas para ti</h4>${inc.map((t) => trow(t, `<div class="ftra"><button class="hgo" data-fok="${t.tid}">✅ Aceitar</button><button class="sec" data-fno="${t.tid}">Recusar</button></div>`)).join("")}` : ""
     }${out.length ? `<h4 class="famh4">📤 À espera de resposta</h4>${out.map((t) => trow(t, `<div class="ftra"><button class="sec" data-fcan="${t.tid}">Cancelar</button></div>`)).join("")}` : ""}${
       hist.length ? `<details class="famhist"><summary>📜 Últimas trocas</summary>${hist.map((t) => trow(t)).join("")}</details>` : ""
@@ -372,6 +373,7 @@
       .join("")}</div><p class="famnote">Atualizado ${famAgo(v.stT)}. <button class="famlink" data-fsync>🔄 Atualizar agora</button></p>${famHow()}<details class="famhist"><summary>⚙️ O teu perfil na família</summary><div class="famprof"><label>O teu nome<input id="famNm" maxlength="20" value="${esc(v.nm || "")}"></label><div class="famavs">${famAvs()
       .map((a) => `<button class="${a === v.av ? "on" : ""}" data-fav="${a}" aria-label="Boneco ${a}">${a}</button>`)
       .join("")}</div><button class="hgo" data-fprof>💾 Guardar</button><button class="sec famout" data-fsair>Sair da família</button></div></details></div>`;
+    avUI();
   }
   /* ---------- criar, entrar, sair ---------- */
   function famNmIn() {

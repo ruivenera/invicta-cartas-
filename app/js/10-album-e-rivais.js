@@ -112,6 +112,7 @@
     if (s === "cfg") cfgUI();
     if (s === "hoje") fpUI();
     if (s === "fam") famUI();
+    if (s === "fam" || s === "cfg") avUI();
   }
   function lsSet(s) {
     if (!ulSub("ls", s)) s = "pk";

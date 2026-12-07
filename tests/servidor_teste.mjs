@@ -3,13 +3,22 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import worker, { Familia } from "../src/index.js";
+import worker, { Familia, Avisos } from "../src/index.js";
 import { fakeKV, fakeDO } from "./fakes.mjs";
 
 const dist = process.argv[2];
-const env = { BK: fakeKV(), FAM: fakeDO(Familia) };
+const envRef = {},
+  env = { BK: fakeKV(), FAM: fakeDO(Familia, envRef), AV: fakeDO(Avisos, envRef) },
+  sent = [];
+envRef.env = env;
+env.AV.get("avisos");
+env.AV._objs.get("avisos").send = async (sub, msg) => (sent.push({ endpoint: sub.endpoint, ...msg }), 201);
 const srv = http.createServer(async (req, res) => {
   try {
+    if (req.url.startsWith("/__avisos")) {
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify(sent));
+    }
     if (req.url.startsWith("/test.html")) {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(fs.readFileSync(path.join(dist, "test.html")));

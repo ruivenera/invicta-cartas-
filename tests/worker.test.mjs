@@ -1,7 +1,7 @@
 // Testes da API do Worker com um KV falso. Correr: node --test tests/worker.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { Familia } from "../src/index.js";
+import worker, { Familia, Avisos } from "../src/index.js";
 import { fakeKV, fakeDO } from "./fakes.mjs";
 const call = async (env, path, body) => {
   const r = await worker.fetch(new Request("https://x.test" + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {}), env);
@@ -77,4 +77,88 @@ test("família: troca aceite, recusada e cancelada", async () => {
   assert.equal(dup.json.tr.filter((t) => t.tid === "aaaaaaaaaaa4").length, 1);
   // ninguém troca consigo próprio
   assert.equal((await call(env, `/api/fam/${code}/troca`, { ...RUI, tid: "aaaaaaaaaaa5", para: RUI.pid, give: { i: 8, nm: "V" } })).status, 400);
+});
+
+function envAv() {
+  const envRef = {},
+    env = { BK: fakeKV(), FAM: fakeDO(Familia, envRef), AV: fakeDO(Avisos, envRef) },
+    sent = [];
+  envRef.env = env;
+  env.AV.get("avisos");
+  const av = env.AV._objs.get("avisos");
+  av.send = async (sub, msg) => (sent.push({ endpoint: sub.endpoint, ...msg }), 201);
+  return { env, sent, av };
+}
+const SUB = (n) => ({ endpoint: "https://web.push.apple.com/" + "x".repeat(20) + n, keys: { p256dh: "B" + "A".repeat(86), auth: "C".repeat(22) } });
+const DEV = (did) => ({ did, dkey: "D".repeat(24) });
+
+test("avisos: chave VAPID estável e agenda enviada à hora", async () => {
+  const { env, sent, av } = envAv();
+  const k1 = (await call(env, "/api/push/chave")).json.k,
+    k2 = (await call(env, "/api/push/chave")).json.k;
+  assert.equal(k1, k2);
+  assert.equal(Buffer.from(k1, "base64url").length, 65);
+  const now = Date.now();
+  const r = await call(env, "/api/push/registar", { ...DEV("tele000001"), sub: SUB(1), ev: [{ k: "neg", t: now + 5000, ti: "💶 Negócios cheios", bo: "Recolhe." }, { k: "golpe", t: now + 864e5, ti: "🎯 Golpe", bo: "Novo." }, { k: "mau", t: now + 1000 }], off: ["rot"] });
+  assert.equal(r.json.n, 2);
+  assert.ok(av.state.storage.alarm >= now && av.state.storage.alarm <= now + 6000);
+  // ainda não é hora
+  await av.alarm();
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].t, "💶 Negócios cheios");
+  const d = await av.state.storage.get("d:tele000001");
+  assert.equal(d.ev.length, 1);
+  // outra chave não mexe neste telemóvel
+  const bad = await call(env, "/api/push/registar", { did: "tele000001", dkey: "E".repeat(24), sub: SUB(1), ev: [] });
+  assert.equal(bad.status, 403);
+  const t = await call(env, "/api/push/teste", DEV("tele000001"));
+  assert.equal(t.json.ok, true);
+  assert.equal((await call(env, "/api/push/apagar", DEV("tele000001"))).json.ok, true);
+  assert.equal(await av.state.storage.get("d:tele000001"), undefined);
+});
+
+test("avisos: subscrição morta é apagada", async () => {
+  const { env, av } = envAv();
+  av.send = async () => 410;
+  await call(env, "/api/push/registar", { ...DEV("tele000002"), sub: SUB(2), ev: [{ k: "neg", t: Date.now() + 2000, ti: "a", bo: "b" }] });
+  await new Promise((r) => setTimeout(r, 2100));
+  await av.alarm();
+  assert.equal(await av.state.storage.get("d:tele000002"), undefined);
+});
+
+test("avisos: a família avisa quem recebe uma proposta e quem a fez", async () => {
+  const { env, sent } = envAv();
+  const code = (await call(env, "/api/fam/criar", RUI)).json.code;
+  await call(env, `/api/fam/${code}/entrar`, BRU);
+  await call(env, "/api/push/registar", { ...DEV("telebruno1"), sub: SUB("b"), ev: [] });
+  await call(env, "/api/push/registar", { ...DEV("telerui001"), sub: SUB("r"), ev: [] });
+  await call(env, `/api/fam/${code}/sync`, { ...BRU, did: "telebruno1" });
+  await call(env, `/api/fam/${code}/sync`, { ...RUI, did: "telerui001" });
+  await call(env, `/api/fam/${code}/troca`, { ...RUI, tid: "bbbbbbbbbbb1", para: BRU.pid, give: { i: 5, nm: "Dona Glória" }, want: null });
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].t, /Rui tem uma prenda para ti/);
+  assert.ok(sent[0].endpoint.endsWith("b"));
+  await call(env, `/api/fam/${code}/responder`, { ...BRU, tid: "bbbbbbbbbbb1", ok: true });
+  assert.equal(sent.length, 2);
+  assert.match(sent[1].t, /Bruno aceitou/);
+  assert.ok(sent[1].endpoint.endsWith("r"));
+  // quem desliga as trocas não recebe
+  await call(env, "/api/push/registar", { ...DEV("telebruno1"), sub: SUB("b"), ev: [], off: ["troca"] });
+  await call(env, `/api/fam/${code}/troca`, { ...RUI, tid: "bbbbbbbbbbb2", para: BRU.pid, give: { i: 6, nm: "X" } });
+  assert.equal(sent.length, 2);
+});
+
+test("avisos: cifra aes128gcm com o cabeçalho certo e JWT ES256", async () => {
+  const ua = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const pub = Buffer.from(await crypto.subtle.exportKey("raw", ua.publicKey)).toString("base64url");
+  const body = await Avisos.encrypt({ keys: { p256dh: pub, auth: "AAAAAAAAAAAAAAAAAAAAAA" } }, "olá");
+  assert.equal(new DataView(body.buffer).getUint32(16), 4096);
+  assert.equal(body[20], 65);
+  assert.equal(body.length, 86 + 4 + 1 + 16);
+  const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const v = { jwk: await crypto.subtle.exportKey("jwk", kp.privateKey), pub: "x" };
+  const h = await Avisos.vapidHeader(v, "https://web.push.apple.com/abc");
+  const [, a, b, sig] = h.match(/^vapid t=([^.]+)\.([^.]+)\.([^,]+), k=x$/);
+  assert.equal(JSON.parse(Buffer.from(b, "base64url")).aud, "https://web.push.apple.com");
+  assert.ok(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, kp.publicKey, Buffer.from(sig, "base64url"), new TextEncoder().encode(a + "." + b)));
 });

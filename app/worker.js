@@ -46,6 +46,7 @@ async function api(request, env, url) {
     return new Response(v, { headers: { ...SEC, ...CORS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
   }
   if (url.pathname.startsWith("/api/fam/")) return famApi(request, env, url);
+  if (url.pathname.startsWith("/api/push/")) return pushApi(request, env, url);
   return jres({ ok: false, err: "Não encontrado." }, 404);
 }
 /* ---------- família: um Durable Object por família, com membros, trocas e meta da semana ---------- */
@@ -105,7 +106,15 @@ function cleanPub(p) {
 export class Familia {
   constructor(state, env) {
     this.state = state;
+    this.env = env;
     this.f = null;
+  }
+  async avisar(pid, msg) {
+    const m = this.f.ms[pid];
+    if (!m || !m.did || !this.env || !this.env.AV) return;
+    try {
+      await this.env.AV.get(this.env.AV.idFromName("avisos")).fetch("https://avisos/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ did: m.did, k: "troca", ...msg }) });
+    } catch (e) {}
   }
   async load() {
     if (!this.lp)
@@ -174,6 +183,7 @@ export class Familia {
       if (b.pub) me.pub = cleanPub(b.pub);
       if (b.nm) me.nm = s20(b.nm) || me.nm;
       if (b.av) me.av = s20(b.av, 8) || me.av;
+      if (b.did === null || okId(b.did)) me.did = b.did || null;
       if (Array.isArray(b.seen))
         for (const tid of b.seen.slice(0, 80)) {
           const t = f.tr.find((x) => x.tid === tid);
@@ -196,6 +206,7 @@ export class Familia {
       if (f.tr.filter((t) => t.de === pid && t.st === "aberta").length >= 20) return famRes({ ok: false, err: "Já tens 20 propostas abertas. Espera pelas respostas." }, 409);
       f.tr.push({ tid, de: pid, para: b.para, give, want, msg: s20(b.msg, 80), st: "aberta", t: now });
       await this.keep();
+      await this.avisar(b.para, { t: `🔄 ${me.nm} ${want ? "quer trocar contigo" : "tem uma prenda para ti"}`, b: want ? `Dá-te ${give.nm} e pede ${want.nm}. Responde em Início → Família.` : `${give.nm} é para ti. Aceita em Início → Família.` });
       return famRes(this.view(pid));
     }
     if (op === "responder" || op === "cancelar") {
@@ -211,6 +222,8 @@ export class Familia {
       }
       Object.assign(t, { st: op === "cancelar" ? "cancelada" : b.ok ? "aceite" : "recusada", tf: now });
       await this.keep();
+      if (op === "responder")
+        await this.avisar(t.de, b.ok ? { t: `✅ ${me.nm} aceitou a troca`, b: t.want ? `Recebes ${t.want.nm}. Abre a Invicta para a ver na coleção.` : `${t.give.nm} já é de ${me.nm}.` } : { t: `↩️ ${me.nm} recusou a troca`, b: `${t.give.nm} volta para ti.` });
       return famRes(this.view(pid));
     }
     if (op === "sair") {
@@ -224,6 +237,175 @@ export class Familia {
     return famRes({ ok: false, err: "Não encontrado." }, 404);
   }
 }
+/* ---------- avisos no telemóvel (Web Push): um Durable Object guarda as chaves VAPID, as subscrições e a agenda ---------- */
+async function pushApi(request, env, url) {
+  if (!env.AV) return jres({ ok: false, err: "Os avisos ainda não estão ligados neste servidor." }, 503);
+  const op = url.pathname.slice("/api/push/".length);
+  if (!["chave", "registar", "teste", "apagar"].includes(op)) return jres({ ok: false, err: "Não encontrado." }, 404);
+  if (op !== "chave" && request.method !== "POST") return jres({ ok: false, err: "Método não permitido." }, 405);
+  const len = +(request.headers.get("content-length") || 0);
+  if (len > 32000) return jres({ ok: false, err: "Pedido demasiado grande." }, 413);
+  const body = op === "chave" ? "{}" : await request.text();
+  const r = await env.AV.get(env.AV.idFromName("avisos")).fetch("https://avisos/" + op, { method: "POST", headers: { "content-type": "application/json" }, body });
+  return new Response(r.body, { status: r.status, headers: { ...SEC, ...CORS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+}
+const te = new TextEncoder();
+function b64u(buf) {
+  let s = "";
+  new Uint8Array(buf).forEach((x) => (s += String.fromCharCode(x)));
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function ub64(str) {
+  const s = atob(String(str).replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(str).length + 3) % 4));
+  const u = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return u;
+}
+function cat(...a) {
+  const n = a.reduce((x, y) => x + y.length, 0),
+    o = new Uint8Array(n);
+  let k = 0;
+  for (const y of a) {
+    o.set(y, k);
+    k += y.length;
+  }
+  return o;
+}
+async function hmac(key, data) {
+  const k = await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", k, data));
+}
+/* RFC 8291 (aes128gcm). asKeys e salt só se passam nos testes. */
+async function pushEncrypt(sub, text, asKeys, salt) {
+  const ua = ub64(sub.keys.p256dh),
+    auth = ub64(sub.keys.auth);
+  const as = asKeys || (await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]));
+  const asPub = new Uint8Array(await crypto.subtle.exportKey("raw", as.publicKey));
+  const uaKey = await crypto.subtle.importKey("raw", ua, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: uaKey }, as.privateKey, 256));
+  const prkKey = await hmac(auth, ecdh);
+  const ikm = await hmac(prkKey, cat(te.encode("WebPush: info\0"), ua, asPub, new Uint8Array([1])));
+  salt = salt || crypto.getRandomValues(new Uint8Array(16));
+  const prk = await hmac(salt, ikm);
+  const cek = (await hmac(prk, cat(te.encode("Content-Encoding: aes128gcm\0"), new Uint8Array([1])))).slice(0, 16);
+  const nonce = (await hmac(prk, cat(te.encode("Content-Encoding: nonce\0"), new Uint8Array([1])))).slice(0, 12);
+  const key = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, cat(te.encode(text), new Uint8Array([2]))));
+  const head = new Uint8Array(86);
+  head.set(salt, 0);
+  new DataView(head.buffer).setUint32(16, 4096);
+  head[20] = 65;
+  head.set(asPub, 21);
+  return cat(head, ct);
+}
+async function vapidHeader(v, endpoint, sub) {
+  const enc = (o) => b64u(te.encode(JSON.stringify(o)));
+  const h = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: sub || "https://invicta-cartas.ruivenera18.workers.dev" });
+  const key = await crypto.subtle.importKey("jwk", v.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, te.encode(h));
+  return `vapid t=${h}.${b64u(sig)}, k=${v.pub}`;
+}
+const okSub = (s) => s && typeof s === "object" && /^https:\/\/[^\s]{10,600}$/.test(String(s.endpoint || "")) && s.keys && /^[A-Za-z0-9_-]{80,100}$/.test(String(s.keys.p256dh || "")) && /^[A-Za-z0-9_-]{16,30}$/.test(String(s.keys.auth || ""));
+const AV_CATS = ["troca", "neg", "golpe", "gym", "leilao", "mb", "rot", "temp", "pr", "fam"];
+export class Avisos {
+  constructor(state, env) {
+    this.state = state;
+    this.send = null;
+  }
+  async vapid() {
+    let v = await this.state.storage.get("vapid");
+    if (!v) {
+      const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+      v = { jwk: await crypto.subtle.exportKey("jwk", kp.privateKey), pub: b64u(await crypto.subtle.exportKey("raw", kp.publicKey)) };
+      await this.state.storage.put("vapid", v);
+    }
+    return v;
+  }
+  /* devolve o estado HTTP do serviço de push (201 = entregue; 404/410 = subscrição morta) */
+  async push(sub, msg) {
+    if (this.send) return this.send(sub, msg);
+    const v = await this.vapid(),
+      body = await pushEncrypt(sub, JSON.stringify(msg));
+    try {
+      const r = await fetch(sub.endpoint, { method: "POST", headers: { authorization: await vapidHeader(v, sub.endpoint), "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: "86400", urgency: "normal" }, body });
+      return r.status;
+    } catch (e) {
+      return 0;
+    }
+  }
+  async rearm() {
+    const all = await this.state.storage.list({ prefix: "d:" });
+    let next = Infinity;
+    for (const d of all.values()) for (const e of d.ev || []) next = Math.min(next, e.t);
+    if (next < Infinity) await this.state.storage.setAlarm(Math.max(Date.now() + 1000, next));
+    else await this.state.storage.deleteAlarm();
+  }
+  async alarm() {
+    const now = Date.now(),
+      all = await this.state.storage.list({ prefix: "d:" });
+    for (const [k, d] of all) {
+      const due = (d.ev || []).filter((e) => e.t <= now + 30000),
+        late = due.filter((e) => now - e.t < 6 * 36e5);
+      if (!due.length) continue;
+      d.ev = d.ev.filter((e) => e.t > now + 30000);
+      let dead = false;
+      for (const e of late.slice(-3)) {
+        if ((d.off || []).includes(e.k)) continue;
+        const st = await this.push(d.sub, { t: e.ti, b: e.bo, g: e.k, u: "/" });
+        if (st === 404 || st === 410) {
+          dead = true;
+          break;
+        }
+      }
+      if (dead) await this.state.storage.delete(k);
+      else await this.state.storage.put(k, d);
+    }
+    await this.rearm();
+  }
+  async fetch(request) {
+    const op = new URL(request.url).pathname.slice(1);
+    let b = {};
+    try { b = await request.json(); } catch (e) {}
+    if (op === "chave") return famRes({ ok: true, k: (await this.vapid()).pub });
+    if (op === "enviar") {
+      const d = okId(b.did) ? await this.state.storage.get("d:" + b.did) : null;
+      if (!d || (d.off || []).includes(b.k)) return famRes({ ok: true, sent: 0 });
+      const st = await this.push(d.sub, { t: s20(b.t, 80), b: s20(b.b, 200), g: s20(b.k, 12), u: "/" });
+      if (st === 404 || st === 410) await this.state.storage.delete("d:" + b.did);
+      return famRes({ ok: true, sent: st >= 200 && st < 300 ? 1 : 0, st });
+    }
+    if (!okId(b.did) || !okKey(b.dkey)) return famRes({ ok: false, err: "Telemóvel inválido." }, 400);
+    const kh = await famHash(b.dkey),
+      k = "d:" + b.did,
+      cur = await this.state.storage.get(k);
+    if (cur && cur.kh !== kh) return famRes({ ok: false, err: "Telemóvel inválido." }, 403);
+    if (op === "registar") {
+      if (!okSub(b.sub)) return famRes({ ok: false, err: "Subscrição inválida." }, 400);
+      const now = Date.now(),
+        ev = (Array.isArray(b.ev) ? b.ev : [])
+          .filter((e) => e && +e.t > now && +e.t < now + 40 * 864e5 && AV_CATS.includes(e.k))
+          .slice(0, 40)
+          .map((e) => ({ k: e.k, t: Math.round(+e.t), ti: s20(e.ti, 80), bo: s20(e.bo, 200) }));
+      await this.state.storage.put(k, { kh, sub: b.sub, ev, off: (Array.isArray(b.off) ? b.off : []).filter((x) => AV_CATS.includes(x)), t: now });
+      await this.rearm();
+      return famRes({ ok: true, n: ev.length });
+    }
+    if (!cur) return famRes({ ok: false, err: "Este telemóvel não tem avisos ligados." }, 404);
+    if (op === "teste") {
+      const st = await this.push(cur.sub, { t: "🔔 Invicta", b: "Os avisos estão ligados. Assim é que vais saber das trocas e dos negócios.", g: "teste", u: "/" });
+      if (st === 404 || st === 410) await this.state.storage.delete(k);
+      return famRes({ ok: st >= 200 && st < 300, st, err: st >= 200 && st < 300 ? "" : "O serviço de avisos do telemóvel não aceitou." });
+    }
+    if (op === "apagar") {
+      await this.state.storage.delete(k);
+      await this.rearm();
+      return famRes({ ok: true });
+    }
+    return famRes({ ok: false, err: "Não encontrado." }, 404);
+  }
+}
+Avisos.encrypt = pushEncrypt;
+Avisos.vapidHeader = vapidHeader;
 const famRes = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 export default {
   async fetch(request, env) {
