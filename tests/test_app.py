@@ -144,3 +144,25 @@ def test_quem_ja_jogava_fica_com_tudo_aberto(app):
     assert app.ev("Object.keys(ulDef()).every(k=>ulOk(k))")
     assert app.ev("Object.keys(ST.uln||{}).length") == 0
     assert app.errors == []
+
+
+def test_filtros_da_colecao_e_favoritas(app):
+    app.open(NOVO)
+    app.ev("D.forEach((c,k)=>{if(k%3)cnt[c.i]=1+(k%4===0?2:0)});save();document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('colecao')")
+    app.page.click("[data-asrch]")
+    app.page.click("[data-afr='Épica']")
+    app.page.click("[data-afx='dup']")
+    assert app.ev("[...document.querySelectorAll('#album .card')].every(b=>{const c=D[+b.dataset.i];return c.r==='Épica'&&cnt[c.i]>=2})")
+    assert app.ev("afCount()") == 2
+    # os filtros ficam guardados e o botão diz quantos estão ligados
+    assert app.ev("JSON.parse(localStorage.getItem('invictaFiltros')).r") == ["Épica"]
+    assert app.page.inner_text("[data-asrch]") == "🔎 2"
+    app.ev("afClear()")
+    assert app.ev("document.querySelectorAll('#album .card').length") == app.ev("D.length")
+    app.ev("view(4)")
+    app.page.click("#favB")
+    assert app.ev("favHas(4)")
+    app.ev("$('dView').close()")
+    app.page.click("[data-afx='fav']")
+    assert app.ev("[...document.querySelectorAll('#album .card')].map(b=>+b.dataset.i)") == [4]
+    assert app.errors == []

@@ -17,7 +17,7 @@
   }
   function scopeList() {
     const q = nq9(AQ.trim());
-    return D.filter((c) => inCat(c) && (!q || nq9(c.nm + " " + c.nk + " " + c.role).includes(q)));
+    return D.filter((c) => inCat(c) && afOk(c) && (!q || nq9(c.nm + " " + c.nk + " " + c.role).includes(q)));
   }
   function ownOk(c) {
     return OWN === "have" ? !!cnt[c.i] : OWN === "miss" ? !cnt[c.i] : OWN === "shiny" ? !!(SH[c.i] && cnt[c.i]) : true;
@@ -68,6 +68,7 @@
     }
     $("chips").innerHTML = h;
     ownUI();
+    afUI();
   }
   function album() {
     ownUI();
@@ -78,6 +79,8 @@
     if (AS === "lv") l.sort((a, b) => lvl(b) - lvl(a) || (cnt[b.i] || 0) - (cnt[a.i] || 0));
     if (AS === "dup") l.sort((a, b) => (cnt[b.i] || 0) - (cnt[a.i] || 0));
     if (AS === "new") l.sort((a, b) => b.i - a.i);
+    if (AS === "nm") l.sort((a, b) => a.nm.localeCompare(b.nm, "pt"));
+    if (AS === "st") l.sort((a, b) => est(b).reduce((x, y) => x + y, 0) - est(a).reduce((x, y) => x + y, 0) || ordOf(a) - ordOf(b));
     const em = {
       all: "Não há cartas com esse nome aqui.",
       have: "Ainda não tens cartas aqui. Abre um pacote para começar.",
@@ -91,9 +94,14 @@
           if (!list.length) return "";
           const t = D.filter((c) => c.f === k),
             g = t.filter((c) => cnt[c.i]).length;
-          return `<section class="fac"><div class="fh"><div><h2>${f.e} ${esc(f.n)}</h2><p>${esc(f.d)}</p></div><span>${g}/${t.length}</span></div><div class="grid">${list.map((c) => front(c, packs && !cnt[c.i] ? "no" : "")).join("")}</div></section>`;
+          return `<section class="fac"><div class="fh"><div><h2>${f.e} ${esc(f.n)}</h2><p>${esc(f.d)}</p></div><span>${g}/${t.length}</span></div><div class="grid">${list
+            .map((c) => {
+              const h = front(c, packs && !cnt[c.i] ? "no" : "");
+              return favHas(c.i) ? h.replace(/<\/button>$/, `<i class="favh" aria-label="Favorita">❤️</i></button>`) : h;
+            })
+            .join("")}</div></section>`;
         })
-        .join("") || `<p class="aempty">${em[OWN]}</p>`;
+        .join("") || `<p class="aempty">${afCount() ? `Nenhuma carta com estes filtros. <button class="afclr" data-afclr>✕ Limpar filtros</button>` : em[OWN]}</p>`;
     $("fan").innerHTML = [5, 20, CORSA].map((i) => front(D[i])).join("");
     csSumUI();
     if ($("csd") && $("csd").open) csUI();

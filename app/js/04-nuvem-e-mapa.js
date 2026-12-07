@@ -196,6 +196,7 @@
       return;
     }
     cur = i;
+    favBtn(i);
     $("phX").hidden = !PH.has(i);
     $("upg").innerHTML = upgUI(c);
     $("eqp").innerHTML = eqUI(c) + cardX(c);
