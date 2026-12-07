@@ -7023,7 +7023,8 @@
     MB = { first: false, last: "", om: "", of: [] },
     FP = { ok: {}, done: false },
     LIM = { g: "", gn: 0, l: "", ln: 0 },
-    CFG = { ap: "sistema" };
+    CFG = { ap: "sistema" },
+    OB = { ev: [], et: 0, mo: null, mt: 0, cr: null, ct: 0, rt: [], rc: {}, vc: {}, lk: {}, log: [], s: {} };
   try {
     const r = JSON.parse(localStorage.getItem("invictaCartas") || "null");
     if (r) {
@@ -7061,6 +7062,7 @@
       if (r.mb) MB = Object.assign(MB, r.mb);
       if (r.fp) FP = Object.assign(FP, r.fp);
       if (r.lim) LIM = Object.assign(LIM, r.lim);
+      if (r.ob) OB = Object.assign(OB, r.ob);
     }
   } catch (e) {}
   try {
@@ -7112,6 +7114,131 @@
     gas: ["🔥", "A todo o gás", 1.5, 1.8, "Lucro a sério, com a PJI à porta."],
   };
   let OPW = null;
+  /* ---------- Invicta 11.2: submundo ---------- */
+  const IMPB = [
+    ["rb", "🌉", "Ribeira & Baixa", ["Ribeira", "Baixa", "Bolhão", "Palácio de Cristal"]],
+    ["fz", "💎", "Foz & Boavista", ["Foz", "Boavista", "Parque da Cidade"]],
+    ["mt", "⚓", "Matosinhos & Leça", ["Matosinhos", "Leixões", "Leça da Palmeira", "Leça do Balio", "Senhora da Hora", "NorteChopping"]],
+    ["gc", "🍷", "Gaia & Caves", ["Gaia", "Afurada", "Avintes", "Praia da Madalena", "Espinho"]],
+    ["ca", "🐉", "Campanhã & Antas", ["Campanhã", "Estádio do Dragoeiro", "Paranhos", "Rio Tinto"]],
+    ["ar", "🌲", "Arredores", ["Valongo", "Serra de Valongo", "Gondomar", "Ermesinde", "Baltar", "A1 · Carvalhos", "Santa Maria da Feira"]],
+    ["nt", "✈️", "Norte & Aeroporto", ["Maia", "Aeroporto", "Póvoa de Varzim", "Vila do Conde"]],
+  ];
+  const IMPT = [
+    [1, "🕳️", "Dono de uma cave"],
+    [2, "🏚️", "Patrão de bairro"],
+    [3, "🦹", "Senhor do submundo"],
+    [5, "🐍", "Barão da Invicta"],
+  ];
+  const CEV = [
+    {
+      k: "cheiro",
+      e: "👃",
+      t: "Um vizinho queixa-se do cheiro",
+      d: (c) => `A D. Rosa do prédio ao lado jura que a cave do ${c.nm} cheira a coisa estranha e ameaça ligar à polícia.`,
+      o: [
+        ["pay", "💶", "Pagar", "Um cabaz e um envelope para a D. Rosa", { cost: 300, ok: "A D. Rosa ficou contente e já não sente cheiro nenhum." }],
+        ["hide", "🙈", "Esconder", "Parar a cave e arejar", { pause: 2 }],
+        ["risk", "🎲", "Arriscar", "Ignorar e esperar que passe", { p: 0.6, win: "A D. Rosa esqueceu-se do assunto.", fail: { pj: 15, m: "A D. Rosa ligou mesmo à polícia." } }],
+      ],
+    },
+    {
+      k: "luz",
+      e: "💡",
+      t: "Falta a luz na cave",
+      d: (c) => `Foi-se a luz na cave do ${c.nm} e a produção parou a meio.`,
+      o: [
+        ["pay", "💶", "Pagar", "Alugar um gerador", { cost: 400, ok: "O gerador ronca, mas a cave voltou a trabalhar." }],
+        ["hide", "🙈", "Esconder", "Fechar até a luz voltar", { pause: 3 }],
+        ["risk", "🎲", "Arriscar", "Puxar a luz do vizinho", { p: 0.65, gain: 1.5, win: "Ninguém deu por nada e ainda sobrou luz para trabalhar mais.", fail: { close: 6, m: "Houve um curto-circuito e os bombeiros vieram ver." } }],
+      ],
+    },
+    {
+      k: "inspecao",
+      e: "🧑‍💼",
+      t: "Aparece uma inspeção",
+      d: (c) => `Um inspetor de colete refletor quer ver a cave do ${c.nm}. Diz que é só rotina.`,
+      o: [
+        ["pay", "💶", "Pagar", "Um envelope de dinheiro sujo", { cost: 800, dirty: true, ok: "O inspetor viu tudo em ordem. Que coincidência." }],
+        ["hide", "🙈", "Esconder", "Fechar a cave e dizer que é arrecadação", { pause: 4 }],
+        [
+          "risk",
+          "🎲",
+          "Arriscar",
+          "O chefe da cave fala com ele",
+          {
+            p: (c) => {
+              const f = chefeF((BX[c.i] || {}).ch);
+              return f.c ? Math.min(0.85, 0.3 + 0.06 * est(f.c)[3]) : 0.3;
+            },
+            win: "O chefe enrolou o inspetor com tanta conversa que ele ainda pediu desculpa.",
+            fail: { pj: 25, close: 8, m: "O inspetor não foi na conversa." },
+          },
+        ],
+      ],
+    },
+    {
+      k: "fornecedor",
+      e: "🚚",
+      t: "O fornecedor não apareceu",
+      d: (c) => `A carrinha com o material para a cave do ${c.nm} ficou presa algures no caminho.`,
+      o: [
+        ["pay", "💶", "Pagar", "Entrega urgente com outro fornecedor", { cost: 500, ok: "Chegou tudo a tempo, mais caro mas a tempo." }],
+        ["hide", "🙈", "Esconder", "Esperar com a cave parada", { pause: 3 }],
+        ["risk", "🎲", "Arriscar", "Ir buscar o material com a carrinha", { p: 0.7, gain: 2, win: "A carrinha voltou cheia e ainda trouxe material a mais.", fail: { star: 1, m: "Uma patrulha mandou parar a carrinha." } }],
+      ],
+    },
+    {
+      k: "cao",
+      e: "🐕",
+      t: "O cão da vizinha não pára de ladrar à porta",
+      d: (c) => `O Bolinhas fareja a porta da cave do ${c.nm} desde manhã e já há gente a reparar.`,
+      o: [
+        ["pay", "💶", "Pagar", "Biscoitos para o Bolinhas", { cost: 150, ok: "O Bolinhas ficou teu amigo para a vida." }],
+        ["hide", "🙈", "Esconder", "Usar a porta das traseiras", { pause: 1 }],
+        ["risk", "🎲", "Arriscar", "Deixar o cão ladrar", { p: 0.5, win: "O Bolinhas cansou-se e foi dormir.", fail: { pj: 10, m: "Um vizinho foi ver o que o cão tanto fareja." } }],
+      ],
+    },
+    {
+      k: "agua",
+      e: "💧",
+      t: "Rebentou um cano na cave",
+      d: (c) => `Há água por todo o lado na cave do ${c.nm} e a mercadoria está a ficar molhada.`,
+      o: [
+        ["pay", "💶", "Pagar", "Canalizador de confiança", { cost: 600, ok: "O canalizador não fez perguntas e ficou tudo seco." }],
+        ["hide", "🙈", "Esconder", "Fechar e secar tudo", { pause: 4 }],
+        ["risk", "🎲", "Arriscar", "Pôr baldes e continuar", { p: 0.5, win: "Os baldes aguentaram.", fail: { lose: 0.6, m: "A água estragou a mercadoria." } }],
+      ],
+    },
+    {
+      k: "turista",
+      e: "📸",
+      t: "Um turista tira fotografias à porta da cave",
+      d: (c) => `Um turista acha a porta da cave do ${c.nm} «muito autêntica» e não pára de tirar fotografias.`,
+      o: [
+        ["pay", "💶", "Pagar", "Comprar-lhe o telemóvel", { cost: 250, ok: "O turista voltou para casa com mais dinheiro e menos fotografias." }],
+        ["hide", "🙈", "Esconder", "Fechar até ele se ir embora", { pause: 2 }],
+        ["risk", "🎲", "Arriscar", "Deixar estar", { p: 0.55, win: "As fotografias ficaram tremidas.", fail: { pj: 12, m: "As fotografias foram parar à internet." } }],
+      ],
+    },
+    {
+      k: "obras",
+      e: "🚧",
+      t: "Obras na rua da cave",
+      d: (c) => `A câmara abriu a rua à frente do ${c.nm} e há fiscais de capacete por todo o lado.`,
+      o: [
+        ["pay", "💶", "Pagar", "Um jantar para o encarregado das obras", { cost: 350, ok: "O encarregado pôs as barreiras de maneira a tapar a porta." }],
+        ["hide", "🙈", "Esconder", "Parar enquanto há fiscais", { pause: 3 }],
+        ["risk", "🎲", "Arriscar", "Trabalhar com o barulho das máquinas", { p: 0.65, gain: 1, win: "O barulho das obras tapou o barulho da cave.", fail: { pj: 15, m: "Um fiscal foi espreitar pela janela." } }],
+      ],
+    },
+  ];
+  let RTW = { a: null, b: null, v: -1 };
+  const lkKey = (a, b) => (a < b ? a + "-" + b : b + "-" + a);
+  const obLeft = (t) => {
+    const m = Math.max(0, Math.round((t - Date.now()) / 6e4));
+    return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`;
+  };
   /* ---------- cópia de segurança na nuvem ---------- */
   const BKAPI = /workers\.dev$/.test(location.hostname) ? "" : "https://invicta-cartas.ruivenera18.workers.dev";
   const BKAB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -7261,6 +7388,7 @@
           mb: MB,
           fp: FP,
           lim: LIM,
+          ob: OB,
         }),
       );
     } catch (e) {}
@@ -7407,6 +7535,7 @@
     MB = { first: false, last: "", om: "", of: [] };
     FP = { ok: {}, done: false };
     LIM = { g: "", gn: 0, l: "", ln: 0 };
+    OB = { ev: [], et: 0, mo: null, mt: 0, cr: null, ct: 0, rt: [], rc: {}, vc: {}, lk: {}, log: [], s: {} };
     csApply();
     pbUI();
     ficha();
@@ -7704,7 +7833,7 @@
           on = sel.t === "g" && sel.v === gk;
         return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "🔒" : dn ? "✓" : "🎯"}</text></g>`;
       }).join("");
-    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + s + patrolSVG(k);
+    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + patrolSVG(k);
   }
   function panel() {
     let h = "";
@@ -8698,6 +8827,7 @@
       ["🏠", "Base de operações", "Põe todas as salas da base no nível 1.", Object.keys(BROOM).every((k) => ((BS.lv || {})[k] || 0) >= 1)],
       ["🏗️", "Quartel-general", "Põe uma sala da base no nível 3.", Object.values(BS.lv || {}).some((v) => v >= 3)],
       ["🕳️", "Cave à prova de rusga", "Põe duas melhorias na mesma cave.", BIZ.some((c) => cvList(c).length >= 2)],
+      ...obAch(),
       ["📚", "Álbum completo", "Junta todas as cartas.", D.every((c) => cnt[c.i])],
     ];
     $("ach").innerHTML = A.map(
@@ -11373,7 +11503,7 @@
   /* operações ilegais */
   function opOn(c) {
     const b = BX[c.i];
-    return !!(b && b.op && biz[c.i] && !(b.off > Date.now()));
+    return !!(b && b.op && biz[c.i] && !(b.off > Date.now()) && !(b.pz > Date.now()));
   }
   function opInc(c) {
     const b = BX[c.i];
@@ -13431,7 +13561,7 @@
    <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
-   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Polícia à procura · ${hxShort()}` : "Janela aberta · 1 por semana"}</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button></div>`;
+   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Polícia à procura · ${hxShort()}` : "Janela aberta · 1 por semana"}</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
   }
   function pkInfo() {
     const el = $("pkInfo");
@@ -13499,6 +13629,9 @@
         if (hxLeft()) hxBlock();
       } else if (k === "mb") {
         NSUB = "meus";
+        go("negocios");
+      } else if (k === "caves") {
+        NSUB = "caves";
         go("negocios");
       } else if (k === "rival") {
         GSUB = "rivais";
@@ -14863,11 +14996,13 @@
       el.innerHTML = h + `<p class="rvcalm">Nenhum dos teus negócios tem cave. Os negócios a partir de 5 000 € têm cave.</p>`;
       return;
     }
-    h += `<div class="ngl">${own
+    h += obTop();
+    h += `<h3 class="hq">🕳️ As tuas caves</h3><div class="ngl">${own
       .map((c) => {
         const b = BX[c.i] || {},
           op = b.op ? OPT[b.op] : null,
           off = b.off > Date.now(),
+          pz = b.pz > Date.now(),
           zo = Object.entries(OPT)
             .filter(([k, o]) => o.z && o.z.includes(c.pl))
             .map(([k, o]) => o.n),
@@ -14876,7 +15011,7 @@
             return i != null && D[i] && cnt[i] ? D[i] : null;
           });
         return `<div class="ng cvg" id="cv${c.i}"><div class="ngh"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)}</small></div>${op ? `<b class="ngi dirty">${eur(opInc(c))}/h</b>` : ""}</div>
-    <p class="ngr">${op ? `${op.n} · 🕵️ +${opHeat(c).toLocaleString("pt-PT")}/h de investigação${off ? " · 🚨 fechada pela PJI" : ""}<br><small>${(RIT[b.rt] || RIT.nor)[0]} ${(RIT[b.rt] || RIT.nor)[1]}${chefeF(b.ch).c ? ` · 👤 ${esc(chefeF(b.ch).c.nm)}` : " · 👤 Sem chefe"}</small>` : `🕳️ Cave vazia. ${((n) => (n === 1 ? "1 operação disponível" : n + " operações disponíveis"))(Object.keys(OPT).filter((k) => opHave(k) && (!OPT[k].z || OPT[k].z.includes(c.pl))).length)} com as tuas cartas.`}${zo.length ? `<br><small>📍 Só aqui: ${zo.map(esc).join(", ")}</small>` : ""}</p>
+    <p class="ngr">${op ? `${op.n} · 🕵️ +${opHeat(c).toLocaleString("pt-PT")}/h de investigação${off ? " · 🚨 fechada pela PJI" : ""}${pz ? ` · ⏸️ parada até às ${new Date(b.pz).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}` : ""}<br><small>${lkCount(c) ? `🔗 ${lkCount(c)} túne${lkCount(c) > 1 ? "is" : "l"} · ` : ""}${(RIT[b.rt] || RIT.nor)[0]} ${(RIT[b.rt] || RIT.nor)[1]}${chefeF(b.ch).c ? ` · 👤 ${esc(chefeF(b.ch).c.nm)}` : " · 👤 Sem chefe"}</small>` : `🕳️ Cave vazia. ${((n) => (n === 1 ? "1 operação disponível" : n + " operações disponíveis"))(Object.keys(OPT).filter((k) => opHave(k) && (!OPT[k].z || OPT[k].z.includes(c.pl))).length)} com as tuas cartas.`}${zo.length ? `<br><small>📍 Só aqui: ${zo.map(esc).join(", ")}</small>` : ""}</p>
     <div class="cvs">${sl.map((x, s) => `<button class="cvsl ${x ? "on" : ""} ${CVP && CVP.b === c.i && CVP.s === s ? "sel" : ""}" data-cvp="${c.i}:${s}">${x ? `<em>${x.lk.ic}</em><span><b>${esc(x.nm)}</b><small>${esc(x.role)}</small></span>` : `<em>➕</em><span><b>Melhoria ${s + 1}</b><small>Escolher carta</small></span>`}</button>`).join("")}</div>
     ${CVP && CVP.b === c.i ? cvPick(c, CVP.s) : ""}
     <div class="ngb"><button class="bb ${op ? "" : "buy"}" data-gop="${c.i}">${op ? "🛠️ Gerir operação" : "☠️ Montar operação"}</button></div></div>`;
@@ -14978,7 +15113,8 @@
     document.querySelectorAll("[data-mp]").forEach((el) => el.classList.toggle("subhide", el.dataset.mp !== MSUB));
     document.querySelectorAll("[data-mss]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mss === MSUB ? "true" : "false"));
     if (MSUB === "base") baseUI();
-    else
+    else rtUI();
+    if (MSUB !== "base")
       requestAnimationFrame(() => {
         if (!route.map) {
           route.map = 1;
@@ -15320,9 +15456,9 @@
         continue;
       }
       if (x.nodeType !== 1) continue;
-      for (const at of [...x.attributes]) if (!y.hasAttribute(at.name)) x.removeAttribute(at.name);
-      for (const at of [...y.attributes]) if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value);
-      if (x.tagName === "DETAILS") continue;
+      const dt = x.tagName === "DETAILS";
+      for (const at of [...x.attributes]) if (!y.hasAttribute(at.name) && !(dt && at.name === "open")) x.removeAttribute(at.name);
+      for (const at of [...y.attributes]) if (x.getAttribute(at.name) !== at.value && !(dt && at.name === "open")) x.setAttribute(at.name, at.value);
       patchKids(x, y);
     }
   }
@@ -16094,8 +16230,8 @@
       R = RIT[rt] || RIT.nor,
       f = chefeF(ch);
     return {
-      inc: Math.round(c.bz.inc * o.k * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * cvM(c, "k") * opLvM(op) * f.k * R[2]),
-      heat: +(o.h * Math.max(0.55, 1 - mgrS(c, 0) * 0.03) * cvM(c, "h") * f.h * R[3]).toFixed(2),
+      inc: Math.round(c.bz.inc * o.k * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * cvM(c, "k") * opLvM(op) * f.k * R[2] * (1 + 0.12 * lkCount(c))),
+      heat: +(o.h * Math.max(0.55, 1 - mgrS(c, 0) * 0.03) * cvM(c, "h") * f.h * R[3] * (1 + 0.04 * lkCount(c))).toFixed(2),
     };
   }
   function chefeOf(ci) {
@@ -16320,6 +16456,649 @@
     OPW = null;
   });
   opGift();
+  /* ===== Invicta 11.2: submundo das caves ===== */
+  function bairroOf(c) {
+    return IMPB.find((b) => b[3].includes(c.pl)) || null;
+  }
+  function impStat() {
+    const cv = BIZ.filter((c) => hasCave(c)),
+      tot = IMPB.filter((b) => cv.some((c) => b[3].includes(c.pl))),
+      on = tot.filter((b) => cv.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op && b[3].includes(c.pl)));
+    return { tot, on };
+  }
+  function impTitle() {
+    const { tot, on } = impStat();
+    if (!on.length) return ["🌫️", "Sem império"];
+    if (on.length === tot.length) return ["👑", "Imperador da Invicta Obscura"];
+    const t = IMPT.filter((x) => on.length >= x[0]).pop();
+    return [t[1], t[2]];
+  }
+  function lkCount(c) {
+    if (!BX[c.i] || !BX[c.i].op) return 0;
+    let n = 0;
+    for (const k in OB.lk) {
+      const [a, b] = k.split("-").map(Number),
+        o = a === c.i ? b : b === c.i ? a : null;
+      if (o != null && biz[o] && BX[o] && BX[o].op) n++;
+    }
+    return Math.min(3, n);
+  }
+  function obLog(e, m) {
+    OB.log.unshift({ t: Date.now(), e, m });
+    OB.log = OB.log.slice(0, 15);
+  }
+  function obActive() {
+    return BIZ.filter((c) => opOn(c));
+  }
+  function cvPause(c, h) {
+    const b = BX[c.i];
+    if (!b || !b.op) return;
+    const o = Math.floor(opPend(c));
+    if (o > 0) sujo += o;
+    b.pz = Date.now() + h * 36e5;
+    b.ot = b.pz;
+  }
+  function cvLose(c, f) {
+    const b = BX[c.i];
+    if (!opOn(c)) return 0;
+    const p = opPend(c),
+      inc = opInc(c) || 1,
+      keep = p * (1 - f);
+    b.ot = Date.now() - (keep / inc) * 36e5;
+    return Math.floor(p - keep);
+  }
+  function cvShut(c, h) {
+    const b = BX[c.i];
+    if (!b) return;
+    b.off = Date.now() + h * 36e5 * cvM(c, "rs");
+    b.ot = b.off;
+  }
+  /* --- eventos --- */
+  function evP(fx, c) {
+    return typeof fx.p === "function" ? fx.p(c) : fx.p;
+  }
+  function evFail(c, f) {
+    const pr = [];
+    if (f.pj) {
+      POL.pj = Math.min(100, POL.pj + f.pj);
+      pr.push(`🕵️ +${f.pj}% de investigação`);
+    }
+    if (f.close) {
+      cvShut(c, f.close);
+      pr.push(`cave fechada ${f.close} h`);
+    }
+    if (f.lose) {
+      const l = cvLose(c, f.lose);
+      pr.push(`perdeste ${eur(l)} sujos`);
+    }
+    if (f.star) {
+      wanted = wUp(wanted + 1);
+      maxW = Math.max(maxW, wanted);
+      pr.push("⭐ +1 estrela de procurado");
+    }
+    return `${f.m || "Correu mal."} ${pr.join(" · ")}.`;
+  }
+  function evSpawn() {
+    const l = obActive().filter((c) => !OB.ev.some((e) => e.b === c.i));
+    if (!l.length) return false;
+    const c = l[Math.floor(Math.random() * l.length)],
+      used = OB.ev.map((e) => e.k),
+      pool = CEV.filter((e) => !used.includes(e.k)),
+      E = pool[Math.floor(Math.random() * pool.length)];
+    OB.ev.push({ id: Date.now().toString(36) + Math.floor(Math.random() * 99), k: E.k, b: c.i, t: Date.now(), x: Date.now() + 12 * 36e5 });
+    toast(`${E.e} ${E.t} na cave do ${c.nm}. Vai a Negócios → Caves.`);
+    sfx("alarm");
+    return true;
+  }
+  function evDo(id, ch) {
+    const ev = OB.ev.find((e) => e.id === id);
+    if (!ev) return;
+    const E = CEV.find((x) => x.k === ev.k),
+      c = D[ev.b],
+      o = E.o.find((x) => x[0] === ch),
+      fx = o[4];
+    let msg = "";
+    if (fx.cost) {
+      if (fx.dirty) {
+        if (sujo < fx.cost) return toast(`Precisas de ${eur(fx.cost)} sujos.`);
+        sujo -= fx.cost;
+      } else {
+        if (euros < fx.cost) return toast(`Precisas de ${eur(fx.cost)} limpos.`);
+        euros -= fx.cost;
+      }
+      msg = fx.ok;
+    } else if (fx.pause) {
+      cvPause(c, fx.pause);
+      msg = `A cave fica parada ${fx.pause} h. O sujo já feito foi recolhido.`;
+    } else {
+      if (Math.random() < evP(fx, c)) {
+        msg = fx.win;
+        if (fx.gain) {
+          const g = Math.round(opInc(c) * fx.gain);
+          sujo += g;
+          msg += ` +${eur(g)} sujos.`;
+        }
+      } else msg = evFail(c, fx.fail);
+    }
+    OB.ev = OB.ev.filter((e) => e.id !== id);
+    OB.s.ev = (OB.s.ev || 0) + 1;
+    obLog(E.e, `${c.nm}: ${msg}`);
+    save();
+    hud();
+    polUI();
+    ach();
+    obRefresh();
+    toast(`${E.e} ${msg}`, /Correu mal|perdeste|fechada|estrela|investigação/.test(msg) ? "" : "ok");
+  }
+  /* --- toupeira --- */
+  function moClues(cu, inn) {
+    const C = D[cu],
+      out = [];
+    for (const xi of inn) {
+      const X = D[xi],
+        op = [];
+      if (C.f !== X.f && F[X.f]) op.push(`A toupeira não é de ${F[X.f].e} ${F[X.f].n}.`);
+      const sc = spOf(C),
+        sx = spOf(X);
+      if (sc !== sx && SPC[sx]) op.push(`A toupeira não tem a especialidade ${SPC[sx][0]} ${SPC[sx][1]}.`);
+      if (C.r !== X.r) op.push(`A carta da toupeira não é ${X.r}.`);
+      const ec = est(C),
+        ex = est(X);
+      for (let k = 0; k < 4; k++) if (ec[k] !== ex[k]) op.push(`A toupeira tem ${ec[k] > ex[k] ? "mais" : "menos"} ${STN[k]} do que ${X.nm}.`);
+      if (!op.length) return null;
+      out.push(op[Math.floor(Math.random() * op.length)]);
+    }
+    return out;
+  }
+  function moSpawn() {
+    const l = obActive();
+    if (!l.length) return false;
+    const c = l[Math.floor(Math.random() * l.length)],
+      b = BX[c.i],
+      P = D.filter((x) => !x.kind && cnt[x.i] && x.f !== "V" && x.f !== "L");
+    if (P.length < 3) return false;
+    for (let tries = 0; tries < 8; tries++) {
+      const sus = [];
+      if (b.ch != null && cnt[b.ch] && D[b.ch].f !== "V" && D[b.ch].f !== "L") sus.push(b.ch);
+      while (sus.length < 3) {
+        const x = P[Math.floor(Math.random() * P.length)].i;
+        if (!sus.includes(x)) sus.push(x);
+      }
+      sus.sort(() => Math.random() - 0.5);
+      const cul = sus[Math.floor(Math.random() * 3)],
+        cl = moClues(
+          cul,
+          sus.filter((x) => x !== cul),
+        );
+      if (!cl) continue;
+      OB.mo = { b: c.i, t: Date.now(), x: Date.now() + 24 * 36e5, sus, cul, cl, n: 1, w: 0 };
+      toast(`🐀 Há uma toupeira da PJI na cave do ${c.nm}. Descobre quem é antes da rusga.`);
+      sfx("alarm");
+      return true;
+    }
+    return false;
+  }
+  function moAccuse(i) {
+    const m = OB.mo;
+    if (!m) return;
+    const c = D[m.b],
+      x = D[i];
+    if (i === m.cul) {
+      POL.pj = Math.max(0, POL.pj - 20);
+      sujo += 1000;
+      OB.s.mo = (OB.s.mo || 0) + 1;
+      OB.mo = null;
+      OB.mt = Date.now() + (3 + Math.random() * 2) * 864e5;
+      const msg = `Era ${x.nm}! A toupeira foi despachada para Vigo antes de falar com a PJI. 🕵️ −20% de investigação e +${eur(1000)} sujos que ela tinha escondidos.`;
+      obLog("🐀", msg);
+      toast("🐀 " + msg, "ok");
+      sfx("Lendária");
+    } else {
+      m.w++;
+      if (m.w >= 2) {
+        moFail("errou");
+        return;
+      }
+      POL.pj = Math.min(100, POL.pj + 10);
+      toast(`😠 ${x.nm} não era a toupeira e ficou ofendido. 🕵️ +10% de investigação. Só tens mais uma tentativa.`);
+      sfx("fail");
+    }
+    save();
+    hud();
+    polUI();
+    ach();
+    obRefresh();
+  }
+  function moFail(why) {
+    const m = OB.mo;
+    if (!m) return;
+    const c = D[m.b],
+      x = D[m.cul];
+    cvShut(c, 12);
+    POL.pj = Math.min(100, POL.pj + 25);
+    OB.s.mof = (OB.s.mof || 0) + 1;
+    OB.mo = null;
+    OB.mt = Date.now() + (3 + Math.random() * 2) * 864e5;
+    const msg = `${why === "errou" ? "Acusaste as pessoas erradas." : "O tempo acabou."} A toupeira era ${x.nm}, que entregou tudo à Judiciária. A cave do ${c.nm} fica fechada 12 horas e a investigação subiu 25%.`;
+    obLog("🐀", msg);
+    save();
+    hud();
+    polUI();
+    obRefresh();
+    polDlg("raid", msg);
+  }
+  /* --- Corvos atrás das caves --- */
+  function crDef(c, ch) {
+    const b = BX[c.i] || {},
+      f = chefeF(b.ch);
+    let d = 15;
+    if (f.c) {
+      const e = est(f.c),
+        sp = spOf(f.c);
+      d = 20 + e[1] * 6 + e[0] * 3 + (sp === "musculo" ? 15 : 0) + (sp === "tiro" ? 10 : 0);
+    }
+    d += cvList(c).length * 5 + lkCount(c) * 8 + ((BS.lv || {}).ars || 0) * 5;
+    if (ch === "ref") d += 30;
+    return Math.round(d);
+  }
+  function crSpawn() {
+    const l = obActive().sort((a, z) => opInc(z) - opInc(a));
+    if (!l.length) return false;
+    const c = l[0];
+    OB.cr = { b: c.i, t: Date.now(), at: Date.now() + 3 * 36e5, ch: "", str: Math.round(45 + Math.random() * 40 + Math.min(30, (RV.w || 0) * 3)) };
+    toast(`🐦‍⬛ Os Corvos andam a rondar a cave do ${c.nm}. Atacam daqui a 3 horas.`);
+    sfx("alarm");
+    return true;
+  }
+  function crChoose(ch) {
+    const r = OB.cr;
+    if (!r || r.ch) return;
+    const c = D[r.b];
+    if (ch === "ref") {
+      if (euros < 600) return toast("Reforçar a guarda custa 600 € limpos.");
+      euros -= 600;
+    }
+    if (ch === "esv") cvPause(c, 3);
+    r.ch = ch;
+    save();
+    hud();
+    obRefresh();
+    toast(ch === "ref" ? "💪 Mais gente à porta da cave. Que venham." : ch === "esv" ? "📦 Cave esvaziada. Os Corvos vão encontrar caixas vazias." : "🎲 O chefe da cave trata do assunto.", "ok");
+  }
+  function crResolve() {
+    const r = OB.cr,
+      c = D[r.b],
+      f = chefeF((BX[c.i] || {}).ch);
+    let msg;
+    if (r.ch === "esv") {
+      msg = `Os Corvos entraram na cave do ${c.nm} e encontraram-na vazia. Foram-se embora de mãos a abanar.`;
+      OB.s.crd = (OB.s.crd || 0) + 1;
+    } else {
+      const d = crDef(c, r.ch);
+      if (d >= r.str) {
+        sujo += 600;
+        msg = `${f.c ? f.c.nm : "A guarda da cave"} defendeu a cave do ${c.nm} (🛡️ ${d} contra ⚔️ ${r.str}). Os Corvos fugiram e deixaram ${eur(600)} sujos para trás.`;
+        OB.s.crd = (OB.s.crd || 0) + 1;
+      } else {
+        const l = cvLose(c, 0.6);
+        msg = `Os Corvos entraram na cave do ${c.nm} (⚔️ ${r.str} contra 🛡️ ${d}) e levaram ${eur(l)} da produção.`;
+        OB.s.crl = (OB.s.crl || 0) + 1;
+      }
+    }
+    OB.cr = null;
+    OB.ct = Date.now() + (2 + Math.random() * 2) * 864e5;
+    obLog("🐦‍⬛", msg);
+    toast("🐦‍⬛ " + msg, /defendeu|vazia/.test(msg) ? "ok" : "");
+  }
+  /* --- rotas de distribuição --- */
+  function rtDist(a, b) {
+    const A = D[a].bz,
+      B = D[b].bz;
+    return Math.hypot(A.x - B.x, A.y - B.y) / 50;
+  }
+  function rtVeh(vi) {
+    if (vi == null || vi < 0 || !cnt[vi]) return { sp: 1, ds: 0, n: "🚐 Carrinha da cave", c: null };
+    const v = D[vi],
+      s = est(v);
+    return { sp: Math.max(0.55, 1 - 0.05 * (s[0] - 5)), ds: 0.015 * (s[2] - 5), n: `${(v.lk && v.lk.em) || "🚗"} ${v.nm}`, c: v };
+  }
+  function rtPlan(a, b, vi) {
+    const km = rtDist(a, b),
+      V = rtVeh(vi),
+      c = D[a],
+      dur = Math.max(5, Math.round((8 + km * 2.2) * V.sp)) * 6e4,
+      cargo = Math.round(opInc(c) * (1.5 + km / 8) * (BX[b] && BX[b].op ? 1.15 : 1)),
+      risk = Math.max(0.03, Math.min(0.6, 0.05 + km * 0.006 + wanted * 0.04 + (POL.gni || 0) / 400 - V.ds - (lkCount(c) ? 0.02 : 0)));
+    return { km, dur, cargo, risk, V };
+  }
+  function rtBusy(a) {
+    return OB.rt.some((r) => r.a === a) || (OB.rc[a] || 0) > Date.now();
+  }
+  function rtSend() {
+    const { a, b, v } = RTW;
+    if (a == null || b == null || a === b) return;
+    if (OB.rt.length >= 2) return toast("Só há duas carrinhas. Espera que uma chegue.");
+    if (!opOn(D[a])) return toast("A cave de origem tem de estar a funcionar.");
+    if (rtBusy(a)) return toast("Essa cave já mandou uma carrinha há pouco.");
+    if (v >= 0 && (OB.vc[v] || 0) > Date.now()) return toast("Esse veículo está apreendido.");
+    const P = rtPlan(a, b, v),
+      zs = [D[a].pl, D[b].pl];
+    OB.rt.push({ a, b, v: v >= 0 ? v : null, t: Date.now(), d: P.dur, cg: P.cargo, rk: +P.risk.toFixed(3), ok: Math.random() >= P.risk, z: zs[Math.floor(Math.random() * 2)] });
+    OB.rc[a] = Date.now() + 4 * 36e5;
+    RTW = { a: null, b: null, v: -1 };
+    save();
+    sfx("go");
+    toast(`🚐 A carrinha saiu do ${D[a].nm} para o ${D[b].nm}. Chega daqui a ${Math.round(P.dur / 6e4)} min.`, "ok");
+    rtUI();
+    if (MSUB === "mapa") markers();
+  }
+  function rtResolve() {
+    let ch = false;
+    OB.rt = OB.rt.filter((r) => {
+      if (Date.now() < r.t + r.d) return true;
+      ch = true;
+      const a = D[r.a],
+        b = D[r.b];
+      let msg;
+      if (r.ok) {
+        sujo += r.cg;
+        OB.s.rt = (OB.s.rt || 0) + 1;
+        msg = `A carrinha do ${a.nm} chegou ao ${b.nm} e entregou tudo: +${eur(r.cg)} sujos.`;
+        obLog("🚐", msg);
+        toast("🚐 " + msg, "ok");
+      } else {
+        POL.gni = Math.min(100, (POL.gni || 0) + 20);
+        wanted = wUp(wanted + 1);
+        maxW = Math.max(maxW, wanted);
+        if (r.v != null) OB.vc[r.v] = Date.now() + 24 * 36e5;
+        OB.s.rtc = (OB.s.rtc || 0) + 1;
+        msg = `O piquete mandou parar a carrinha perto de ${r.z}. Perdeste a carga de ${eur(r.cg)}${r.v != null ? ` e ${D[r.v].nm} fica apreendido 24 h` : ""}. ⭐ +1 estrela.`;
+        obLog("🚓", msg);
+        toast("🚓 " + msg);
+        sfx("alarm");
+      }
+      return false;
+    });
+    return ch;
+  }
+  function rtUI() {
+    const el = $("rtBox");
+    if (!el) return;
+    const caves = BIZ.filter((c) => biz[c.i] && BX[c.i] && BX[c.i].op),
+      own = BIZ.filter((c) => biz[c.i]);
+    let h = `<h3 class="hq">🚐 Rotas de distribuição</h3><p class="hbase">Manda a mercadoria de uma cave numa carrinha para outro negócio teu. Quanto mais longe, mais paga, mas o piquete pode mandar parar. Há duas carrinhas e cada cave só manda uma de 4 em 4 horas.</p>`;
+    if (OB.rt.length)
+      h += `<div class="rtl">${OB.rt
+        .map((r) => {
+          const p = Math.min(1, (Date.now() - r.t) / r.d);
+          return `<div class="rtr"><b>🚐 ${esc(D[r.a].nm)} → ${esc(D[r.b].nm)}</b><small>${r.v != null ? esc(D[r.v].nm) + " · " : ""}carga ${eur(r.cg)} · risco ${Math.round(r.rk * 100)}% · chega daqui a ${obLeft(r.t + r.d)}</small><div class="fpbar"><i style="width:${Math.round(p * 100)}%"></i></div></div>`;
+        })
+        .join("")}</div>`;
+    if (!caves.length) {
+      h += `<p class="rvcalm">Precisas de uma cave com operação montada para mandar carrinhas.</p>`;
+    } else if (own.length < 2) {
+      h += `<p class="rvcalm">Precisas de outro negócio para onde mandar a mercadoria.</p>`;
+    } else {
+      const W = RTW;
+      if (W.a == null || !caves.some((c) => c.i === W.a)) W.a = (caves.find((c) => !rtBusy(c.i) && opOn(c)) || caves[0]).i;
+      const dests = own.filter((c) => c.i !== W.a).sort((x, z) => rtDist(W.a, x.i) - rtDist(W.a, z.i));
+      if (W.b == null || W.b === W.a || !dests.some((c) => c.i === W.b)) W.b = dests[Math.min(dests.length - 1, 2)].i;
+      const cars = D.filter((x) => x.f === "car" && cnt[x.i]).sort((x, z) => est(z)[0] + est(z)[2] - est(x)[0] - est(x)[2]).slice(0, 8),
+        P = rtPlan(W.a, W.b, W.v),
+        busy = rtBusy(W.a),
+        imp = W.v >= 0 && (OB.vc[W.v] || 0) > Date.now();
+      h += `<div class="rtp"><label>Origem<select id="rtA">${caves.map((c) => `<option value="${c.i}" ${c.i === W.a ? "selected" : ""}>🕳️ ${esc(c.nm)}${rtBusy(c.i) ? " · ⏳" : !opOn(c) ? " · parada" : ""}</option>`).join("")}</select></label><label>Destino<select id="rtB">${dests.map((c) => `<option value="${c.i}" ${c.i === W.b ? "selected" : ""}>${c.lk.em} ${esc(c.nm)} · ${rtDist(W.a, c.i).toFixed(1).replace(".", ",")} km</option>`).join("")}</select></label><label>Veículo<select id="rtV"><option value="-1">🚐 Carrinha da cave</option>${cars.map((x) => `<option value="${x.i}" ${x.i === W.v ? "selected" : ""}>${esc(x.nm)} · ${STL.car[0]} ${est(x)[0]} · ${STL.car[2]} ${est(x)[2]}${(OB.vc[x.i] || 0) > Date.now() ? " · apreendido" : ""}</option>`).join("")}</select></label></div><div class="opg rtg"><div><small>📏 Distância</small><b>${P.km.toFixed(1).replace(".", ",")} km</b></div><div><small>⏱️ Viagem</small><b>${Math.round(P.dur / 6e4)} min</b></div><div><small>💵 Carga</small><b>${eur(P.cargo)}</b></div><div><small>🚓 Risco de piquete</small><b>${Math.round(P.risk * 100)}%</b></div></div><button class="hgo" data-rtgo ${busy || imp || OB.rt.length >= 2 || !opOn(D[W.a]) ? "disabled" : ""}>${OB.rt.length >= 2 ? "🚐 As duas carrinhas estão na estrada" : busy ? `⏳ Esta cave volta a mandar daqui a ${obLeft(OB.rc[W.a] || Date.now())}` : imp ? "🚫 Veículo apreendido" : !opOn(D[W.a]) ? "⏸️ A cave está parada" : "🚐 Mandar a carrinha"}</button>`;
+    }
+    const lg = OB.log.filter((x) => x.e === "🚐" || x.e === "🚓").slice(0, 4);
+    if (lg.length) h += `<ul class="obl">${lg.map((x) => `<li>${x.e} ${esc(x.m)}</li>`).join("")}</ul>`;
+    el.innerHTML = h;
+  }
+  /* --- mapa: ligações e carrinhas --- */
+  function obMapSVG(k) {
+    let s = "";
+    for (const key in OB.lk) {
+      const [a, b] = key.split("-").map(Number);
+      if (!D[a] || !D[b] || !D[a].bz || !D[b].bz) continue;
+      s += `<line class="oblk" x1="${D[a].bz.x}" y1="${D[a].bz.y}" x2="${D[b].bz.x}" y2="${D[b].bz.y}" stroke-width="${(5 * k).toFixed(1)}"/>`;
+    }
+    OB.rt.forEach((r) => {
+      const A = D[r.a].bz,
+        B = D[r.b].bz,
+        p = Math.min(1, (Date.now() - r.t) / r.d),
+        x = A.x + (B.x - A.x) * p,
+        y = A.y + (B.y - A.y) * p,
+        left = Math.max(1, (r.t + r.d - Date.now()) / 1000);
+      s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#18203a" stroke-opacity=".55" stroke-linecap="round" stroke-width="${(9 * k).toFixed(1)}"/><line class="obrt" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke-width="${(5 * k).toFixed(1)}" stroke-dasharray="${(12 * k).toFixed(1)} ${(8 * k).toFixed(1)}"/><g><g transform="scale(${k})"><circle r="15" fill="#18203a"/><text y="6" text-anchor="middle" font-size="16">🚐</text></g><animateMotion dur="${left.toFixed(0)}s" fill="freeze" path="M${x.toFixed(1)} ${y.toFixed(1)} L${B.x} ${B.y}"/></g>`;
+    });
+    return s;
+  }
+  /* --- caves: topo com império, problemas, toupeira e Corvos --- */
+  function obTop() {
+    const { tot, on } = impStat(),
+      [te, tn] = impTitle();
+    let h = `<div class="imp"><div class="imph"><em>${te}</em><div><small>👑 Império obscuro</small><b>${esc(tn)}</b><small>Operações em ${on.length} de ${tot.length} bairros</small></div></div><div class="impb">${tot
+      .map((b) => {
+        const ok = on.includes(b);
+        return `<span class="${ok ? "on" : ""}">${b[1]} ${esc(b[2])}</span>`;
+      })
+      .join("")}</div>`;
+    const pairs = [];
+    tot.forEach((bb) => {
+      const cv = BIZ.filter((c) => biz[c.i] && hasCave(c) && BX[c.i] && BX[c.i].op && bb[3].includes(c.pl));
+      for (let x = 0; x < cv.length; x++) for (let y = x + 1; y < cv.length; y++) pairs.push([cv[x], cv[y], bb]);
+    });
+    h += pairs.length
+      ? `<div class="impl">${pairs
+          .map(([a, b, bb]) => {
+            const on2 = !!OB.lk[lkKey(a.i, b.i)];
+            return on2
+              ? `<span class="lkon">🔗 ${esc(a.nm)} ↔ ${esc(b.nm)} · ligadas</span>`
+              : `<button class="bb" data-oblk="${a.i}-${b.i}">🔗 Ligar ${esc(a.nm)} ↔ ${esc(b.nm)} · 3 000 €</button>`;
+          })
+          .join("")}</div><p class="hbase">Cada túnel entre caves do mesmo bairro dá +12% de lucro a cada uma (até +36%), +8 de defesa contra os Corvos e menos risco nas carrinhas.</p>`
+      : `<p class="hbase">Com duas caves a funcionar no mesmo bairro, podes ligá-las por um túnel: +12% de lucro em cada e mais defesa contra os Corvos.</p>`;
+    h += `</div>`;
+    const al = [];
+    OB.ev.forEach((ev) => {
+      const E = CEV.find((x) => x.k === ev.k),
+        c = D[ev.b];
+      if (!E || !c) return;
+      al.push(
+        `<div class="obe"><div class="obeh"><em>${E.e}</em><div><b>${esc(E.t)}</b><small>Cave do ${esc(c.nm)} · ⏳ ${obLeft(ev.x)} para decidir</small></div></div><p>${esc(E.d(c))}</p><div class="obo">${E.o
+          .map((o) => {
+            const fx = o[4],
+              extra = fx.cost ? ` · ${eur(fx.cost)}${fx.dirty ? " sujos" : ""}` : fx.pause ? ` · parada ${fx.pause} h` : ` · ${Math.round(evP(fx, c) * 100)}% de correr bem`;
+            return `<button class="obb ${o[0]}" data-obev="${ev.id}:${o[0]}"><b>${o[1]} ${o[2]}</b><small>${esc(o[3])}${extra}</small></button>`;
+          })
+          .join("")}</div></div>`,
+      );
+    });
+    if (OB.mo) {
+      const m = OB.mo,
+        c = D[m.b];
+      al.push(
+        `<div class="obe mo"><div class="obeh"><em>🐀</em><div><b>Há uma toupeira na cave do ${esc(c.nm)}</b><small>Um informador da PJI está a passar tudo à Judiciária. Descobre quem é antes da rusga · ⏳ ${obLeft(m.x)}</small></div></div><ol class="mocl">${m.cl
+          .slice(0, m.n)
+          .map((x) => `<li>🔎 ${esc(x)}</li>`)
+          .join("")}</ol>${m.n < m.cl.length ? `<button class="bb" data-mocl>🔎 Pagar a um informador: mais uma pista · 400 €</button>` : ""}<div class="mos">${m.sus
+          .map((i) => {
+            const x = D[i],
+              e = est(x),
+              sp = SPC[spOf(x)] || ["⭐", ""];
+            return `<button class="mosb" data-moac="${i}"><span class="cav">${pic(x)}</span><b>${esc(x.nm)}</b><small>${F[x.f] ? F[x.f].e + " " + esc(F[x.f].n) : ""}</small><small>${sp[0]} ${esc(sp[1])} · ${esc(x.r)}</small><small>${e.map((v, k) => `${STN[k].slice(0, 3)} ${v}`).join(" · ")}</small></button>`;
+          })
+          .join("")}</div><p class="hbase">Toca em quem achas que é a toupeira. ${m.w ? "Só tens mais uma tentativa." : "Tens duas tentativas."}</p></div>`,
+      );
+    }
+    if (OB.cr) {
+      const r = OB.cr,
+        c = D[r.b],
+        f = chefeF((BX[c.i] || {}).ch),
+        d0 = crDef(c, "");
+      al.push(
+        `<div class="obe cr"><div class="obeh"><em>🐦‍⬛</em><div><b>Os Corvos vão atacar a cave do ${esc(c.nm)}</b><small>Chegam daqui a ${obLeft(r.at)} · ⚔️ força estimada ${Math.max(10, r.str - 10)}–${r.str + 10}</small></div></div><p>${f.c ? `${esc(f.c.nm)} chefia a cave: 🛡️ defesa ${d0}.` : `A cave não tem chefe: 🛡️ defesa ${d0}. Põe um chefe na sala da cave.`}</p>${
+          r.ch
+            ? `<p class="hbase">Escolheste: ${r.ch === "ref" ? `💪 Reforçar a guarda (🛡️ ${crDef(c, "ref")})` : r.ch === "esv" ? "📦 Esvaziar a cave" : "🎲 Deixar o chefe tratar"}.</p>`
+            : `<div class="obo"><button class="obb pay" data-obcr="ref"><b>💪 Reforçar a guarda</b><small>+30 de defesa · 600 €</small></button><button class="obb hide" data-obcr="esv"><b>📦 Esvaziar a cave</b><small>Recolhe o sujo e pára 3 h</small></button><button class="obb risk" data-obcr="chefe"><b>🎲 Deixar o chefe tratar</b><small>🛡️ ${d0} contra a força deles</small></button></div>`
+        }</div>`,
+      );
+    }
+    if (al.length) h += `<h3 class="hq">🚨 Problemas nas caves <span class="cnt">${al.length}</span></h3><div class="obal">${al.join("")}</div>`;
+    const lg = OB.log.slice(0, 6);
+    if (lg.length) h += `<details class="obld"><summary>📜 Notícias do submundo</summary><ul class="obl">${lg.map((x) => `<li>${x.e} ${esc(x.m)}</li>`).join("")}</ul></details>`;
+    return h;
+  }
+  function obProblems() {
+    return OB.ev.length + (OB.mo ? 1 : 0) + (OB.cr && !OB.cr.ch ? 1 : 0);
+  }
+  function obDot() {
+    const d = $("negDot");
+    if (d) d.hidden = !obProblems();
+  }
+  function obRefresh() {
+    if (location.hash.slice(1) === "negocios" && NSUB === "caves") caveUI();
+    if (location.hash.slice(1) === "mapa" && MSUB === "mapa") {
+      rtUI();
+      markers();
+    }
+    obDot();
+  }
+  function obAch() {
+    const { tot, on } = impStat();
+    return [
+      ["🕳️", "Primeira operação", "Monta a tua primeira operação numa cave.", (ST.ops || 0) > 0 || BIZ.some((c) => BX[c.i] && BX[c.i].op)],
+      ["🏚️", "Patrão de bairro", "Tem operações em 2 bairros.", on.length >= 2],
+      ["🦹", "Senhor do submundo", "Tem operações em 3 bairros.", on.length >= 3],
+      ["👑", "Imperador da Invicta Obscura", "Tem operações em todos os bairros com caves.", tot.length > 0 && on.length === tot.length],
+      ["🔗", "Rede subterrânea", "Liga duas caves do mesmo bairro.", Object.keys(OB.lk).length > 0],
+      ["🧯", "Bombeiro de serviço", "Resolve 10 problemas nas caves.", (OB.s.ev || 0) >= 10],
+      ["🐀", "Caça à toupeira", "Descobre uma toupeira da PJI.", (OB.s.mo || 0) >= 1],
+      ["🛡️", "Ninguém toca na cave", "Defende 3 ataques dos Corvos às caves.", (OB.s.crd || 0) >= 3],
+      ["🚐", "Entregas ao domicílio", "Faz 10 entregas sem ser apanhado.", (OB.s.rt || 0) >= 10],
+    ];
+  }
+  /* --- relógio do submundo --- */
+  function obTick() {
+    const now = Date.now();
+    let ch = false;
+    OB.ev.forEach((ev) => {
+      if (ev.x > now) return;
+      const E = CEV.find((x) => x.k === ev.k),
+        c = D[ev.b];
+      if (E && c && BX[c.i] && BX[c.i].op) {
+        const msg = evFail(c, E.o[2][4].fail);
+        obLog(E.e, `${c.nm}: ninguém tratou de «${E.t.toLowerCase()}». ${msg}`);
+      }
+      ev.dead = 1;
+      ch = true;
+    });
+    OB.ev = OB.ev.filter((e) => !e.dead && biz[e.b] && BX[e.b] && BX[e.b].op);
+    const act = obActive().length > 0;
+    if (act) {
+      if (!OB.et) {
+        OB.et = now + 20 * 6e4;
+        ch = true;
+      } else if (now >= OB.et && OB.ev.length < 2) {
+        if (evSpawn()) ch = true;
+        OB.et = now + (5 + Math.random() * 4) * 36e5;
+      }
+      if (!OB.mt) {
+        OB.mt = now + 10 * 36e5;
+        ch = true;
+      } else if (now >= OB.mt && !OB.mo) {
+        if (moSpawn()) ch = true;
+        else OB.mt = now + 6 * 36e5;
+      }
+      if (!OB.ct) {
+        OB.ct = now + 8 * 36e5;
+        ch = true;
+      } else if (now >= OB.ct && !OB.cr) {
+        if (crSpawn()) ch = true;
+      }
+    }
+    if (OB.mo && now >= OB.mo.x) {
+      moFail("tempo");
+      ch = true;
+    }
+    if (OB.cr && now >= OB.cr.at) {
+      if (BIZ.some((c) => c.i === OB.cr.b && biz[c.i])) crResolve();
+      else OB.cr = null;
+      ch = true;
+    }
+    if (rtResolve()) ch = true;
+    if (ch) {
+      save();
+      hud();
+      polUI();
+      ach();
+    }
+    obRefresh();
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const ev = t.closest("[data-obev]");
+    if (ev) {
+      const [id, ch] = ev.dataset.obev.split(":");
+      evDo(id, ch);
+      return;
+    }
+    const ma = t.closest("[data-moac]");
+    if (ma) {
+      moAccuse(+ma.dataset.moac);
+      return;
+    }
+    if (t.closest("[data-mocl]")) {
+      if (!OB.mo || OB.mo.n >= OB.mo.cl.length) return;
+      if (euros < 400) return toast("A pista custa 400 € limpos.");
+      euros -= 400;
+      OB.mo.n++;
+      save();
+      hud();
+      obRefresh();
+      sfx("click");
+      return;
+    }
+    const cr = t.closest("[data-obcr]");
+    if (cr) {
+      crChoose(cr.dataset.obcr);
+      return;
+    }
+    const lk = t.closest("[data-oblk]");
+    if (lk) {
+      const [a, b] = lk.dataset.oblk.split("-").map(Number);
+      if (euros < 3000) return toast("Abrir o túnel custa 3 000 € limpos.");
+      euros -= 3000;
+      OB.lk[lkKey(a, b)] = Date.now();
+      obLog("🔗", `Túnel aberto entre ${D[a].nm} e ${D[b].nm}.`);
+      save();
+      hud();
+      ach();
+      obRefresh();
+      sfx("lock");
+      toast(`🔗 ${D[a].nm} e ${D[b].nm} estão ligadas. +12% de lucro em cada.`, "ok");
+      return;
+    }
+    if (t.closest("[data-rtgo]")) {
+      rtSend();
+      return;
+    }
+  });
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.id === "rtA") {
+      RTW.a = +t.value;
+      RTW.b = null;
+      rtUI();
+    } else if (t.id === "rtB") {
+      RTW.b = +t.value;
+      rtUI();
+    } else if (t.id === "rtV") {
+      RTW.v = +t.value;
+      rtUI();
+    }
+  });
+  setInterval(obTick, 30000);
+  setTimeout(obTick, 2500);
   loadPH().then(() => {
     if (PH.size) {
       album();
