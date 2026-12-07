@@ -31,7 +31,7 @@
     return ({ Comum: 1, Rara: 2, Épica: 3, Lendária: 4, Mítica: 4 }[f.r] || 1) + (PORTO.includes(f.nm) ? 1 : 0) + (setOn("pf") ? 2 : 0);
   }
   function setB() {
-    return (setOn("vf") ? 3 : 0) + (setOn("pl") ? 2 : 0) + (setOn("hv") ? 2 : 0) + (setOn("vgs") ? 3 : 0) + (setOn("nts") ? 2 : 0);
+    return (setOn("vf") ? 3 : 0) + (setOn("pl") ? 2 : 0) + (setOn("hv") ? 2 : 0) + (setOn("vgs") ? 3 : 0) + (setOn("nts") ? 2 : 0) + (setOn("t1s") ? 3 : 0);
   }
   function insKnow() {
     const b = D.find((c) => c.nm === "Brás Cardoso");
@@ -368,7 +368,7 @@
   }
   function auEnsure() {
     if (!auWin() || AU.wk === wkKey()) return false;
-    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L" && !c.hx && !c.ed;
+    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L" && !c.hx && !c.ed && relOk(c);
     let pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Lendária");
     if (!pool.length) pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Épica");
     if (!pool.length) pool = D.filter((c) => ok(c) && c.r === "Lendária");

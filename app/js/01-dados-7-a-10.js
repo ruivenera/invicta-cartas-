@@ -2652,6 +2652,7 @@
       ["dourada", "Douradas", "✨", "Junta 5 cartas brilhantes"],
       ["corvo", "Corvo", "🐦‍⬛", "Faz um contra-ataque aos Corvos"],
       ["gni", "Patrulha", "🚓", "Chega a Cabo no Modo Lei"],
+      ["t1", "Tesouro", "🏆", "Nível 25 do passe da Temporada 1"],
     ],
     fr: [
       ["", "Sem moldura", "⬜", "Sempre disponível"],
@@ -2659,6 +2660,7 @@
       ["ouro", "Ouro", "🥇", "Ganha 20 conquistas"],
       ["azul", "Azul Invicta", "💙", "Abre o baú da semana 3 vezes"],
       ["neon", "Néon", "💡", "Chega a Sargento no Modo Lei"],
+      ["t1", "Ouro da Temporada", "🏆", "Nível 45 do passe da Temporada 1"],
     ],
   };
   const CALP = [

@@ -36,6 +36,7 @@
       ST.cyc = today();
       ST.cycN = (ST.cycN || 0) + 1;
       PB.n++;
+      sxAdd(150, "cyc");
       save();
       hud();
       cycUI();

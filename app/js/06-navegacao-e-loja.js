@@ -59,6 +59,7 @@
       ...(xmOn()
         ? [["loja", "🎄", "Pacote de Natal", `${xmO} de ${xmL.length} cartas de Natal`, XM.free > 0 ? `🎁 Tens ${XM.free} grátis à espera` : `Só até 6 de janeiro · faltam ${xmLeft()} dias`, 'data-lsx="pk"']]
         : []),
+      ...(t1On() || t1Over() ? [t1Tile()] : []),
       ["golpes", "👑", "Velha Guarda", `${vgo} de 6 mestres`, vgr ? `🎁 A carta de ${vgr.nm} está pronta` : vgo >= 6 ? "Todos os mestres na coleção" : "Cartas holográficas com prova", 'data-gsx="equipa"'],
       [
         "golpes",
@@ -116,7 +117,7 @@
       used = new Set(),
       sl = ["Rara", "Épica", "Lendária", r() < 0.15 ? "Mítica" : "Lendária"];
     return sl.map((rr) => {
-      const pool = D.filter((c) => c.r === rr && !c.hx && !c.ed && !used.has(c.i));
+      const pool = D.filter((c) => c.r === rr && !c.hx && !c.ed && relOk(c) && !used.has(c.i));
       const c = pool[Math.floor(r() * pool.length)];
       used.add(c.i);
       return c;

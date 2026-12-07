@@ -191,6 +191,10 @@
       toast("🔍 Segredo por descobrir. Liga aos contactos no 📱 Telemóvel para ouvires rumores.");
       return;
     }
+    if (c.cap && !capOn(c.cap) && !cnt[i]) {
+      toast(`🏆 Esta carta é do capítulo ${c.cap} da Temporada 1. Sai a ${capTxt(c.cap)}.`);
+      return;
+    }
     cur = i;
     $("phX").hidden = !PH.has(i);
     $("upg").innerHTML = upgUI(c);
@@ -203,7 +207,7 @@
     WG = { Comum: 0, Rara: 30, Épica: 16, Lendária: 8, Mítica: 6, Secreta: 0 };
   function draw(gold) {
     const w = gold && gold !== true ? gold : gold ? WG : W,
-      wf = (c) => (c.hx || c.ed ? 0 : w[c.r]),
+      wf = (c) => (c.hx || c.ed || !relOk(c) ? 0 : w[c.r]),
       tot = D.reduce((a, c) => a + wf(c), 0);
     let x = Math.random() * tot;
     for (const c of D) {
@@ -242,6 +246,7 @@
     PK.shy = shy;
     mEv("pacote", 1);
     mEv("nova", isNew.filter(Boolean).length);
+    sxAdd(10 + 5 * isNew.filter(Boolean).length, "pacote");
     gullMaybe();
     if (legend) $("pT").textContent = "🌟 Pacote Lendário";
     if (!$("dPack").open) $("dPack").showModal();
@@ -1624,7 +1629,8 @@
       ["🏗️", "Quartel-general", "Põe uma sala da base no nível 3.", Object.values(BS.lv || {}).some((v) => v >= 3)],
       ["🕳️", "Cave à prova de rusga", "Põe duas melhorias na mesma cave.", BIZ.some((c) => cvList(c).length >= 2)],
       ...obAch(),
-      ["📚", "Álbum completo", "Junta todas as cartas (as de Natal não contam).", D.every((c) => cnt[c.i] || c.ed)],
+      ["📚", "Álbum completo", "Junta todas as cartas (as de Natal e as da Temporada 1 não contam).", D.every((c) => cnt[c.i] || c.ed || c.t1)],
+      ["🏆", "Temporada 1 completa", "Junta as 24 cartas dos capítulos da Temporada 1.", D.filter((c) => c.t1 && c.cap).every((c) => cnt[c.i])],
       ["🌈", "Holográfica", "Ganha a primeira carta da Velha Guarda.", D.some((c) => c.f === "VG" && cnt[c.i])],
       ["👑", "A Velha Guarda", "Junta os seis mestres da Velha Guarda.", D.filter((c) => c.f === "VG").every((c) => cnt[c.i])],
       ["🎄", "Feliz Natal", "Abre o primeiro Pacote de Natal.", (XM.op || 0) >= 1],

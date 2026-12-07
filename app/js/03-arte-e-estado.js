@@ -219,6 +219,7 @@
   }
   function art(c) {
     if (c.lk && c.lk.xm) return xmasArt(c, "a" + uid++);
+    if (c.lk && c.lk.t1) return t1Art(c, "a" + uid++);
     if (c.kind) {
       const u = "a" + uid++;
       if (c.kind === "dog") return dogArt(c, u);
@@ -487,6 +488,7 @@
   }
   function front(c, cls = "") {
     if (c.kind === "sec" && !cnt[c.i]) return mystery(c);
+    if (c.cap && !capOn(c.cap) && !cnt[c.i]) return capMyst(c);
     const f = F[c.f],
       n = cnt[c.i] || 0;
     return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
@@ -893,10 +895,11 @@
     ["dg", "🐕", "Matilha", (c) => c.kind === "dog", "+10 de defesa em todas as caves"],
     ["ct", "🐈", "Gatos do bairro", (c) => c.kind === "cat", "No leilão vês o limite exato do rival"],
     ["pf", "🥪", "Tasca do Porto", (c) => PORTO.includes(c.nm), "+2% a mais no jantar de equipa"],
-    ["pl", "🏛️", "Postais do Porto", (c) => c.kind === "plc", "+2% em todos os golpes"],
+    ["pl", "🏛️", "Postais do Porto", (c) => c.kind === "plc" && !c.t1, "+2% em todos os golpes"],
     ["cs", "⛓️", "Malta de Custoias", (c) => c.f === "cus", "Fuga de Custoias muito mais fácil"],
     ["vgs", "👑", "A Velha Guarda", (c) => c.f === "VG", "+3% em todos os golpes"],
     ["nts", "🎄", "Natal na Invicta", (c) => c.f === "NT", "+2% em todos os golpes, para sempre"],
+    ["t1s", "🏆", "Tesouro da Invicta", (c) => c.t1 && c.cap, "+3% em todos os golpes, para sempre"],
     ["hv", "🔫", "Arsenal pesado", (c) => ["Espingarda G3 da Tropa", "Pistola Glok 17", "Caçadeira do Avô", "Pistola de Bolso"].includes(c.nm), "+2% em todos os golpes"],
   ];
   const setOn = (k) => {

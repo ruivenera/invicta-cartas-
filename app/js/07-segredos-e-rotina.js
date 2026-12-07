@@ -700,6 +700,7 @@
     PB.day.c[k] = (PB.day.c[k] || 0) + 1;
     PB.day.n++;
     PB.tot = (PB.tot || 0) + 1;
+    sxAdd(100, "rot");
     PB.cnt = PB.cnt || {};
     PB.cnt[k] = (PB.cnt[k] || 0) + 1;
     PB.log.unshift({ t: Date.now(), k, m: min, x: note.slice(0, 200), f: timed ? 1 : 0 });

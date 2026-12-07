@@ -321,3 +321,78 @@
     const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
     if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
   });
+  /* ================= Temporada 1 · O Tesouro da Invicta (7 dez 2026 a 6 jun 2027) ================= */
+  const T1S = new Date(2026, 11, 7).getTime(),
+    T1E = new Date(2027, 5, 7).getTime();
+  const capDate = (k) => new Date(2026, 11 + (k - 1), 7).getTime();
+  const capOn = (k) => Date.now() >= capDate(k);
+  const relOk = (c) => !c.cap || capOn(c.cap);
+  {
+    const ks = Object.keys(F),
+      at = ks.indexOf("NT") + 1,
+      tail = ks.slice(at),
+      keep = {};
+    tail.forEach((k) => {
+      keep[k] = F[k];
+      delete F[k];
+    });
+    F.T1 = {
+      n: "Temporada 1 · O Tesouro da Invicta",
+      e: "🏆",
+      d: "Cartas da primeira temporada, de dezembro de 2026 a junho de 2027. Saem por capítulos, um por mês. As do passe e o tesouro só se ganham a jogar.",
+      c: ["#b8860b", "#fff3c4", "#2a1d00"],
+      k: "#d4a017",
+    };
+    tail.forEach((k) => (F[k] = keep[k]));
+    FGRP.esp.f.push("T1");
+  }
+  {
+    const P = (cap, nm, nk, r, role, bio, st, pl, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "T1", r, role, bio, st, pl, br: "🏆 Temporada 1", lk, t1: 1, cap });
+      if (fem) FEM12.push(nm);
+    };
+    const K = (cap, nm, nk, kind, r, role, bio, st, lk, extra) => {
+      const i = D.length;
+      D.push(Object.assign({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "T1", kind, r, role, bio, st, br: "🏆 Temporada 1", lk, t1: 1, cap }, extra || {}));
+    };
+    // Capítulo 1 · dezembro: as luzes da Baixa
+    K(1, "Mapa do Tesouro", "A cruz debaixo da Sé", "gear", "Lendária", "Equipamento · pista", "Estava dentro de um livro velho num alfarrabista da Rua das Flores. Tem uma cruz desenhada por baixo da Sé.", [9, 8, 7, 10], { t1: "🗺️", col: "#c9a227" });
+    P(1, "Alfarrabista Mário", "O Guardião dos Livros", "Rara", "Alfarrabista da Rua das Flores", "Vende livros velhos e mapas ainda mais velhos. Foi ele que vendeu o mapa à Dupla, sem saber o que vendia.", [8, 3, 4, 8], "Baixa", { s: 1, h: "bald", hc: "#9a9a9a", b: "full", o: "#5a4632", m: "smile", a: ["glasses"], sp: "cerebro" });
+    K(1, "Túneis da Ribeira", "Por baixo das casas", "plc", "Épica", "+4% nos golpes da Ribeira", "Galerias antigas por baixo das casas coloridas. Há quem diga que vão dar à Sé.", [8, 7, 9, 6], { t1: "🕳️", col: "#5a4632", z: ["Ribeira"], b: 4 });
+    K(1, "Lanterna de Mineiro", "Luz para os túneis", "gear", "Comum", "Equipamento", "Para ver nos túneis sem acender as luzes da rua.", [6, 7, 5, 4], { t1: "🔦", col: "#c9a227" });
+    // Capítulo 2 · janeiro: o inverno no Douro
+    P(2, "Barqueiro Joaquim", "O Homem do Rio", "Rara", "Barqueiro do Douro", "Conhece cada curva do rio de olhos fechados. No inverno leva quem pagar, sem perguntas.", [6, 7, 9, 6], "Ribeira", { s: 1, h: "short", hc: "#5a5a5a", b: "stub", o: "#1f4e79", m: "flat", t: "flat", tc: "#2b2d42", sp: "fuga" });
+    K(2, "Cave Secreta de Gaia", "Atrás das pipas", "plc", "Épica", "+4% nos golpes de Gaia", "Atrás das pipas de uma cave de vinho do Porto há uma porta que não aparece nas visitas guiadas.", [8, 6, 7, 9], { t1: "🍷", col: "#8e1b3a", z: ["Gaia"], b: 4 });
+    K(2, "Lancha de Inverno", "Cinzenta como o nevoeiro", "car", "Rara", "Lancha · rio", "Pequena, rápida e pintada de cinzento. Com o nevoeiro de janeiro, ninguém a vê passar.", [8, 6, 8, 4], { t1: "🚤", col: "#5b6b80", body: "speed" });
+    K(2, "Capa de Chuva", "Capuz para cima", "gear", "Comum", "Disfarce", "Em janeiro, meio Porto anda de capa e capuz. Ninguém repara em mais um.", [5, 5, 6, 7], { t1: "🧥", col: "#2f6f5f" });
+    // Capítulo 3 · fevereiro: Carnaval
+    P(3, "Rei do Carnaval", "Sua Majestade da Folia", "Épica", "Rei do Carnaval da Invicta", "Desfila de coroa e capa na Avenida. Atrás dele, ninguém repara em quem entra pela porta das traseiras do banco.", [7, 6, 6, 10], "Baixa", { s: 0, h: "short", hc: "#3a2a20", b: "full", o: "#7b2cbf", m: "bigsmile", a: ["chain"], sp: "disfarce" });
+    K(3, "Máscara Veneziana", "Ninguém te reconhece", "gear", "Rara", "Disfarce", "Com uma máscara destas, nem a tua mãe te reconhecia.", [6, 8, 5, 9], { t1: "🎭", col: "#7b2cbf" });
+    K(3, "Carro Alegórico", "Luzes e música", "car", "Épica", "Carro alegórico · desfile", "Enorme, cheio de luzes e de música. Ninguém imagina que leva um cofre lá dentro.", [3, 9, 4, 9], { t1: "🎉", col: "#ff8c42" });
+    K(3, "Desfile da Avenida", "Toda a gente a olhar", "plc", "Rara", "+3% nos golpes da Baixa", "Com a Avenida dos Aliados cheia de foliões, a polícia só tem olhos para o desfile.", [8, 5, 6, 7], { t1: "🎊", col: "#ff3cac", z: ["Baixa"], b: 3 });
+    // Capítulo 4 · março: a Casa da Moeda
+    P(4, "Ourives-Mestre Cândido", "O Último da Casa da Moeda", "Lendária", "Ourives da antiga Casa da Moeda", "Trabalhou a vida toda na Casa da Moeda do Porto. É o único que sabe onde ficou o último lingote.", [10, 4, 4, 9], "Gondomar", { s: 0, h: "slick", hc: "#e6e6e6", b: "trim", o: "#2b2d42", suit: 1, m: "smirk", a: ["glasses"], sp: "cofre" });
+    K(4, "Moeda de Ouro de 1830", "A prova", "gear", "Épica", "Equipamento · prova", "Uma moeda verdadeira da Casa da Moeda do Porto. Prova que o tesouro existe.", [7, 9, 6, 10], { t1: "🪙", col: "#d4a017" });
+    K(4, "Cofre da Casa da Moeda", "O brasão na porta", "plc", "Lendária", "+5% nos golpes da Baixa e do Bolhão", "Fechado há quase duzentos anos. A porta ainda tem o brasão da cidade.", [10, 10, 4, 10], { t1: "🏦", col: "#2b2d42", z: ["Baixa", "Bolhão"], b: 5 });
+    P(4, "Guarda-Noturno Aurélio", "O Apito da Baixa", "Rara", "Guarda-noturno da Baixa", "Faz a ronda há trinta anos com o mesmo apito. Por um café e dois dedos de conversa, esquece-se de uma rua.", [6, 6, 5, 8], "Baixa", { s: 1, h: "short", hc: "#bdbdbd", b: "must", o: "#2f3e5c", m: "smile", t: "kepi", tc: "#2f3e5c", sp: "vigia" });
+    // Capítulo 5 · abril: primavera em Serralves
+    P(5, "Jardineira Rosa", "Mãos de Camélia", "Rara", "Jardineira de Serralves", "Trata das camélias de Serralves e conhece todos os caminhos entre as árvores. Ninguém desconfia de quem rega as flores.", [7, 5, 6, 8], "Boavista", { s: 2, h: "bun", hc: "#3a2a20", o: "#2bb673", m: "smile", sp: "disfarce" }, 1);
+    K(5, "Jardins de Serralves", "Entre as árvores", "plc", "Épica", "+4% nos golpes da Boavista e da Foz", "Jardins enormes, com caminhos que não aparecem em mapa nenhum.", [9, 7, 8, 8], { t1: "🌳", col: "#2bb673", z: ["Boavista", "Foz"], b: 4 });
+    K(5, "Bicicleta de Entregas", "Estafeta da Invicta", "car", "Comum", "Bicicleta · cidade", "Silenciosa e rápida no meio do trânsito. Ninguém manda parar um estafeta.", [6, 3, 9, 2], { t1: "🚲", col: "#c9a227", body: "scoot" });
+    K(5, "Ramo de Camélias", "A caminho de um casamento", "gear", "Comum", "Disfarce", "Com um ramo de camélias na mão, és só mais alguém a caminho de um casamento.", [4, 5, 5, 8], { t1: "💐", col: "#e46f8f" });
+    // Capítulo 6 · maio: a Queima e o grande golpe
+    P(6, "Tuna Académica", "Os da Capa Negra", "Épica", "Tuna da universidade", "Cantam à janela de quem for preciso. Enquanto a rua inteira ouve, a equipa entra.", [7, 6, 5, 9], "Paranhos", { s: 1, h: "short", hc: "#1a1a1a", o: "#141414", m: "grin", a: ["cape"], cp: "#141414", sp: "vigia" });
+    K(6, "Cartola da Queima", "Finalista por um dia", "gear", "Rara", "Disfarce", "Na semana da Queima, uma cartola e uma bengala chegam para passar por finalista.", [5, 6, 5, 9], { t1: "🎩", col: "#2b2d42" });
+    K(6, "Cortejo da Queima", "A cidade inteira na rua", "plc", "Lendária", "+5% nos golpes de Paranhos e da Baixa", "Carros, fitas e a cidade inteira na rua. Nunca houve tanta gente distraída ao mesmo tempo.", [10, 6, 7, 9], { t1: "🎓", col: "#2f6fde", z: ["Paranhos", "Baixa"], b: 5 });
+    K(6, "Carrinha do Tesouro", "Matrícula de padaria", "car", "Lendária", "Carrinha blindada", "Feita para levar o tesouro da Invicta sem ninguém dar por ela. Blindada, com matrícula de padaria.", [7, 10, 9, 8], { t1: "🚚", col: "#b8860b" });
+    // prémios do passe (não saem em pacotes) e o tesouro
+    const X = { hx: 1, pass: 1 };
+    K(0, "Bússola da Dupla", "Aponta para o tesouro", "gear", "Épica", "Equipamento", "Não aponta para norte. Aponta para o tesouro. Prémio do nível 10 do passe.", [8, 8, 9, 9], { t1: "🧭", col: "#d4a017" }, Object.assign({ plv: 10 }, X));
+    K(0, "Chave da Casa da Moeda", "Só abre uma porta", "gear", "Lendária", "Equipamento", "Uma chave de ferro com o brasão da cidade. Só abre uma porta. Prémio do nível 20 do passe.", [10, 9, 8, 10], { t1: "🗝️", col: "#8a6a2a" }, Object.assign({ plv: 20 }, X));
+    K(0, "Lancha Dourada", "A mais rápida do Douro", "car", "Lendária", "Lancha · rio", "Ninguém a apanha no rio, nem de dia nem de noite. Prémio do nível 30 do passe.", [10, 7, 9, 8], { t1: "🛥️", col: "#c9a227", body: "speed" }, Object.assign({ plv: 30 }, X));
+    K(0, "Esconderijo da Sé", "Debaixo das pedras", "plc", "Lendária", "+6% nos golpes da Baixa e da Ribeira", "Uma sala escondida debaixo da Sé, onde a Dupla guarda tudo o que encontra. Prémio do nível 40 do passe.", [10, 10, 8, 10], { t1: "⛪", col: "#5a4632", z: ["Baixa", "Ribeira"], b: 6 }, Object.assign({ plv: 40 }, X));
+    K(0, "Capa da Lenda", "Ninguém a vê chegar", "gear", "Lendária", "Disfarce", "Quem a veste passa por qualquer porta da Invicta. Prémio do nível 50 do passe.", [9, 9, 8, 10], { t1: "🦸", col: "#7b2cbf" }, Object.assign({ plv: 50 }, X));
+    K(0, "Bandeira da Temporada 1", "Lenda da Invicta", "gear", "Lendária", "Troféu da temporada", "Só a tem quem chegou ao fim do passe da primeira temporada. Prémio do nível 60.", [10, 10, 10, 10], { t1: "🏴", col: "#c8102e" }, Object.assign({ plv: 60 }, X));
+    K(0, "O Tesouro da Invicta", "Duzentos anos escondido", "gear", "Lendária", "Tesouro da temporada", "Lingotes, moedas e joias da antiga Casa da Moeda, escondidos debaixo da Sé durante duzentos anos. Agora são da Dupla Venera. Só se ganha no Grande Golpe.", [10, 10, 10, 10], { t1: "👑", col: "#ffd200" }, { hx: 1, holo: 1, gg: 1 });
+  }

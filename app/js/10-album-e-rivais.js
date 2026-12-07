@@ -121,6 +121,7 @@
     if (s === "mn") auUI();
   }
   function todayUI() {
+    t1UI();
     const el = $("tday");
     if (!el) return;
     pbDay();

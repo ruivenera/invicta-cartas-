@@ -654,6 +654,7 @@
     PK.isNew = isNew;
     PK.shy = shy;
     PK.xm = 1;
+    sxAdd(10 + 5 * isNew.filter(Boolean).length, "pacote");
     $("pT").textContent = free ? "🎁 Pacote de Natal grátis" : "🎄 Pacote de Natal";
     const fo = $("foil");
     if (fo) {

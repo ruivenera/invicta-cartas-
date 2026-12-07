@@ -279,8 +279,9 @@
         dourada: () => Object.keys(SH).filter((i) => cnt[i]).length >= 5,
         corvo: () => RV.cd >= 1,
         gni: () => leiRank() >= 1,
+        t1: () => sxLv() >= 25,
       },
-      fr: { granito: () => RV.w >= 3, ouro: () => ACHN >= 20, azul: () => (ST.chest || 0) >= 3, neon: () => leiRank() >= 3 },
+      fr: { granito: () => RV.w >= 3, ouro: () => ACHN >= 20, azul: () => (ST.chest || 0) >= 3, neon: () => leiRank() >= 3, t1: () => sxLv() >= 45 },
     };
     return !!(R[cat] && R[cat][id] && R[cat][id]());
   }
@@ -312,8 +313,9 @@
         dourada: () => [Object.keys(SH).filter((i) => cnt[i]).length, 5],
         corvo: () => [RV.cd || 0, 1],
         gni: () => lx(1),
+        t1: () => [sxLv(), 25],
       },
-      fr: { granito: () => [RV.w || 0, 3], ouro: () => [ACHN, 20], azul: () => [ST.chest || 0, 3], neon: () => lx(3) },
+      fr: { granito: () => [RV.w || 0, 3], ouro: () => [ACHN, 20], azul: () => [ST.chest || 0, 3], neon: () => lx(3), t1: () => [sxLv(), 45] },
     };
     try {
       const r = P[cat] && P[cat][id] && P[cat][id]();
@@ -397,7 +399,7 @@
   function leiNew() {
     leiDay();
     if (LE.n >= 3 || LE.c) return;
-    const pool = D.filter((c) => !c.kind && !["L", "V", "S", "VG"].includes(c.f) && !c.ed && c.r !== "Mítica" && c.r !== "Secreta"),
+    const pool = D.filter((c) => !c.kind && !["L", "V", "S", "VG"].includes(c.f) && !c.ed && relOk(c) && c.r !== "Mítica" && c.r !== "Secreta"),
       R = pool.filter((c) => c.f === "R"),
       src = Math.random() < 0.4 && R.length ? R : pool,
       cul = src[Math.floor(Math.random() * src.length)];
