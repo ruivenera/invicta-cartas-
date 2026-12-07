@@ -111,6 +111,7 @@
     if (s === "rotina") rotGrid();
     if (s === "cfg") cfgUI();
     if (s === "hoje") fpUI();
+    if (s === "fam") famUI();
   }
   function lsSet(s) {
     if (!ulSub("ls", s)) s = "pk";

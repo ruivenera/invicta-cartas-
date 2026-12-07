@@ -70,7 +70,7 @@
 
 
 
-<nav class="gsub isub gsub5" data-view="inicio" aria-label="Início"><div class="wrap gsw"><button data-is="hoje" aria-pressed="true"><span>📅</span>Hoje</button><button data-is="rotina" aria-pressed="false"><span>⚡</span>Rotina</button><button data-is="conq" aria-pressed="false"><span>🏆</span>Conquistas</button><button data-is="historia" aria-pressed="false"><span>📖</span>Guia</button><button data-is="cfg" aria-pressed="false"><span>⚙️</span>Definições</button></div></nav>
+<nav class="gsub isub gsub5 gsub6" data-view="inicio" aria-label="Início"><div class="wrap gsw"><button data-is="hoje" aria-pressed="true"><span>📅</span>Hoje</button><button data-is="rotina" aria-pressed="false"><span>⚡</span>Rotina</button><button data-is="fam" aria-pressed="false"><span>👨‍👩‍👧</span>Família</button><button data-is="conq" aria-pressed="false"><span>🏆</span>Conquistas</button><button data-is="historia" aria-pressed="false"><span>📖</span>Guia</button><button data-is="cfg" aria-pressed="false"><span>⚙️</span>Definições</button></div></nav>
 <section class="rot" id="rotina" data-view="inicio" data-si="rotina"><div class="wrap">
   <div class="roth"><div><h2>⚡ Rotina Venera</h2><p class="lede">Cada pacote aqui vem de uma coisa real: ler, criar, estudar, treinar, trabalhar com foco ou os teus próprios hábitos. Até seis pacotes por dia, mais prémios pela sequência de dias e pela semana produtiva.</p></div><div class="rinv"><b id="pbN">0</b><span>🎴 por abrir</span><b id="pbG">0</b><span>🏆 dourados</span></div></div>
   <div id="rtimer"></div>
@@ -91,6 +91,7 @@
   </div>
   <ol class="how">
     <li><em>🏆</em><div><strong>Temporada 1: O Tesouro da Invicta</strong><span>De 7 de dezembro de 2026 a 6 de junho de 2027. Tudo o que fazes dá XP: Rotina, ciclo do dia, golpes, pacotes e investimentos no tesouro. O passe tem 60 níveis e os prémios entram sozinhos, com seis cartas que só existem no passe. A 7 de cada mês sai um capítulo com 4 cartas novas e no último mês abre o Grande Golpe, para quem chegar ao nível 40.</span></div></li>
+    <li><em>👨‍👩‍👧</em><div><strong>Jogar em família</strong><span>Cada pessoa instala a Invicta no seu telemóvel e entra na mesma família em Início → Família, com o código. Trocam cartas repetidas, dão prendas, cumprem juntos a meta da semana e há um ranking da temporada.</span></div></li>
     <li><em>🎴</em><div><strong>Cartas e pacotes</strong><span>Todos os dias tens um pacote grátis com 3 cartas em 📅 Hoje. Ganhas mais pacotes na ⚡ Rotina, quando lês, estudas, treinas ou trabalhas com foco, e mais um se acertares na roleta da entrada (uma tentativa por dia). As cartas brilhantes ✨ são raras e valem mais.</span></div></li>
     <li><em>⬆️</em><div><strong>Melhorar cartas</strong><span>Cada carta sobe até ao nível 5. Pagas com repetidas e euros, ou com ✨ pó de cartas, que ganhas a desfazer repetidas nos 🧰 Serviços da Loja.</span></div></li>
     <li><em>🎯</em><div><strong>Golpes por semana</strong><span>Um golpe novo por semana: depois, a polícia anda atrás de vocês durante 7 dias. Os golpes que já fizeste podem repetir-se até 3 vezes por semana, com contagem à parte.</span></div></li>
@@ -271,6 +272,7 @@
   </div>
   <p class="cfgv" id="cfgV"></p>
 </div></section>
+<section class="famsec" data-view="inicio" data-si="fam"><div class="wrap"><div id="famBox"></div></div></section>
 <section class="estsec" data-view="inicio" data-si="conq"><div class="wrap"><button class="estlink" data-cfgo="est"><em aria-hidden="true">🎴</em><span><b>Estilo das cartas</b><small>As costas de azulejo, as molduras e os temas que desbloqueias estão em ⚙️ Definições.</small></span><i aria-hidden="true">›</i></button></div></section>
 <section class="achs" data-view="inicio" data-si="conq"><div class="wrap"><details class="adet" open><summary><span class="adh">🏆 Conquistas</span> <span id="achN" style="font-family:Inter,sans-serif;font-size:16px;color:var(--mut)"></span></summary><div class="achg" id="ach"></div></details></div></section>
 
@@ -293,6 +295,7 @@
 </div></div></dialog>
 <dialog id="dHeist" class="heist"><div class="hv"><div class="hbox" id="hbox"></div></div></dialog>
 <dialog id="dJg" class="heist" aria-label="Tribunal e prisão"><div class="hv"><div class="hbox" id="jgBox"></div></div></dialog>
+<dialog id="dFam" class="heist" aria-label="Trocas na família"><div class="hv"><div class="hbox" id="famDlg"></div></div></dialog>
 <dialog id="dTemp" class="heist" aria-label="Temporada 1"><div class="hv"><div class="hbox" id="t1Dlg"></div></div></dialog>
 <dialog id="dMg" class="heist mgdlg" aria-label="Escola da Velha Guarda"><div class="hv"><div class="hbox" id="mgDlg"></div></div></dialog>
 <dialog id="dBiz" class="heist"><div class="hv"><div class="hbox" id="bzBox"></div></div></dialog>

@@ -6,3 +6,11 @@ workers_dev = true
 [[kv_namespaces]]
 binding = "BK"
 id = "b5dbce96990642a0a91001f25aca132a"
+
+[[durable_objects.bindings]]
+name = "FAM"
+class_name = "Familia"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Familia"]

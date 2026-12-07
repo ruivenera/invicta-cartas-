@@ -11569,3 +11569,429 @@ body.fr-t1 .card::after {
     inset 0 0 0 5px #fff3c4,
     inset 0 0 16px rgba(255, 210, 0, 0.6);
 }
+/* ================= Invicta 14.1: a família ================= */
+.gsub5.gsub6 .gsw {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.gsub6 .gsw button {
+  font-size: 11.5px;
+}
+.gsw button.dotb {
+  position: relative;
+}
+.gsw button.dotb::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 18%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e63946;
+  box-shadow: 0 0 0 2px var(--panel);
+}
+.fam {
+  border-radius: var(--rad, 18px);
+  padding: 16px;
+  margin-bottom: var(--sp4, 18px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.fam h2 {
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+.fam > p {
+  margin: 0 0 12px;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.famh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.famcode {
+  all: unset;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2a1d00, #8a6a10);
+  color: #fff3c4;
+  font-size: 13px;
+  font-weight: 700;
+}
+.famcode b {
+  letter-spacing: 1px;
+}
+.famprof,
+.famopt {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  margin-bottom: 12px;
+}
+.famprof label,
+.famopt label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.famprof input,
+.famopt input,
+.famq {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  width: 100%;
+  box-sizing: border-box;
+}
+#famCod {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+.famavs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.famavs button {
+  all: unset;
+  cursor: pointer;
+  text-align: center;
+  font-size: 24px;
+  padding: 6px 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.famavs button.on {
+  border-color: #d4a017;
+  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.35);
+}
+.famopt b {
+  font-size: 14.5px;
+}
+.famhow,
+.famhist {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13.5px;
+}
+.famhow summary,
+.famhist summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.famhow ol {
+  margin: 10px 0 6px;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+.famhow small {
+  color: var(--mut);
+}
+.famgoal {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  margin-bottom: 6px;
+}
+.famgoal.ok {
+  border-color: #2bb673;
+}
+.famgoal p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+}
+.famgoal .t1lv {
+  grid-template-columns: 1fr;
+  margin-bottom: 8px;
+}
+.famgoal .t1lv i {
+  background: var(--line);
+}
+.famgoal small {
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.famgoal .hgo,
+.fam > .hgo {
+  width: 100%;
+}
+.famnote {
+  font-size: 12.5px;
+  color: var(--mut);
+  line-height: 1.4;
+  margin: 6px 0 10px;
+}
+.hbox .famnote {
+  color: #c9cde0;
+}
+.famlink {
+  all: unset;
+  cursor: pointer;
+  color: #b8860b;
+  font-weight: 700;
+}
+.famh4 {
+  margin: 14px 0 6px;
+  font-size: 14.5px;
+}
+.ftr {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  margin-bottom: 8px;
+}
+.hbox .ftr {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+}
+.ftr > em {
+  font-style: normal;
+  font-size: 22px;
+}
+.ftr p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.ftrc {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+}
+.ftrc .im,
+.fci .im {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e9e4d8;
+  font-size: 22px;
+}
+.ftr.big .ftrc .im {
+  width: 86px;
+}
+.ftrc .im svg,
+.ftrc .im img,
+.fci .im svg,
+.fci .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ftrc small {
+  font-size: 11px;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.hbox .ftrc small,
+.hbox .ftr p {
+  color: #c9cde0;
+}
+.ftrc b {
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.ftra {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ftra .hgo,
+.ftra .sec {
+  flex: 1;
+}
+.famrk {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.famrk li {
+  display: grid;
+  grid-template-columns: 28px 30px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.hbox .famrk li {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+}
+.famrk li.me {
+  border-color: #d4a017;
+}
+.famrk em {
+  grid-row: span 2;
+  font-style: normal;
+  font-size: 18px;
+  text-align: center;
+}
+.famrk .famav {
+  grid-row: span 2;
+}
+.famrk small {
+  color: var(--mut);
+  font-size: 12px;
+}
+.hbox .famrk small {
+  color: #c9cde0;
+}
+.famav {
+  font-size: 24px;
+  text-align: center;
+}
+.famms {
+  display: grid;
+  gap: 6px;
+}
+.famm {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.famm small {
+  display: block;
+  color: var(--mut);
+  font-size: 12px;
+}
+.famp {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.famp small {
+  color: #c9cde0;
+}
+.famout {
+  margin-top: 4px;
+}
+.famd .famq {
+  margin: 4px 0 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.fgift {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.fcis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.fci {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.fci b {
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+.fci small {
+  font-size: 10.5px;
+  color: #c9cde0;
+}
+.fci i {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: #2bb673;
+  color: #fff;
+}
+.famd .ftra {
+  margin-top: 14px;
+}
+.ftra .sec,
+.famout {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hbox .ftra .sec {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #eef0f7;
+}
+.famout {
+  color: #e63946;
+}
+.famprof .hgo,
+.famopt .hgo {
+  width: 100%;
+}

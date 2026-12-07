@@ -140,6 +140,7 @@
   }
   function mEv(k, v, z) {
     if (v === 0 || v < 0) return;
+    famEv(k, v == null ? 1 : v);
     if (k === "lavar") VG.c.lav = (VG.c.lav || 0) + (v || 0);
     if (k === "roleta") VG.c.rol = (VG.c.rol || 0) + (v || 1);
     misGen();

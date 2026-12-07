@@ -32,6 +32,16 @@ def base_url():
 
 
 @pytest.fixture(scope="session")
+def fam_url(base_url):
+    """O Worker verdadeiro (com Durable Objects falsos) num servidor local, para testar a família."""
+    import subprocess
+    pr = subprocess.Popen(["node", os.path.join(ROOT, "tests", "servidor_teste.mjs"), DIST], stdout=subprocess.PIPE, text=True)
+    port = pr.stdout.readline().strip()
+    yield f"http://127.0.0.1:{port}/test.html"
+    pr.terminate()
+
+
+@pytest.fixture(scope="session")
 def browser():
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -68,3 +78,20 @@ def app(browser, base_url):
     a = App(page, base_url)
     yield a
     ctx.close()
+
+
+@pytest.fixture
+def pessoa(browser):
+    """Cria telemóveis separados (cada um com o seu contexto), para testes com várias pessoas."""
+    ctxs = []
+
+    def novo(url):
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
+        ctx.add_init_script(SKIP_INTRO)
+        ctxs.append(ctx)
+        a = App(ctx.new_page(), url)
+        return a.open(wait=700)
+
+    yield novo
+    for c in ctxs:
+        c.close()
