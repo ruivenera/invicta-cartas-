@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Invicta Cartas</title>
+<script>try{var a=(JSON.parse(localStorage.getItem("invictaCfg")||"{}").ap)||"sistema",h=new Date().getHours(),d=a==="escuro"||(a==="noite"&&(h>=20||h<8))||(a==="sistema"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+/*@@STYLES@@*/
+</style>
+</head>
+<body>
+<div id="opening" class="opening" hidden aria-label="Abertura da Invicta"><svg class="opstars" id="opStars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="opsky" id="opSky" viewBox="0 0 400 300" aria-hidden="true"></svg><div class="opbeam l"></div><div class="opbeam r"></div><div class="opin"><div class="oplogo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#141a3a" stroke="#ffd38a" stroke-width="3"/><path d="M12 44C16 24 48 24 52 44" fill="none" stroke="#ffd38a" stroke-width="3.2"/><path d="M10 44H54M20 44V34M32 44V27M44 44V34" stroke="#ffd38a" stroke-width="2.4"/><path d="M8 50Q20 46 32 50T56 50" stroke="#5aa9e6" stroke-width="2.4" fill="none"/></svg></div><h1 class="optit" aria-label="Invicta"><span>I</span><span>N</span><span>V</span><span>I</span><span>C</span><span>T</span><span>A</span></h1><p class="opsub">Cartas colecionáveis · Porto</p><div class="opvw"><div class="opvault"><div class="opreels" id="opReels"></div></div><div class="opcards"><i></i><i></i><i></i></div></div><p class="opmsg" id="opMsg" aria-live="polite">Para os três rolos e abre o cofre da Invicta.</p><button class="opbtn" id="opBtn">🎰 Parar o rolo 1</button><p class="opstat" id="opStat"></p></div><button class="opskip" id="opSkip">Saltar ⏭</button></div>
+
+<nav class="tabs" id="tabs" aria-label="Secções"><a href="#inicio" data-t="inicio"><span>🏠</span>Início</a><a href="#colecao" data-t="colecao"><span>🎴</span>Coleção</a><a href="#golpes" data-t="golpes"><span>🎯</span>Golpes</a><a href="#policia" data-t="policia"><span>🚓</span>Polícia</a><a href="#negocios" data-t="negocios"><span>🏪</span>Negócios</a><a href="#mapa" data-t="mapa"><span>🗺️</span>Mapa</a><a href="#loja" data-t="loja"><span>🛒</span>Loja</a><div class="thud"><b id="tE">0 €</b><b id="tS" class="tsj">0 €</b><b id="tW">☆☆☆☆☆</b></div></nav>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="bub" id="bub" role="status"></div>
+<div class="armyb" role="status">🪖 Seis estrelas: o exército está na rua. Os golpes ficam muito mais difíceis até as estrelas baixarem.</div>
+
+
+
+
+<header class="hero" data-view="inicio">
+  <svg class="skyline" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#141a3a" d="M0 110V70h40V52l14-12 14 12v18h30V60l12-10 12 10v10h26V44l16-14 16 14v26h20V20h8V6h6v14h8v50h30V58l14-12 14 12v12h34V64h20V48l18-16 18 16v22h40V60h30V40l12-12 12 12v30h44V66h26V52l14-12 14 12v18h400c40-50 120-50 160 0h60V60h30v50Z"/></svg>
+  <div class="hutil"><button class="hic" id="cfgBtn" aria-label="Definições">⚙️<i class="cfgdot" id="cfgDot" hidden></i></button><button class="hic" id="phoneBtn" aria-label="Telemóvel">📱</button><button class="hic" id="sndBtn" aria-pressed="true" aria-label="Som">🔊</button></div>
+  <div class="wrap">
+    <div>
+      <div class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#141a3a" stroke="#ffd38a" stroke-width="3"/><path d="M12 44C16 24 48 24 52 44" fill="none" stroke="#ffd38a" stroke-width="3.2"/><path d="M10 44h44M18 44v-8M24 44v-12M32 44v-14M40 44v-12M46 44v-8" stroke="#ffd38a" stroke-width="2"/><path d="M32 10l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8Z" fill="#ff5d7a"/><path d="M12 50q20 6 40 0" stroke="#2f8fb0" stroke-width="3" fill="none"/></svg>
+        <span>Invicta · Cartas Colecionáveis<br>Série 1 · Porto</span>
+      </div>
+      <h1>Os fora‑da‑lei da Invicta 🌉</h1>
+      <p>Coleciona, equipa a tua equipa e faz golpes do Bolhão a Espinho num Porto de paródia. As cartas mais raras são a Dupla Venera ✨.</p>
+      <div class="hst">
+        <div class="pill"><b><span id="hN">0</span>/<span id="hT">0</span></b><small>cartas</small></div>
+        <div class="pill"><b id="hE">0 €</b><small>💶 limpo</small></div><div class="pill sj"><b id="hS">0 €</b><small>💵 sujo</small></div>
+        <div class="pill"><b id="hW" style="color:#ffd38a;letter-spacing:.04em">☆☆☆☆☆</b><small>procurado</small></div>
+        
+        <div class="pill"><b id="hInc">0 €/h</b><small>🏪 negócios</small></div>
+        <button class="pill pbtn" id="hCol"><b id="hPend">0 €</b><small>💶 tocar para recolher</small></button>
+      </div>
+      <div class="hbtn">
+        <button class="open main" id="openBtn">🎴 Abrir pacote</button>
+        <button class="open gold" id="goldBtn">🏆 Dourado · 2 500 €</button>
+        <button class="open alt" id="dayBtn">🎁 Prémio diário</button>
+      </div>
+      <p id="msg" role="status" style="min-height:1.5em;font-weight:600;color:#ffe1bd;margin-top:10px"></p>
+    </div>
+    <div class="fan" id="fan"></div>
+  </div>
+</header>
+
+
+
+
+<nav class="gsub isub gsub5" data-view="inicio" aria-label="Início"><div class="wrap gsw"><button data-is="hoje" aria-pressed="true"><span>📅</span>Hoje</button><button data-is="rotina" aria-pressed="false"><span>⚡</span>Rotina</button><button data-is="conq" aria-pressed="false"><span>🏆</span>Conquistas</button><button data-is="historia" aria-pressed="false"><span>📖</span>Guia</button><button data-is="cfg" aria-pressed="false"><span>⚙️</span>Definições</button></div></nav>
+<section class="rot" id="rotina" data-view="inicio" data-si="rotina"><div class="wrap">
+  <div class="roth"><div><h2>⚡ Rotina Venera</h2><p class="lede">Cada pacote aqui vem de uma coisa real: ler, criar, estudar, treinar, trabalhar com foco ou os teus próprios hábitos. Até seis pacotes por dia, mais prémios pela sequência de dias e pela semana produtiva.</p></div><div class="rinv"><b id="pbN">0</b><span>🎴 por abrir</span><b id="pbG">0</b><span>🏆 dourados</span></div></div>
+  <div id="rtimer"></div>
+  <div class="rgrid" id="rgrid"></div>
+  <div id="rtx"></div>
+  <div class="rfoot"><span id="rday"></span><button class="bb" id="rlogB">📓 Diário</button></div>
+  <div id="rlog" hidden></div>
+</div></section>
+<section class="dash" data-view="inicio" data-si="hoje"><div class="wrap"><div id="fpBox"></div><div class="tday" id="tday"></div><div class="msbox" id="misBox"></div><div class="dgrid" id="dash"></div></div></section>
+<section class="chatsec" data-view="inicio" data-si="hoje"><div class="wrap"><h2>💬 Grupo da equipa</h2><div class="chat" id="chat"></div></div></section>
+<section class="tick" data-view="inicio" data-si="hoje"><div class="wrap"><div class="tk"><b>📰 Última hora</b><span id="tkT"></span></div></div></section>
+<section class="story" id="historia" data-view="inicio" data-si="historia"><div class="wrap"><details class="sdet" open><summary>📖 A história e o guia do jogo</summary><div class="sg">
+  <div>
+    <h2>📖 Inverno na Invicta</h2>
+    <p>O Porto enche-se de turistas, as caves de Gaia de garrafas centenárias e os cofres da Caixa Geral de Desconfiança de dinheiro que ninguém sabe explicar. Na Foz, uma dupla decide que chegou a hora.</p>
+    <p>Rui Venera, “O Cofre”, e Wadilla Amorim, “A Rainha do Golpe”, são a melhor dupla que a Invicta já viu, e namorados. Ele abre qualquer fechadura sem tremer. Ela entra em qualquer sala como se fosse a dona. Juntos não falham um passo e querem fazer o maior assalto da história da cidade. Para lá chegar precisam de equipa, carros, ferramentas e alguma sorte, porque a Inspetora Helena Barros e o Cabo Nuno Almeida juraram apanhá-los antes do São João.</p>
+    <p>São onze golpes, do Bolhão ao aeroporto, do museu do parque ao comboio de Campanhã, até ao cofre central nos Aliados. O último só abre com a Dupla Venera completa. E pela cidade há doze segredos escondidos, para quem souber procurar.</p>
+  </div>
+  <ol class="how">
+    <li><em>🎴</em><div><strong>Cartas e pacotes</strong><span>Todos os dias tens um pacote grátis com 3 cartas em 📅 Hoje. Ganhas mais pacotes na ⚡ Rotina, quando lês, estudas, treinas ou trabalhas com foco, e mais um se acertares na roleta da entrada (uma tentativa por dia). As cartas brilhantes ✨ são raras e valem mais.</span></div></li>
+    <li><em>⬆️</em><div><strong>Melhorar cartas</strong><span>Cada carta sobe até ao nível 5. Pagas com repetidas e euros, ou com ✨ pó de cartas, que ganhas a desfazer repetidas nos 🧰 Serviços da Loja.</span></div></li>
+    <li><em>🎯</em><div><strong>Um golpe por semana</strong><span>Depois de cada golpe, a polícia anda atrás de vocês durante 7 dias e não dá para assaltar. Aproveita a semana para preparar o próximo: os golpes seguintes pedem equipas maiores e são mais difíceis.</span></div></li>
+    <li><em>📋</em><div><strong>Plano, equipamento e ginásio</strong><span>No 📋 Plano escolhes quem entra, equipas cada pessoa (arma, veículo, equipamento, lanche e relógio) e escolhes as táticas. No 🏋️ Ginásio, as cartas treinam em tempo real e ganham +1 para sempre. Cada treino na mesma estatística custa mais 150 €.</span></div></li>
+    <li><em>💵</em><div><strong>Dinheiro sujo e limpo</strong><span>Os golpes pagam em dinheiro sujo. Serve para o mercado negro e subornos. Para pacotes, negócios e melhorias, lava-o primeiro nos teus negócios.</span></div></li>
+    <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas negócios obscuros que rendem sujo, mas a PJI investiga.</span></div></li>
+    <li><em>🏠</em><div><strong>Base de planeamento</strong><span>No 🗺️ Mapa, em Base, melhoras as 7 salas (armaria, garagem, ginásio…). Cada melhoria dá bónus para sempre aos golpes.</span></div></li>
+    <li><em>⚔️</em><div><strong>Rivais</strong><span>Os Corvos atacam um negócio uma vez por semana. Defende com uma equipa ou paga proteção. Duas defesas seguidas abrem o contra-ataque.</span></div></li>
+    <li><em>🚔</em><div><strong>Modo Lei</strong><span>Com 3 cartas de polícia, passas para o outro lado: até 3 casos por dia para descobrir o suspeito e montar o cerco.</span></div></li>
+    <li><em>⭐</em><div><strong>Estrelas de procurado</strong><span>Cada golpe chama a PSI, a GNI ou a PJI. As estrelas descem com o tempo. Nos Serviços podes esconder-te, subornar ou chamar a advogada.</span></div></li>
+    <li><em>💬</em><div><strong>Comunidade</strong><span>Na 🎴 Coleção, o bairro ganha vida à medida que juntas pessoas. Ouve os boatos e vê quem se candidata à equipa Venera.</span></div></li>
+    <li><em>📅</em><div><strong>Missões, clima e calendário</strong><span>Há missões novas todas as semanas com prémios em euros. O tempo real no Porto e as datas do calendário mudam as hipóteses dos golpes.</span></div></li>
+    <li><em>☁️</em><div><strong>Guarda o progresso</strong><span>Em ⚙️ Definições está a cópia de segurança na nuvem. Guarda o teu código: com ele repões tudo noutro telemóvel.</span></div></li>
+    <li><em>🔍</em><div><strong>Procura segredos</strong><span>Há doze segredos escondidos no mapa, no telemóvel e na própria app. Os contactos do 📱 Telemóvel dão pistas.</span></div></li>
+  </ol>
+</div></details></div></section>
+<nav class="gsub csub" data-view="colecao" aria-label="Coleção"><div class="wrap gsw g2"><button data-cms="album" aria-pressed="true"><span>🎴</span>Álbum</button><button data-cms="com" aria-pressed="false"><span>💬</span>Comunidade<i class="rvdot" id="comDot" hidden></i></button></div></nav>
+<nav class="bar" aria-label="Filtrar" data-view="colecao" data-cm="album"><div class="wrap ownf" id="own" role="group" aria-label="Mostrar cartas"></div><div class="wrap" id="chips"></div><div class="wrap atools" id="atools" hidden><input id="aq" type="search" placeholder="🔎 Procurar carta" aria-label="Procurar carta"><select id="as" aria-label="Ordenar"><option value="n">Ordem do álbum</option><option value="r">Raridade</option><option value="lv">Nível</option><option value="dup">Mais repetidas</option><option value="new">Mais recentes</option></select></div></nav>
+<section class="cstat" data-view="colecao" data-cm="album"><div class="wrap"><details class="csd" id="csd"><summary><span>📊 Estatísticas da coleção</span><b id="csSum"></b></summary><div id="csBox"></div></details></div></section>
+<main class="wrap" style="padding-bottom:40px" id="album" data-view="colecao" data-cm="album"></main>
+<section class="comsec" data-view="colecao" data-cm="com"><div class="wrap"><h2>💬 Comunidade</h2><p class="lede">O bairro ganha vida à medida que juntas pessoas. Os inocentes comentam os boatos dos golpes, a polícia desconfia e os ladrões gabam-se do que valem para entrar na equipa Venera.</p><div id="comBox"></div></div></section>
+
+
+
+<nav class="gsub gsub5" data-view="golpes" aria-label="Golpes"><div class="wrap gsw"><button data-gs="golpes" aria-pressed="true"><span>🎯</span>Golpes</button><button data-gs="plan" aria-pressed="false"><span>📋</span>Plano</button><button data-gs="gym" aria-pressed="false"><span>🏋️</span>Ginásio</button><button data-gs="equipa" aria-pressed="false"><span>💰</span>Equipa</button><button data-gs="rivais" aria-pressed="false"><span>⚔️</span>Rivais<i class="rvdot" id="rvDot" hidden></i></button></div></nav>
+<section class="ficha" id="ficha" data-view="golpes" data-sub="golpes"><div class="wrap fg">
+  <div class="poster"><h3>PROCURADOS</h3><div class="pp"><div id="pRui"></div><div id="pWad"></div></div><div class="nm">A Dupla Venera</div><div class="stx" id="fStars">☆☆☆☆☆</div><div class="rw">Recompensa<b id="fReward">0 €</b></div></div>
+  <div><h2 style="font-size:clamp(28px,4vw,40px)">🗂️ Ficha criminal</h2><div class="rk" style="margin-top:14px"><small>Nível de reputação</small><h3 id="fRank">Carteirista</h3><div class="rbar"><i id="fBar"></i></div><small id="fNext"></small><div class="ranks"><span data-rk="0">Carteirista</span><span data-rk="1">Batedor</span><span data-rk="2">Assaltante</span><span data-rk="3">Profissional</span><span data-rk="4">Mestre do Cofre</span><span data-rk="5">Lenda da Invicta</span></div></div><div class="fstats" id="fStats"></div></div>
+</div></section>
+
+<section class="duosec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>💰 A equipa da Dupla Venera</h2><p class="lede">Enquanto o Rui e a Wadilla estão fora, os golpes são feitos pela equipa deles: as tuas cartas de pessoas, exceto a Lei & Ordem e os heróis. Os chefes mandam ordens por mensagem e voltam quando encontrares as cartas deles.</p><div class="duo" id="duo"></div></div></section>
+<section class="plansec" data-view="golpes" data-sub="plan"><div class="wrap"><h2>📋 Sala de planeamento</h2><p class="lede">Escolhe o golpe, põe cada carta no seu papel e decide as táticas no placar. O plano fica guardado e é usado quando executares o golpe.</p><div id="planBox"></div></div></section>
+<section class="gymsec" data-view="golpes" data-sub="gym"><div class="wrap"><h2>🏋️ Ginásio da equipa</h2><p class="lede">As cartas treinam devagar, em tempo real. Cada treino dá +1 para sempre numa estatística. O Bruno e a Carina aprendem a dobrar.</p><div id="gymBox"></div></div></section>
+<section class="tmsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>⭐ Equipas guardadas</h2><p class="lede">Até 4 pessoas por equipa. Toca num lugar para escolher quem entra. Depois usa a equipa no plano, nos Rivais ou no Modo Lei.</p><div id="tmEd"></div></div></section>
+<section class="crewsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>👥 Especialistas e laços</h2><p class="lede">Cada pessoa tem uma especialidade. Quanto mais rara a carta, mais ajuda no golpe. Quem se conhece trabalha melhor junto.</p><div id="crewBox"></div><h3 class="hq">💬 Grupo da equipa</h3><div class="chat" id="chat2"></div></div></section>
+<section class="rivsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>⚔️ Rivais: os Corvos</h2><p class="lede">O gangue dos Corvos ataca um dos teus negócios uma vez por semana, num dia diferente de cada vez. Escolhe quem defende, paga proteção ou arrisca perder a receita. Duas defesas seguidas abrem o contra-ataque ao esconderijo deles.</p><div id="rivBox"></div></div></section>
+<section class="golpes" id="golpesSec" data-view="golpes" data-sub="golpes"><div class="wrap">
+  <h2>🎯 Os Golpes da Dupla Venera</h2>
+  <p class="lede">Seis golpes principais por ordem e mais dezasseis que abrem pelo caminho, de Leixões à Feira. A equipa é escolhida entre as tuas melhores cartas, mas podes trocar qualquer membro no plano. O saque chega em dinheiro sujo: lava-o nos negócios.</p>
+  <div class="gl" id="gl"></div>
+</div></section>
+<nav class="gsub psub" data-view="policia" aria-label="Polícia"><div class="wrap gsw g3"><button data-pss="ops" aria-pressed="false"><span>🚔</span>Modo Lei</button><button data-pss="piquete" aria-pressed="false"><span>🚨</span>Piquete</button><button data-pss="efetivos" aria-pressed="false"><span>👮</span>Efetivos</button></div></nav>
+<section class="opssec" data-view="policia" data-ps="ops"><div class="wrap"><h2>🚔 Modo Lei</h2><p class="lede">Do outro lado da lei: escolhe os agentes, lê as pistas, descobre o suspeito e monta o cerco antes de ele chegar ao esconderijo. Três casos por dia.</p><div id="opBox"></div></div></section>
+<section class="pqsec" data-view="policia" data-ps="piquete"><div class="wrap"><h2>🚨 Piquete de serviço</h2><p class="lede">Há sempre uma dupla de serviço a patrulhar uma zona. O turno muda de três em três horas.</p><div id="pqBox"></div></div></section>
+<section class="polsec" data-view="policia" data-ps="piquete"><div class="wrap"><h2>🚓 Quem anda atrás de vocês</h2><p class="lede">Na Invicta, a PSI patrulha as cidades, a GNI as autoestradas, a costa, a serra e as zonas rurais, e a PJI investiga os crimes graves em todo o lado: bancos, arte, lavagem e tráfico. Com seis estrelas, sai o exército.</p><div id="pol"></div></div></section>
+<section class="rossec" data-view="policia" data-ps="efetivos"><div class="wrap"><h2>👮 Efetivos e frota</h2><p class="lede">As cartas da polícia que já encontraste e as viaturas que cada força usa. As que faltam saem nos pacotes.</p><div class="ros" id="rosterBox"></div><h3 class="hq">📻 Rádio da polícia</h3><div class="radio" id="radioBox"></div></div></section>
+<nav class="gsub msub" data-view="mapa" aria-label="Mapa"><div class="wrap gsw g2"><button data-mss="mapa" aria-pressed="true"><span>🗺️</span>Mapa</button><button data-mss="base" aria-pressed="false"><span>🏠</span>Base</button></div></nav>
+<section class="world" id="mapaSec" data-view="mapa" data-mp="mapa"><div class="wrap">
+  <h2>🗺️ Mapa da Invicta</h2>
+  <p class="lede">Arrasta para explorar. Aproxima com dois dedos, com dois toques ou com o + e o −. Toca numa zona, num negócio ou num golpe para veres os detalhes.</p>
+  <div class="mtools"><div class="lys"><button data-sat aria-pressed="false">🛰️ Satélite</button><button data-ly="z" aria-pressed="true">📍 Zonas</button><button data-ly="b" aria-pressed="true">🏪 Negócios</button><button data-ly="g" aria-pressed="true">🎯 Golpes</button><button data-ly="p" aria-pressed="false">🚓 Polícia</button><button data-ly="l" aria-pressed="true">🏛️ Locais</button></div><div class="zm"><button id="zout" aria-label="Afastar">−</button><span id="zv">100%</span><button id="zin" aria-label="Aproximar">+</button></div></div>
+  <div class="mg">
+    <div class="mapbox" id="mbox"><svg class="map" id="msvg" viewBox="-150 -1050 1300 2400" role="img" aria-label="Mapa interativo do Grande Porto, da Póvoa de Varzim à Feira">
+      <defs>
+        <linearGradient id="oc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a6f95"/><stop offset="1" stop-color="#4ea3c4"/></linearGradient>
+        <pattern id="wv" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15q15-8 30 0t30 0" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none"/></pattern>
+        <pattern id="ub" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="14" height="14" fill="#e6dfd0"/><path d="M0 .5h14M.5 0v14" stroke="#faf6ec" stroke-width="1.6"/></pattern>
+        <pattern id="ub2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="12" height="12" fill="#e2d6c6"/><path d="M0 .5h12M.5 0v12" stroke="#f7efe2" stroke-width="1.4"/></pattern>
+        <pattern id="ol" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#d8b9a4"/><path d="M0 .5h16M.5 0v16" stroke="#ecd6c6" stroke-width="1.4"/></pattern>
+        <path id="land" d="M168 -1050C172 -960 178 -880 184 -800C188 -720 190 -640 194 -560C196 -480 197 -420 196 -350C186 -260 170 -160 160 -60C156 -30 152 -10 150 0C145 60 130 120 122 170C118 200 128 225 140 236L150 250C138 262 128 280 132 300C136 340 124 380 118 420C112 470 106 520 100 560C96 600 96 625 92 640C94 700 104 760 108 820C112 880 116 940 120 1000C124 1100 130 1220 136 1350L1150 1350L1150 -1050Z"/>
+        <clipPath id="lc"><use href="#land"/></clipPath><pattern id="satg" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" fill="#475634"/><ellipse cx="30" cy="40" rx="34" ry="20" fill="#3a4a28"/><ellipse cx="110" cy="30" rx="26" ry="16" fill="#56653c"/><ellipse cx="90" cy="110" rx="40" ry="22" fill="#3d4d2b"/><ellipse cx="20" cy="130" rx="22" ry="14" fill="#5d6a42"/><rect x="120" y="80" width="34" height="24" fill="#6b6a45" transform="rotate(14 137 92)"/><rect x="40" y="70" width="28" height="18" fill="#5b5a3a" transform="rotate(-20 54 79)"/><circle cx="140" cy="140" r="12" fill="#34432a"/></pattern><pattern id="satr" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><rect width="18" height="18" fill="#6e6a64"/><rect x="1" y="1" width="7" height="6" fill="#8d4f3a"/><rect x="10" y="1" width="7" height="7" fill="#a9a39a"/><rect x="1" y="9" width="6" height="8" fill="#9a9086"/><rect x="9" y="10" width="8" height="7" fill="#7b4436"/></pattern><radialGradient id="satu"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="satk"><rect x="-150" y="-1050" width="1300" height="2400" fill="#000"/><circle cx="560" cy="520" r="240" fill="url(#satu)"/><circle cx="600" cy="720" r="150" fill="url(#satu)"/><circle cx="210" cy="320" r="160" fill="url(#satu)"/><circle cx="330" cy="460" r="130" fill="url(#satu)"/><circle cx="230" cy="-910" r="110" fill="url(#satu)"/><circle cx="240" cy="-690" r="90" fill="url(#satu)"/><circle cx="640" cy="-140" r="120" fill="url(#satu)"/><circle cx="170" cy="1230" r="100" fill="url(#satu)"/><circle cx="880" cy="200" r="90" fill="url(#satu)"/><circle cx="1060" cy="500" r="80" fill="url(#satu)"/><circle cx="820" cy="1190" r="80" fill="url(#satu)"/><circle cx="720" cy="520" r="90" fill="url(#satu)"/></mask>
+      </defs>
+      <rect x="-150" y="-1050" width="1300" height="2400" fill="url(#oc)"/><rect x="-150" y="-1050" width="1300" height="2400" fill="url(#wv)"/><rect class="satx" x="-150" y="-1050" width="1300" height="2400" fill="#04263a" opacity=".62"/>
+      <use href="#land" fill="#9ad4df" stroke="#9ad4df" stroke-width="34" stroke-linejoin="round" opacity=".6"/>
+      <use href="#land" fill="#efe9dc" stroke="#cdbf9c" stroke-width="2"/>
+      <g clip-path="url(#lc)">
+        <rect x="-150" y="-1050" width="1300" height="2400" fill="url(#ub)" opacity=".55"/>
+        <path d="M470 430C520 420 610 430 640 470C660 520 640 590 600 610C560 618 520 612 480 600C450 560 440 470 470 430Z" fill="url(#ol)"/>
+        <rect x="-150" y="660" width="1300" height="690" fill="url(#ub2)" opacity=".6"/>
+        <path d="M960 40C1010 0 1110 10 1150 60L1150 280C1100 300 1010 270 980 210C960 170 950 90 960 40Z" fill="#a9cf8e"/><path d="M1000 600C1050 580 1120 600 1150 640L1150 760C1100 780 1030 760 1000 720Z" fill="#b7d6a0"/><path d="M460 -330C520 -340 600 -320 640 -300L600 -250C540 -260 480 -280 460 -330Z" fill="#c9d58c"/><path d="M820 1050C880 1030 960 1050 1000 1100C1010 1160 960 1200 890 1190C840 1170 810 1110 820 1050Z" fill="#a9cf8e"/>
+        <path d="M92 640C94 700 104 760 108 820C112 880 116 940 120 1000C124 1100 130 1220 136 1350M150 0C155 -100 170 -220 190 -350C196 -520 194 -760 170 -1050" stroke="#f4e3b0" stroke-width="8" fill="none"/>
+        <path d="M140 430C170 420 220 424 236 440C244 470 240 500 222 516C190 522 158 520 140 506Z" fill="#a9cf8e"/>
+        <path d="M262 470C282 462 306 468 310 486C312 504 300 516 280 516C266 512 258 494 262 470Z" fill="#a9cf8e"/>
+        <path d="M466 596C480 590 498 592 502 604C500 614 484 618 470 614Z" fill="#a9cf8e"/>
+        <path d="M620 860C660 846 720 856 744 884C750 910 730 930 700 934C660 932 628 910 620 860Z" fill="#a9cf8e"/>
+        <path d="M100 560C96 600 96 625 92 640M132 300C136 340 124 380 118 420C112 470 106 520 100 560" stroke="#f4e3b0" stroke-width="7" fill="none"/>
+      </g>
+      <g class="satx" clip-path="url(#lc)"><rect x="-150" y="-1050" width="1300" height="2400" fill="url(#satg)"/><rect x="-150" y="-1050" width="1300" height="2400" fill="url(#satr)" mask="url(#satk)"/><path d="M92 640C94 700 104 760 108 820C112 880 116 940 120 1000C124 1100 130 1220 136 1350M150 0C155 -100 170 -220 190 -350C196 -520 194 -760 170 -1050M100 560C96 600 96 625 92 640M132 300C136 340 124 380 118 420C112 470 106 520 100 560" stroke="#d8c79a" stroke-width="9" fill="none"/></g><path d="M900 560C840 575 800 548 760 560C720 572 690 600 640 610C600 618 570 620 540 626C500 634 470 648 430 650C380 652 340 640 300 645C250 650 210 660 170 656C140 652 115 650 80 650" stroke="#8fd0de" stroke-width="48" fill="none" stroke-linecap="round" opacity=".6"/>
+      <path d="M900 560C840 575 800 548 760 560C720 572 690 600 640 610C600 618 570 620 540 626C500 634 470 648 430 650C380 652 340 640 300 645C250 650 210 660 170 656C140 652 115 650 80 650" stroke="#3f9fc0" stroke-width="34" fill="none" stroke-linecap="round"/>
+      <path d="M330 200C280 214 220 232 150 246" stroke="#3f9fc0" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <g stroke="#cdbf9c" stroke-width="7" fill="none" stroke-linecap="round"><path d="M138 232Q110 220 86 226"/><path d="M142 262Q112 274 90 266"/></g>
+      <g fill="#c9c0ae"><rect x="150" y="238" width="38" height="7" rx="2"/><rect x="150" y="250" width="30" height="7" rx="2"/></g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#9c5a12" stroke-width="8"><path d="M300 720C298 690 298 660 304 640C316 600 330 570 340 550C370 500 400 470 440 450C500 425 560 418 640 420C700 424 760 452 790 500C805 530 806 570 800 610C792 650 770 690 740 708C680 735 600 742 520 742C440 742 360 738 300 720"/><path d="M340 550C320 480 300 400 270 320C250 250 230 160 232 0"/><path d="M760 710C740 800 735 900 740 1000"/></g>
+        <g stroke="#f2a541" stroke-width="5"><path d="M300 720C298 690 298 660 304 640C316 600 330 570 340 550C370 500 400 470 440 450C500 425 560 418 640 420C700 424 760 452 790 500C805 530 806 570 800 610C792 650 770 690 740 708C680 735 600 742 520 742C440 742 360 738 300 720"/><path d="M340 550C320 480 300 400 270 320C250 250 230 160 232 0"/><path d="M760 710C740 800 735 900 740 1000"/></g>
+        <g stroke="#fff" stroke-width="3.2"><path d="M128 480C200 488 300 480 440 452"/><path d="M118 470C200 420 330 360 520 330C640 316 760 330 880 400"/><path d="M104 560C112 480 122 400 132 300"/><path d="M560 520L575 600L578 640L585 700"/><path d="M638 600L640 630"/><path d="M688 588L692 620"/></g>
+        <path d="M560 300L560 500L576 610L582 700L592 860" stroke="#f2c94c" stroke-width="3" stroke-dasharray="2 6"/>
+        <path d="M596 640L640 682" stroke="#8e1b3a" stroke-width="2" stroke-dasharray="4 3"/>
+      </g>
+      <path d="M1150 600C1090 590 1040 548 980 548C940 548 920 556 900 560" stroke="#8fd0de" stroke-width="48" fill="none" stroke-linecap="round" opacity=".6"/><path d="M1150 600C1090 590 1040 548 980 548C940 548 920 556 900 560" stroke="#3f9fc0" stroke-width="34" fill="none" stroke-linecap="round"/>
+      <path d="M720 300C780 320 840 360 880 430C900 470 910 520 905 556" stroke="#3f9fc0" stroke-width="5" fill="none" opacity=".8"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#9c5a12" stroke-width="8"><path d="M232 0C236 -120 244 -240 250 -350C254 -520 262 -760 270 -1050"/><path d="M640 420C648 300 640 100 632 -100C628 -200 634 -280 640 -350"/><path d="M790 500C850 450 950 380 1150 250"/><path d="M740 1000C748 1120 754 1240 760 1350"/><path d="M120 820C200 830 260 860 300 900C340 960 360 1100 380 1350"/></g>
+        <g stroke="#f2a541" stroke-width="5"><path d="M232 0C236 -120 244 -240 250 -350C254 -520 262 -760 270 -1050"/><path d="M640 420C648 300 640 100 632 -100C628 -200 634 -280 640 -350"/><path d="M790 500C850 450 950 380 1150 250"/><path d="M740 1000C748 1120 754 1240 760 1350"/><path d="M120 820C200 830 260 860 300 900C340 960 360 1100 380 1350"/></g>
+        <g stroke="#fff" stroke-width="3.2"><path d="M800 610C860 600 940 560 1020 520C1080 500 1120 480 1150 470"/><path d="M880 400C940 330 1020 260 1080 200"/><path d="M640 -100C560 -120 480 -140 400 -150"/><path d="M640 -100C720 -110 820 -100 900 -60"/><path d="M128 1000C200 1040 260 1120 300 1200"/></g>
+        <path d="M560 300C530 160 470 20 400 -170" stroke="#8e44ad" stroke-width="3" stroke-dasharray="2 6"/>
+      </g>
+      <g transform="rotate(-18 380 -200)"><rect x="250" y="-214" width="270" height="24" rx="4" fill="#7d828f"/><path d="M262 -202h246" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/><rect x="320" y="-180" width="120" height="22" rx="4" fill="#c9ced8"/></g>
+      <g fill="#c9c0ae"><rect x="560" y="-120" width="26" height="16" rx="2"/><rect x="600" y="-170" width="26" height="16" rx="2"/><rect x="700" y="-150" width="26" height="16" rx="2"/><rect x="720" y="-90" width="26" height="16" rx="2"/><rect x="660" y="-210" width="26" height="16" rx="2"/></g>
+      <g fill="#fff" stroke="#8a5a2b" stroke-width="1.5"><path d="M168 676h16l-4 6h-8Z"/><path d="M188 686h16l-4 6h-8Z"/><path d="M206 678h16l-4 6h-8Z"/></g>
+      <g transform="translate(640 -60)"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A3</text></g>
+      <g transform="translate(980 365)"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A4</text></g>
+      <g transform="translate(752 1160)"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A1</text></g>
+      <g transform="translate(246 -250)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A28</text></g>
+      <text class="mi" x="1060" y="150" text-anchor="middle" style="fill:#3f5a2a;stroke:#d9ecc8">Serra de Valongo</text>
+      <text class="mi" x="900" y="1120" text-anchor="middle" style="fill:#3f5a2a;stroke:#d9ecc8">Parque Biológico</text>
+      <text class="mi" x="560" y="-300" text-anchor="middle">Lavoura da Maia</text>
+      <g fill="none" stroke="#5b5f6e" stroke-width="2.4"><path d="M286 636Q302 610 318 636"/><path d="M563 618Q578 594 593 618"/></g>
+      <g><rect x="532" y="506" width="7" height="22" fill="#7a6a58"/><path d="M531 506l4.5-10 4.5 10Z" fill="#7a6a58"/></g>
+      <path d="M392 458l14-6 10 12-8 12-16-4Z" fill="#f4f1ea" stroke="#9b958a"/>
+      <ellipse cx="780" cy="412" rx="20" ry="14" fill="#fff" stroke="#1f4e9c" stroke-width="3"/>
+      <rect x="708" y="494" width="26" height="10" rx="2" fill="#9b958a"/>
+      <g transform="translate(100 612)"><rect x="-3" y="-12" width="6" height="14" fill="#fff"/><path d="M-4-12h8l-4-6Z" fill="#d9653b"/></g>
+      <g transform="translate(300 645)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">VCI</text></g>
+      <g transform="translate(262 300)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A28</text></g>
+      
+      
+      <text class="mi" x="450" y="820" text-anchor="middle">Vila Nova de Gaia</text>
+      <text class="mi" x="680" y="370" text-anchor="middle">Porto</text>
+      <text class="mi" x="430" y="672" text-anchor="middle" style="font-style:italic;fill:#fff;stroke:#3f9fc0">Rio Douro</text>
+      <text class="sea" transform="translate(-60 500) rotate(-90)" text-anchor="middle" style="font-size:26px">Oceano Atlântico</text>
+      <g transform="translate(-80 -980)"><circle r="32" fill="#18203a" opacity=".55"/><path d="M0-26L8 0L0 26L-8 0Z" fill="#fff"/><path d="M0-26L8 0H-8Z" fill="#d9653b"/><text y="-34" text-anchor="middle" class="rd" style="font-size:13px">N</text></g>
+      <g transform="translate(1020 1310)"><rect width="100" height="6" fill="#fff"/><rect width="50" height="6" fill="#18203a"/><text y="22" class="rd" style="font-size:11px;fill:#18203a">0</text><text x="100" y="22" class="rd" text-anchor="end" style="font-size:11px;fill:#18203a">2 km</text></g>
+      <path d="M194 -652C240 -642 300 -664 360 -654C420 -644 480 -664 560 -656C640 -650 700 -672 780 -662" stroke="#3f9fc0" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="url(#ub2)" opacity=".75"><path d="M200 -990C260 -1000 330 -980 340 -916C344 -866 300 -846 240 -852C210 -856 196 -906 200 -990Z"/><path d="M206 -760C260 -770 330 -748 336 -700C330 -672 290 -670 250 -676C214 -684 200 -712 206 -760Z"/></g><text class="mi" x="440" y="-960" text-anchor="middle">Póvoa de Varzim</text><text class="mi" x="440" y="-740" text-anchor="middle">Vila do Conde</text><text class="mi" x="560" y="-626" text-anchor="middle" style="font-style:italic;fill:#fff;stroke:#3f9fc0">Rio Ave</text><g transform="translate(262 -560)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A28</text></g>
+<g class="xrd" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#8a7f6a" stroke-width="7"/><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#fff6d8" stroke-width="4"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#9c5a12" stroke-width="7"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#e89b3a" stroke-width="4"/><path d="M196 170C204 60 212 -80 220 -240C226 -400 230 -560 232 -700C234 -800 226 -880 222 -940" stroke="#fff6d8" stroke-width="3"/></g><g transform="translate(760 -40)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(1000 330)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(330 1000)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A29</text></g><g transform="translate(1080 112)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A42</text></g><g transform="translate(812 664)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A20</text></g><g transform="translate(214 -120)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#fff" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#141414">N13</text></g><text class="mi" x="470" y="330" text-anchor="middle" style="font-size:15px">Circunvalação</text><g id="mk"></g>
+    </svg></div>
+    <div class="zp" id="mpanel" aria-live="polite"></div>
+  </div>
+  <div class="legend"><span><i class="lg z"></i> Zona</span><span><i class="lg b"></i> Negócio por comprar</span><span><i class="lg bo"></i> Negócio teu</span><span><i class="lg bn"></i> Falta a carta</span><span><i class="lg g"></i> Golpe disponível</span><span><i class="lg gd"></i> Golpe concluído</span></div>
+  
+</div></section>
+<section class="basesec" data-view="mapa" data-mp="base"><div class="wrap"><h2>🏠 Base de planeamento</h2><p class="lede">O esconderijo da Dupla Venera, debaixo de um armazém em Campanhã. Cada sala melhorada ajuda nos golpes, no ginásio, no cofre e na lavagem.</p><div id="baseBox"></div></div></section>
+<nav class="gsub nsub" data-view="negocios" aria-label="Negócios"><div class="wrap gsw g3"><button data-nss="meus" aria-pressed="true"><span>💼</span>Os meus</button><button data-nss="caves" aria-pressed="false"><span>🕳️</span>Caves</button><button data-nss="venda" aria-pressed="false"><span>🛒</span>À venda</button></div></nav>
+<section class="negsec" data-view="negocios" data-ns="meus"><div class="wrap"><h2>💼 Os teus negócios</h2><p class="lede">Todos rendem dinheiro limpo por hora, até 12 horas acumuladas, e uns rendem muito mais do que outros. Os que têm cave podem montar um negócio obscuro que rende dinheiro sujo.</p><div id="negBox"></div></div></section>
+<section class="negsec" data-view="negocios" data-ns="caves"><div class="wrap"><h2>🕳️ Caves e negócios obscuros</h2><p class="lede">Contrabando, jogo, agiotagem, droga e negócios que só existem em certas zonas do Porto. Rendem dinheiro sujo e fazem subir a investigação da PJI. As cartas de caves ajudam a esconder tudo.</p><div id="caveBox"></div></div></section>
+<section class="negsec" data-view="negocios" data-ns="venda"><div class="wrap"><div class="bizh"><h3>🏪 Negócios da Invicta <span id="bizN" class="cnt"></span></h3><div class="bizr"><span>Rendimento: <b id="bizInc">0 €/h</b></span><button id="colAll" class="bb col">💶 Recolher tudo</button><button class="bb buy" data-lavall>🧺 Lavar tudo</button></div></div>
+  <p class="lede">Cada marca é uma carta. Quando a tiveres, podes comprar o negócio com euros. Os negócios rendem dinheiro por hora, mesmo com a página fechada, até 12 horas acumuladas.</p>
+  <div class="bizl" id="bizl"></div></div></section>
+
+
+<section class="cfgsec" data-view="inicio" data-si="cfg"><div class="wrap">
+  <h2>⚙️ Definições</h2>
+  <div class="cfgg">
+  <div class="cfgc"><h3>🎨 Fundo da app</h3><div class="cfgo" id="cfgAp"></div><p class="cfgn" id="cfgApN"></p></div>
+  <div class="cfgc"><h3>🗺️ Mapa</h3><div class="cfgo" id="cfgMap"></div><h3>🔊 Som</h3><div class="cfgo" id="cfgSnd"></div></div>
+  <div class="cfgc cfgw" id="cfgBk">
+    <h3>☁️ Cópia de segurança na nuvem</h3>
+    <p class="cfgn">Fica guardada no servidor da Invicta, não nos ficheiros do telemóvel. Se apagares a app ou mudares de telemóvel, repões tudo com o teu código: cartas, dinheiro, golpes, negócios, definições e retratos.</p>
+    <div class="bkcode"><small>O teu código</small><strong id="bkCodeT">—</strong><button class="bkb" data-bk="copy">📋 Copiar código</button></div>
+    <p class="bkwarn">✍️ Guarda este código nas Notas ou numa captura de ecrã. Sem ele não é possível repor a cópia.</p>
+    <p class="bkst" id="bkSt" role="status"></p>
+    <div class="bkrow"><button class="bkgo" data-bk="save">☁️ Guardar cópia agora</button><button class="bkb" data-bk="auto" id="bkAuto">🔁 Automática</button></div>
+    <details class="bkres" id="bkRes"><summary>📥 Repor uma cópia com um código</summary>
+      <p class="cfgn">Escreve o código da cópia. O progresso deste aparelho é substituído pelo da cópia.</p>
+      <div class="bkin"><input id="bkCode" placeholder="XXXX-XXXX-XXXX" maxlength="16" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Código da cópia"><button class="bkb" data-bk="look">🔎 Procurar</button></div>
+      <div id="bkFound" role="status"></div>
+    </details>
+  </div>
+  <div class="cfgc"><h3>📤 Copiar progresso em texto</h3><p class="cfgn">Outra forma de levar o progresso: copia um código de texto aqui e cola-o em “Restaurar progresso” do outro lado. Não leva os retratos.</p><div class="bkrow"><button id="bkOut" class="bkb">📤 Copiar progresso</button><button id="bkIn" class="bkb">📥 Restaurar progresso</button></div></div>
+  <div class="cfgc"><h3>🧭 Ajuda</h3><p class="cfgn" id="cfgFpN"></p><div class="bkrow"><button class="bkb" data-cfgo="fp">🧭 Primeiros passos</button><button class="bkb" data-cfgo="guia">📖 Guia do jogo</button><button class="bkb" data-cfgo="wel">🌉 Boas-vindas</button></div></div>
+  <div class="cfgc cfgd"><h3>🗑️ Recomeçar do zero</h3><p class="cfgn">Apaga a coleção, o dinheiro e todo o progresso deste aparelho. A cópia na nuvem não é apagada.</p><button id="reset" class="bkb">Recomeçar coleção</button></div>
+  </div>
+  <p class="cfgv" id="cfgV"></p>
+</div></section>
+<section class="achs" data-view="inicio" data-si="conq"><div class="wrap"><details class="adet" open><summary><span class="adh">🏆 Conquistas</span> <span id="achN" style="font-family:Inter,sans-serif;font-size:16px;color:var(--mut)"></span></summary><div class="achg" id="ach"></div></details></div></section>
+<section class="estsec" data-view="inicio" data-si="conq"><div class="wrap"><h2>🎨 Estilo</h2><p class="lede">Temas, costas e molduras que se desbloqueiam com conquistas, missões, os Corvos e o Modo Lei. Não dão cartas, só estilo.</p><div id="estBox"></div></div></section>
+
+
+
+<dialog id="dView"><div class="dv"><div class="dbox"><div class="flip"><div class="fi" id="fi"></div></div><div class="dact"><button class="pri" id="flipB">🔄 Virar carta</button><button class="sec" id="phB">📷 Pôr retrato</button><button class="sec" id="phX" hidden>Tirar retrato</button><button class="sec" data-close>Fechar</button></div><div class="upg" id="upg"></div><div class="eqw" id="eqp"></div></div></div></dialog>
+<dialog id="dGolpe"><div class="dv"><div class="dbox" style="max-width:520px;background:var(--panel);border-radius:20px;padding:22px;color:var(--ink)"><h2 id="rT" style="font-size:30px;text-align:center"></h2><strong id="rG" style="text-align:center"></strong><div class="slots" id="rTeam" style="width:100%"></div><p id="rX" style="margin:0;text-align:center"></p><p id="rD" style="margin:0;font-weight:700;text-align:center"></p><div class="dact"><button class="pri" data-close>Continuar</button></div></div></div></dialog>
+<dialog id="dPack"><div class="dv"><div class="dbox"><h2 class="ptitle" id="pT">O teu pacote</h2><div class="pack" id="pack"></div><div class="dact"><button class="pri" id="revAll" hidden>✨ Revelar todas</button><button class="pri" id="again" hidden>🎴 Abrir outro</button><button class="sec" id="packClose" data-close hidden>Ver álbum</button></div></div></div></dialog>
+<dialog id="dWelcome" class="heist"><div class="hv"><div class="hbox wbox">
+  <div id="wSlides">
+    <div><div class="wbig">🌉</div><h2 class="hti">Bem-vindo à Invicta 11</h2><p class="hp">Um Porto de paródia, a Dupla Venera, mais de 400 cartas para colecionar e 12 segredos escondidos. As abas em baixo levam-te à coleção, aos golpes, aos negócios, ao mapa e à loja.</p></div>
+    <div><div class="wbig">🎴</div><h2 class="hti">3 cartas por dia</h2><p class="hp">Recolhe o pacote diário em 📅 Hoje, joga a roleta da entrada e ganha mais pacotes na ⚡ Rotina. Melhora as cartas com repetidas ou ✨ pó de cartas.</p></div>
+    <div><div class="wbig">🎯</div><h2 class="hti">Um golpe por semana</h2><p class="hp">Depois de cada golpe, a polícia fica atrás de vocês 7 dias. Usa a semana para treinar, equipar e montar a equipa: os golpes seguintes pedem mais gente.</p></div>
+    <div><div class="wbig">🏪</div><h2 class="hti">Negócios e cidade</h2><p class="hp">Os negócios rendem por hora e no dia 21 de cada mês ganhas um. Melhora a base no 🗺️ Mapa, defende-te dos Corvos e, com 3 cartas de polícia, abre o Modo Lei.</p></div>
+    <div><div class="wbig">🧭</div><h2 class="hti">Primeiros passos</h2><p class="hp">Em 📅 Hoje tens uma lista de primeiros passos com prémio no fim. A cópia de segurança está em ⚙️ Definições: guarda o teu código.</p></div>
+  </div>
+  <div class="wdots" id="wDots"></div>
+  <button class="hgo" id="wNext">Seguinte</button><button class="hx" id="wSkip">Saltar</button>
+</div></div></dialog>
+<dialog id="dHeist" class="heist"><div class="hv"><div class="hbox" id="hbox"></div></div></dialog>
+<dialog id="dBiz" class="heist"><div class="hv"><div class="hbox" id="bzBox"></div></div></dialog>
+<dialog id="dPol" class="heist"><div class="hv"><div class="hbox" id="polBox"></div></div></dialog>
+
+
+<nav class="gsub lsub" data-view="loja" aria-label="Loja"><div class="wrap gsw g3"><button data-ls="pk" aria-pressed="true"><span>🎴</span>Pacotes</button><button data-ls="mn" aria-pressed="false"><span>🕶️</span>Mercado negro</button><button data-ls="sv" aria-pressed="false"><span>🧰</span>Serviços</button></div></nav>
+<section class="shop" data-view="loja"><div class="wrap">
+  <h2>🛒 Loja</h2><p class="lede">Pacotes, cartas raras no mercado negro e serviços para manter a Judiciária longe.</p>
+  <div class="pkinfo" id="pkInfo" data-sl="pk"></div>
+  <div class="pks" data-sl="pk">
+    <div class="pkc n"><em>🎴</em><strong>Pacote Invicta</strong><p>3 cartas de qualquer raridade. Ganhas um por dia no prémio diário, mais na ⚡ Rotina e um extra se acertares na roleta da entrada.</p><button data-pk="normal">Abrir</button></div>
+    <div class="pkc g"><em>🏆</em><strong>Pacote Dourado</strong><p>3 cartas, nunca comuns, com mais hipóteses de Lendárias e Míticas. Com euros, só podes comprar 1 por dia. Os que ganhas na Rotina não contam.</p><button data-pk="gold">Abrir · 2 500 €</button></div>
+    <div class="pkc l"><em>🌟</em><strong>Pacote Lendário</strong><p>Duas cartas douradas e uma Lendária garantida, com hipótese de Mítica. Só 1 por semana.</p><button data-pk="legend">Abrir · 15 000 €</button></div>
+  </div>
+  <div class="mnh" data-sl="mn"><h3>🕶️ Mercado negro</h3><span id="mnTimer"></span></div>
+  <p class="lede" data-sl="mn">Quatro cartas por dia, vendidas a pronto e sem perguntas. Aceita dinheiro sujo. Às vezes aparece uma Mítica.</p>
+  <div class="mns" id="mnOffers" data-sl="mn"></div>
+  <h3 data-sl="sv">🧰 Serviços</h3>
+  <div class="svc" data-sl="sv">
+    <div><strong>💸 Vender repetidas</strong><p id="sellInfo"></p><button class="bb buy" id="sellBtn">Vender todas as repetidas</button><button class="bb" id="dustBtn">✨ Desfazer em pó</button></div>
+    <div><strong>🕶️ Ficar na sombra</strong><p>Uns dias escondidos na Foz baixam uma estrela de procurado. Paga-se primeiro com dinheiro sujo.</p><button class="bb buy" id="hideBtn">Esconder · 400 €</button></div>
+    <div><strong>💼 Suborno</strong><p>Um envelope bem cheio apaga todas as estrelas de uma vez. Com seis estrelas, ninguém aceita.</p><button class="bb buy" id="bribeBtn">Subornar</button></div>
+    <div><strong>🧺 Lavandaria do primo</strong><p>Lava qualquer quantia de uma vez, mas fica com 35% e é desleixado: a PJI repara (+5%). Os negócios lavam mais barato.</p><button class="bb buy" id="primoBtn" data-primo>Lavar</button></div>
+    <div><strong>⚖️ Advogada</strong><p id="lawInfo"></p><button class="bb buy" id="lawBtn" data-pact="law">Advogada</button></div>
+    <div><strong>🚐 Fugir para Vigo</strong><p>Com cinco ou seis estrelas, uma semana fora apaga três. Custa 8 000 €, pagos primeiro com dinheiro sujo.</p><button class="bb buy" id="leaveBtn" data-pact="leave">🚐 Fugir · 8 000 €</button></div>
+  </div>
+</div></section>
+<footer data-view="inicio loja" class="wrap" style="padding:28px max(4vw,16px) calc(32px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px">
+  <p>Invicta é uma coleção de paródia. As personagens são inventadas, tal como as marcas e as forças de segurança, que imitam nomes reais por brincadeira e não usam logótipos verdadeiros. As estrelas de cinema e os heróis são originais da Invicta. Os bairros são do Porto a sério. As cartas Míticas do Rui e da Wadilla são ilustrações inspiradas em vocês.</p>
+  <p>O progresso fica neste aparelho e, se ligares a cópia de segurança, também na nuvem. A cópia, o progresso em texto e o recomeçar estão em ⚙️ Definições.</p>
+</footer>
+<dialog id="dBk"><div class="dv"><div class="bkbox">
+  <h3 id="bkT">Copiar progresso</h3>
+  <p id="bkP"></p>
+  <textarea id="bkTx" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <p id="bkM" role="status"></p>
+  <div class="bkact"><button id="bkGo" class="bkgo">Copiar</button><button id="bkX" class="bkb">Fechar</button></div>
+</div></div></dialog>
+<dialog id="dPhone" class="heist" aria-label="Telemóvel"><div class="hv"><div class="phone">
+  <div class="ph-top"><span id="phClock">00:00</span><span>📶 VÓS 4G</span><span>🔋 87%</span></div>
+  <div class="ph-tabs"><button data-pt="c" aria-pressed="true">👥 Contactos</button><button data-pt="k" aria-pressed="false">⌨️ Teclado</button><button data-pt="s" aria-pressed="false">🔍 Segredos</button></div>
+  <div id="phBody"></div>
+  <button class="ph-close" data-close>Desligar</button>
+</div></div></dialog>
+
+<dialog id="dRot" class="heist" aria-label="Rotina"><div class="hv"><div class="hbox" id="rbox"></div></div></dialog>
+
+<div class="sbar" aria-hidden="true"></div>
+
+
+<script>
+/*@@SCRIPT@@*/
+</script>
+</body>
+</html>
