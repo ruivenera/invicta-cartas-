@@ -1046,6 +1046,7 @@
       extra.push("⚖️ A Judiciária apanhou a Dupla. Vão a julgamento!");
     }
     ST.att++;
+    ST.hd = today();
     useAdd(H.t, win);
     if (win) {
       mEv("golpe", 1);

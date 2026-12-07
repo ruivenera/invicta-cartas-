@@ -717,6 +717,7 @@
     }
     euros += v;
     sujo += w;
+    ST.cd = today();
     mEv("recolher", v + w);
     save();
     hud();

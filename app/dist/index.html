@@ -11215,6 +11215,81 @@ footer.wrap p {
   color: var(--mut);
   font-size: 12px;
 }
+/* Invicta 13.6: ciclo do dia */
+.cyc {
+  border-radius: var(--rad, 18px);
+  padding: 16px;
+  margin-bottom: var(--sp4, 18px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh, none);
+}
+.cyc.all {
+  border-color: #2bb673;
+}
+.cych {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.cych b {
+  font-size: 17px;
+}
+.cych span {
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 13px;
+}
+.cycl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr));
+  gap: 8px;
+}
+.cyst {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+.cyst em {
+  grid-row: span 2;
+  font-style: normal;
+  font-size: 22px;
+  align-self: center;
+}
+.cyst b {
+  font-size: 13.5px;
+}
+.cyst small {
+  color: var(--mut);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.cyst.ok {
+  border-color: #2bb673;
+  opacity: 0.8;
+}
+.cyst.off {
+  opacity: 0.6;
+}
+.cycn {
+  margin: 10px 0 0;
+  color: var(--mut);
+  font-size: 13px;
+}
+.cycb {
+  width: 100%;
+  margin-top: 12px;
+}
 
 </style>
 </head>
@@ -11271,7 +11346,7 @@ footer.wrap p {
   <div class="rfoot"><span id="rday"></span><button class="bb" id="rlogB">📓 Diário</button></div>
   <div id="rlog" hidden></div>
 </div></section>
-<section class="dash" data-view="inicio" data-si="hoje"><div class="wrap"><div id="ulBox"></div><div class="tday" id="tday"></div><div id="fpBox"></div><div class="msbox" id="misBox"></div><div class="dgrid" id="dash"></div></div></section>
+<section class="dash" data-view="inicio" data-si="hoje"><div class="wrap"><div id="ulBox"></div><div id="cycBox"></div><div class="tday" id="tday"></div><div id="fpBox"></div><div class="msbox" id="misBox"></div><div class="dgrid" id="dash"></div></div></section>
 <section class="chatsec" data-view="inicio" data-si="hoje"><div class="wrap"><h2>💬 Grupo da equipa</h2><div class="chat" id="chat"></div></div></section>
 <section class="tick" data-view="inicio" data-si="hoje"><div class="wrap"><div class="tk"><b>📰 Última hora</b><span id="tkT"></span></div></div></section>
 <section class="story" id="historia" data-view="inicio" data-si="historia"><div class="wrap"><div id="ulList" class="ullist"></div><details class="sdet" open><summary>📖 A história e o guia do jogo</summary><div class="sg">
@@ -11289,6 +11364,8 @@ footer.wrap p {
     <li><em>💵</em><div><strong>Dinheiro sujo e limpo</strong><span>Os golpes pagam em dinheiro sujo. Serve para o mercado negro e subornos. Para pacotes, negócios e melhorias, lava-o primeiro nos teus negócios.</span></div></li>
     <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas operações com a carta certa, um chefe e um ritmo. Rendem sujo, mas a PJI investiga.</span></div></li>
     <li><em>⚖️</em><div><strong>Tribunal e Custoias</strong><span>Se um golpe correr mal, a Judiciária pode apanhar a Dupla. No julgamento escolhes o advogado, as testemunhas e o suborno. Se forem condenados, vão 3 dias para Custoias: os negócios rendem metade e as caves param, a não ser que fujam com a ajuda dos colegas de cela.</span></div></li>
+    <li><em>🔁</em><div><strong>O ciclo do dia</strong><span>Em 📅 Hoje: faz uma atividade da Rotina, abre o pacote do dia, recolhe os negócios e faz um golpe quando puderes. Fechar os passos dá um pacote extra.</span></div></li>
+    <li><em>💶</em><div><strong>Limpo, sujo e pó</strong><span>Limpo é o dinheiro que gastas na loja e nos negócios. Sujo vem dos golpes e das caves e tens de o lavar nos negócios (ou no primo, que fica com 35%). Pó ✨ sai das cartas repetidas que desfazes e serve para subir cartas de nível.</span></div></li>
     <li><em>👑</em><div><strong>A Velha Guarda</strong><span>Seis mestres em cartas holográficas, que brilham quando passas o dedo por cima. Cada um tem uma prova e, na equipa, ajuda num momento do golpe. Vê-os em 🎯 Golpes → Equipa.</span></div></li>
     <li><em>✂️</em><div><strong>Fios e disco do cofre</strong><span>Nos golpes, o alarme pode ter fios em vez de código: lê a nota e corta o fio certo antes do tempo acabar. O cofre pode ter um disco de combinação: roda-o com o dedo e fixa cada número quando ouvires o clique. Treina na Escola da Velha Guarda.</span></div></li>
     <li><em>🎄</em><div><strong>Edição de Natal</strong><span>Até 6 de janeiro há um Pacote de Natal na 🛒 Loja, com 12 cartas que depois nunca mais saem. Nos dias 24 e 25 há prendas.</span></div></li>
@@ -20045,6 +20122,7 @@ footer.wrap p {
     }
     euros += v;
     sujo += w;
+    ST.cd = today();
     mEv("recolher", v + w);
     save();
     hud();
@@ -22026,6 +22104,7 @@ footer.wrap p {
       extra.push("⚖️ A Judiciária apanhou a Dupla. Vão a julgamento!");
     }
     ST.att++;
+    ST.hd = today();
     useAdd(H.t, win);
     if (win) {
       mEv("golpe", 1);
@@ -25825,6 +25904,7 @@ footer.wrap p {
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
    <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${!ulOk("riv") ? "" : RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button>${ulOk("neg") ? `<button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>` : ""}${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() && ulOk("mn") ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
     fillLast(el.querySelector(".tdg"));
+    cycUI();
   }
   function pkInfo() {
     const el = $("pkInfo");
@@ -31432,6 +31512,73 @@ footer.wrap p {
     const n = Object.keys(biz).filter((k) => biz[k]).length;
     return Math.round((c.bz.price * (1 + ECO_PK * n)) / 100) * 100;
   }
+  /* ================= Invicta 13.6: o ciclo do dia ================= */
+  /* O jogo todo num cartão: vida real (Rotina) → cartas → dinheiro → golpes. Completar dá um pacote extra. */
+  function cycSteps() {
+    const d = today(),
+      out = [];
+    out.push({ k: "rot", e: "⚡", t: "Rotina", s: "Faz uma atividade a sério: estudar, ler, treinar ou focar.", ok: (PB.day.n || 0) >= 1, go: "rot" });
+    out.push({ k: "pk", e: "🎁", t: "Pacote do dia", s: "Três cartas grátis, todos os dias.", ok: DY.d === d, go: "daily" });
+    if (ulOk("neg") && Object.keys(biz).some((k) => biz[k]))
+      out.push({ k: "col", e: "💶", t: "Recolher os negócios", s: "Os negócios só guardam 12 horas de rendimento.", ok: ST.cd === d, go: "col" });
+    const can = !hxLeft() || !hxLeft(true);
+    out.push({ k: "go", e: "🎯", t: "Golpe", s: can ? (!hxLeft() ? "Há um golpe novo disponível esta semana." : "Podes repetir um golpe já feito.") : "Hoje a polícia anda à vossa procura.", ok: ST.hd === d || !can, go: "go", off: !can && ST.hd !== d });
+    return out;
+  }
+  function cycUI() {
+    const el = $("cycBox");
+    if (!el) return;
+    const L = cycSteps(),
+      n = L.filter((x) => x.ok).length,
+      all = n === L.length,
+      got = ST.cyc === today();
+    el.innerHTML = `<div class="cyc ${all ? "all" : ""}"><div class="cych"><b>🔁 O ciclo do dia</b><span>${n} de ${L.length}</span></div><div class="cycl">${L.map(
+      (x, j) =>
+        `<button class="cyst ${x.ok ? "ok" : ""} ${x.off ? "off" : ""}" data-cyc="${x.go}"><em>${x.ok ? (x.off ? "😴" : "✅") : x.e}</em><b>${j + 1}. ${esc(x.t)}</b><small>${esc(x.s)}</small></button>`,
+    ).join("")}</div>${
+      all
+        ? got
+          ? `<p class="cycn">🏁 Ciclo de hoje fechado. Amanhã há mais.</p>`
+          : `<button class="hgo cycb" data-cycb>🎁 Fechar o ciclo: +1 pacote</button>`
+        : `<p class="cycn">Fecha os ${L.length} passos e ganhas um pacote extra.</p>`
+    }</div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.closest("[data-cycb]")) {
+      if (ST.cyc === today() || !cycSteps().every((x) => x.ok)) return;
+      ST.cyc = today();
+      ST.cycN = (ST.cycN || 0) + 1;
+      PB.n++;
+      save();
+      hud();
+      cycUI();
+      pbUI();
+      sfx("Rara");
+      toast("🎁 Ciclo do dia fechado: +1 pacote. Abre-o no topo do Início.", "ok");
+      return;
+    }
+    const c = t.closest("[data-cyc]");
+    if (!c) return;
+    const k = c.dataset.cyc;
+    if (k === "rot") {
+      ISUB = "rotina";
+      siSet("rotina");
+      setTimeout(() => {
+        const r = $("rotina");
+        if (r) r.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    } else if (k === "daily") {
+      const b = document.querySelector('[data-td="daily"]');
+      if (b) b.click();
+    } else if (k === "col") {
+      collect();
+      cycUI();
+    } else if (k === "go") {
+      GSUB = "golpes";
+      go("golpes");
+    }
+  });
   loadPH().then(() => {
     if (PH.size) {
       album();

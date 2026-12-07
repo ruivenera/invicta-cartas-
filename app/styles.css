@@ -11190,3 +11190,78 @@ footer.wrap p {
   color: var(--mut);
   font-size: 12px;
 }
+/* Invicta 13.6: ciclo do dia */
+.cyc {
+  border-radius: var(--rad, 18px);
+  padding: 16px;
+  margin-bottom: var(--sp4, 18px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh, none);
+}
+.cyc.all {
+  border-color: #2bb673;
+}
+.cych {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.cych b {
+  font-size: 17px;
+}
+.cych span {
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 13px;
+}
+.cycl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr));
+  gap: 8px;
+}
+.cyst {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+.cyst em {
+  grid-row: span 2;
+  font-style: normal;
+  font-size: 22px;
+  align-self: center;
+}
+.cyst b {
+  font-size: 13.5px;
+}
+.cyst small {
+  color: var(--mut);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.cyst.ok {
+  border-color: #2bb673;
+  opacity: 0.8;
+}
+.cyst.off {
+  opacity: 0.6;
+}
+.cycn {
+  margin: 10px 0 0;
+  color: var(--mut);
+  font-size: 13px;
+}
+.cycb {
+  width: 100%;
+  margin-top: 12px;
+}
