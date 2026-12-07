@@ -3185,15 +3185,18 @@
       "Baixa",
       "💰 Equipa Venera",
       {
-        sk: "#cf9b6e",
-        s: 2,
-        h: "long",
-        hc: "#0d0d0d",
-        o: "#c2185b",
-        m: "smile",
-        a: ["glasses"],
+        sk: "#dca27b",
+        h: "part",
+        hc: "#3a2316",
+        o: "#e46f8f",
+        scoop: 1,
+        m: "soft",
+        lips: "#d9707f",
+        a: ["glasses", "pstud", "heart"],
+        gc: "#f2a3ba",
         eye: "#5a3b22",
-        brow: 1.9,
+        bc: "#22150f",
+        brow: 3.4,
         yng: 1,
         sp: "disfarce",
         apr: 1,
@@ -7127,6 +7130,8 @@
       s += `<defs><linearGradient id="${u}nk" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="240"><stop offset="0" stop-color="${skDD}"/><stop offset=".3" stop-color="${skD}"/><stop offset=".5" stop-color="${sk}"/><stop offset="1" stop-color="${skD}"/></linearGradient><linearGradient id="${u}nx" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="138" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs><path d="M70.5 180Q72 171 79.5 168Q100 163.5 120.5 168Q128 171 129.5 180L126 181.5Q120.5 174.5 100 173.5Q79.5 174.5 74 181.5Z" fill="${shade(o, 0.88)}" stroke="${shade(o, 0.72)}" stroke-width="1"/><path d="M80 146C81 158 79 167 74 173Q66 176 57 178C68 198 82 216 94 240L105 240L137 175Q130 176 126 173C121 167 119 158 120 146Z" fill="url(#${u}nk)"/><path d="M80 146C81 158 79 167 74 173Q66 176 57 178C68 198 82 216 94 240L105 240L137 175Q130 176 126 173C121 167 119 158 120 146Z" fill="url(#${u}nx)"/><path d="M80 146C81 158 79 167 74 173M120 146C119 158 121 167 126 173" stroke="${skDD}" stroke-width="1.1" fill="none" opacity=".4"/><path d="M78 150Q101 182 122 147L122 156Q101 194 78 160Z" fill="${skDD}" opacity=".42"/><path d="M85 159Q91 170 97.5 177.5M115 157Q109 170 102.5 177.5" stroke="${skDD}" stroke-width="1.1" fill="none" opacity=".32"/><path d="M96.5 178.8q3.5 2.4 7 0" stroke="${skDD}" stroke-width="1" fill="none" opacity=".45"/><path d="M64 183Q82 190 97 186M103 186Q118 189 131 181" stroke="${skDD}" stroke-width="1.2" fill="none" opacity=".5"/><path d="M70 208Q85 214 97 209M103 209Q115 213 126 205" stroke="${skDD}" stroke-width="1.1" fill="none" opacity=".35"/><path d="M100 192v26" stroke="${skDD}" stroke-width=".9" opacity=".25"/><path d="M55 176C64 194 80 214 93 238L82 240C70 220 56 202 44 188Z" fill="${shade(o, 1.03)}" stroke="${shade(o, 0.8)}" stroke-width="1.1"/><path d="M138 173L105 238L115 240L149 186Z" fill="${shade(o, 0.97)}" stroke="${shade(o, 0.8)}" stroke-width="1.1"/><path d="M52 192q14 20 30 44M140 190l-22 44" stroke="${shade(o, 0.85)}" stroke-width=".8" fill="none" opacity=".55"/><path d="M28 224q10-6 18-3M156 220q10-3 18 3" stroke="${shade(o, 0.82)}" stroke-width="1" fill="none" opacity=".5"/>`;
     else if (L.tank)
       s += `<path d="M8 240C12 204 40 184 80 174L100 184L120 174C160 184 188 204 192 240Z" fill="url(#${u}s)"/><path d="M8 240C12 204 40 184 80 174" stroke="${acc}" stroke-width="2.5" fill="none" opacity=".7"/><path d="M42 240C44 222 54 212 66 206Q100 230 134 206C146 212 156 222 158 240Z" fill="${o}"/><path d="M66 206L74 184M134 206L126 184" stroke="${o}" stroke-width="4"/><path d="M70 212Q100 234 130 212" stroke="#2c2c2c" stroke-width="1.4" fill="none"/>`;
+    else if (L.scoop)
+      s += `<path d="M78 174Q100 214 122 174Z" fill="${shade(sk, 0.9)}"/><path d="M78 175Q100 216 122 175" stroke="${shade(o, 1.25)}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
     else
       s += `<path d="M80 174L100 206L120 174L112 171L100 194L88 171Z" fill="${shade(o, 1.25)}"/><path d="M88 174L100 196L112 174Z" fill="${skD}"/>`;
     if (L.p)
@@ -7136,6 +7141,8 @@
     if (A.includes("rolex")) s += rolexSVG(u, sk, skD, o);
     if (A.includes("tat"))
       s += `<text x="77" y="196" text-anchor="middle" font-family="Georgia,serif" font-size="4.9" letter-spacing=".25" fill="#241c18" opacity=".8" transform="rotate(-5 77 196)">MLXXXI</text>`;
+    if (A.includes("heart"))
+      s += `<path d="M86 177Q100 199 114 177" stroke="url(#${u}au)" stroke-width="1.3" fill="none"/><path d="M100 195l-4-4a2.4 2.4 0 0 1 4-3.2a2.4 2.4 0 0 1 4 3.2Z" fill="url(#${u}au)" stroke="#9c7514" stroke-width=".5"/>`;
     if (A.includes("silver"))
       s += `<path d="M86 177Q100 196 114 177" stroke="#aeb4bd" stroke-width="1.6" fill="none"/><path d="M86 177Q89 213 100 215Q111 213 114 177" stroke="#c3c8cf" stroke-width="1.3" fill="none"/><circle cx="100" cy="222" r="6" fill="#c9ced6" stroke="#80868f" stroke-width="1.2"/><circle cx="100" cy="222" r="3.6" fill="none" stroke="#80868f" stroke-width=".8"/><circle cx="98.4" cy="220.4" r="1.2" fill="#fff" opacity=".8"/>`;
     // head
@@ -7184,7 +7191,7 @@
     };
     s += eyeG(84, true) + eyeG(116, false);
     if (A.includes("mask")) s += maskSVG(L);
-    if (A.includes("glasses")) s += glassesSVG();
+    if (A.includes("glasses")) s += glassesSVG(L);
     const raise = L.m === "smirk" ? -3 : 0,
       bw = L.brow || (fem ? 2.4 : 3.4);
     if (L.browB && L.bad)
@@ -7274,6 +7281,8 @@
         .join("");
     if (A.includes("hoops"))
       s += `<circle cx="63" cy="129" r="6.5" fill="none" stroke="url(#${u}au)" stroke-width="2.6"/><circle cx="137" cy="129" r="6.5" fill="none" stroke="url(#${u}au)" stroke-width="2.6"/>`;
+    if (A.includes("pstud"))
+      s += `<circle cx="64" cy="127" r="2.9" fill="#f6f2ea" stroke="#d8cfc0" stroke-width=".5"/><circle cx="63.2" cy="126.1" r="1" fill="#fff"/><circle cx="136" cy="127" r="2.9" fill="#f6f2ea" stroke="#d8cfc0" stroke-width=".5"/><circle cx="135.2" cy="126.1" r="1" fill="#fff"/>`;
     if (A.includes("pearl"))
       s += `<circle cx="63" cy="127" r="4" fill="#f6f2ea"/><circle cx="62" cy="126" r="1.4" fill="#fff"/><circle cx="137" cy="127" r="4" fill="#f6f2ea"/><circle cx="136" cy="126" r="1.4" fill="#fff"/><path d="M82 178Q100 194 118 178" stroke="#f6f2ea" stroke-width="4" stroke-dasharray=".1 6" stroke-linecap="round" fill="none"/>`;
     if (A.includes("chain"))
@@ -7651,6 +7660,7 @@
     R12 = JSON.parse(localStorage.getItem("invictaCartas") || "null");
   } catch (e) {}
   /* ---------- Invicta 13: constantes ---------- */
+  const HXR = 3;
   const XMS = new Date(2026, 11, 1).getTime(),
     XME = new Date(2027, 0, 7).getTime(),
     XMP = 1500,
@@ -9152,7 +9162,7 @@
     <p>${lk ? "🔒 Completa o golpe anterior para desbloquear." : esc(g.intro)}</p>
     <div class="slots">${t.map((x) => (x.c ? `<div class="slot2" title="${esc(x.c.nm)}"><span class="im">${pic(x.c)}</span><b>${esc(x.c.nm)}</b></div>` : `<div class="slot2 miss">Falta: ${SLN[x.sl]}</div>`)).join("")}</div>
     <div class="prob"><i><b style="width:${lk ? 0 : ch}%"></b></i><span>${lk ? "🔒 Bloqueado" : ok ? ch + "% de sucesso" : "Equipa incompleta"}</span></div>
-    <div class="gbtn">${lk ? "" : `<button class="bb plb" data-plan="${g.id}">📋 Planear</button>`}<button class="go ${ok && hxLeft() > 0 ? "hxw" : ""}" data-g="${k}" ${ok ? "" : "disabled"}>${ok && hxLeft() > 0 ? `🚨 Daqui a ${hxShort()}` : dn ? "🔁 Repetir golpe" : "🎯 Executar golpe"}</button></div></article>`;
+    <div class="gbtn">${lk ? "" : `<button class="bb plb" data-plan="${g.id}">📋 Planear</button>`}<button class="go ${ok && hxLeft(dn) > 0 ? "hxw" : ""}" data-g="${k}" ${ok ? "" : "disabled"}>${ok && hxLeft(dn) > 0 ? `🚨 Daqui a ${hxShort(dn)}` : dn ? `🔁 Repetir · restam ${Math.max(0, HXR - hxRep().length)}` : "🎯 Executar golpe"}</button></div></article>`;
     }
   }
   function run(k) {
@@ -9789,8 +9799,9 @@
       prOpen();
       return;
     }
-    if (hxLeft() > 0) {
-      hxBlock();
+    const rep = !!done[GO[k].id];
+    if (hxLeft(rep) > 0) {
+      hxBlock(rep);
       return;
     }
     const g = GO[k],
@@ -9823,6 +9834,7 @@
       fk: 0,
     };
     H.pl = pt ? PLN[g.id] : null;
+    H.rep = rep;
     H.sb = specB(t);
     H.tac = pt ? tacB(g, PLN[g.id], t) : null;
     H.tb = H.tac ? H.tac.b : 0;
@@ -13466,7 +13478,9 @@
     return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${u}tv" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="${shade(L.col, 1.2)}"/><stop offset=".6" stop-color="#2a0b14"/><stop offset="1" stop-color="#0b0508"/></radialGradient><linearGradient id="${u}sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c2" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c2" stop-opacity="0"/></linearGradient><linearGradient id="${u}gd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7514"/><stop offset=".5" stop-color="#ffe38a"/><stop offset="1" stop-color="#b98a1c"/></linearGradient></defs><rect width="200" height="240" fill="url(#${u}tv)"/><path d="M70 0H130L170 210H30Z" fill="url(#${u}sp)"/><rect x="46" y="170" width="108" height="50" rx="4" fill="#2b1a10"/><rect x="40" y="164" width="120" height="10" rx="3" fill="#4a2c17"/><rect x="58" y="62" width="84" height="102" rx="6" fill="#bfe3ff" fill-opacity=".12" stroke="#e8f6ff" stroke-opacity=".5" stroke-width="2"/><path d="M64 70l16 0M64 78l8 0" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><text x="100" y="138" text-anchor="middle" font-size="58">${L.em}</text><rect x="68" y="186" width="64" height="18" rx="3" fill="url(#${u}gd)"/><text x="100" y="199" text-anchor="middle" font-size="9" font-family="Righteous,Inter,sans-serif" fill="#3a2a05">${esc(c.nk.toUpperCase().slice(0, 12))}</text></svg>`;
   }
   /* arte extra */
-  function glassesSVG() {
+  function glassesSVG(L) {
+    if (L && L.gc)
+      return `<g fill="${L.gc}" fill-opacity=".1" stroke="${L.gc}" stroke-width="3" stroke-opacity=".92"><rect x="67.5" y="96.5" width="30.5" height="21.5" rx="7"/><rect x="102" y="96.5" width="30.5" height="21.5" rx="7"/></g><path d="M70 99.5h25M105 99.5h25" stroke="#fff" stroke-width="1.1" opacity=".45" stroke-linecap="round"/><path d="M98 104.5q2-2.6 4 0" stroke="${L.gc}" stroke-width="3" fill="none"/><path d="M67.5 103.5l-6-2M132.5 103.5l6-2" stroke="${L.gc}" stroke-width="3" stroke-linecap="round"/>`;
     return `<g fill="#bfe3ff" fill-opacity=".16" stroke="#1b1b1b" stroke-width="2.6"><rect x="71" y="99" width="26" height="18" rx="7"/><rect x="103" y="99" width="26" height="18" rx="7"/></g><path d="M97 106q3-3 6 0" stroke="#1b1b1b" stroke-width="2.4" fill="none"/><path d="M71 105l-7-2M129 105l7-2" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>`;
   }
   function stethSVG() {
@@ -14203,7 +14217,7 @@
    <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
-   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Polícia à procura · ${hxShort()}` : "Janela aberta · 1 por semana"}</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
+   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
     fillLast(el.querySelector(".tdg"));
   }
   function pkInfo() {
@@ -14269,7 +14283,7 @@
       else if (k === "golpe") {
         GSUB = "golpes";
         go("golpes");
-        if (hxLeft()) hxBlock();
+        if (hxLeft() && hxLeft(true)) hxBlock(true);
       } else if (k === "mb") {
         NSUB = "meus";
         go("negocios");
@@ -16098,32 +16112,51 @@
   });
   /* ================= Invicta 11 ================= */
   /* --- golpe semanal: a polícia anda à procura --- */
-  function hxLeft() {
-    return Math.max(0, (ST.hx || 0) + 7 * 864e5 - Date.now());
+  /* golpes novos: 1 por semana; golpes repetidos: 3 por semana, com contagem à parte */
+  function hxRep() {
+    const now = Date.now();
+    return (ST.hr || []).filter((t) => t > now - 7 * 864e5).sort((a, b) => a - b);
   }
-  function hxShort() {
-    const th = Math.ceil(hxLeft() / 36e5),
+  function hxNext(rep) {
+    if (!rep) return (ST.hx || 0) + 7 * 864e5;
+    const l = hxRep();
+    return l.length < HXR ? 0 : l[l.length - HXR] + 7 * 864e5;
+  }
+  function hxLeft(rep) {
+    return Math.max(0, hxNext(rep) - Date.now());
+  }
+  function hxShort(rep) {
+    const th = Math.ceil(hxLeft(rep) / 36e5),
       d = Math.floor(th / 24),
       h = th % 24;
     return d >= 1 ? `${d} d${h && d < 3 ? ` ${h} h` : ""}` : `${Math.max(1, h)} h`;
   }
-  function hxWhen() {
-    const t = new Date((ST.hx || 0) + 7 * 864e5);
+  function hxWhen(rep) {
+    const t = new Date(hxNext(rep));
     return t.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" }) + " às " + t.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
   }
   function hxCommit() {
     if (!H || H.cm) return;
     H.cm = 1;
-    ST.hx = Date.now();
+    if (H.rep) ST.hr = hxRep().concat(Date.now());
+    else ST.hx = Date.now();
     save();
   }
-  function hxBlock() {
+  function hxBlock(rep) {
     sfx("click");
-    toast(`🚨 Não podem assaltar ainda. Há muita polícia à vossa procura. O próximo golpe só é possível ${hxWhen()} (daqui a ${hxShort()}).`);
+    toast(
+      rep
+        ? `🚨 Já repetiram ${HXR} golpes esta semana e a polícia está atenta. A próxima repetição só é possível ${hxWhen(true)} (daqui a ${hxShort(true)}).`
+        : `🚨 Não podem fazer um golpe novo ainda. Há muita polícia à vossa procura. O próximo golpe novo só é possível ${hxWhen()} (daqui a ${hxShort()}). Os golpes já feitos podem repetir-se ${HXR} vezes por semana.`,
+    );
   }
   function hxBanner() {
-    if (!hxLeft()) return `<div class="hxb ok"><em>🟢</em><div><strong>Há uma janela para o golpe da semana</strong><small>Só dá para fazer 1 golpe por semana. Depois, a polícia fica 7 dias atrás de vocês. Escolham bem.</small></div></div>`;
-    return `<div class="hxb"><em>🚨</em><div><strong>Não podem assaltar ainda. Há muita polícia à vossa procura.</strong><small>Próximo golpe: ${esc(hxWhen())} (daqui a ${hxShort()}). Até lá, preparem o próximo: treinem no ginásio, equipem a equipa e afinem o plano.</small></div></div>`;
+    const nl = hxLeft(),
+      rl = hxLeft(true),
+      rn = Math.max(0, HXR - hxRep().length);
+    const nw = nl ? `🚨 Golpe novo daqui a ${hxShort()}` : "🟢 Golpe novo disponível",
+      rp = rl ? `🔁 Repetições daqui a ${hxShort(true)}` : `🔁 ${rn} repetiç${rn === 1 ? "ão" : "ões"} esta semana`;
+    return `<div class="hxb ${nl ? "" : "ok"}"><em>${nl ? "🚨" : "🟢"}</em><div><strong>${nw} · ${rp}</strong><small>1 golpe novo por semana e até ${HXR} repetições de golpes já feitos, cada um com a sua contagem.${nl ? ` Próximo golpe novo: ${esc(hxWhen())}.` : " Escolham bem o golpe novo."}</small></div></div>`;
   }
   /* --- atualizar só o que mudou (evita saltos no ecrã) --- */
   function patchKids(a, b) {
