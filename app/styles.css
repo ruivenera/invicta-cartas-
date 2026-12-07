@@ -8901,3 +8901,299 @@ small,
 .rcf .bb {
   grid-column: 3 / 4;
 }
+/* ===== Invicta 11.1: sala da cave ===== */
+.opst {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.opst span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  color: #a9b0c4;
+}
+.opst b {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 13px;
+}
+.opst span.ok b {
+  background: #2bb673;
+}
+.opst span.ok {
+  color: #c8ffd8;
+}
+.opl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 8px;
+}
+.opo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #10301d, #0a160f);
+  color: #eef0f7;
+  font: inherit;
+  min-height: 64px;
+}
+.opo.on {
+  border-color: #7dffb5;
+  box-shadow: 0 0 0 2px rgba(125, 255, 181, 0.25);
+}
+.opo.lk {
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0.62;
+}
+.opo em {
+  font-style: normal;
+  color: #7dffb5;
+  font-weight: 800;
+  margin-left: auto;
+}
+.opic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.opt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.opt b {
+  font-size: 14px;
+}
+.opt small {
+  font-size: 11.5px;
+  color: #a9b0c4;
+}
+.opt small.opv {
+  color: #c8ffd8;
+}
+.opo.lk small.opv {
+  color: #a9b0c4;
+}
+.opch {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 6px;
+}
+.hbox .eqo {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #eef0f7;
+}
+.hbox .eqo small {
+  color: #a9b0c4;
+}
+.oprt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.hbox .cfgb {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #eef0f7;
+}
+.hbox .cfgb small {
+  color: #a9b0c4;
+}
+.hbox .cfgb.on {
+  border-color: #ffd166;
+  box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.25);
+}
+@media (max-width: 420px) {
+  .oprt {
+    grid-template-columns: 1fr;
+  }
+}
+.opcv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.opcv span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+.opcv span.on {
+  border-style: solid;
+  border-color: #d9a066;
+}
+.opcv small {
+  color: #a9b0c4;
+  font-size: 11.5px;
+}
+.opsum {
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(135deg, #2a0f18, #10142c);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opsum h3 {
+  margin: 0;
+  font: 700 16px Inter, sans-serif;
+}
+.opg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.opg div {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.opg small {
+  display: block;
+  color: #a9b0c4;
+  font-size: 11.5px;
+}
+.opg b {
+  font-size: 16px;
+}
+.opsum .hgo {
+  width: 100%;
+}
+.opsum .hbase,
+.opnone {
+  margin: 0;
+}
+.opanim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.opbig {
+  font-size: 64px;
+  line-height: 1;
+  animation: opbig 1.2s ease-out both;
+}
+@keyframes opbig {
+  0% {
+    transform: scale(0.3) rotate(-20deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.opsteps {
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+}
+.opsteps li {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: opin 0.4s ease-out forwards;
+}
+.opsteps li:last-child {
+  background: rgba(43, 182, 115, 0.25);
+  font-weight: 700;
+}
+@keyframes opin {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opsteps li,
+  .opbig {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+.oplk summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  color: #a9b0c4;
+  font-size: 14px;
+}
+.oplg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+}
+.opz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: #c9cfe0;
+  font: inherit;
+  text-align: center;
+}
+.opz span {
+  font-size: 22px;
+  filter: grayscale(0.7);
+  opacity: 0.8;
+}
+.opz b {
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+.opz small {
+  font-size: 10.5px;
+  color: #8f97ad;
+}
+@media (max-width: 420px) {
+  .oprt {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .oprt .rtd {
+    display: none;
+  }
+  .oprt .cfgb {
+    padding: 8px;
+  }
+}

@@ -8926,6 +8926,302 @@ small,
 .rcf .bb {
   grid-column: 3 / 4;
 }
+/* ===== Invicta 11.1: sala da cave ===== */
+.opst {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.opst span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  color: #a9b0c4;
+}
+.opst b {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 13px;
+}
+.opst span.ok b {
+  background: #2bb673;
+}
+.opst span.ok {
+  color: #c8ffd8;
+}
+.opl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 8px;
+}
+.opo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #10301d, #0a160f);
+  color: #eef0f7;
+  font: inherit;
+  min-height: 64px;
+}
+.opo.on {
+  border-color: #7dffb5;
+  box-shadow: 0 0 0 2px rgba(125, 255, 181, 0.25);
+}
+.opo.lk {
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0.62;
+}
+.opo em {
+  font-style: normal;
+  color: #7dffb5;
+  font-weight: 800;
+  margin-left: auto;
+}
+.opic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.opt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.opt b {
+  font-size: 14px;
+}
+.opt small {
+  font-size: 11.5px;
+  color: #a9b0c4;
+}
+.opt small.opv {
+  color: #c8ffd8;
+}
+.opo.lk small.opv {
+  color: #a9b0c4;
+}
+.opch {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 6px;
+}
+.hbox .eqo {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #eef0f7;
+}
+.hbox .eqo small {
+  color: #a9b0c4;
+}
+.oprt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.hbox .cfgb {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #eef0f7;
+}
+.hbox .cfgb small {
+  color: #a9b0c4;
+}
+.hbox .cfgb.on {
+  border-color: #ffd166;
+  box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.25);
+}
+@media (max-width: 420px) {
+  .oprt {
+    grid-template-columns: 1fr;
+  }
+}
+.opcv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.opcv span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+.opcv span.on {
+  border-style: solid;
+  border-color: #d9a066;
+}
+.opcv small {
+  color: #a9b0c4;
+  font-size: 11.5px;
+}
+.opsum {
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(135deg, #2a0f18, #10142c);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opsum h3 {
+  margin: 0;
+  font: 700 16px Inter, sans-serif;
+}
+.opg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.opg div {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.opg small {
+  display: block;
+  color: #a9b0c4;
+  font-size: 11.5px;
+}
+.opg b {
+  font-size: 16px;
+}
+.opsum .hgo {
+  width: 100%;
+}
+.opsum .hbase,
+.opnone {
+  margin: 0;
+}
+.opanim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.opbig {
+  font-size: 64px;
+  line-height: 1;
+  animation: opbig 1.2s ease-out both;
+}
+@keyframes opbig {
+  0% {
+    transform: scale(0.3) rotate(-20deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.opsteps {
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+}
+.opsteps li {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: opin 0.4s ease-out forwards;
+}
+.opsteps li:last-child {
+  background: rgba(43, 182, 115, 0.25);
+  font-weight: 700;
+}
+@keyframes opin {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opsteps li,
+  .opbig {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+.oplk summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  color: #a9b0c4;
+  font-size: 14px;
+}
+.oplg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+}
+.opz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: #c9cfe0;
+  font: inherit;
+  text-align: center;
+}
+.opz span {
+  font-size: 22px;
+  filter: grayscale(0.7);
+  opacity: 0.8;
+}
+.opz b {
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+.opz small {
+  font-size: 10.5px;
+  color: #8f97ad;
+}
+@media (max-width: 420px) {
+  .oprt {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .oprt .rtd {
+    display: none;
+  }
+  .oprt .cfgb {
+    padding: 8px;
+  }
+}
 
 </style>
 </head>
@@ -8998,7 +9294,7 @@ small,
     <li><em>🎯</em><div><strong>Um golpe por semana</strong><span>Depois de cada golpe, a polícia anda atrás de vocês durante 7 dias e não dá para assaltar. Aproveita a semana para preparar o próximo: os golpes seguintes pedem equipas maiores e são mais difíceis.</span></div></li>
     <li><em>📋</em><div><strong>Plano, equipamento e ginásio</strong><span>No 📋 Plano escolhes quem entra, equipas cada pessoa (arma, veículo, equipamento, lanche e relógio) e escolhes as táticas. No 🏋️ Ginásio, as cartas treinam em tempo real e ganham +1 para sempre. Cada treino na mesma estatística custa mais 150 €.</span></div></li>
     <li><em>💵</em><div><strong>Dinheiro sujo e limpo</strong><span>Os golpes pagam em dinheiro sujo. Serve para o mercado negro e subornos. Para pacotes, negócios e melhorias, lava-o primeiro nos teus negócios.</span></div></li>
-    <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas negócios obscuros que rendem sujo, mas a PJI investiga.</span></div></li>
+    <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas operações com a carta certa, um chefe e um ritmo. Rendem sujo, mas a PJI investiga.</span></div></li>
     <li><em>🏠</em><div><strong>Base de planeamento</strong><span>No 🗺️ Mapa, em Base, melhoras as 7 salas (armaria, garagem, ginásio…). Cada melhoria dá bónus para sempre aos golpes.</span></div></li>
     <li><em>⚔️</em><div><strong>Rivais</strong><span>Os Corvos atacam um negócio uma vez por semana. Defende com uma equipa ou paga proteção. Duas defesas seguidas abrem o contra-ataque.</span></div></li>
     <li><em>🚔</em><div><strong>Modo Lei</strong><span>Com 3 cartas de polícia, passas para o outro lado: até 3 casos por dia para descobrir o suspeito e montar o cerco.</span></div></li>
@@ -9127,7 +9423,7 @@ small,
 <section class="basesec" data-view="mapa" data-mp="base"><div class="wrap"><h2>🏠 Base de planeamento</h2><p class="lede">O esconderijo da Dupla Venera, debaixo de um armazém em Campanhã. Cada sala melhorada ajuda nos golpes, no ginásio, no cofre e na lavagem.</p><div id="baseBox"></div></div></section>
 <nav class="gsub nsub" data-view="negocios" aria-label="Negócios"><div class="wrap gsw g3"><button data-nss="meus" aria-pressed="true"><span>💼</span>Os meus</button><button data-nss="caves" aria-pressed="false"><span>🕳️</span>Caves</button><button data-nss="venda" aria-pressed="false"><span>🛒</span>À venda</button></div></nav>
 <section class="negsec" data-view="negocios" data-ns="meus"><div class="wrap"><h2>💼 Os teus negócios</h2><p class="lede">Todos rendem dinheiro limpo por hora, até 12 horas acumuladas, e uns rendem muito mais do que outros. Os que têm cave podem montar um negócio obscuro que rende dinheiro sujo.</p><div id="negBox"></div></div></section>
-<section class="negsec" data-view="negocios" data-ns="caves"><div class="wrap"><h2>🕳️ Caves e negócios obscuros</h2><p class="lede">Contrabando, jogo, agiotagem, droga e negócios que só existem em certas zonas do Porto. Rendem dinheiro sujo e fazem subir a investigação da PJI. As cartas de caves ajudam a esconder tudo.</p><div id="caveBox"></div></div></section>
+<section class="negsec" data-view="negocios" data-ns="caves"><div class="wrap"><h2>🕳️ Caves e negócios obscuros</h2><p class="lede">Mais de 30 operações, de francesinhas sem licença a notas falsas, e algumas só existem em certas zonas do Porto. Cada uma precisa da carta de operação. Na sala da cave escolhes a operação, o chefe e o ritmo. Rendem dinheiro sujo e fazem subir a investigação da PJI. As cartas de caves ajudam a esconder tudo.</p><div id="caveBox"></div></div></section>
 <section class="negsec" data-view="negocios" data-ns="venda"><div class="wrap"><div class="bizh"><h3>🏪 Negócios da Invicta <span id="bizN" class="cnt"></span></h3><div class="bizr"><span>Rendimento: <b id="bizInc">0 €/h</b></span><button id="colAll" class="bb col">💶 Recolher tudo</button><button class="bb buy" data-lavall>🧺 Lavar tudo</button></div></div>
   <p class="lede">Cada marca é uma carta. Quando a tiveres, podes comprar o negócio com euros. Os negócios rendem dinheiro por hora, mesmo com a página fechada, até 12 horas acumuladas.</p>
   <div class="bizl" id="bizl"></div></div></section>
@@ -15746,6 +16042,79 @@ small,
       },
     },
   });
+  /* ================= Invicta 11.1: operações das caves ================= */
+  Object.assign(OPT, {
+    francesinha: { n: "🥪 Francesinhas sem licença", d: "Uma cozinha na cave a servir francesinhas pela janela das traseiras, sem fatura e sem inspeção.", cost: 3000, k: 0.35, h: 0.2, rk: 0 },
+    pirata: { n: "📀 Filmes piratas", d: "Cópias dos filmes do Invictawood antes de estrearem nos cinemas.", cost: 4500, k: 0.5, h: 0.35, rk: 0 },
+    bilhetes: { n: "🎟️ Bilhetes falsos", d: "Bilhetes para o Dragoeiro e para os concertos, impressos com mais cuidado do que os verdadeiros.", cost: 5000, k: 0.55, h: 0.4, rk: 0 },
+    telem: { n: "📱 Telemóveis desbloqueados", d: "Telemóveis de origem duvidosa, desbloqueados e com capa nova.", cost: 5500, k: 0.6, h: 0.45, rk: 0 },
+    motas: { n: "🏍️ Peças de motas", d: "Motas que desaparecem à noite e voltam aos bocados, vendidas peça a peça.", cost: 6500, k: 0.7, h: 0.55, rk: 0 },
+    maquinas: { n: "🕹️ Máquinas viciadas", d: "Máquinas de jogo nos cafés do bairro, afinadas para a casa ganhar sempre.", cost: 7000, k: 0.75, h: 0.55, rk: 0 },
+    faturas: { n: "🧾 Faturas falsas", d: "Faturas de obras que nunca aconteceram, para empresas que gostam de pagar menos impostos.", cost: 9500, k: 0.9, h: 0.65, rk: 1 },
+    cofres: { n: "🔐 Cofres de aluguer", d: "Cofres na cave alugados à hora, sem perguntas sobre o que lá fica guardado.", cost: 10000, k: 0.95, h: 0.6, rk: 1 },
+    cartoes: { n: "💳 Clonagem de cartões", d: "Leitores escondidos em multibancos e uma cave cheia de cartões em branco.", cost: 13000, k: 1.15, h: 1.0, rk: 1 },
+    notas: { n: "🖨️ Notas falsas", d: "Uma impressora antiga, papel especial e paciência. As notas de 20 são as que passam melhor.", cost: 16000, k: 1.35, h: 1.25, rk: 2 },
+    zbagaco: { n: "🥃 Alambique clandestino", d: "Bagaço de 60 graus destilado na cave, vendido em garrafões sem rótulo.", cost: 6000, k: 0.7, h: 0.45, rk: 0, z: ["Valongo", "Serra de Valongo", "Gondomar", "Baltar", "Santa Maria da Feira"] },
+    zpeixe: { n: "🐟 Peixe fora da lota", d: "Peixe que nunca passou pela lota, vendido aos restaurantes pela porta das traseiras.", cost: 5000, k: 0.6, h: 0.35, rk: 0, z: ["Póvoa de Varzim", "Vila do Conde", "Afurada", "Matosinhos", "Leça da Palmeira"] },
+    zsjoao: { n: "🎆 Fogo de São João", d: "Foguetes e balões de São João sem licença, guardados numa cave à beira-rio.", cost: 6500, k: 0.7, h: 0.6, rk: 0, z: ["Ribeira", "Gaia", "Afurada", "Baixa"] },
+    zhostel: { n: "🏨 Alojamento sem licença", d: "Quartos alugados a turistas numa cave com cheiro a mofo e cinco estrelas no site.", cost: 6000, k: 0.65, h: 0.4, rk: 0, z: ["Baixa", "Ribeira", "Bolhão", "Foz"] },
+    zexames: { n: "🎓 Exames vendidos", d: "Enunciados vendidos na véspera do exame, com a resolução incluída por mais vinte euros.", cost: 7000, k: 0.7, h: 0.5, rk: 0, z: ["Parque da Cidade", "Baixa", "Boavista"] },
+    zsapatilhas: { n: "👟 Sapatilhas falsas", d: "Sapatilhas de «edição limitada» feitas aos milhares e vendidas à porta do centro comercial.", cost: 5500, k: 0.6, h: 0.4, rk: 0, z: ["NorteChopping", "Matosinhos", "Gaia"] },
+    zapostas: { n: "⚽ Apostas do Dragoeiro", d: "Apostas em tudo o que mexe no estádio, do primeiro canto ao último cartão.", cost: 10000, k: 1.0, h: 0.75, rk: 1, z: ["Estádio do Dragoeiro", "Campanhã"] },
+    zcorridas: { n: "🏎️ Corridas na VCI", d: "Corridas ilegais de madrugada, apostas no tablier e carros afinados na cave.", cost: 10500, k: 1.0, h: 0.9, rk: 1, z: ["Campanhã", "Boavista", "A1 · Carvalhos", "Maia", "Baltar"] },
+  });
+  {
+    const ks = Object.keys(F),
+      at = ks.indexOf("event"),
+      tail = at > -1 ? ks.slice(at) : [],
+      keep = {};
+    tail.forEach((k) => {
+      keep[k] = F[k];
+      delete F[k];
+    });
+    F.opc = {
+      n: "Operações",
+      e: "☠️",
+      d: "Cartas de operações para as caves dos negócios. Sem a carta certa, não se monta a operação.",
+      c: ["#0f2a18", "#c8ffd8", "#030a05"],
+      k: "#2bb673",
+    };
+    tail.forEach((k) => (F[k] = keep[k]));
+    STL.opc = ["Lucro", "Discrição", "Rapidez", "Valor"];
+    FGRP.obj.f.push("opc");
+  }
+  Object.entries(OPT).forEach(([k, o]) => {
+    const i = D.length,
+      ic = o.n.split(" ")[0],
+      nm = o.n.split(" ").slice(1).join(" "),
+      r = o.rk >= 2 ? "Lendária" : o.rk === 1 ? "Épica" : o.k < 0.6 ? "Comum" : "Rara",
+      v = Math.round(o.k * 10);
+    D.push({
+      i,
+      no: String(i + 1).padStart(2, "0"),
+      nm,
+      nk: "Operação",
+      f: "opc",
+      kind: "opc",
+      r,
+      role: `Operação de cave · rende ${Math.round(o.k * 100)}% do negócio`,
+      bio: o.d + (o.z ? ` Só nas caves de ${o.z.join(", ")}.` : ""),
+      st: [Math.min(10, v), Math.max(1, 10 - Math.round(o.h * 6)), 5 + o.rk * 2, Math.min(10, 3 + o.rk * 3)],
+      br: "☠️ Operações",
+      lk: { ic, op: k },
+    });
+  });
+  [
+    ["Fachada de Lavandaria", "Fachada", "Rara", "+20% de lavagem", "Máquinas a rodar dia e noite. Ninguém estranha o barulho.", [8, 6, 7, 6], { ic: "🫧", cx: { l: 1.2 } }],
+    ["Rádio da Polícia", "Rádio", "Épica", "−15% de investigação e rusgas mais curtas", "Ouve-se a central antes de a central se ouvir a si própria.", [9, 5, 9, 8], { ic: "📻", cx: { h: 0.85, rs: 0.75 } }],
+    ["Contabilista Criativo", "Contas", "Épica", "+30% de lavagem", "Faz desaparecer números como quem faz desaparecer moedas.", [10, 4, 8, 8], { ic: "🧮", cx: { l: 1.3 } }],
+    ["Elevador de Carga", "Elevador", "Rara", "+15% de produção", "Sobe e desce a mercadoria sem ninguém pôr os pés na rua.", [6, 9, 7, 6], { ic: "🛗", cx: { k: 1.15 } }],
+    ["Detetor de Escutas", "Escutas", "Rara", "−15% de investigação", "Apita sempre que a PJI se lembra de ouvir.", [9, 4, 8, 7], { ic: "📡", cx: { h: 0.85 } }],
+    ["Cofre no Chão", "Cofre", "Lendária", "+20% de produção e −10% de investigação", "Debaixo do tapete, debaixo do soalho, debaixo de qualquer suspeita.", [10, 8, 10, 10], { ic: "🗝️", cx: { k: 1.2, h: 0.9 } }],
+  ].forEach((x) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "cave", kind: "cave", r: x[2], role: x[3], bio: x[4], st: x[5], br: "🕳️ Caves", lk: x[6] });
+  });
   const N = D.length;
   {
     const ru = D.find((c) => c.nm === "Rui Venera"),
@@ -15866,7 +16235,7 @@ small,
                 ? foodArt(c, u)
                 : c.kind === "trof"
                   ? trofArt(c, u)
-                  : ["lux", "base", "cave"].includes(c.kind)
+                  : ["lux", "base", "cave", "opc"].includes(c.kind)
                     ? art12(c, u)
                     : iconArt(c, u);
     }
@@ -16262,6 +16631,12 @@ small,
     [60, "🌟", "2 Pacotes Lendários", (p) => (p.lg = (p.lg || 0) + 2)],
   ];
   const dkey = (x) => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+  const RIT = {
+    dis: ["🤫", "Discreto", 0.7, 0.5, "Menos lucro e quase ninguém repara."],
+    nor: ["⚖️", "Normal", 1, 1, "O equilíbrio de sempre."],
+    gas: ["🔥", "A todo o gás", 1.5, 1.8, "Lucro a sério, com a PJI à porta."],
+  };
+  let OPW = null;
   /* ---------- cópia de segurança na nuvem ---------- */
   const BKAPI = /workers\.dev$/.test(location.hostname) ? "" : "https://invicta-cartas.ruivenera18.workers.dev";
   const BKAB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -16952,7 +17327,7 @@ small,
     ach();
     sfx("coin");
     note(`Recolheste ${eur(v)} limpos${w ? ` e ${eur(w)} sujos` : ""} dos teus negócios.`);
-    if ($("dBiz").open && bzCur > -1) bizDlg(bzCur);
+    if ($("dBiz").open && bzCur > -1 && !bzMode) bizDlg(bzCur);
   }
   document.addEventListener("click", (e) => {
     const t = e.target;
@@ -19045,7 +19420,7 @@ small,
     if (c.kind === "sec") return `<p class="upn">🔍 Segredo descoberto. Dá +1% em todos os golpes e não precisa de subir de nível.</p>`;
     if (!k) return `<p class="upn">⭐⭐⭐⭐⭐ Nível máximo</p>`;
     const have = (cnt[c.i] || 0) - 1;
-    return `<div class="upl"><strong>Nível ${l} → ${l + 1}</strong><small>+1 em todas as estatísticas${c.kind === "brand" ? " e +20% de rendimento" : c.kind === "event" ? " e +1% de bónus" : ""}</small></div><button class="bb buy" data-up="${c.i}" ${canUp(c) ? "" : "disabled"}>⬆️ ${k.dup} repetida${k.dup > 1 ? "s" : ""} (tens ${have}) + ${eur(k.eur)}</button>${POUP[c.r] ? `<button class="bb" data-upp="${c.i}" ${canUp(c, true) ? "" : "disabled"}>⬆️ ✨ ${poCost(c)} de pó + ${eur(k.eur)}</button><small class="upn">Tens ✨ ${PO} de pó. Ganha-se a desfazer repetidas nos 🧰 Serviços e nas sessões da Rotina com cronómetro.</small>` : ""}`;
+    return `<div class="upl"><strong>Nível ${l} → ${l + 1}</strong><small>+1 em todas as estatísticas${c.kind === "brand" ? " e +20% de rendimento" : c.kind === "event" ? " e +1% de bónus" : c.kind === "opc" ? " e +15% de lucro nesta operação" : ""}</small></div><button class="bb buy" data-up="${c.i}" ${canUp(c) ? "" : "disabled"}>⬆️ ${k.dup} repetida${k.dup > 1 ? "s" : ""} (tens ${have}) + ${eur(k.eur)}</button>${POUP[c.r] ? `<button class="bb" data-upp="${c.i}" ${canUp(c, true) ? "" : "disabled"}>⬆️ ✨ ${poCost(c)} de pó + ${eur(k.eur)}</button><small class="upn">Tens ✨ ${PO} de pó. Ganha-se a desfazer repetidas nos 🧰 Serviços e nas sessões da Rotina com cronómetro.</small>` : ""}`;
   }
   function upgrade(i, po) {
     const c = D[i],
@@ -20497,7 +20872,7 @@ small,
     polUI();
     sfx("coin");
     toast(`🧺 Lavaste ${eur(tot)} sujos. Ficaram ${eur(net)} limpos.`, "ok");
-    if ($("dBiz").open && bzCur > -1) bizDlg(bzCur);
+    if ($("dBiz").open && bzCur > -1 && !bzMode) bizDlg(bzCur);
   }
   function primo() {
     const v = Math.floor(sujo);
@@ -20527,12 +20902,12 @@ small,
   }
   function opInc(c) {
     const b = BX[c.i];
-    if (!b || !b.op) return 0;
-    return Math.round(c.bz.inc * OPT[b.op].k * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * cvM(c, "k"));
+    if (!b || !b.op || !OPT[b.op]) return 0;
+    return opCalc(c, b.op, b.ch, b.rt).inc;
   }
   function opHeat(c) {
     const b = BX[c.i];
-    return b && b.op ? +(OPT[b.op].h * Math.max(0.55, 1 - mgrS(c, 0) * 0.03) * cvM(c, "h")).toFixed(2) : 0;
+    return b && b.op && OPT[b.op] ? opCalc(c, b.op, b.ch, b.rt).heat : 0;
   }
   function opPend(c) {
     if (!opOn(c)) return 0;
@@ -20550,6 +20925,9 @@ small,
       delete b.op;
       delete b.ot;
       delete b.off;
+      delete b.ch;
+      delete b.rt;
+      OPW = null;
       save();
       hud();
       zone();
@@ -20989,6 +21367,10 @@ small,
       return;
     }
     if (mode === "op") {
+      opBuilder(i);
+      return;
+    }
+    if (mode === "opold") {
       h += `<h3 class="hq">☠️ Montar operação na cave</h3><p class="hbase">Rende dinheiro sujo e faz subir a investigação da PJI. Com 100%, há rusga.</p><div class="apps">${Object.entries(
         OPT,
       )
@@ -23887,10 +24269,14 @@ small,
           ? ["#4a3608", "#0d0902", "#ffe9a8"]
           : k === "base"
             ? ["#14425f", "#04121c", "#bfe3ff"]
-            : ["#3a281c", "#070504", "#e0cfc0"];
+            : k === "opc"
+              ? ["#1d4a2b", "#030a05", "#c8ffd8"]
+              : ["#3a281c", "#070504", "#e0cfc0"];
     let s = `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${u}r" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></radialGradient></defs><rect width="200" height="240" fill="url(#${u}r)"/>`;
     if (k === "base")
       s += `<g stroke="${bg[2]}" stroke-opacity=".13">${[...Array(10)].map((_, j) => `<path d="M${j * 22} 0V240M0 ${j * 26}H200"/>`).join("")}</g><rect x="14" y="14" width="172" height="212" fill="none" stroke="${bg[2]}" stroke-opacity=".3" stroke-dasharray="4 4"/>`;
+    else if (k === "opc")
+      s += `<g opacity=".22"><path d="M-20 196L220 112v22L-20 218Z" fill="#ffd166"/><path d="M-20 60L220 -24v18L-20 78Z" fill="#ffd166"/></g><g font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#1a1200" opacity=".55"><text x="40" y="188" transform="rotate(-19 100 170)">CONFIDENCIAL · CONFIDENCIAL</text></g><circle cx="100" cy="118" r="64" fill="#7dffb5" opacity=".07"/>`;
     else if (k === "cave")
       s += `<g fill="none" stroke="#000" stroke-opacity=".35">${[...Array(10)].map((_, r) => `<path d="M0 ${r * 24}H200"/>${[...Array(5)].map((_, q) => `<path d="M${q * 48 + (r % 2) * 24} ${r * 24}v24"/>`).join("")}`).join("")}</g><circle cx="100" cy="40" r="60" fill="#ffd38a" opacity=".08"/>`;
     else
@@ -24015,10 +24401,10 @@ small,
             return i != null && D[i] && cnt[i] ? D[i] : null;
           });
         return `<div class="ng cvg" id="cv${c.i}"><div class="ngh"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)}</small></div>${op ? `<b class="ngi dirty">${eur(opInc(c))}/h</b>` : ""}</div>
-    <p class="ngr">${op ? `${op.n} · 🕵️ +${opHeat(c).toLocaleString("pt-PT")}/h de investigação${off ? " · 🚨 fechada pela PJI" : ""}` : "🕳️ Cave vazia."}${zo.length ? `<br><small>📍 Só aqui: ${zo.map(esc).join(", ")}</small>` : ""}</p>
+    <p class="ngr">${op ? `${op.n} · 🕵️ +${opHeat(c).toLocaleString("pt-PT")}/h de investigação${off ? " · 🚨 fechada pela PJI" : ""}<br><small>${(RIT[b.rt] || RIT.nor)[0]} ${(RIT[b.rt] || RIT.nor)[1]}${chefeF(b.ch).c ? ` · 👤 ${esc(chefeF(b.ch).c.nm)}` : " · 👤 Sem chefe"}</small>` : `🕳️ Cave vazia. ${((n) => (n === 1 ? "1 operação disponível" : n + " operações disponíveis"))(Object.keys(OPT).filter((k) => opHave(k) && (!OPT[k].z || OPT[k].z.includes(c.pl))).length)} com as tuas cartas.`}${zo.length ? `<br><small>📍 Só aqui: ${zo.map(esc).join(", ")}</small>` : ""}</p>
     <div class="cvs">${sl.map((x, s) => `<button class="cvsl ${x ? "on" : ""} ${CVP && CVP.b === c.i && CVP.s === s ? "sel" : ""}" data-cvp="${c.i}:${s}">${x ? `<em>${x.lk.ic}</em><span><b>${esc(x.nm)}</b><small>${esc(x.role)}</small></span>` : `<em>➕</em><span><b>Melhoria ${s + 1}</b><small>Escolher carta</small></span>`}</button>`).join("")}</div>
     ${CVP && CVP.b === c.i ? cvPick(c, CVP.s) : ""}
-    <div class="ngb"><button class="bb ${op ? "" : "buy"}" data-gop="${c.i}">${op ? "🔁 Trocar operação" : "☠️ Montar operação"}</button></div></div>`;
+    <div class="ngb"><button class="bb ${op ? "" : "buy"}" data-gop="${c.i}">${op ? "🛠️ Gerir operação" : "☠️ Montar operação"}</button></div></div>`;
       })
       .join("")}</div>`;
     morph(el, h);
@@ -25203,6 +25589,262 @@ small,
       }, 2400);
     }
   } catch (e) {}
+  /* --- Invicta 11.1: sala da cave --- */
+  function opCard(k) {
+    return D.find((c) => c.kind === "opc" && c.lk.op === k) || null;
+  }
+  function opHave(k) {
+    const oc = opCard(k);
+    return !!(oc && cnt[oc.i]);
+  }
+  function opLvM(k) {
+    const oc = opCard(k);
+    return oc && cnt[oc.i] ? 1 + 0.15 * (lvl(oc) - 1) : 1;
+  }
+  function chefeF(ch) {
+    const c = ch != null && D[ch] && cnt[ch] && !D[ch].kind ? D[ch] : null;
+    if (!c) return { k: 1, h: 1, c: null };
+    const e = est(c),
+      sp = spOf(c);
+    let k = 1 + 0.015 * (e[2] + e[3]),
+      h = Math.max(0.6, 1 - 0.025 * e[0]);
+    if (sp === "hacker") k *= 1.1;
+    if (sp === "cofre") k *= 1.08;
+    if (sp === "musculo") k *= 1.05;
+    if (sp === "cerebro" || sp === "disfarce" || sp === "vigia") h *= 0.88;
+    return { k, h, c };
+  }
+  function opCalc(c, op, ch, rt) {
+    const o = OPT[op],
+      R = RIT[rt] || RIT.nor,
+      f = chefeF(ch);
+    return {
+      inc: Math.round(c.bz.inc * o.k * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * cvM(c, "k") * opLvM(op) * f.k * R[2]),
+      heat: +(o.h * Math.max(0.55, 1 - mgrS(c, 0) * 0.03) * cvM(c, "h") * f.h * R[3]).toFixed(2),
+    };
+  }
+  function chefeOf(ci) {
+    for (const k in BX) if (BX[k] && BX[k].ch === ci && biz[k] && BX[k].op) return D[+k];
+    return null;
+  }
+  const pct = (x) => (x >= 1 ? "+" : "−") + Math.abs(Math.round((x - 1) * 100)) + "%";
+  function opBuilder(i) {
+    const c = D[i];
+    if (!biz[i]) return;
+    bzCur = i;
+    bzMode = "op";
+    const b = BX[i] || {};
+    if (!OPW || OPW.i !== i) {
+      OPW = { i, op: b.op && OPT[b.op] ? b.op : null, ch: b.ch != null ? b.ch : null, rt: b.rt || "nor" };
+      if (!OPW.op) {
+        const av = Object.keys(OPT).filter((k) => opHave(k) && rank() >= OPT[k].rk && (!OPT[k].z || OPT[k].z.includes(c.pl)));
+        if (av.length === 1) OPW.op = av[0];
+      }
+    }
+    const W = OPW,
+      ops = Object.entries(OPT)
+        .filter(([k, o]) => !o.z || o.z.includes(c.pl))
+        .sort((a, z) => (opHave(z[0]) ? 1 : 0) - (opHave(a[0]) ? 1 : 0) || (z[1].z ? 1 : 0) - (a[1].z ? 1 : 0) || a[1].k - z[1].k),
+      cur = b.op && OPT[b.op] ? b.op : null;
+    let h = `<div class="bzh"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><small>📍 ${esc(c.pl)} · 🕳️ Cave</small><h2 class="hti">Sala da cave</h2></div></div>`;
+    const steps = [
+      ["1", "Operação", !!W.op],
+      ["2", "Chefe", W.ch != null],
+      ["3", "Ritmo", true],
+      ["4", "Melhorias", cvList(c).length > 0],
+    ];
+    h += `<div class="opst">${steps.map(([n, t, ok]) => `<span class="${ok ? "ok" : ""}"><b>${ok ? "✓" : n}</b>${t}</span>`).join("")}</div>`;
+    const mine = ops.filter(([k]) => opHave(k)),
+      lockd = ops.filter(([k]) => !opHave(k));
+    h += `<h3 class="hq">1. Escolhe a operação</h3><p class="hbase">Cada operação precisa da carta dela. As cartas de operação saem nos pacotes e no mercado negro. As que têm 📍 só existem nesta zona.</p><div class="opl">${
+      mine
+        .map(([k, o]) => {
+          const oc = opCard(k),
+            rok = rank() >= o.rk,
+            cl = opCalc(c, k, W.ch, W.rt);
+          return `<button class="opo ${W.op === k ? "on" : ""} ${rok ? "" : "lk"}" data-opk="${k}"><span class="opic">${o.n.split(" ")[0]}</span><span class="opt"><b>${esc(o.n.split(" ").slice(1).join(" "))}${cur === k ? " · em curso" : ""}</b><small>${o.z ? "📍 Só aqui · " : ""}${oc ? esc(oc.r) : ""}${oc && lvl(oc) > 1 ? ` · Nível ${lvl(oc)}` : ""}</small><small class="opv">💵 ${eur(cl.inc)}/h · 🕵️ +${cl.heat.toLocaleString("pt-PT")}/h${rok ? "" : ` · 🔒 ${RANKS[o.rk][1]}`}</small></span>${W.op === k ? "<em>✓</em>" : ""}</button>`;
+        })
+        .join("") || `<p class="eqb">Ainda não tens cartas de operação para esta cave.</p>`
+    }</div>${
+      lockd.length
+        ? `<details class="oplk"><summary>🔒 Mais ${lockd.length} operações por desbloquear</summary><div class="oplg">${lockd
+            .map(([k, o]) => {
+              const oc = opCard(k);
+              return `<button class="opz" data-opk="${k}"><span>${o.n.split(" ")[0]}</span><b>${esc(o.n.split(" ").slice(1).join(" "))}</b><small>${oc ? esc(oc.r) : ""}${o.z ? " · 📍" : ""}</small></button>`;
+            })
+            .join("")}</div></details>`
+        : ""
+    }`;
+    const cands = D.filter((x) => !x.kind && cnt[x.i] && x.f !== "L" && (x.f !== "S" || (x.lk && x.lk.anti)) && (!chefeOf(x.i) || chefeOf(x.i).i === i))
+      .map((x) => ({ x, f: chefeF(x.i) }))
+      .sort((a, z) => z.f.k / z.f.h - a.f.k / a.f.h)
+      .slice(0, 12);
+    h += `<h3 class="hq">2. Escolhe o chefe da cave</h3><p class="hbase">Condução e Lábia vendem mais. Astúcia esconde a operação. Hackers, arrombadores e cérebros têm bónus.</p><div class="eql opch">${cands
+      .map(({ x, f }) => `<button class="eqo ${W.ch === x.i ? "on" : ""}" data-opch="${x.i}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${(SPC[spOf(x)] || ["⭐"])[0]} ${pct(f.k)} lucro · ${pct(f.h)} investigação</small></span>${W.ch === x.i ? "<em>✓</em>" : ""}</button>`)
+      .join("") || `<p class="eqb">Precisas de cartas de pessoas para chefiar a cave.</p>`}${W.ch != null ? `<button class="bb" data-opch="-1">Sem chefe</button>` : ""}</div>`;
+    h += `<h3 class="hq">3. Escolhe o ritmo</h3><div class="oprt">${Object.entries(RIT)
+      .map(([k, r]) => `<button class="cfgb ${W.rt === k ? "on" : ""}" data-oprt="${k}"><em>${r[0]}</em><b>${r[1]}</b><small>${r[2] === 1 ? "Lucro e investigação normais" : `${pct(r[2])} lucro · ${pct(r[3])} investigação`}</small><small class="rtd">${r[4]}</small></button>`)
+      .join("")}</div>`;
+    const cv = cvList(c);
+    h += `<h3 class="hq">4. Melhorias da cave</h3><div class="opcv">${[0, 1]
+      .map((s) => {
+        const x = cv[s] != null ? D[cv[s]] : null;
+        return `<span class="${x ? "on" : ""}">${x ? `${x.lk.ic} ${esc(x.nm)}<small>${esc(x.role)}</small>` : `➕ Lugar ${s + 1} vazio<small>Põe uma carta de caves</small>`}</span>`;
+      })
+      .join("")}</div><button class="bb" data-opcv="${i}">🧱 Trocar melhorias</button>`;
+    if (W.op) {
+      const o = OPT[W.op],
+        cl = opCalc(c, W.op, W.ch, W.rt),
+        oth = BIZ.filter((x) => x.i !== i && opOn(x)).reduce((a, x) => a + opHeat(x), 0),
+        net = (oth + cl.heat) * (cnt[BEA] ? 0.85 : 1) - 1.5,
+        hrs = net > 0 ? (100 - POL.pj) / net : Infinity,
+        same = cur === W.op,
+        free = !same && !ST.op1,
+        cost = same ? 0 : free ? 0 : o.cost,
+        have = opHave(W.op),
+        rok = rank() >= o.rk,
+        ok = have && rok && euros >= cost;
+      h += `<div class="opsum"><h3>📋 Resumo</h3><div class="opg"><div><small>💵 Sujo por hora</small><b>${eur(cl.inc)}</b></div><div><small>🕵️ Investigação</small><b>+${cl.heat.toLocaleString("pt-PT")}/h</b></div><div><small>🚨 Rusga se nada mudar</small><b>${hrs === Infinity ? "Não chega" : hrs < 1 ? "Menos de 1 h" : "≈ " + Math.round(hrs) + " h"}</b></div><div><small>💶 Montagem</small><b>${same ? "Já montada" : free ? "Grátis" : eur(cost)}</b></div></div>${free ? `<p class="hbase">🎁 A primeira operação é por conta da casa.</p>` : ""}${!have ? `<p class="hbase">🔒 Falta a carta desta operação.</p>` : !rok ? `<p class="hbase">🔒 Precisas de ser ${RANKS[o.rk][1]}.</p>` : euros < cost ? `<p class="hbase">Faltam ${eur(cost - euros)} limpos.</p>` : ""}<button class="hgo" data-opgo ${ok ? "" : "disabled"}>${same ? "💾 Guardar alterações" : `☠️ Montar ${esc(o.n.split(" ").slice(1).join(" "))}`}</button></div>`;
+    } else h += `<p class="hbase opnone">Escolhe uma operação para veres quanto rende.</p>`;
+    h += `<div class="hrow2">${cur ? `<button class="bb" data-bzop="">🧹 Desmontar a operação</button>` : ""}<button class="bb" data-bzback>Voltar</button></div>`;
+    $("bzBox").innerHTML = h;
+    if (!$("dBiz").open) {
+      try {
+        $("dBiz").showModal();
+      } catch (e) {}
+    }
+  }
+  function opGo() {
+    const W = OPW;
+    if (!W || !W.op) return;
+    const c = D[W.i],
+      o = OPT[W.op],
+      b = (BX[W.i] = BX[W.i] || {}),
+      same = b.op === W.op,
+      free = !same && !ST.op1,
+      cost = same ? 0 : free ? 0 : o.cost;
+    if (!opHave(W.op)) return toast(`🔒 Precisas da carta «${o.n.split(" ").slice(1).join(" ")}».`);
+    if (rank() < o.rk) return toast(`🔒 Precisas de ser ${RANKS[o.rk][1]} para montar isto.`);
+    if (euros < cost) return toast(`Precisas de ${eur(cost)} limpos para montar a operação.`);
+    euros -= cost;
+    if (!same) {
+      b.op = W.op;
+      b.ot = Date.now();
+      delete b.off;
+      ST.op1 = 1;
+      ST.ops = (ST.ops || 0) + 1;
+    }
+    if (W.ch != null) b.ch = W.ch;
+    else delete b.ch;
+    b.rt = W.rt;
+    save();
+    hud();
+    zone();
+    ach();
+    polUI();
+    if (NSUB === "caves") caveUI();
+    if (same) {
+      toast(`💾 Cave do ${c.nm} atualizada: ${eur(opInc(c))} sujos por hora.`, "ok");
+      opBuilder(W.i);
+      return;
+    }
+    const f = chefeF(b.ch),
+      st = ["🪟 Tapar as janelas da cave", "📦 Descarregar o material", f.c ? `👤 ${f.c.nm} assume o comando` : "👤 O gerente fica de olho", `${RIT[b.rt][0]} Ritmo: ${RIT[b.rt][1].toLowerCase()}`, "💡 Acender as luzes e trancar a porta", `✅ A funcionar: ${eur(opInc(c))} sujos por hora`];
+    $("bzBox").innerHTML = `<div class="opanim"><div class="opbig">${o.n.split(" ")[0]}</div><h2 class="hti">${esc(o.n.split(" ").slice(1).join(" "))}</h2><p class="hbase">Cave do ${esc(c.nm)} · 📍 ${esc(c.pl)}</p><ol class="opsteps">${st.map((x, k) => `<li style="animation-delay:${(0.25 + k * 0.55).toFixed(2)}s">${esc(x)}</li>`).join("")}</ol><div class="hrow2"><button class="hgo" data-opdone>🕳️ Ver as caves</button><button class="bb" data-opmgr="${W.i}">🛠️ Gerir a cave</button></div></div>`;
+    sfx("lock");
+    setTimeout(() => sfx("Lendária"), 3200);
+    OPW = null;
+  }
+  function opGift() {
+    if (ST.opg) return;
+    let best = null;
+    BIZ.filter((c) => biz[c.i] && hasCave(c)).forEach((c) => {
+      Object.entries(OPT).forEach(([k, o]) => {
+        if (o.z && o.z.includes(c.pl) && o.rk <= rank() && (!best || o.k > OPT[best].k)) best = k;
+      });
+    });
+    const k = best || "falso",
+      oc = opCard(k);
+    if (!oc) return;
+    cnt[oc.i] = Math.max(1, cnt[oc.i] || 0);
+    ST.opg = 1;
+    save();
+    album();
+    setTimeout(function w8() {
+      const o = $("opening");
+      if (o && !o.hidden) return setTimeout(w8, 900);
+      toast(`🎁 Presente: carta de operação «${oc.nm}». A primeira operação é por conta da casa: Negócios → Caves → Montar operação.`, "ok");
+    }, 3000);
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const ok = t.closest("[data-opk]");
+    if (ok && OPW) {
+      const k = ok.dataset.opk,
+        o = OPT[k];
+      if (!opHave(k)) {
+        const oc = opCard(k);
+        toast(`🔒 Falta a carta «${oc ? oc.nm : k}»${oc ? ` (${oc.r})` : ""}. Sai nos pacotes e no mercado negro.`);
+        return;
+      }
+      if (rank() < o.rk) {
+        toast(`🔒 Precisas de ser ${RANKS[o.rk][1]} para montar isto.`);
+        return;
+      }
+      OPW.op = k;
+      sfx("click");
+      opBuilder(OPW.i);
+      return;
+    }
+    const oh = t.closest("[data-opch]");
+    if (oh && OPW) {
+      const v = +oh.dataset.opch;
+      OPW.ch = v >= 0 ? v : null;
+      sfx("click");
+      opBuilder(OPW.i);
+      return;
+    }
+    const orr = t.closest("[data-oprt]");
+    if (orr && OPW) {
+      OPW.rt = orr.dataset.oprt;
+      sfx("click");
+      opBuilder(OPW.i);
+      return;
+    }
+    if (t.closest("[data-opgo]")) {
+      opGo();
+      return;
+    }
+    const ocv = t.closest("[data-opcv]");
+    if (ocv) {
+      const i = +ocv.dataset.opcv;
+      $("dBiz").close();
+      CVP = { b: i, s: 0 };
+      go("negocios");
+      negSet("caves");
+      setTimeout(() => {
+        const x = $("cv" + i);
+        if (x) x.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
+      return;
+    }
+    if (t.closest("[data-opdone]")) {
+      $("dBiz").close();
+      go("negocios");
+      negSet("caves");
+      return;
+    }
+    const om = t.closest("[data-opmgr]");
+    if (om) {
+      OPW = null;
+      opBuilder(+om.dataset.opmgr);
+      return;
+    }
+  });
+  $("dBiz").addEventListener("close", () => {
+    OPW = null;
+  });
+  opGift();
   loadPH().then(() => {
     if (PH.size) {
       album();
