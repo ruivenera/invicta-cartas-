@@ -10494,6 +10494,7 @@
           `<a class="dc" href="#${x[0]}"><em>${x[1]}</em><span>${x[2]}</span><strong>${esc(x[3])}</strong><small>${esc(x[4])}</small></a>`,
       )
       .join("");
+    fillLast($("dash"));
   }
   /* ---------- loja e mercado negro ---------- */
   function seedRand(s) {
@@ -13932,11 +13933,12 @@
       won = rt && IN.w === d,
       sh = Object.keys(SH).filter((i) => cnt[i]).length;
     const mh = mhToday();
-    el.innerHTML = `<div class="mhd"><em>${mh.e}</em><div><small>📰 Jornal da Invicta · manchete de hoje</small><b>${esc(mh.t)}</b><small>${esc(mh.d)}</small></div></div><div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div>${wxStrip()}<div class="tdg">
+    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div><div class="mhd"><em>${mh.e}</em><div><small>📰 Jornal da Invicta · manchete de hoje</small><b>${esc(mh.t)}</b><small>${esc(mh.d)}</small></div></div>${wxStrip()}<div class="tdg">
    <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
    <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Polícia à procura · ${hxShort()}` : "Janela aberta · 1 por semana"}</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
+    fillLast(el.querySelector(".tdg"));
   }
   function pkInfo() {
     const el = $("pkInfo");
@@ -14728,24 +14730,56 @@
     [...b.classList].filter((c) => c.startsWith("fr-")).forEach((c) => b.classList.remove(c));
     if (CS.fr) b.classList.add("fr-" + CS.fr);
   }
+  function cosProg(cat, id) {
+    const fx = (k) => {
+      const t = D.filter((c) => c.f === k);
+      return t.length > 0 && t.every((c) => cnt[c.i]);
+    };
+    const nN = D.filter((c) => c.f === "N");
+    const lx = (k) => [Math.min(LE.xp || 0, LRANK[k][0]), LRANK[k][0]];
+    const P = {
+      th: {
+        noite: () => [ACHN, 10],
+        azulejo: () => [Object.keys(F).filter(fx).length, 3],
+        vinho: () => [Object.keys(done).length, 10],
+        neon: () => [nN.filter((c) => cnt[c.i]).length, nN.length],
+      },
+      bk: {
+        azulejo: () => [ST.mis || 0, 5],
+        dourada: () => [Object.keys(SH).filter((i) => cnt[i]).length, 5],
+        corvo: () => [RV.cd || 0, 1],
+        gni: () => lx(1),
+      },
+      fr: { granito: () => [RV.w || 0, 3], ouro: () => [ACHN, 20], azul: () => [ST.chest || 0, 3], neon: () => lx(3) },
+    };
+    try {
+      const r = P[cat] && P[cat][id] && P[cat][id]();
+      return r ? [Math.min(r[0], r[1]), r[1]] : null;
+    } catch (e) {
+      return null;
+    }
+  }
   function estUI() {
     const el = $("estBox");
     if (!el) return;
     const G = [
-      ["th", "🎨 Tema da app"],
-      ["bk", "🎴 Costas das cartas"],
-      ["fr", "🖼️ Moldura das cartas"],
+      ["bk", "🎴 Costas das cartas", "Aparecem quando abres pacotes."],
+      ["fr", "🖼️ Moldura das cartas", "Contorno à volta de todas as cartas."],
+      ["th", "🎨 Tema da app", "Cores e fundo da app inteira."],
     ];
-    el.innerHTML = G.map(
-      ([cat, t]) =>
-        `<h3 class="hq">${t}</h3><div class="csg">${COS[cat]
-          .map(([id, n, e, req]) => {
-            const ok = cosOk(cat, id),
-              on = (CS[cat] || "") === id;
-            return `<button class="cst ${on ? "on" : ""} ${ok ? "" : "lk"} cs-${cat}-${id || "base"}" data-cs="${cat}:${id}" ${ok ? "" : 'aria-disabled="true"'}><span class="csp" aria-hidden="true"></span><em>${ok ? e : "🔒"}</em><b>${esc(n)}</b><small>${ok ? (on ? "✅ Em uso" : "Toca para usar") : esc(req)}</small></button>`;
-          })
-          .join("")}</div>`,
-    ).join("");
+    const nm = (cat) => (COS[cat].find((x) => x[0] === (CS[cat] || "")) || COS[cat][0])[1];
+    const pv = `<div class="esprev"><div class="esbk" aria-hidden="true"><div class="cback${CS.bk ? " bk-" + CS.bk : ""}"><div class="cbi">${LOGO}<b>INVICTA</b></div></div></div><div class="esin"><small>Em uso agora</small><b>🎴 Costas ${esc(nm("bk"))}</b><span>🖼️ Moldura: ${esc(nm("fr"))}</span><span>🎨 Tema: ${esc(nm("th"))}</span></div></div>`;
+    el.innerHTML = pv + G.map(([cat, t, d]) => {
+      const L = COS[cat],
+        nOk = L.filter(([id]) => cosOk(cat, id)).length;
+      return `<div class="esg"><div class="esh"><b>${t}</b><small>${nOk} de ${L.length} · ${d}</small></div><div class="csg">${L.map(([id, n, e, req]) => {
+        const ok = cosOk(cat, id),
+          on = (CS[cat] || "") === id,
+          pr = ok ? null : cosProg(cat, id);
+        const bar = pr ? `<span class="csbar" aria-hidden="true"><i style="width:${Math.round((pr[0] / pr[1]) * 100)}%"></i></span><small class="csq">${pr[0].toLocaleString("pt-PT")} de ${pr[1].toLocaleString("pt-PT")}</small>` : "";
+        return `<button class="cst ${on ? "on" : ""} ${ok ? "" : "lk"} cs-${cat}-${id || "base"}" data-cs="${cat}:${id}" ${ok ? "" : 'aria-disabled="true"'} aria-pressed="${on}"><span class="csp" aria-hidden="true"></span><em>${ok ? e : "🔒"}</em><b>${esc(n)}</b><small>${ok ? (on ? "✅ Em uso" : "Toca para usar") : esc(req)}</small>${bar}</button>`;
+      }).join("")}</div></div>`;
+    }).join("");
   }
   /* --- Modo Lei --- */
   function leiAg(c) {
@@ -15175,13 +15209,15 @@
     if (cs) {
       const [cat, id] = cs.dataset.cs.split(":");
       if (!cosOk(cat, id)) {
-        toast("🔒 " + COS[cat].find((x) => x[0] === id)[3] + " para desbloquear.");
+        const pr = cosProg(cat, id);
+        toast("🔒 " + COS[cat].find((x) => x[0] === id)[3] + " para desbloquear" + (pr ? ` (vais em ${pr[0]} de ${pr[1]}).` : "."));
         return;
       }
       CS[cat] = id;
       save();
       csApply();
       estUI();
+      cfgUI();
       sfx("click");
       return;
     }
@@ -15848,6 +15884,17 @@
       patchKids(x, y);
     }
   }
+  function fillLast(g) {
+    if (!g) return;
+    requestAnimationFrame(() => {
+      const k = [...g.children].filter((x) => x.offsetParent !== null);
+      if (k.length < 2) return;
+      const last = k[k.length - 1],
+        prev = k[k.length - 2];
+      last.style.gridColumn = "";
+      if (last.offsetTop > prev.offsetTop + 4 && last.offsetWidth < g.clientWidth * 0.7) last.style.gridColumn = "1 / -1";
+    });
+  }
   function morph(el, h) {
     if (!el || el.__h === h) return;
     if (el.__h != null && el.firstChild) {
@@ -15887,7 +15934,7 @@
       ([k, e, n, d]) => `<button class="cfgb ${CFG.ap === k ? "on" : ""}" data-cfgap="${k}" aria-pressed="${CFG.ap === k}"><em>${e}</em><b>${n}</b><small>${d}</small></button>`,
     ).join("");
     $("cfgApN").textContent = CS.th
-      ? "Tens um tema do 🎨 Estilo ligado: as cores do tema mandam. Escolhe o Clássico nas Conquistas para usares este fundo."
+      ? "Tens um tema do Estilo das cartas ligado e as cores do tema mandam. Escolhe o tema Clássico aqui em baixo para usares este fundo."
       : apDark()
         ? "Agora está escuro."
         : "Agora está claro.";
@@ -16033,7 +16080,7 @@
     const l = fpList(),
       n = l.filter((x) => x[3]()).length,
       all = n === l.length;
-    el.innerHTML = `<details class="fpd" ${open || !FP.done ? "open" : ""}><summary><span>🧭 Primeiros passos</span><b>${n}/${l.length}</b></summary><div class="fpbar"><i style="width:${Math.round((n / l.length) * 100)}%"></i></div><ol class="fpl">${l
+    el.innerHTML = `<details class="fpd" ${open || n === 0 || all ? "open" : ""}><summary><span>🧭 Primeiros passos</span><b>${n}/${l.length}</b><span class="fpbar"><i style="width:${Math.round((n / l.length) * 100)}%"></i></span></summary><ol class="fpl">${l
       .map(([k, e, t, ok]) => {
         const d = ok();
         return `<li class="${d ? "ok" : ""}"><em>${d ? "✅" : e}</em><span>${t}</span>${d ? "" : `<button class="bb" data-fpgo="${k}">Ir</button>`}</li>`;
@@ -16453,6 +16500,10 @@
         fpUI(true);
         setTimeout(() => $("fpBox").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
       } else if (k === "guia") siSet("historia");
+      else if (k === "est") {
+        siSet("cfg");
+        setTimeout(() => $("estCfg").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
       else {
         wStep = 0;
         welcome();

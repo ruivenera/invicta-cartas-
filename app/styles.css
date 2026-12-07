@@ -9910,3 +9910,473 @@ small,
 .hxb .bb {
   margin-top: 6px;
 }
+/* ===== Invicta 12.1: polimento visual ===== */
+:root {
+  --sp1: 6px;
+  --sp2: 10px;
+  --sp3: 14px;
+  --sp4: 20px;
+  --sp5: 28px;
+  --rad: 18px;
+  --sh: 0 1px 2px rgba(16, 20, 44, 0.05), 0 10px 24px -18px rgba(16, 20, 44, 0.45);
+}
+:root[data-theme="dark"] {
+  --sh: 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+/* ritmo dos títulos e textos de abertura */
+.hq {
+  font:
+    700 17px/1.3 Inter,
+    sans-serif;
+  margin: var(--sp5) 0 var(--sp2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wrap > .hq:first-child,
+.hq:first-child {
+  margin-top: 0;
+}
+.hbox .hq {
+  margin: 8px 0 0;
+}
+.rtbox .hq,
+#csBox .hq {
+  margin: var(--sp4) 0 var(--sp2);
+}
+.rtbox .hq:first-child,
+#csBox .hq:first-child {
+  margin-top: 0;
+}
+section .wrap > h2 {
+  margin-bottom: var(--sp1);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+section .wrap > h2 + .lede,
+section .wrap > h2 + p.lede {
+  margin-top: var(--sp1);
+}
+section .wrap > .lede {
+  margin-bottom: var(--sp4);
+  max-width: 62ch;
+  color: var(--mut);
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  section .wrap > .lede {
+    font-size: 15px;
+  }
+  section .wrap > h2 {
+    font-size: 28px;
+  }
+}
+.hbase {
+  line-height: 1.5;
+}
+/* cartões: mesma forma e profundidade */
+.ng,
+.gp,
+.ract,
+.ac,
+.bsr,
+.cfgc,
+.cth,
+.fpd,
+.tdc,
+.dc,
+.msk,
+.dogr,
+.obe,
+.rtbox,
+.rtc,
+.set,
+.vb,
+.insb,
+.mbx,
+.cvg,
+.svc,
+.mnc {
+  border-radius: var(--rad);
+  box-shadow: var(--sh);
+}
+.tdc,
+.dc {
+  border-radius: 16px;
+}
+/* grelhas de 2 colunas: o último ímpar ocupa a linha toda */
+.tdg {
+  gap: 10px;
+  margin-top: var(--sp3);
+}
+.tdc {
+  min-height: 96px;
+  padding: 12px 14px;
+  gap: 2px;
+}
+.tdh {
+  margin-bottom: var(--sp2);
+}
+.mhd {
+  margin: 0 0 var(--sp2);
+}
+.dgrid {
+  gap: 10px;
+}
+.dc {
+  min-height: 118px;
+  padding: 14px;
+}
+/* primeiros passos: resumo com barra */
+.fpd {
+  margin: var(--sp4) 0 0;
+  padding: 0;
+  overflow: hidden;
+}
+.fpd summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 14px 16px;
+  list-style: none;
+}
+.fpd summary::-webkit-details-marker {
+  display: none;
+}
+.fpd summary .fpbar {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: block;
+}
+.fpd summary b {
+  font-size: 14px;
+  color: var(--mut);
+}
+.fpd summary b::after {
+  content: " ▾";
+}
+.fpd[open] summary b::after {
+  content: " ▴";
+}
+.fpd > :not(summary) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+.fpd > :last-child {
+  margin-bottom: 14px;
+}
+/* emojis em blocos flexíveis nunca encolhem */
+.hxb em,
+.obeh em,
+.imph em,
+.mbh em,
+.mbx em,
+.jgh em,
+.auh em,
+.mhd em,
+.cfgb em,
+.opic,
+.fpl li em {
+  flex: none;
+}
+.hxb {
+  align-items: center;
+  border-radius: var(--rad);
+  padding: 14px 16px;
+}
+.hxb em {
+  width: 34px;
+  text-align: center;
+}
+/* chat da equipa */
+.chat {
+  gap: 10px;
+}
+.chat .cm {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  width: auto;
+  flex: none;
+  align-items: start;
+  animation: none;
+}
+.chat .cm .im {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #141a3a;
+}
+.chat .cm .im svg,
+.chat .cm .im img {
+  object-position: 50% 26%;
+}
+.chat .cm > div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px 16px 16px 16px;
+  padding: 8px 12px;
+  box-shadow: var(--sh);
+}
+.chat .cm b {
+  white-space: normal;
+  font-size: 13px;
+}
+.chat .cm p {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+/* ficha criminal mais compacta no telemóvel */
+@media (max-width: 760px) {
+  .fstats {
+    gap: 8px;
+  }
+  .fstats div {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+  }
+  .fstats em {
+    grid-row: span 2;
+    font-size: 20px;
+    text-align: center;
+  }
+  .fstats b {
+    margin: 0;
+    font-size: 18px;
+  }
+  .fstats span {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+}
+/* negócios e caves */
+.ngl {
+  gap: 12px;
+}
+.ng {
+  padding: 14px 16px;
+}
+.ngb {
+  margin-top: var(--sp2);
+}
+/* base e cães */
+.bsrl {
+  gap: 12px;
+}
+.dogbox {
+  margin-top: var(--sp5);
+}
+.dogr {
+  padding: 12px;
+}
+/* sub-abas: separação do conteúdo */
+.gsub + section .wrap,
+.gsub + .bar {
+  scroll-margin-top: 80px;
+}
+/* rodapé mais discreto */
+footer.wrap {
+  border-top: 1px solid var(--line);
+  margin-top: var(--sp4);
+  font-size: 13px !important;
+  line-height: 1.55;
+}
+footer.wrap p {
+  max-width: 70ch;
+}
+/* tema escuro: cartões claros que ficavam brancos */
+:root[data-theme="dark"] .mhd {
+  background: #191c26;
+  color: #eef0f7;
+  border-color: #2c3140;
+}
+:root[data-theme="dark"] .mhd small {
+  color: #a9b0c4;
+}
+:root[data-theme="dark"] .mbx:not(.off) {
+  background: linear-gradient(135deg, #3a2a05, #5a3f0a);
+  color: #fff3c4;
+  border-color: #8a6a1a;
+}
+:root[data-theme="dark"] .mbo {
+  background: #1f1a0c;
+  color: #fff3c4;
+  border-color: #8a6a1a;
+}
+.msbox {
+  margin-top: var(--sp5);
+}
+.dgrid {
+  margin-top: var(--sp5);
+}
+/* Invicta 12.1: estilo das cartas nas definições */
+.estc {
+  gap: 12px;
+}
+.esprev {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.esbk {
+  width: 74px;
+  height: 104px;
+  flex: none;
+}
+.esbk .cback {
+  padding: 4px;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.55);
+}
+.esbk .cbi {
+  gap: 3px;
+  border-radius: 7px;
+}
+.esbk .cbi b {
+  font-size: 11px;
+}
+.esbk .cbi svg {
+  width: 46%;
+}
+.esin {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.esin small {
+  color: var(--mut);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.esin b {
+  font-size: 16px;
+}
+.esin span {
+  font-size: 13.5px;
+  color: var(--mut);
+}
+.esg + .esg {
+  margin-top: 6px;
+}
+.esh {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 6px 0 2px;
+}
+.esh b {
+  font-size: 15px;
+}
+.esh small {
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.estc .csg {
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 150px), 1fr));
+  gap: 10px;
+}
+.estc .cst > em,
+.estc .cst > b {
+  padding-right: 42px;
+}
+.estc .cst {
+  padding: 12px;
+  border-radius: 14px;
+  justify-content: flex-start;
+}
+.estc .csp {
+  width: 36px;
+  height: 48px;
+  right: 10px;
+  top: 10px;
+}
+.estc .cst.lk {
+  opacity: 1;
+}
+.estc .cst.lk > :not(.csbar):not(.csq):not(.csp) {
+  opacity: 0.7;
+}
+.estc .cst.lk .csp {
+  opacity: 0.45;
+  filter: grayscale(0.5);
+}
+.csbar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--line);
+  margin-top: auto;
+  overflow: hidden;
+}
+.csbar i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #2f8fb0;
+}
+.cst .csq {
+  font-weight: 700;
+  color: var(--ink) !important;
+  font-size: 11.5px;
+}
+.cst.on {
+  box-shadow: 0 0 0 1px #2bb673;
+}
+.estlink {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--rad, 18px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: Inter, sans-serif;
+  box-shadow: var(--sh, none);
+  cursor: pointer;
+}
+.estlink em {
+  font-style: normal;
+  font-size: 28px;
+  flex: none;
+}
+.estlink span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.estlink b {
+  font-size: 16px;
+}
+.estlink small {
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.estlink i {
+  font-style: normal;
+  font-size: 26px;
+  color: var(--mut);
+  flex: none;
+}
+.estsec {
+  padding: var(--sp4, 18px) 0 0;
+}
