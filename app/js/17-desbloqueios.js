@@ -187,3 +187,8 @@
   ulOk.ready = true;
   ulScan();
   ulUI();
+  /* --- economia: cada negócio que já tens encarece o seguinte em 4% --- */
+  function bPrice(c) {
+    const n = Object.keys(biz).filter((k) => biz[k]).length;
+    return Math.round((c.bz.price * (1 + ECO_PK * n)) / 100) * 100;
+  }

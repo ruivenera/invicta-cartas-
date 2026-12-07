@@ -830,6 +830,9 @@
   } catch (e) {}
   /* ---------- Invicta 13: constantes ---------- */
   const HXR = 3;
+  /* economia (afinada com a simulação de 6 meses em tools/economia): rendimento dos negócios e subida de preço por negócio que já tens */
+  const ECO_INC = 0.5,
+    ECO_PK = 0.04;
   const XMS = new Date(2026, 11, 1).getTime(),
     XME = new Date(2027, 0, 7).getTime(),
     XMP = 1500,

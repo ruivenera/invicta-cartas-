@@ -570,7 +570,7 @@
     if (biz[c.i]) return "own";
     if (!cnt[c.i]) return "nocard";
     if (c.bz.req && !done[c.bz.req]) return "req";
-    return euros >= c.bz.price ? "buy" : "poor";
+    return euros >= bPrice(c) ? "buy" : "poor";
   }
   function bAction(c) {
     const s = bstate(c),
@@ -581,7 +581,7 @@
     }
     if (s === "nocard") return `<button class="bb" disabled>🎴 Precisas da carta</button>`;
     if (s === "req") return `<button class="bb" disabled>🔒 Só depois do Golpe Final</button>`;
-    return `<button class="bb buy" data-buy="${c.i}" ${s === "poor" ? "disabled" : ""}>🏪 Comprar · ${eur(c.bz.price)}</button>`;
+    return `<button class="bb buy" data-buy="${c.i}" ${s === "poor" ? "disabled" : ""}>🏪 Comprar · ${eur(bPrice(c))}</button>`;
   }
   function bRow(c) {
     return `<div class="brow s-${bstate(c)}"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>${eur(bInc(c))}/h · ${esc(c.r)}${biz[c.i] ? " · ✅ É teu" + (mgrC(c) ? " · 👔" : "") + (opOn(c) ? " · ☠️" : "") : ""}</small></div>${bAction(c)}</div>`;
@@ -643,7 +643,7 @@
       h += `<h4>👤 Quem anda por cá</h4>${ch.length ? `<div class="zc">${ch.map((c) => front(c)).join("")}</div>` : `<p class="zd">Ninguém desta série vive aqui.</p>`}`;
     } else if (sel.t === "b") {
       const c = D[sel.v];
-      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${esc(c.nm)}</h3><p class="zd">“${esc(c.nk)}”</p><p>${esc(c.bio)}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(c.bz.price)}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}</div></div>`;
+      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${esc(c.nm)}</h3><p class="zd">“${esc(c.nk)}”</p><p>${esc(c.bio)}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}</div></div>`;
     } else {
       h = `<div class="pk">Golpe · ${esc(GO[sel.v].pl)}</div>` + gCard(sel.v);
     }
@@ -683,14 +683,14 @@
       .sort((a, b) => a.bz.price - b.bz.price)
       .map(
         (c) =>
-          `<div class="btile s-${bstate(c)}"><div class="bt"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${esc(c.nk)}</p><div class="bf"><span>${eur(c.bz.price)}</span><span>${eur(bInc(c))}/h</span></div>${bAction(c)}<button class="bmap" data-bsel="${c.i}">🗺️ Ver no mapa</button></div>`,
+          `<div class="btile s-${bstate(c)}"><div class="bt"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${esc(c.nk)}</p><div class="bf"><span>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</span><span>${eur(bInc(c))}/h</span></div>${bAction(c)}<button class="bmap" data-bsel="${c.i}">🗺️ Ver no mapa</button></div>`,
       )
       .join("");
   }
   function buy(i) {
     const c = D[i];
     if (bstate(c) !== "buy") return;
-    euros -= c.bz.price;
+    euros -= bPrice(c);
     biz[i] = Date.now();
     save();
     hud();

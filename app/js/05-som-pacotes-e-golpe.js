@@ -1237,7 +1237,7 @@
     if (!k || !cnt[c.i] || euros < k.eur) return false;
     return po ? POUP[c.r] > 0 && PO >= poCost(c) : (cnt[c.i] || 0) - 1 >= k.dup;
   };
-  const bInc = (c) => Math.round(c.bz.inc * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c));
+  const bInc = (c) => Math.round(c.bz.inc * ECO_INC * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c));
   function upgUI(c) {
     const l = lvl(c),
       k = upCost(c);
