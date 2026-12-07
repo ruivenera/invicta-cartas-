@@ -13394,7 +13394,7 @@
           return `<section class="fac"><div class="fh"><div><h2>${f.e} ${esc(f.n)}</h2><p>${esc(f.d)}</p></div><span>${g}/${t.length}</span></div><div class="grid">${list.map((c) => front(c, packs && !cnt[c.i] ? "no" : "")).join("")}</div></section>`;
         })
         .join("") || `<p class="aempty">${em[OWN]}</p>`;
-    $("fan").innerHTML = [20, 5, CORSA].map((i) => front(D[i])).join("");
+    $("fan").innerHTML = [5, 20, CORSA].map((i) => front(D[i])).join("");
     csSumUI();
     if ($("csd") && $("csd").open) csUI();
   }
