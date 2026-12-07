@@ -96,6 +96,11 @@
     <li><em>📋</em><div><strong>Plano, equipamento e ginásio</strong><span>No 📋 Plano escolhes quem entra, equipas cada pessoa (arma, veículo, equipamento, lanche e relógio) e escolhes as táticas. No 🏋️ Ginásio, as cartas treinam em tempo real e ganham +1 para sempre. Cada treino na mesma estatística custa mais 150 €.</span></div></li>
     <li><em>💵</em><div><strong>Dinheiro sujo e limpo</strong><span>Os golpes pagam em dinheiro sujo. Serve para o mercado negro e subornos. Para pacotes, negócios e melhorias, lava-o primeiro nos teus negócios.</span></div></li>
     <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas operações com a carta certa, um chefe e um ritmo. Rendem sujo, mas a PJI investiga.</span></div></li>
+    <li><em>⚖️</em><div><strong>Tribunal e Custoias</strong><span>Se um golpe correr mal, a Judiciária pode apanhar a Dupla. No julgamento escolhes o advogado, as testemunhas e o suborno. Se forem condenados, vão 3 dias para Custoias: os negócios rendem metade e as caves param, a não ser que fujam com a ajuda dos colegas de cela.</span></div></li>
+    <li><em>🔨</em><div><strong>Leilão de domingo</strong><span>Todos os domingos das 19h à meia-noite há uma carta rara a leilão no Mercado negro, contra os Corvos ou os Alfacinhas de Lisboa. Paga-se em sujo.</span></div></li>
+    <li><em>🕵️</em><div><strong>Inspetor e Alfacinha</strong><span>O Inspetor Brás persegue a Dupla a cada golpe: quando chega ao máximo, os golpes ficam mais difíceis. O Alfacinha de Lisboa lança um desafio por semana, com prémio ou multa.</span></div></li>
+    <li><em>📰</em><div><strong>Jornal da Invicta</strong><span>Todos os dias há uma manchete que muda alguma coisa: chuva, festas, greves, operações stop… Vê-a em 📅 Hoje.</span></div></li>
+    <li><em>🧩</em><div><strong>Coleções com bónus</strong><span>Completar certos grupos de cartas (a família, os cães, os gatos, a comida do Porto…) dá bónus para sempre. Vê-as na Coleção.</span></div></li>
     <li><em>🐕</em><div><strong>Cães</strong><span>Os cães guardam a base (menos perdas nas rusgas e mais defesa contra os Corvos), guardam as caves (defesa e faro para toupeiras) ou vão nos golpes para despistar a polícia na fuga. Escolhe o posto de cada um em 🗺️ Mapa → Base.</span></div></li>
     <li><em>🐀</em><div><strong>Submundo</strong><span>As caves têm problemas para resolver (pagar, esconder ou arriscar), toupeiras da PJI para desmascarar e ataques dos Corvos. No 🗺️ Mapa mandas carrinhas entre negócios. Com operações em todos os bairros, chegas a Imperador da Invicta Obscura.</span></div></li>
     <li><em>🏠</em><div><strong>Base de planeamento</strong><span>No 🗺️ Mapa, em Base, melhoras as 7 salas (armaria, garagem, ginásio…). Cada melhoria dá bónus para sempre aos golpes.</span></div></li>
@@ -110,7 +115,7 @@
 </div></details></div></section>
 <nav class="gsub csub" data-view="colecao" aria-label="Coleção"><div class="wrap gsw g2"><button data-cms="album" aria-pressed="true"><span>🎴</span>Álbum</button><button data-cms="com" aria-pressed="false"><span>💬</span>Comunidade<i class="rvdot" id="comDot" hidden></i></button></div></nav>
 <nav class="bar" aria-label="Filtrar" data-view="colecao" data-cm="album"><div class="wrap ownf" id="own" role="group" aria-label="Mostrar cartas"></div><div class="wrap" id="chips"></div><div class="wrap atools" id="atools" hidden><input id="aq" type="search" placeholder="🔎 Procurar carta" aria-label="Procurar carta"><select id="as" aria-label="Ordenar"><option value="n">Ordem do álbum</option><option value="r">Raridade</option><option value="lv">Nível</option><option value="dup">Mais repetidas</option><option value="new">Mais recentes</option></select></div></nav>
-<section class="cstat" data-view="colecao" data-cm="album"><div class="wrap"><details class="csd" id="csd"><summary><span>📊 Estatísticas da coleção</span><b id="csSum"></b></summary><div id="csBox"></div></details></div></section>
+<section class="cstat" data-view="colecao" data-cm="album"><div class="wrap"><details class="csd" id="csd"><summary><span>📊 Estatísticas e coleções com bónus</span><b id="csSum"></b></summary><div id="csBox"></div></details></div></section>
 <main class="wrap" style="padding-bottom:40px" id="album" data-view="colecao" data-cm="album"></main>
 <section class="comsec" data-view="colecao" data-cm="com"><div class="wrap"><h2>💬 Comunidade</h2><p class="lede">O bairro ganha vida à medida que juntas pessoas. Os inocentes comentam os boatos dos golpes, a polícia desconfia e os ladrões gabam-se do que valem para entrar na equipa Venera.</p><div id="comBox"></div></div></section>
 
@@ -277,6 +282,7 @@
   <button class="hgo" id="wNext">Seguinte</button><button class="hx" id="wSkip">Saltar</button>
 </div></div></dialog>
 <dialog id="dHeist" class="heist"><div class="hv"><div class="hbox" id="hbox"></div></div></dialog>
+<dialog id="dJg" class="heist" aria-label="Tribunal e prisão"><div class="hv"><div class="hbox" id="jgBox"></div></div></dialog>
 <dialog id="dBiz" class="heist"><div class="hv"><div class="hbox" id="bzBox"></div></div></dialog>
 <dialog id="dPol" class="heist"><div class="hv"><div class="hbox" id="polBox"></div></div></dialog>
 
@@ -290,6 +296,7 @@
     <div class="pkc g"><em>🏆</em><strong>Pacote Dourado</strong><p>3 cartas, nunca comuns, com mais hipóteses de Lendárias e Míticas. Com euros, só podes comprar 1 por dia. Os que ganhas na Rotina não contam.</p><button data-pk="gold">Abrir · 2 500 €</button></div>
     <div class="pkc l"><em>🌟</em><strong>Pacote Lendário</strong><p>Duas cartas douradas e uma Lendária garantida, com hipótese de Mítica. Só 1 por semana.</p><button data-pk="legend">Abrir · 15 000 €</button></div>
   </div>
+  <div id="auBox" data-sl="mn"></div>
   <div class="mnh" data-sl="mn"><h3>🕶️ Mercado negro</h3><span id="mnTimer"></span></div>
   <p class="lede" data-sl="mn">Quatro cartas por dia, vendidas a pronto e sem perguntas. Aceita dinheiro sujo. Às vezes aparece uma Mítica.</p>
   <div class="mns" id="mnOffers" data-sl="mn"></div>

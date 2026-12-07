@@ -877,7 +877,7 @@
         )
         .join("")}`,
     };
-    return s + (I[L.ic] || (IC7[L.ic] ? IC7[L.ic](u) : "")) + "</svg>";
+    return s + (I[L.ic] || (IC7[L.ic] ? IC7[L.ic](u) : IC13[L.ic] ? IC13[L.ic](u) : "")) + "</svg>";
   }
 
   const NC = [
@@ -6628,6 +6628,92 @@
     const i = D.length;
     D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "dog", kind: "dog", r: x[2], role: x[3], bio: x[4], st: x[5], br: "🐕 Cães", lk: x[6] });
   });
+  /* ================= Invicta 12: cartas novas ================= */
+  {
+    const ks = Object.keys(F),
+      at = ks.indexOf("event"),
+      tail = at > -1 ? ks.slice(at) : [],
+      keep = {};
+    tail.forEach((k) => {
+      keep[k] = F[k];
+      delete F[k];
+    });
+    F.cat = { n: "Gatos de bairro", e: "🐈", d: "Gatos que andam por todo o lado, ouvem tudo e roubam pistas. Um gato de serviço espia para a Dupla.", c: ["#ffe1c2", "#6b3a1f", "#2a1408"], k: "#e07a2f" };
+    F.cus = { n: "Malta de Custoias", e: "⛓️", d: "Colegas de cela da prisão de Custoias. Cá fora ajudam nos golpes; lá dentro ajudam a fugir.", c: ["#d9d9de", "#3a3d4a", "#111"], k: "#6b7080" };
+    F.lx = { n: "Os Alfacinhas", e: "🚋", d: "A quadrilha de Lisboa que quer mandar no Porto. Licitam nos leilões e lançam desafios à Dupla.", c: ["#ffe9a8", "#c8102e", "#2a0a10"], k: "#c8102e" };
+    F.plc = { n: "Lugares míticos", e: "🏛️", d: "Cartas de cenário. Enquanto as tiveres, mudam os golpes que se fazem perto delas.", c: ["#d8ecff", "#1f4e9c", "#061224"], k: "#3a6fd8" };
+    tail.forEach((k) => (F[k] = keep[k]));
+    STL.cat = ["Espionagem", "Furtividade", "Agilidade", "Manha"];
+    STL.plc = ["Fama", "Vigia", "Fuga", "Valor"];
+    FGRP.obj.f.push("cat", "plc");
+    const pg = Object.values(FGRP).find((g) => g.f && g.f.includes("R")) || Object.values(FGRP)[0];
+    if (pg && pg.f) pg.f.push("cus", "lx");
+  }
+  const FEM12 = [];
+  const P12 = (nm, nk, f, r, role, bio, st, pl, lk, fem) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f, r, role, bio, st, pl, br: "", lk });
+    if (fem) FEM12.push(nm);
+  };
+  const K12 = (nm, nk, f, kind, r, role, bio, st, lk, extra) => {
+    const i = D.length;
+    D.push(Object.assign({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f, kind, r, role, bio, st, br: F[f] ? F[f].e + " " + F[f].n : "", lk }, extra || {}));
+  };
+  // gatos
+  [
+    ["Bigodes", "O Escutas", "Comum", "Gato de bairro · ouve tudo", "Dorme em cima do quadro elétrico da tasca e ouve todas as conversas. Ninguém desconfia de um gato.", [7, 6, 5, 6], { fur: "#8a8f9c", fur2: "#d9dce3", eye: "#9ad94a", col: "#e63946", bg: ["#e8f1ff", "#45506b"], tab: 1 }],
+    ["Tareco", "O Gordinho", "Comum", "Gato da peixaria", "Gordo, laranja e preguiçoso. Mas quando cheira a sardinha, sabe sempre quem anda por onde.", [6, 5, 4, 8], { fur: "#e58a35", fur2: "#ffd9a8", eye: "#3fa34d", col: "#2bb673", bg: ["#fff1d6", "#a3561f"], tab: 1 }],
+    ["Pantufa", "A Madame", "Rara", "Gata do Palácio de Cristal", "Branca, fofa e muito snob. Passeia pelos jardins e traz notícias de toda a gente importante.", [8, 7, 6, 7], { fur: "#f4f1ea", fur2: "#e8c9cf", eye: "#4aa3df", col: "#ff8fab", bg: ["#ffe3ec", "#8e3a5a"], fl: 1 }],
+    ["Mia da Ribeira", "A Equilibrista", "Rara", "Gata dos telhados", "Salta de telhado em telhado na Ribeira e vê tudo o que se passa nas janelas.", [7, 8, 9, 6], { fur: "#3a2a20", fur2: "#d9a55a", eye: "#e9c46a", col: "#ffd166", bg: ["#d8f0ff", "#1f5f8a"], calico: 1 }],
+    ["Sombra", "A Sombra", "Épica", "Gato preto · espião da Dupla", "Preto como a noite. Entra em esquadras, sai com papéis na boca e ninguém se lembra de o ter visto.", [10, 10, 8, 8], { fur: "#16161c", fur2: "#2c2c36", eye: "#f2c14e", col: "#7b2cbf", bg: ["#d9c8ff", "#2a1a4f"] }],
+    ["Marquês", "O Patrão", "Lendária", "Gato do Marquês · chefe dos gatos", "O gato mais respeitado do Porto. Manda em todos os gatos da cidade e cobra em latas de atum.", [10, 8, 7, 10], { fur: "#d9772f", fur2: "#fff1d6", eye: "#3fa34d", col: "#d4a017", bg: ["#fff3c4", "#8a5a12"], fl: 1, tab: 1, crown: 1 }],
+  ].forEach((x) => K12(x[0], x[1], "cat", "cat", x[2], x[3], x[4], x[5], x[6]));
+  // veículos
+  [
+    ["Rabelo do Contrabando", "Fundo falso", "Rara", "Barco · rotas pelo rio", "Parece um rabelo de turistas, mas o porão tem fundo falso. No rio, o piquete nem olha duas vezes.", [5, 7, 9, 8], { body: "boat", col: "#7a4a1f" }],
+    ["Lancha Noturna do Douro", "Sem luzes", "Épica", "Lancha · rio à noite", "Sobe o Douro às escuras mais depressa do que qualquer patrulha.", [10, 6, 8, 5], { body: "speed", col: "#14213d" }],
+    ["Scooter de Entregas Rápidas", "Caixa térmica", "Comum", "Scooter · entregas na cidade", "Uma caixa térmica nas costas e ninguém desconfia. No meio do trânsito da Baixa, chega sempre primeiro.", [8, 4, 9, 2], { body: "scoot", col: "#2bb673" }],
+  ].forEach((x) => K12(x[0], x[1], "car", "car", x[2], x[3], x[4], x[5], x[6]));
+  // disfarces
+  [
+    ["Bata de Médico", "Doutor de serviço", "Rara", "Disfarce", "Ninguém manda parar um médico com pressa. Abre portas de hospitais, laboratórios e cofres de clínicas.", [7, 3, 6, 8], { ic: "doctor" }],
+    ["Farda de Carteiro", "Correio azul", "Comum", "Disfarce", "Entra em qualquer prédio com uma encomenda na mão. Toda a gente abre a porta ao carteiro.", [6, 4, 7, 7], { ic: "postman" }],
+    ["Colete de Obras", "Colete refletor", "Comum", "Disfarce", "Com um colete refletor e um capacete, podes estar em qualquer lado. Até dentro de um banco.", [5, 6, 5, 8], { ic: "vest" }],
+    ["Fato de Pai Natal", "Ho ho ho", "Rara", "Disfarce", "Em dezembro, há Pais Natais em todas as esquinas. Mais um não chama a atenção.", [6, 5, 4, 9], { ic: "santa" }],
+    ["Farda de Bombeiro", "Emergência", "Épica", "Disfarce", "Com uma farda de bombeiro, mandas evacuar o edifício e és o último a sair. Com o cofre.", [8, 7, 7, 9], { ic: "fire" }],
+  ].forEach((x) => K12(x[0], x[1], "gear", "gear", x[2], x[3], x[4], x[5], x[6]));
+  // armamento pesado
+  [
+    ["Espingarda G3 da Tropa", "Rajada", "Lendária", "Armamento pesado", "Desapareceu de um quartel nos anos 90 e apareceu numa cave de Campanhã. Só de a mostrar, ninguém discute.", [7, 10, 6, 9], { ic: "rifle" }],
+    ["Pistola Glok 17", "A fiável", "Épica", "Pistola semiautomática", "Leve, fiável e nunca encrava. A preferida de quem não quer surpresas.", [8, 8, 8, 7], { ic: "glock" }],
+  ].forEach((x) => K12(x[0], x[1], "gun", "gun", x[2], x[3], x[4], x[5], x[6]));
+  // comida
+  K12("Tripas da Tia Alzira", "Receita de 1415", "food", "food", "Épica", "Comida do Porto", "A panela da Tia Alzira está ao lume desde sexta. Quem come um prato aguenta um golpe inteiro sem fome.", [7, 9, 6, 9], { ty: "bowl", col: "#c98a2b", c2: "#7a3b12", lb: "", sb: 2 });
+  K12("Menu McDouro Imperial", "Com vitrais", "food", "food", "Rara", "Fast food nos Aliados", "Hambúrguer, batatas e um sumo, servidos debaixo de vitrais e lustres. O almoço mais chique de um golpe.", [6, 7, 7, 7], { ty: "bun", col: "#d62828", c2: "#ffd166", lb: "IMPERIAL", sb: 1 });
+  // negócio: McDouro Imperial
+  K12("McDouro Imperial", "O fast food mais bonito do mundo", "brand", "brand", "Épica", "Negócio · Baixa", "Hambúrgueres servidos debaixo de vitrais, lustres e uma águia de bronze, mesmo nos Aliados. Há filas de turistas só para tirar fotografias.", [6, 8, 5, 8], { em: "🍔", col: "#d62828" }, { pl: "Baixa", bz: { bi: 50, x: 560, y: 484, price: 14000, inc: 560, req: null } });
+  // lugares míticos
+  [
+    ["Torre dos Clérigos", "Vigia do alto", "Lendária", "+4% nos golpes da Baixa, Bolhão e Ribeira", "Do alto da torre vê-se o Porto inteiro. Quem tem lá alguém de vigia sabe onde está cada patrulha.", [10, 10, 5, 10], { ic: "🗼", z: ["Baixa", "Bolhão", "Ribeira"], b: 4 }],
+    ["Mercado do Bolhão", "Barulho e pregões", "Épica", "+6% nos golpes no Bolhão", "Entre pregões, flores e bacalhau, ninguém dá por uma equipa a passar com sacos.", [9, 6, 7, 8], { ic: "🧺", z: ["Bolhão"], b: 6 }],
+    ["Ponte Luís I", "Fuga pelo tabuleiro", "Épica", "+5% nos golpes da Ribeira e de Gaia", "Pelo tabuleiro de cima ou pelo de baixo, a ponte é a fuga perfeita entre as duas margens.", [10, 5, 10, 8], { ic: "🌉", z: ["Ribeira", "Gaia"], b: 5 }],
+    ["Estação de São Bento", "Azulejos e comboios", "Rara", "+4% nos golpes da Baixa e de Campanhã", "Entre turistas a fotografar azulejos, uma equipa apanha o comboio e desaparece.", [9, 6, 8, 7], { ic: "🚉", z: ["Baixa", "Campanhã"], b: 4 }],
+    ["Palácio da Bolsa", "O salão árabe", "Rara", "+3% nos golpes da Ribeira e da Baixa", "Os grandes negócios da cidade fecham-se aqui. Quem ouve as conversas certas sabe onde está o dinheiro.", [8, 7, 5, 10], { ic: "🏛️", z: ["Ribeira", "Baixa"], b: 3 }],
+  ].forEach((x) => K12(x[0], x[1], "plc", "plc", x[2], x[3], x[4], x[5], x[6]));
+  // inimigos
+  P12("Brás Cardoso", "O Cão de Caça", "L", "Lendária", "Inspetor da PJI · persegue a Dupla", "Jurou que apanha a Dupla Venera antes de se reformar. Não dorme, não esquece e nunca larga um caso.", [10, 7, 7, 8], "Baixa", { s: 1, h: "short", hc: "#6b6b6b", o: "#3b3b46", suit: 1, m: "flat", b: "must", pol: "pji", a: ["badge"] });
+  P12("Duarte Pimenta", "O Alfacinha", "lx", "Lendária", "Chefe da quadrilha de Lisboa", "Veio de Lisboa com um fato caro e muita conversa. Quer o Porto, os negócios e, se puder, a fama da Dupla Venera.", [9, 7, 7, 10], "Baixa", { s: 0, h: "slick", hc: "#2a1a10", o: "#c8102e", suit: 1, m: "smirk", a: ["chain"], sp: "cerebro" });
+  P12("Inês Sá", "Elétrico 28", "lx", "Épica", "Braço direito do Alfacinha", "Conduz como se as ruas de Alfama fossem uma pista. Faz qualquer fuga em subida.", [7, 6, 10, 7], "Baixa", { s: 1, h: "long", hc: "#1a1a1a", o: "#ffd166", m: "smirk", a: ["hoops"], sp: "fuga" }, 1);
+  P12("Kiko do Chiado", "O Carteirista", "lx", "Rara", "Carteirista de Lisboa", "Tira uma carteira do bolso de alguém e ainda lhe pede as horas.", [8, 4, 8, 7], "Baixa", { s: 0, h: "short", hc: "#5a3b22", o: "#2b2d42", m: "smile", t: "flat", tc: "#2b2d42", sp: "disfarce" });
+  // guardas de Custoias
+  P12("Guarda Ferraz", "O Insone", "L", "Épica", "Guarda prisional de Custoias", "Nunca dorme no turno da noite. É o pesadelo de qualquer plano de fuga.", [8, 8, 6, 4], "Matosinhos", { s: 1, h: "buzz", hc: "#2a1a10", o: "#2f3e5c", m: "flat", a: ["badge"] });
+  P12("Guarda Lurdes", "A Simpática", "L", "Rara", "Guarda prisional de Custoias", "Conhece os presos pelo nome e às vezes distrai-se a falar das novelas.", [6, 5, 5, 8], "Matosinhos", { s: 2, h: "bun", hc: "#3a2a20", o: "#2f3e5c", m: "smile", a: ["badge"] }, 1);
+  P12("Chefe Santos", "O Molho de Chaves", "L", "Lendária", "Chefe dos guardas de Custoias", "Tem as chaves de todas as portas e nunca as larga. Nem para comer.", [9, 9, 4, 6], "Matosinhos", { s: 1, h: "short", hc: "#bdbdbd", o: "#1f2a44", m: "flat", b: "must", a: ["badge"] });
+  // colegas de cela
+  P12("Zeca Colher", "O Escavador", "cus", "Rara", "Colega de cela · escava túneis", "Escavou meio túnel com uma colher de sopa. Diz que no próximo usa uma de sobremesa, que é mais rápida.", [6, 8, 6, 5], "Matosinhos", { s: 1, h: "short", hc: "#3a2a20", o: "#e67e22", b: "stub", m: "smile", sp: "musculo" });
+  P12("Tó Lençol", "O Alpinista", "cus", "Rara", "Colega de cela · cordas de lençóis", "Faz uma corda com quatro lençóis em dez minutos. Já desceu de três prisões diferentes.", [6, 6, 9, 5], "Matosinhos", { s: 0, h: "long", hc: "#7a3b12", o: "#e67e22", m: "smirk", sp: "fuga" });
+  P12("Mestre Chaves", "O Serralheiro", "cus", "Épica", "Colega de cela · faz chaves de sabão", "Copia qualquer chave para uma barra de sabão. A prisão inteira tem medo dele e do sabão.", [10, 4, 5, 7], "Matosinhos", { s: 2, h: "buzz", hc: "#151515", o: "#e67e22", m: "flat", a: ["chain"], sp: "cofre" });
+  P12("Big Gil", "O Armário", "cus", "Épica", "Colega de cela · músculo", "Ninguém se mete com o Big Gil no pátio. Quando ele se encosta a uma porta, a porta cede.", [4, 10, 6, 6], "Matosinhos", { s: 2, h: "buzz", hc: "#151515", o: "#e67e22", b: "full", m: "flat", sp: "musculo" });
   const N = D.length;
   {
     const ru = D.find((c) => c.nm === "Rui Venera"),
@@ -6715,6 +6801,7 @@
     "Joana Faria",
     "Sandra Lemos",
   ]);
+  FEM12.forEach((n) => FEM.add(n));
   const EYE = ["#5b3a1e", "#3e6b8a", "#4a6b3a", "#2f1f14", "#6b4a2a"];
   function rnd(seed) {
     let x = Math.sin(seed * 9301 + 49297) * 233280;
@@ -6732,6 +6819,43 @@
   }
   function skyline(col) {
     return `<g fill="${col}"><path d="M0 176V140h14v-12l9-8 9 8v12h12v-18l9-7 9 7v18h10V96h4V82h3v-6h2v6h3v14h4v80Z"/><path d="M104 176v-30h12v-14l9-8 9 8v14h12v-20l10-8 10 8v20h14v-10l10-8 10 8v40Z"/></g>`;
+  }
+  function catArt(c, u) {
+    const L = c.lk,
+      F1 = L.fur,
+      F2 = L.fur2,
+      dark = /^#[0-3]/.test(F1),
+      line = dark ? "#55556a" : "#3a2410",
+      hy = 122;
+    let g = `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${u}b" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="${L.bg[0]}"/><stop offset="1" stop-color="${L.bg[1]}"/></radialGradient></defs><rect width="200" height="240" fill="url(#${u}b)"/><g opacity=".16" fill="#fff"><path d="M24 40l6-10 6 10M150 60l6-10 6 10"/><circle cx="170" cy="30" r="3"/><circle cx="40" cy="70" r="2.5"/></g>`;
+    g += `<path d="M150 240C176 220 186 190 170 170" stroke="${F1}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+    g += `<path d="M48 240C52 196 72 174 100 172C128 174 148 196 152 240Z" fill="${F1}"/><path d="M80 240C82 206 90 190 100 188C110 190 118 206 120 240Z" fill="${F2}" opacity=".85"/>`;
+    if (L.fl) {
+      let p = "";
+      for (let k = 0; k < 24; k++) {
+        const a = (k / 24) * Math.PI * 2,
+          r = k % 2 ? 46 : 54;
+        p += (k ? "L" : "M") + (100 + Math.cos(a) * r).toFixed(1) + " " + (hy + 6 + Math.sin(a) * r * 0.92).toFixed(1);
+      }
+      g += `<path d="${p}Z" fill="${F1}"/>`;
+    }
+    [-1, 1].forEach((d) => {
+      g += `<path d="M${100 + d * 14} ${hy - 30}L${100 + d * 40} ${hy - 72}L${100 + d * 44} ${hy - 20}Z" fill="${F1}" stroke="${line}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${100 + d * 22} ${hy - 32}L${100 + d * 38} ${hy - 60}L${100 + d * 40} ${hy - 28}Z" fill="#f2a7b5" opacity=".8"/>`;
+    });
+    g += `<ellipse cx="100" cy="${hy}" rx="46" ry="40" fill="${F1}" stroke="${line}" stroke-width="1.5"/>`;
+    if (L.calico) g += `<path d="M58 ${hy - 14}Q70 ${hy - 40} 96 ${hy - 36}Q86 ${hy - 10} 58 ${hy - 14}Z" fill="${F2}"/><path d="M142 ${hy + 4}Q132 ${hy + 30} 112 ${hy + 26}Q122 ${hy} 142 ${hy + 4}Z" fill="#f2eee6"/>`;
+    if (L.tab) for (let k = -1; k <= 1; k++) g += `<path d="M${100 + k * 10} ${hy - 38}Q${100 + k * 8} ${hy - 28} ${100 + k * 10} ${hy - 22}" stroke="${F2}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    g += `<ellipse cx="100" cy="${hy + 18}" rx="22" ry="15" fill="${dark ? "#2c2c36" : F2}"/>`;
+    [-1, 1].forEach((d) => {
+      const ex = 100 + d * 18,
+        ey = hy - 4;
+      g += `<ellipse cx="${ex}" cy="${ey}" rx="9" ry="10" fill="${L.eye}"/><ellipse cx="${ex}" cy="${ey}" rx="2.6" ry="8" fill="#0c0c10"/><circle cx="${ex - 3}" cy="${ey - 4}" r="2.4" fill="#fff"/>`;
+      g += `<path d="M${100 + d * 26} ${hy + 14}L${100 + d * 58} ${hy + 8}M${100 + d * 26} ${hy + 19}L${100 + d * 60} ${hy + 20}M${100 + d * 26} ${hy + 24}L${100 + d * 56} ${hy + 32}" stroke="${dark ? "#c9c9d6" : "#fff"}" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>`;
+    });
+    g += `<path d="M94 ${hy + 10}L106 ${hy + 10}L100 ${hy + 17}Z" fill="#f28b9b"/><path d="M100 ${hy + 17}v5M100 ${hy + 22}q-6 5-10 1M100 ${hy + 22}q6 5 10 1" stroke="#120a05" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+    g += `<path d="M62 ${hy + 38}Q100 ${hy + 52} 138 ${hy + 38}" stroke="${L.col}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="100" cy="${hy + 52}" r="6" fill="#ffd166" stroke="#a37a12" stroke-width="1.5"/>`;
+    if (L.crown) g += `<path d="M76 ${hy - 44}L82 ${hy - 64}L92 ${hy - 50}L100 ${hy - 68}L108 ${hy - 50}L118 ${hy - 64}L124 ${hy - 44}Z" fill="#ffd166" stroke="#a37a12" stroke-width="2"/>`;
+    return g + "</svg>";
   }
   function dogArt(c, u) {
     const L = c.lk,
@@ -6813,6 +6937,7 @@
     if (c.kind) {
       const u = "a" + uid++;
       if (c.kind === "dog") return dogArt(c, u);
+      if (c.kind === "cat") return catArt(c, u);
       return c.kind === "car"
         ? carArt(c, u)
         : c.kind === "brand"
@@ -6825,7 +6950,7 @@
                 ? foodArt(c, u)
                 : c.kind === "trof"
                   ? trofArt(c, u)
-                  : ["lux", "base", "cave", "opc"].includes(c.kind)
+                  : ["lux", "base", "cave", "opc", "plc"].includes(c.kind)
                     ? art12(c, u)
                     : iconArt(c, u);
     }
@@ -7180,6 +7305,14 @@
       if (r.lim) LIM = Object.assign(LIM, r.lim);
       if (r.ob) OB = Object.assign(OB, r.ob);
       if (r.dg) DG = Object.assign(DG, r.dg);
+      if (r.dt) DT = Object.assign(DT, r.dt);
+      if (r.jg) JG = r.jg;
+      if (r.pr) PR = r.pr;
+      if (r.au) AU = r.au;
+      if (r.cts) CTS = r.cts;
+      if (r.ins) INS = Object.assign(INS, r.ins);
+      if (r.lx) LX = r.lx;
+      if (r.jt) JT = r.jt;
     }
   } catch (e) {}
   try {
@@ -7359,12 +7492,77 @@
     const d = dogG();
     if (!d) return 0;
     const e = est(d);
-    return Math.round((e[2] + e[0]) * 0.5);
+    return Math.round((Math.round((e[2] + e[0]) * 0.3) + dtLv(d.i, "d")) * (mhToday().dg || 1));
   };
   const lkKey = (a, b) => (a < b ? a + "-" + b : b + "-" + a);
   const obLeft = (t) => {
     const m = Math.max(0, Math.round((t - Date.now()) / 6e4));
     return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`;
+  };
+  /* ---------- Invicta 12: constantes ---------- */
+  let DT = { tr: {}, cur: null },
+    JG = null,
+    PR = { on: 0 },
+    AU = { wk: "" },
+    CTS = { on: null },
+    INS = { lv: 0, t: 0, fk: 0 },
+    LX = { wk: "" },
+    JT = { f: null };
+  const TRK = {
+    f: ["🐽", "Farejar", 0, "Faro +1 por nível. No nível 2, fareja toupeiras mesmo sem faro apurado."],
+    m: ["🦷", "Morder", 1, "Mordida +1 por nível e +4 de defesa nas caves por nível."],
+    d: ["🎭", "Distrair", 2, "Velocidade +1 por nível e +1% nos golpes por nível."],
+  };
+  const TRC = [
+    [200, 2],
+    [500, 6],
+    [1000, 12],
+  ];
+  const PORTO = ["Francesinha do Santiaguinho", "Tripas da Tia Alzira", "Bifana Tonga", "Sardinha Assada", "Caldo Verde", "Bacalhau à Gomes de Sá", "Porto Sandemónio 1863"];
+  const MHL = [
+    { e: "🌧️", t: "Chuva torrencial no Porto", d: "Pouca polícia na rua: +4% nos golpes e −3% de risco nas carrinhas.", h: 4, rt: -0.03 },
+    { e: "🚓", t: "Operação stop em toda a VCI", d: "As carrinhas arriscam mais: +8% de risco de piquete.", rt: 0.08 },
+    { e: "🎉", t: "Festa no Bolhão", d: "+6% nos golpes no Bolhão e na Baixa.", z: ["Bolhão", "Baixa"], zb: 6 },
+    { e: "⚽", t: "Dérbi no Dragoeiro", d: "A cidade está distraída: as caves rendem +15% hoje.", op: 1.15 },
+    { e: "🪧", t: "Greve na Judiciária", d: "A investigação da PJI sobe metade hoje.", pj: 0.5 },
+    { e: "📰", t: "Jornalista a fazer perguntas", d: "A investigação da PJI sobe 30% mais depressa hoje.", pj: 1.3 },
+    { e: "🛳️", t: "Cruzeiro gigante em Leixões", d: "+6% nos golpes em Matosinhos, Leixões e Leça.", z: ["Matosinhos", "Leixões", "Leça da Palmeira"], zb: 6 },
+    { e: "🌫️", t: "Nevoeiro no Douro", d: "+3% nos golpes e −5% de risco nas carrinhas.", h: 3, rt: -0.05 },
+    { e: "🚨", t: "Piquete reforçado esta noite", d: "−4% nos golpes.", h: -4 },
+    { e: "💼", t: "Dia de pagamento", d: "Os negócios das caves rendem +10% hoje.", op: 1.1 },
+    { e: "🎭", t: "Carnaval fora de época", d: "Os disfarces valem mais 50% hoje.", dx: 1.5 },
+    { e: "🐕", t: "Concurso canino no Palácio", d: "Os cães dão mais 50% de bónus nos golpes hoje.", dg: 1.5 },
+  ];
+  const SETS = [
+    ["vf", "👨‍👩‍👧", "Família Venera", (c) => c.f === "V", "+3% em todos os golpes"],
+    ["dg", "🐕", "Matilha", (c) => c.kind === "dog", "+10 de defesa em todas as caves"],
+    ["ct", "🐈", "Gatos do bairro", (c) => c.kind === "cat", "No leilão vês o limite exato do rival"],
+    ["pf", "🥪", "Tasca do Porto", (c) => PORTO.includes(c.nm), "+2% a mais no jantar de equipa"],
+    ["pl", "🏛️", "Postais do Porto", (c) => c.kind === "plc", "+2% em todos os golpes"],
+    ["cs", "⛓️", "Malta de Custoias", (c) => c.f === "cus", "Fuga de Custoias muito mais fácil"],
+    ["hv", "🔫", "Arsenal pesado", (c) => ["Espingarda G3 da Tropa", "Pistola Glok 17", "Caçadeira do Avô", "Pistola de Bolso"].includes(c.nm), "+2% em todos os golpes"],
+  ];
+  const setOn = (k) => {
+    const s = SETS.find((x) => x[0] === k);
+    if (!s) return false;
+    const l = D.filter(s[3]);
+    return l.length > 0 && l.every((c) => cnt[c.i]);
+  };
+  const IC13 = {
+    doctor: () =>
+      `<path d="M62 200V96Q62 74 84 70L100 92L116 70Q138 74 138 96V200Z" fill="#f4f6f8" stroke="#c9d1db" stroke-width="3"/><path d="M100 92V200" stroke="#c9d1db" stroke-width="3"/><path d="M84 70L100 112L116 70" fill="#8ecae6"/><rect x="112" y="128" width="18" height="12" rx="2" fill="#e63946"/><path d="M121 130v8M117 134h8" stroke="#fff" stroke-width="2.5"/><path d="M76 96Q70 130 90 140Q104 146 98 160" stroke="#3d4048" stroke-width="4" fill="none"/><circle cx="98" cy="164" r="7" fill="#7d828f"/>`,
+    postman: () =>
+      `<path d="M60 200V104Q60 84 80 80H120Q140 84 140 104V200Z" fill="#1f4e9c"/><path d="M60 120H140" stroke="#ffd166" stroke-width="6"/><path d="M72 60H128Q134 60 132 72H68Q66 60 72 60Z" fill="#1f4e9c"/><rect x="66" y="70" width="68" height="6" fill="#0d2b5c"/><rect x="104" y="136" width="44" height="40" rx="5" fill="#c98a2b" stroke="#7a4a12" stroke-width="3"/><path d="M60 100L148 150" stroke="#7a4a12" stroke-width="5"/>`,
+    vest: () =>
+      `<path d="M64 200V100L84 78H116L136 100V200Z" fill="#ff8c1a"/><path d="M64 130H136M64 168H136" stroke="#e9ecef" stroke-width="9"/><path d="M84 78L100 120L116 78" fill="none" stroke="#c45a00" stroke-width="4"/><path d="M70 56Q100 30 130 56V64H70Z" fill="#ffd166" stroke="#c99a1c" stroke-width="3"/><rect x="64" y="62" width="72" height="7" rx="3" fill="#c99a1c"/>`,
+    santa: () =>
+      `<path d="M62 200V108Q62 88 82 84H118Q138 88 138 108V200Z" fill="#c1121f"/><rect x="62" y="150" width="76" height="12" fill="#141414"/><rect x="92" y="148" width="16" height="16" rx="2" fill="#ffd166"/><path d="M100 84V200" stroke="#fff" stroke-width="7"/><path d="M70 70Q96 26 132 52L140 78H70Z" fill="#c1121f"/><rect x="66" y="70" width="76" height="12" rx="6" fill="#fff"/><circle cx="140" cy="52" r="9" fill="#fff"/>`,
+    fire: () =>
+      `<path d="M62 200V106Q62 88 82 84H118Q138 88 138 106V200Z" fill="#2b2d42"/><path d="M62 130H138M62 170H138" stroke="#ffd166" stroke-width="7"/><path d="M62 130H138M62 170H138" stroke="#c9d1db" stroke-width="2"/><path d="M60 68Q100 22 140 68V76H60Z" fill="#e63946"/><path d="M52 76H148" stroke="#b5101c" stroke-width="8" stroke-linecap="round"/><path d="M100 30V68" stroke="#b5101c" stroke-width="5"/><circle cx="100" cy="54" r="9" fill="#ffd166"/>`,
+    rifle: () =>
+      `<g transform="rotate(-18 100 120)"><rect x="22" y="110" width="150" height="14" rx="3" fill="#3d4048"/><rect x="150" y="112" width="34" height="6" fill="#2a2d33"/><path d="M22 110L8 104V138L26 132Z" fill="#4a5a2f"/><path d="M40 112L28 112L18 130L36 132Z" fill="#4a5a2f"/><path d="M92 124L86 160L100 162L108 124Z" fill="#2a2d33"/><path d="M110 124Q116 140 124 128" stroke="#3d4048" stroke-width="4" fill="none"/><rect x="118" y="124" width="12" height="30" rx="2" fill="#2a2d33" transform="rotate(10 124 124)"/><rect x="60" y="102" width="44" height="8" rx="2" fill="#4a5a2f"/><path d="M150 106V110M44 106V110" stroke="#2a2d33" stroke-width="4"/></g>`,
+    glock: () =>
+      `<path d="M40 92H160Q166 92 166 98V116Q166 122 160 122H116L106 172Q104 180 96 180H74Q66 180 68 172L78 122H46Q40 122 40 116Z" fill="#26282e"/><path d="M44 98H162" stroke="#5a5e6a" stroke-width="3"/><path d="M100 122Q106 144 118 132" stroke="#26282e" stroke-width="5" fill="none"/><path d="M76 140L96 140" stroke="#3d4048" stroke-width="2"/><path d="M74 152L94 152" stroke="#3d4048" stroke-width="2"/><text x="132" y="113" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="#8a8f9c">17</text>`,
   };
   /* ---------- cópia de segurança na nuvem ---------- */
   const BKAPI = /workers\.dev$/.test(location.hostname) ? "" : "https://invicta-cartas.ruivenera18.workers.dev";
@@ -7517,6 +7715,14 @@
           lim: LIM,
           ob: OB,
           dg: DG,
+          dt: DT,
+          jg: JG,
+          pr: PR,
+          au: AU,
+          cts: CTS,
+          ins: INS,
+          lx: LX,
+          jt: JT,
         }),
       );
     } catch (e) {}
@@ -7665,6 +7871,14 @@
     LIM = { g: "", gn: 0, l: "", ln: 0 };
     OB = { ev: [], et: 0, mo: null, mt: 0, cr: null, ct: 0, rt: [], rc: {}, vc: {}, lk: {}, log: [], s: {} };
     DG = { base: null, g: null, cv: {} };
+    DT = { tr: {}, cur: null };
+    JG = null;
+    PR = { on: 0 };
+    AU = { wk: "" };
+    CTS = { on: null };
+    INS = { lv: 0, t: 0, fk: 0 };
+    LX = { wk: "" };
+    JT = { f: null };
     csApply();
     pbUI();
     ficha();
@@ -7898,7 +8112,7 @@
   function pend(c) {
     const t = biz[c.i];
     if (!t) return 0;
-    return Math.min(HMAX, (Date.now() - t) / 3.6e6) * bInc(c);
+    return Math.min(HMAX, (Date.now() - t) / 3.6e6) * bInc(c) * (PR.on ? 0.5 : 1);
   }
   const pendAll = () => BIZ.reduce((a, c) => a + pend(c), 0);
   const incAll = () => BIZ.filter((c) => biz[c.i]).reduce((a, c) => a + bInc(c), 0);
@@ -8726,7 +8940,8 @@
             wxB(g) +
             baseB(g, t) +
             luxB(t) +
-            dogB(),
+            dogB() +
+            x12B(g, t),
         ),
       ),
     );
@@ -8744,7 +8959,7 @@
     return "★".repeat(k) + "☆".repeat(5 - k) + (n >= 6 ? " 🪖" : "");
   };
   function golpes() {
-    $("gl").innerHTML = hxBanner() + GO.map((g, k) => gCard(k)).join("");
+    $("gl").innerHTML = prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
   }
   function gCard(k) {
     {
@@ -9350,6 +9565,11 @@
     return Math.round(Math.max(5, Math.min(95, H.base + H.mod + H.ib + H.hb + H.lb + H.eb + H.rb + H.ev + (H.sb || 0) + (H.tb || 0) - al)));
   }
   function startHeist(k) {
+    if (PR.on) {
+      toast("⛓️ A Dupla está presa em Custoias. Foge ou cumpre a pena primeiro.");
+      prOpen();
+      return;
+    }
     if (hxLeft() > 0) {
       hxBlock();
       return;
@@ -9963,6 +10183,11 @@
       rp = 0;
     const extra = [];
     if (dogG()) extra.push(`🐕 ${esc(dogG().nm)} ${win ? "despistou a polícia na fuga" : "ainda tentou despistar a polícia"} (+${dogB()}%)`);
+    insAdd(win ? 20 : 30);
+    if (!win && !PR.on && !JG && Math.random() < Math.min(0.85, 0.2 + 0.08 * wanted + (INS.lv >= 100 ? 0.3 : 0))) {
+      JG = { g: g.id, t: Date.now(), law: "of", wit: [], br: "no" };
+      extra.push("⚖️ A Judiciária apanhou a Dupla. Vão a julgamento!");
+    }
     ST.att++;
     useAdd(H.t, win);
     if (win) {
@@ -10093,6 +10318,7 @@
     if (hc) {
       hStop();
       $("dHeist").close();
+      if (JG) setTimeout(jgOpen, 300);
     }
   });
   $("dHeist").addEventListener("close", hStop);
@@ -10101,9 +10327,10 @@
   const lvl = (c) => LV[c.i] || 1;
   const est = (c) => {
     const b = c.kind ? null : eqBonus(c),
-      tr = c.kind ? null : TR[c.i];
+      tr = c.kind ? null : TR[c.i],
+      dt = c.kind === "dog" ? dtArr(c.i) : null;
     return c.st.map((v, k) =>
-      Math.min((b ? 14 : 12) + (tr ? 1 : 0) + (SH[c.i] ? 1 : 0), v + lvl(c) - 1 + (b ? b[k] : 0) + (tr ? tr[k] : 0) + (SH[c.i] ? 1 : 0)),
+      Math.min((b ? 14 : 12) + (tr ? 1 : 0) + (SH[c.i] ? 1 : 0) + (dt ? 3 : 0), v + lvl(c) - 1 + (b ? b[k] : 0) + (tr ? tr[k] : 0) + (SH[c.i] ? 1 : 0) + (dt ? dt[k] : 0)),
     );
   };
   function eqBonus(c) {
@@ -11634,7 +11861,7 @@
   /* operações ilegais */
   function opOn(c) {
     const b = BX[c.i];
-    return !!(b && b.op && biz[c.i] && !(b.off > Date.now()) && !(b.pz > Date.now()));
+    return !!(b && b.op && biz[c.i] && !(b.off > Date.now()) && !(b.pz > Date.now()) && !PR.on);
   }
   function opInc(c) {
     const b = BX[c.i];
@@ -11703,7 +11930,7 @@
     const opsH = BIZ.filter((c) => opOn(c)).reduce((a, c) => a + opHeat(c), 0),
       law = cnt[BEA] ? 0.85 : 1,
       sjH = sujo > 40000 ? Math.min(2.5, (sujo - 40000) / 60000) : 0;
-    POL.pj = Math.max(0, Math.min(100, POL.pj + opsH * law * Math.min(dt, HMAX) + sjH * Math.min(dt, 24) - 1.5 * dt));
+    POL.pj = Math.max(0, Math.min(100, POL.pj + opsH * law * (mhToday().pj || 1) * Math.min(dt, HMAX) + sjH * Math.min(dt, 24) - 1.5 * dt));
     POL.psi = Math.max(0, POL.psi - 5 * dt);
     POL.gni = Math.max(0, POL.gni - 5 * dt);
     if (wanted > 0) {
@@ -12655,7 +12882,19 @@
     el.innerHTML = `<div class="pchips">${av.map((x) => `<button class="pch ${x.g.id === PSEL ? "on" : ""} ${done[x.g.id] ? "dn" : ""}" data-psel="${x.g.id}">${x.g.e} ${esc(x.g.n)}${PLN[x.g.id] ? " 📋" : ""}</button>`).join("")}</div>
   <div class="pgrid2"><div><div class="board"><svg viewBox="0 0 360 220" aria-hidden="true"><rect width="360" height="220" rx="12" fill="#5a3b22"/><rect x="8" y="8" width="344" height="204" rx="8" fill="#1e3a2b"/><g fill="none" stroke="#f4f1de" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 0"><rect x="54" y="30" width="236" height="150" rx="3"/><path d="M54 92h52v88M106 92h80v-62M186 92h104M230 30v62M186 140h104"/><path d="M54 116v18" stroke="#1e3a2b" stroke-width="6"/><path d="M290 150v18" stroke="#1e3a2b" stroke-width="6"/></g><g fill="#f4f1de" fill-opacity=".7" font-family="Inter,sans-serif" font-size="9" font-style="italic"><text x="62" y="46">Entrada</text><text x="112" y="46">Controlo</text><text x="238" y="46">Cofre</text><text x="112" y="122">Corredor</text><text x="194" y="160">Saída</text><text x="300" y="200">Fuga</text><text x="14" y="200">Carrinha</text></g><path class="chalk" d="M30 125H72Q92 125 110 110T170 70Q210 52 262 62M262 62Q290 110 270 150T318 186" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-dasharray="6 6"/><circle cx="262" cy="62" r="14" fill="none" stroke="#ff8fa3" stroke-width="2.4"/><path d="M252 52l20 20M272 52l-20 20" stroke="#ff8fa3" stroke-width="2.4"/>${pq.z === g.pl ? `<g transform="translate(300 36)"><circle r="16" fill="#e63946" opacity=".25"/><text y="5" text-anchor="middle" font-size="16">🚨</text></g>` : ""}</svg>${pins}</div>
    <p class="hbase">${g.e} <b>${esc(g.n)}</b> · 📍 ${esc(g.pl)} · ${POLF[g.ag].e} ${POLF[g.ag].n}${g.pj ? " · 🕵️ PJI" : ""} · Dificuldade ${g.diff}</p></div>
-   <div class="psum"><div class="pbig"><small>Probabilidade com este plano</small><b>${ok ? tot + "%" : "—"}</b></div><ul class="prow"><li><span>Equipa, laços e polícia</span><b>${ok ? base - dogB() + "%" : "—"}</b></li>${dogG() ? `<li><span>🐕 ${esc(dogG().nm)} na fuga</span><b class="pos">+${dogB()}%</b></li>` : ""}<li><span>Especialistas</span><b class="pos">+${sb}%</b></li><li><span>Táticas</span><b class="${tb.b >= 0 ? "pos" : "neg"}">${tb.b >= 0 ? "+" : ""}${tb.b}%</b></li></ul>
+   <div class="psum"><div class="pbig"><small>Probabilidade com este plano</small><b>${ok ? tot + "%" : "—"}</b></div><ul class="prow"><li><span>Equipa, laços e polícia</span><b>${ok ? base - dogB() - x12B(g, t) + "%" : "—"}</b></li>${dogG() ? `<li><span>🐕 ${esc(dogG().nm)} na fuga</span><b class="pos">+${dogB()}%</b></li>` : ""}${[
+     ["🐈 Espionagem do gato", catB()],
+     ["🏛️ Cenário", plcB(g)],
+     [`🎭 Disfarces (${disfN(t)})`, disfB(t)],
+     ["🍽️ Jantar de equipa", jtB()],
+     ["🧩 Coleções", setB()],
+     [`📰 ${mhToday().t}`, mhB(g)],
+     ["🕵️ Inspetor Brás", insB()],
+     ["⚖️ Limite dos extras (+12%)", Math.min(0, 12 - [mhB(g), plcB(g), disfB(t), jtB(), setB(), catB()].filter((x) => x > 0).reduce((a, x) => a + x, 0))],
+   ]
+     .filter((x) => x[1])
+     .map((x) => `<li><span>${esc(x[0])}</span><b class="${x[1] > 0 ? "pos" : "neg"}">${x[1] > 0 ? "+" : ""}${x[1]}%</b></li>`)
+     .join("")}<li><span>Especialistas</span><b class="pos">+${sb}%</b></li><li><span>Táticas</span><b class="${tb.b >= 0 ? "pos" : "neg"}">${tb.b >= 0 ? "+" : ""}${tb.b}%</b></li></ul>
    ${pq.z === g.pl ? `<p class="pwarn">🚨 O piquete de serviço está nesta zona: ${esc(pq.a)} e ${esc(pq.b)}. ${cnt[pq.ai] && cnt[pq.bi] ? "Conheces os horários deles: só −4%." : "−8% e mais alerta."}</p>` : ""}
    ${bl.length ? `<div class="btalk">${bl.map((b) => `<p><b>${b.v > 0 ? "🤝" : "⚡"} ${esc(b.t)} ${b.v > 0 ? "+" : ""}${b.v}%</b><br>${esc(b.l)}</p>`).join("")}</div>` : `<p class="hbase">🤝 Sem laços nesta equipa. Junta pessoas que se conhecem para ganhar bónus.</p>`}
    ${localB(g, t) ? `<p class="hbase">📍 Alguém da equipa é desta zona: +3%.</p>` : ""}</div></div>
@@ -12683,7 +12922,10 @@
           .join("")}</div><p class="tacd">${p.t[ck] && cat.o[p.t[ck]] ? esc(cat.o[p.t[ck]][1]) : "Escolhe uma opção."}</p></div>`,
     )
     .join("")}</div>
-  ${prepRow(g, p)}<div class="dogpl"><h3 class="hq">🐕 Cão do golpe</h3>${dogOwned().length ? `<label class="dogpll">${dogG() ? `<span class="im">${pic(dogG())}</span>` : ""}<select id="dogPlan" aria-label="Cão do golpe"><option value="-1">Sem cão</option>${dogOwned().map((d) => `<option value="${d.i}" ${DG.g === d.i ? "selected" : ""}>${esc(d.nm)} · +${Math.round((est(d)[2] + est(d)[0]) * 0.5)}%${dogPost(d.i) && dogPost(d.i) !== "golpes" ? " · está noutro posto" : ""}</option>`).join("")}</select></label><p class="hbase">A Velocidade e o Faro do cão ajudam a despistar a polícia na fuga. Vale para todos os golpes.</p>` : `<p class="hbase">Ainda não tens cães. Saem nos pacotes.</p>`}</div><div class="pfoot"><button class="bb buy" data-intel ${p.i || euros < 300 ? "disabled" : ""}>${p.i ? "📸 Reconhecimento feito: +5%" : "📸 Fazer reconhecimento · 300 €"}</button><button class="go" data-g="${k}" ${ok ? "" : "disabled"}>🎯 Executar o plano</button></div>`;
+  ${prepRow(g, p)}<div class="dogpl"><h3 class="hq">🐕 Cão do golpe</h3>${dogOwned().length ? `<label class="dogpll">${dogG() ? `<span class="im">${pic(dogG())}</span>` : ""}<select id="dogPlan" aria-label="Cão do golpe"><option value="-1">Sem cão</option>${dogOwned().map((d) => `<option value="${d.i}" ${DG.g === d.i ? "selected" : ""}>${esc(d.nm)} · +${Math.round((est(d)[2] + est(d)[0]) * 0.3) + dtLv(d.i, "d")}%${dogPost(d.i) && dogPost(d.i) !== "golpes" ? " · está noutro posto" : ""}</option>`).join("")}</select></label><p class="hbase">A Velocidade e o Faro do cão ajudam a despistar a polícia na fuga. Vale para todos os golpes.</p>` : `<p class="hbase">Ainda não tens cães. Saem nos pacotes.</p>`}</div><div class="dogpl"><h3 class="hq">🍽️ Jantar de equipa</h3>${D.some((c) => c.kind === "food" && cnt[c.i]) ? `<label class="dogpll">${jtFood() ? `<span class="im">${pic(jtFood())}</span>` : ""}<select id="jtSel" aria-label="Jantar de equipa"><option value="-1">Sem jantar</option>${D.filter((c) => c.kind === "food" && cnt[c.i])
+    .sort((a, z) => (PORTO.includes(z.nm) ? 1 : 0) - (PORTO.includes(a.nm) ? 1 : 0))
+    .map((c) => `<option value="${c.i}" ${JT.f === c.i ? "selected" : ""}>${PORTO.includes(c.nm) ? "🥪 " : ""}${esc(c.nm)} · ${c.r}</option>`)
+    .join("")}</select></label><p class="hbase">Uma refeição antes do golpe dá energia à equipa: +2% a +5% conforme a raridade e +2% se for comida do Porto (francesinha, tripas, bifana…).</p>` : `<p class="hbase">Ainda não tens cartas de comida.</p>`}</div><div class="pfoot"><button class="bb buy" data-intel ${p.i || euros < 300 ? "disabled" : ""}>${p.i ? "📸 Reconhecimento feito: +5%" : "📸 Fazer reconhecimento · 300 €"}</button><button class="go" data-g="${k}" ${ok ? "" : "disabled"}>🎯 Executar o plano</button></div>`;
   }
   function pickList(g, t, j) {
     const sl = g.slots[j],
@@ -13678,6 +13920,7 @@
     document.querySelectorAll("[data-sl]").forEach((el) => el.classList.toggle("subhide", el.dataset.sl !== s));
     document.querySelectorAll("[data-ls]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ls === s ? "true" : "false"));
     if (s === "pk") pkInfo();
+    if (s === "mn") auUI();
   }
   function todayUI() {
     const el = $("tday");
@@ -13688,11 +13931,12 @@
       rt = IN.d === d,
       won = rt && IN.w === d,
       sh = Object.keys(SH).filter((i) => cnt[i]).length;
-    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div>${wxStrip()}<div class="tdg">
+    const mh = mhToday();
+    el.innerHTML = `<div class="mhd"><em>${mh.e}</em><div><small>📰 Jornal da Invicta · manchete de hoje</small><b>${esc(mh.t)}</b><small>${esc(mh.d)}</small></div></div><div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div>${wxStrip()}<div class="tdg">
    <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
-   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Polícia à procura · ${hxShort()}` : "Janela aberta · 1 por semana"}</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
+   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Polícia à procura · ${hxShort()}` : "Janela aberta · 1 por semana"}</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
   }
   function pkInfo() {
     const el = $("pkInfo");
@@ -13764,6 +14008,14 @@
       } else if (k === "caves") {
         NSUB = "caves";
         go("negocios");
+      } else if (k === "pr") prOpen();
+      else if (k === "jg") jgOpen();
+      else if (k === "au") {
+        go("loja");
+        lsSet("mn");
+      } else if (k === "lx") {
+        const t2 = LXT[LX.k];
+        if (t2) toast(`🚋 Desafio do Alfacinha: ${t2[1]}. Se ganhares: 1 Pacote Dourado e 2 000 €. Se perderes: pagas 1 000 €.`);
       } else if (k === "rival") {
         GSUB = "rivais";
         go("golpes");
@@ -14121,6 +14373,7 @@
   <h3 class="hq">🎯 Mais usadas</h3>${used.length ? mini(used, (x) => [x.u.g ? `${x.u.g} ${x.u.g === 1 ? "golpe" : "golpes"} · ${pct(x.u.w, x.u.g)}% de sucesso` : "", x.u.d ? `${x.u.d} ${x.u.d === 1 ? "defesa" : "defesas"}` : ""].filter(Boolean).join(" · ")) : `<p class="eqb">A contagem começou com esta versão. Cada golpe e cada defesa contra os Corvos passam a contar aqui.</p>`}
   <h3 class="hq">💪 Mais fortes</h3>${strong.length ? mini(strong, (c) => `Força ${Math.round(score(c))} · ${est(c).join(" · ")}`) : `<p class="eqb">Abre pacotes para veres as tuas melhores cartas.</p>`}
   ${reps.length ? `<h3 class="hq">🔁 Mais repetidas</h3>${mini(reps, (c) => `×${cnt[c.i]} · nível ${lvl(c)}`)}` : ""}`;
+    el.insertAdjacentHTML("beforeend", setsHTML());
   }
   const RVWIN = [
     "{a} esperou atrás do balcão e os Corvos fugiram pela porta das traseiras.",
@@ -15010,6 +15263,8 @@
             ? ["#14425f", "#04121c", "#bfe3ff"]
             : k === "opc"
               ? ["#1d4a2b", "#030a05", "#c8ffd8"]
+              : k === "plc"
+                ? ["#3a6fd8", "#061224", "#d8ecff"]
               : ["#3a281c", "#070504", "#e0cfc0"];
     let s = `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${u}r" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></radialGradient></defs><rect width="200" height="240" fill="url(#${u}r)"/>`;
     if (k === "base")
@@ -15213,7 +15468,7 @@
           ok = nx && has && euros >= cost;
         return `<div class="bsr lv${v}"><div class="bsrh"><em>${r[0]}</em><div><strong>${r[1]}</strong><small>${"★".repeat(v)}${"☆".repeat(3 - v)} · ${esc(r[2])}</small></div></div>${nx ? `<p class="bsrn">Nível ${nx}: ${eur(cost)} limpos${need ? ` + carta ${has ? "✅" : "🔒"} <b>${esc(need.nm)}</b>` : ""}</p><button class="bb ${ok ? "buy" : ""}" data-bup="${k}" ${ok ? "" : "disabled"}>⬆️ Melhorar para nível ${nx}</button>` : `<p class="bsrn">✅ Nível máximo.</p>`}</div>`;
       })
-      .join("")}</div>` + `<div class="dogbox">${dogPanel()}</div>`;
+      .join("")}</div>` + `<div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
   }
   function baseUp(k) {
     const v = (BS.lv || {})[k] || 0;
@@ -16361,7 +16616,7 @@
       R = RIT[rt] || RIT.nor,
       f = chefeF(ch);
     return {
-      inc: Math.round(c.bz.inc * o.k * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * cvM(c, "k") * opLvM(op) * f.k * R[2] * (1 + 0.12 * lkCount(c))),
+      inc: Math.round(c.bz.inc * o.k * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * cvM(c, "k") * opLvM(op) * f.k * R[2] * (1 + 0.12 * lkCount(c)) * (mhToday().op || 1)),
       heat: +(o.h * Math.max(0.55, 1 - mgrS(c, 0) * 0.03) * cvM(c, "h") * f.h * R[3] * (1 + 0.04 * lkCount(c))).toFixed(2),
     };
   }
@@ -16763,9 +17018,13 @@
           sus.filter((x) => x !== cul),
         );
       if (!cl) continue;
-      const sn = dogCv(c) && est(dogCv(c))[0] >= 7;
+      const sn = dogCv(c) && (est(dogCv(c))[0] >= 7 || dtLv(dogCv(c).i, "f") >= 2);
       OB.mo = { b: c.i, t: Date.now(), x: Date.now() + 24 * 36e5, sus, cul, cl, n: sn ? 2 : 1, w: 0, dog: sn ? dogCv(c).i : null };
-      toast(`🐀 Há uma toupeira da PJI na cave do ${c.nm}.${sn ? ` O ${dogCv(c).nm} farejou logo uma pista extra.` : ""} Descobre quem é antes da rusga.`);
+      if (!sn && catOn()) {
+        OB.mo.n = 2;
+        OB.mo.cat = catOn().i;
+      }
+      toast(`🐀 Há uma toupeira da PJI na cave do ${c.nm}.${sn ? ` O ${dogCv(c).nm} farejou logo uma pista extra.` : catOn() ? ` O ${catOn().nm} ouviu uma conversa e trouxe uma pista.` : ""} Descobre quem é antes da rusga.`);
       sfx("alarm");
       return true;
     }
@@ -16781,7 +17040,7 @@
       sujo += 1000;
       OB.s.mo = (OB.s.mo || 0) + 1;
       OB.mo = null;
-      OB.mt = Date.now() + (3 + Math.random() * 2) * 864e5;
+      OB.mt = Date.now() + (6 + Math.random() * 2) * 864e5;
       const msg = `Era ${x.nm}! A toupeira foi despachada para Vigo antes de falar com a PJI. 🕵️ −20% de investigação e +${eur(1000)} sujos que ela tinha escondidos.`;
       obLog("🐀", msg);
       toast("🐀 " + msg, "ok");
@@ -16811,7 +17070,8 @@
     POL.pj = Math.min(100, POL.pj + 25);
     OB.s.mof = (OB.s.mof || 0) + 1;
     OB.mo = null;
-    OB.mt = Date.now() + (3 + Math.random() * 2) * 864e5;
+    OB.mt = Date.now() + (6 + Math.random() * 2) * 864e5;
+    insAdd(15);
     const msg = `${why === "errou" ? "Acusaste as pessoas erradas." : "O tempo acabou."} A toupeira era ${x.nm}, que entregou tudo à Judiciária. A cave do ${c.nm} fica fechada 12 horas e a investigação subiu 25%.`;
     obLog("🐀", msg);
     save();
@@ -16832,7 +17092,8 @@
     }
     d += cvList(c).length * 5 + lkCount(c) * 8 + ((BS.lv || {}).ars || 0) * 5;
     const dg = dogCv(c);
-    if (dg) d += est(dg)[1] * 4 + est(dg)[3] * 2;
+    if (dg) d += est(dg)[1] * 2 + est(dg)[3] + dtLv(dg.i, "m") * 4;
+    if (setOn("dg")) d += 10;
     if (ch === "ref") d += 30;
     return Math.round(d);
   }
@@ -16881,7 +17142,7 @@
       }
     }
     OB.cr = null;
-    OB.ct = Date.now() + (2 + Math.random() * 2) * 864e5;
+    OB.ct = Date.now() + (4 + Math.random() * 2) * 864e5;
     obLog("🐦‍⬛", msg);
     toast("🐦‍⬛ " + msg, /defendeu|vazia/.test(msg) ? "ok" : "");
   }
@@ -16901,10 +17162,15 @@
     const km = rtDist(a, b),
       V = rtVeh(vi),
       c = D[a],
-      dur = Math.max(5, Math.round((8 + km * 2.2) * V.sp)) * 6e4,
-      cargo = Math.round(opInc(c) * (1.5 + km / 8) * (BX[b] && BX[b].op ? 1.15 : 1)),
-      risk = Math.max(0.03, Math.min(0.6, 0.05 + km * 0.006 + wanted * 0.04 + (POL.gni || 0) / 400 - V.ds - (lkCount(c) ? 0.02 : 0)));
-    return { km, dur, cargo, risk, V };
+      RIO = ["Ribeira", "Gaia", "Afurada", "Foz", "Avintes", "Leixões", "Matosinhos", "Praia da Madalena", "Palácio de Cristal"],
+      body = V.c ? V.c.lk.body : "",
+      boat = ["boat", "speed", "jet"].includes(body),
+      river = RIO.includes(D[a].pl) && RIO.includes(D[b].pl),
+      moto = ["moto", "vespa", "scoot", "bike"].includes(body) && km < 6,
+      dur = Math.max(5, Math.round((8 + km * 2.2) * V.sp * (moto ? 0.6 : 1))) * 6e4,
+      cargo = Math.round(opInc(c) * (1.5 + km / 8) * (BX[b] && BX[b].op ? 1.15 : 1) * (boat && river ? 1.2 : 1)),
+      risk = Math.max(0.03, Math.min(0.6, (0.05 + km * 0.006 + wanted * 0.04 + (POL.gni || 0) / 400 - V.ds - (lkCount(c) ? 0.02 : 0) - (moto ? 0.03 : 0) + (mhToday().rt || 0)) * (boat && river ? 0.5 : 1)));
+    return { km, dur, cargo, risk, V, boat, river, moto, bad: boat && !river ? "🌊 Os barcos só fazem rotas entre zonas à beira-rio." : "" };
   }
   function rtBusy(a) {
     return OB.rt.some((r) => r.a === a) || (OB.rc[a] || 0) > Date.now();
@@ -16918,6 +17184,7 @@
     if (v >= 0 && (OB.vc[v] || 0) > Date.now()) return toast("Esse veículo está apreendido.");
     const P = rtPlan(a, b, v),
       zs = [D[a].pl, D[b].pl];
+    if (P.bad) return toast(P.bad);
     OB.rt.push({ a, b, v: v >= 0 ? v : null, t: Date.now(), d: P.dur, cg: P.cargo, rk: +P.risk.toFixed(3), ok: Math.random() >= P.risk, z: zs[Math.floor(Math.random() * 2)] });
     OB.rc[a] = Date.now() + 4 * 36e5;
     RTW = { a: null, b: null, v: -1 };
@@ -16946,6 +17213,7 @@
         wanted = wUp(wanted + 1);
         maxW = Math.max(maxW, wanted);
         if (r.v != null) OB.vc[r.v] = Date.now() + 24 * 36e5;
+        insAdd(10);
         OB.s.rtc = (OB.s.rtc || 0) + 1;
         msg = `O piquete mandou parar a carrinha perto de ${r.z}. Perdeste a carga de ${eur(r.cg)}${r.v != null ? ` e ${D[r.v].nm} fica apreendido 24 h` : ""}. ⭐ +1 estrela.`;
         obLog("🚓", msg);
@@ -16982,7 +17250,7 @@
         P = rtPlan(W.a, W.b, W.v),
         busy = rtBusy(W.a),
         imp = W.v >= 0 && (OB.vc[W.v] || 0) > Date.now();
-      h += `<div class="rtp"><label>Origem<select id="rtA">${caves.map((c) => `<option value="${c.i}" ${c.i === W.a ? "selected" : ""}>🕳️ ${esc(c.nm)}${rtBusy(c.i) ? " · ⏳" : !opOn(c) ? " · parada" : ""}</option>`).join("")}</select></label><label>Destino<select id="rtB">${dests.map((c) => `<option value="${c.i}" ${c.i === W.b ? "selected" : ""}>${c.lk.em} ${esc(c.nm)} · ${rtDist(W.a, c.i).toFixed(1).replace(".", ",")} km</option>`).join("")}</select></label><label>Veículo<select id="rtV"><option value="-1">🚐 Carrinha da cave</option>${cars.map((x) => `<option value="${x.i}" ${x.i === W.v ? "selected" : ""}>${esc(x.nm)} · ${STL.car[0]} ${est(x)[0]} · ${STL.car[2]} ${est(x)[2]}${(OB.vc[x.i] || 0) > Date.now() ? " · apreendido" : ""}</option>`).join("")}</select></label></div><div class="opg rtg"><div><small>📏 Distância</small><b>${P.km.toFixed(1).replace(".", ",")} km</b></div><div><small>⏱️ Viagem</small><b>${Math.round(P.dur / 6e4)} min</b></div><div><small>💵 Carga</small><b>${eur(P.cargo)}</b></div><div><small>🚓 Risco de piquete</small><b>${Math.round(P.risk * 100)}%</b></div></div><button class="hgo" data-rtgo ${busy || imp || OB.rt.length >= 2 || !opOn(D[W.a]) ? "disabled" : ""}>${OB.rt.length >= 2 ? "🚐 As duas carrinhas estão na estrada" : busy ? `⏳ Esta cave volta a mandar daqui a ${obLeft(OB.rc[W.a] || Date.now())}` : imp ? "🚫 Veículo apreendido" : !opOn(D[W.a]) ? "⏸️ A cave está parada" : "🚐 Mandar a carrinha"}</button>`;
+      h += `<div class="rtp"><label>Origem<select id="rtA">${caves.map((c) => `<option value="${c.i}" ${c.i === W.a ? "selected" : ""}>🕳️ ${esc(c.nm)}${rtBusy(c.i) ? " · ⏳" : !opOn(c) ? " · parada" : ""}</option>`).join("")}</select></label><label>Destino<select id="rtB">${dests.map((c) => `<option value="${c.i}" ${c.i === W.b ? "selected" : ""}>${c.lk.em} ${esc(c.nm)} · ${rtDist(W.a, c.i).toFixed(1).replace(".", ",")} km</option>`).join("")}</select></label><label>Veículo<select id="rtV"><option value="-1">🚐 Carrinha da cave</option>${cars.map((x) => `<option value="${x.i}" ${x.i === W.v ? "selected" : ""}>${esc(x.nm)} · ${STL.car[0]} ${est(x)[0]} · ${STL.car[2]} ${est(x)[2]}${(OB.vc[x.i] || 0) > Date.now() ? " · apreendido" : ""}</option>`).join("")}</select></label></div><div class="opg rtg"><div><small>📏 Distância</small><b>${P.km.toFixed(1).replace(".", ",")} km</b></div><div><small>⏱️ Viagem</small><b>${Math.round(P.dur / 6e4)} min</b></div><div><small>💵 Carga</small><b>${eur(P.cargo)}</b></div><div><small>🚓 Risco de piquete</small><b>${Math.round(P.risk * 100)}%</b></div></div>${P.bad ? `<p class="pwarn">${P.bad}</p>` : P.boat && P.river ? `<p class="hbase">🌊 Rota pelo rio: metade do risco e +20% de carga.</p>` : P.moto ? `<p class="hbase">🛵 Fura o trânsito: mais rápido e menos risco.</p>` : ""}${mhToday().rt ? `<p class="hbase">📰 ${esc(mhToday().t)}: ${mhToday().rt > 0 ? "+" : ""}${Math.round(mhToday().rt * 100)}% de risco hoje.</p>` : ""}<button class="hgo" data-rtgo ${busy || imp || P.bad || OB.rt.length >= 2 || !opOn(D[W.a]) ? "disabled" : ""}>${OB.rt.length >= 2 ? "🚐 As duas carrinhas estão na estrada" : busy ? `⏳ Esta cave volta a mandar daqui a ${obLeft(OB.rc[W.a] || Date.now())}` : imp ? "🚫 Veículo apreendido" : !opOn(D[W.a]) ? "⏸️ A cave está parada" : "🚐 Mandar a carrinha"}</button>`;
     }
     const lg = OB.log.filter((x) => x.e === "🚐" || x.e === "🚓").slice(0, 4);
     if (lg.length) h += `<ul class="obl">${lg.map((x) => `<li>${x.e} ${esc(x.m)}</li>`).join("")}</ul>`;
@@ -17054,7 +17322,7 @@
       al.push(
         `<div class="obe mo"><div class="obeh"><em>🐀</em><div><b>Há uma toupeira na cave do ${esc(c.nm)}</b><small>Um informador da PJI está a passar tudo à Judiciária. Descobre quem é antes da rusga · ⏳ ${obLeft(m.x)}</small></div></div><ol class="mocl">${m.cl
           .slice(0, m.n)
-          .map((x, k) => `<li>${k === 1 && m.dog != null && D[m.dog] ? `🐕 ${esc(D[m.dog].nm)} farejou: ` : "🔎 "}${esc(x)}</li>`)
+          .map((x, k) => `<li>${k === 1 && m.dog != null && D[m.dog] ? `🐕 ${esc(D[m.dog].nm)} farejou: ` : k === 1 && m.cat != null && D[m.cat] ? `🐈 ${esc(D[m.cat].nm)} ouviu: ` : "🔎 "}${esc(x)}</li>`)
           .join("")}</ol>${m.n < m.cl.length ? `<button class="bb" data-mocl>🔎 Pagar a um informador: mais uma pista · 400 €</button>` : ""}<div class="mos">${m.sus
           .map((i) => {
             const x = D[i],
@@ -17111,6 +17379,13 @@
       ["🛡️", "Ninguém toca na cave", "Defende 3 ataques dos Corvos às caves.", (OB.s.crd || 0) >= 3],
       ["🚐", "Entregas ao domicílio", "Faz 10 entregas sem ser apanhado.", (OB.s.rt || 0) >= 10],
       ["🐕", "Matilha completa", "Junta todos os cães.", D.filter((c) => c.kind === "dog").every((c) => cnt[c.i])],
+      ["⚖️", "Absolvidos", "Sai em liberdade de um julgamento.", (ST.abs || 0) >= 1],
+      ["⛓️", "Fuga de Custoias", "Foge da prisão de Custoias.", (ST.esc || 0) >= 1],
+      ["🔨", "Martelo final", "Ganha um leilão de domingo.", (ST.auw || 0) >= 1],
+      ["🎓", "Cão adestrado", "Treina um truque de um cão até ao nível 3.", Object.values(DT.tr).some((x) => Object.values(x || {}).some((v) => v >= 3))],
+      ["🐈", "Rede de espiões", "Junta todos os gatos de bairro.", setOn("ct")],
+      ["🚋", "Volta para Lisboa", "Ganha um desafio do Alfacinha.", (ST.lxw || 0) >= 1],
+      ["🧩", "Colecionador", "Completa três coleções com bónus.", SETS.filter((x) => setOn(x[0])).length >= 3],
       ["🦴", "Guarda de honra", "Tem um cão na base, um numa cave e um nos golpes ao mesmo tempo.", !!dogBase() && !!dogG() && BIZ.some((c) => dogCv(c))],
     ];
   }
@@ -17137,7 +17412,7 @@
         ch = true;
       } else if (now >= OB.et && OB.ev.length < 2) {
         if (evSpawn()) ch = true;
-        OB.et = now + (5 + Math.random() * 4) * 36e5;
+        OB.et = now + (4.5 + Math.random()) * 864e5;
       }
       if (!OB.mt) {
         OB.mt = now + 10 * 36e5;
@@ -17287,7 +17562,7 @@
   }
   function dogFx(d) {
     const e = est(d);
-    return `🏠 Base: −${e[1] * 3}% na rusga, +${Math.round(e[1] * 1.5)} contra os Corvos · 🕳️ Cave: +${e[1] * 4 + e[3] * 2} de defesa${e[0] >= 7 ? ", fareja toupeiras" : ""} · 🎯 Golpes: +${Math.round((e[2] + e[0]) * 0.5)}%`;
+    return `🏠 Base: −${e[1] * 3}% na rusga, +${Math.round(e[1] * 1.5)} contra os Corvos · 🕳️ Cave: +${e[1] * 2 + e[3] + dtLv(d.i, "m") * 4} de defesa${e[0] >= 7 ? ", fareja toupeiras" : ""} · 🎯 Golpes: +${Math.round((e[2] + e[0]) * 0.3) + dtLv(d.i, "d")}%`;
   }
   function dogPanel() {
     const l = dogOwned(),
@@ -17297,7 +17572,7 @@
     h += `<div class="dogl">${l
       .map((d) => {
         const e = est(d);
-        return `<div class="dogr"><button class="dogp" data-cv="${d.i}">${pic(d)}</button><div class="dogt"><b>${esc(d.nm)} <small>${esc(d.r)}</small></b><small>${esc(d.role)}</small><small>${e.map((v, k) => `${STL.dog[k]} ${v}`).join(" · ")}</small><small class="dogfx">${dogFx(d)}</small>${dogSel(d.i)}</div></div>`;
+        return `<div class="dogr"><button class="dogp" data-cv="${d.i}">${pic(d)}</button><div class="dogt"><b>${esc(d.nm)} <small>${esc(d.r)}</small></b><small>${esc(d.role)}</small><small>${e.map((v, k) => `${STL.dog[k]} ${v}`).join(" · ")}</small><small class="dogfx">${dogFx(d)}</small>${dogSel(d.i)}${dtRow(d)}</div></div>`;
       })
       .join("")}</div>`;
     return h;
@@ -17338,6 +17613,659 @@
     }
   });
   dogGift();
+  /* ===== Invicta 12 ===== */
+  /* --- jornal da invicta --- */
+  function mhToday() {
+    const R = seedRand(today() + "jornal");
+    return MHL[Math.floor(R() * MHL.length)];
+  }
+  function mhB(g) {
+    const m = mhToday();
+    return (m.h || 0) + (m.z && g && m.z.includes(g.pl) ? m.zb : 0);
+  }
+  /* --- bónus extra dos golpes --- */
+  function plcB(g) {
+    if (!g) return 0;
+    return Math.min(
+      8,
+      D.filter((c) => c.kind === "plc" && cnt[c.i] && c.lk.z.includes(g.pl)).reduce((a, c) => a + c.lk.b, 0),
+    );
+  }
+  function disfN(t) {
+    return (t || []).filter((x) => x.c && !x.c.kind && EQ[x.c.i] && EQ[x.c.i].gear != null && D[EQ[x.c.i].gear] && D[EQ[x.c.i].gear].role === "Disfarce" && cnt[EQ[x.c.i].gear]).length;
+  }
+  function disfB(t) {
+    return Math.min(8, Math.round(disfN(t) * 2 * (mhToday().dx || 1)));
+  }
+  function jtFood() {
+    return JT.f != null && D[JT.f] && cnt[JT.f] && D[JT.f].kind === "food" ? D[JT.f] : null;
+  }
+  function jtB() {
+    const f = jtFood();
+    if (!f) return 0;
+    return ({ Comum: 1, Rara: 2, Épica: 3, Lendária: 4, Mítica: 4 }[f.r] || 1) + (PORTO.includes(f.nm) ? 1 : 0) + (setOn("pf") ? 2 : 0);
+  }
+  function setB() {
+    return (setOn("vf") ? 3 : 0) + (setOn("pl") ? 2 : 0) + (setOn("hv") ? 2 : 0);
+  }
+  function insKnow() {
+    const b = D.find((c) => c.nm === "Brás Cardoso");
+    return !!(b && cnt[b.i]);
+  }
+  function insB() {
+    const v = INS.lv >= 100 ? -12 : INS.lv >= 60 ? -5 : 0;
+    return insKnow() ? Math.round(v / 2) : v;
+  }
+  function catB() {
+    const c = catOn();
+    return c ? (est(c)[0] >= 8 ? 3 : 2) : 0;
+  }
+  function x12B(g, t) {
+    const v = [mhB(g), plcB(g), disfB(t), jtB(), setB(), catB()],
+      pos = v.filter((x) => x > 0).reduce((a, x) => a + x, 0),
+      neg = v.filter((x) => x < 0).reduce((a, x) => a + x, 0);
+    return Math.min(12, pos) + neg + insB();
+  }
+  /* --- treino de cães --- */
+  function dtLv(i, k) {
+    return ((DT.tr[i] || {})[k] || 0) | 0;
+  }
+  function dtArr(i) {
+    return [dtLv(i, "f"), dtLv(i, "m"), dtLv(i, "d"), 0];
+  }
+  function dtLevel(i) {
+    return 1 + dtLv(i, "f") + dtLv(i, "m") + dtLv(i, "d");
+  }
+  function dtStart(i, k) {
+    if (!dogOk(i)) return;
+    if (DT.cur) return toast(`🎓 O canil está ocupado com o ${D[DT.cur.i].nm}.`);
+    const l = dtLv(i, k);
+    if (l >= 3) return;
+    const [cost, h] = TRC[l];
+    if (euros < cost) return toast(`O treino custa ${eur(cost)} limpos.`);
+    euros -= cost;
+    DT.cur = { i, k, end: Date.now() + h * 36e5 };
+    save();
+    hud();
+    if (MSUB === "base") baseUI();
+    toast(`🎓 ${D[i].nm} começou a treinar ${TRK[k][1].toLowerCase()}. Fica pronto daqui a ${h} h.`, "ok");
+  }
+  function dtTick() {
+    if (!DT.cur || Date.now() < DT.cur.end) return false;
+    const { i, k } = DT.cur;
+    DT.tr[i] = DT.tr[i] || {};
+    DT.tr[i][k] = (DT.tr[i][k] || 0) + 1;
+    DT.cur = null;
+    toast(`🎓 ${D[i].nm} aprendeu a ${TRK[k][1].toLowerCase()} melhor: nível ${DT.tr[i][k]}. ${D[i].nm} está agora no nível ${dtLevel(i)}.`, "ok");
+    return true;
+  }
+  function dtRow(d) {
+    const cur = DT.cur && DT.cur.i === d.i ? DT.cur : null;
+    return `<div class="dtr"><small class="dtl">🎓 Nível ${dtLevel(d.i)}${cur ? ` · a treinar ${TRK[cur.k][1].toLowerCase()} · ${obLeft(cur.end)}` : ""}</small><div class="dtk">${Object.entries(TRK)
+      .map(([k, v]) => {
+        const l = dtLv(d.i, k),
+          nx = l < 3 ? TRC[l] : null;
+        return `<button class="dtb ${l ? "on" : ""}" data-dtr="${d.i}:${k}" ${!nx || DT.cur ? "disabled" : ""} title="${esc(v[3])}"><b>${v[0]} ${v[1]}</b><small>${"★".repeat(l)}${"☆".repeat(3 - l)}</small><small>${nx ? `${eur(nx[0])} · ${nx[1]} h` : "Máximo"}</small></button>`;
+      })
+      .join("")}</div></div>`;
+  }
+  /* --- gatos espiões --- */
+  function catOn() {
+    const i = CTS.on;
+    return i != null && D[i] && cnt[i] && D[i].kind === "cat" ? D[i] : null;
+  }
+  function catPanel() {
+    const l = D.filter((c) => c.kind === "cat" && cnt[c.i]),
+      all = D.filter((c) => c.kind === "cat"),
+      c = catOn();
+    let h = `<h3 class="hq">🐈 Gato de serviço <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">O gato de serviço espia para a Dupla: faz o reconhecimento dos golpes de graça, ouve pistas sobre toupeiras, descobre até onde o rival licita no leilão e baralha o inspetor.</p>`;
+    if (!l.length) return h + `<p class="rvcalm">Ainda não tens gatos. Saem nos pacotes.</p>`;
+    h += `<div class="dogl">${l
+      .map((x) => {
+        const e = est(x);
+        return `<div class="dogr ${c && c.i === x.i ? "duty" : ""}"><button class="dogp" data-cv="${x.i}">${pic(x)}</button><div class="dogt"><b>${esc(x.nm)} <small>${esc(x.r)}</small></b><small>${esc(x.role)}</small><small>${e.map((v, k) => `${STL.cat[k]} ${v}`).join(" · ")}</small>${c && c.i === x.i ? `<button class="bb" data-catoff>😴 Tirar de serviço</button>` : `<button class="bb buy" data-caton="${x.i}">🕵️ Pôr de serviço</button>`}</div></div>`;
+      })
+      .join("")}</div>`;
+    return h;
+  }
+  /* --- inspetor Brás Cardoso --- */
+  function insAdd(v) {
+    INS.lv = Math.max(0, Math.min(100, INS.lv + v * (catOn() ? 0.7 : 1)));
+  }
+  function insTick() {
+    const now = Date.now();
+    if (!INS.t) INS.t = now;
+    const d = (now - INS.t) / 864e5;
+    INS.t = now;
+    if (d > 0) INS.lv = Math.max(0, INS.lv - 4 * d);
+  }
+  function insLine() {
+    const l = Math.round(INS.lv);
+    return `<div class="insb ${l >= 100 ? "hot" : l >= 60 ? "warm" : ""}"><span>🕵️ Inspetor Brás «O Cão de Caça»</span><i><s style="width:${l}%"></s></i><small>${l >= 100 ? `Está à vossa espera: ${insB()}% nos golpes e, se falharem, vão de certeza a tribunal.` : l >= 60 ? `Anda perto: ${insB()}% nos golpes.` : "Ainda não vos encontrou."}${insKnow() ? " Conheces os métodos dele: metade do efeito." : ""}</small>${l > 0 ? `<button class="bb" data-insfk ${euros < 1500 || (INS.fk || 0) > Date.now() ? "disabled" : ""}>🗂️ Plantar pistas falsas · 1 500 € (−25)${(INS.fk || 0) > Date.now() ? ` · daqui a ${obLeft(INS.fk)}` : ""}</button>` : ""}</div>`;
+  }
+  /* --- tribunal --- */
+  const JGL = {
+    of: ["👨‍⚖️", "Defensor oficioso", 0, 0, "Grátis, mas mal leu o processo."],
+    lp: ["👩‍💼", "Dra. Lurdes Pires", 2000, 12, "Advogada do bairro, conhece os juízes todos."],
+    pa: ["🐆", "Dr. Albano «O Pantera»", 7500, 25, "O advogado mais caro do Porto. Nunca perdeu um caso em direto na televisão."],
+  };
+  const JGB = {
+    no: ["🙅", "Sem suborno", 0, 0, 0],
+    of: ["📁", "Oficial de justiça", 3000, 12, 0.15],
+    jz: ["⚖️", "O juiz", 10000, 28, 0.3],
+  };
+  function jgJudge() {
+    const j = D.find((c) => c.nm === "Mário Teixeira");
+    return !!(j && cnt[j.i]);
+  }
+  function jgCalc() {
+    const b = BEA > -1 && cnt[BEA],
+      law = JG.law === "bea" ? 20 : JGL[JG.law][3],
+      wit = (JG.wit || []).reduce((a, i) => {
+        const l = est(D[i])[3];
+        return a + (l < 4 ? -6 : Math.round(l * 1.5));
+      }, 0),
+      br = JGB[JG.br],
+      brv = br[3] + (JG.br === "jz" && jgJudge() ? 10 : 0),
+      base = 30 - wanted * 4 - (INS.lv >= 100 ? 10 : 0);
+    return { b, law, wit, brv, risk: JG.br === "jz" && jgJudge() ? 0.1 : br[4], ch: Math.max(5, Math.min(90, base + law + wit + brv)), base };
+  }
+  function jgOpen() {
+    if (!JG) return;
+    const g = GO.find((x) => x.id === JG.g),
+      k = jgCalc(),
+      lawOpts = Object.entries(JGL).concat(k.b ? [["bea", ["👩‍⚖️", D[BEA].nm, 0, 20, "A tua advogada de confiança. Não cobra à Dupla."]]] : []),
+      wits = D.filter((c) => !c.kind && cnt[c.i] && c.f !== "V" && c.f !== "L")
+        .sort((a, z) => est(z)[3] - est(a)[3])
+        .slice(0, 8);
+    let h = `<div class="jgh"><em>⚖️</em><div><small>Tribunal de São João Novo</small><h2 class="hti">A Dupla Venera vai a julgamento</h2><small>Acusados do golpe «${esc(g ? g.n : "")}»${jgJudge() ? " · Conheces o juiz Mário Teixeira" : ""}</small></div></div>`;
+    h += `<h3 class="hq">1. Advogado</h3><div class="jgo">${lawOpts
+      .map(([kk, v]) => `<button class="obb ${JG.law === kk ? "sel" : ""}" data-jglaw="${kk}"><b>${v[0]} ${esc(v[1])}</b><small>${v[2] ? eur(v[2]) + " limpos · " : "Grátis · "}+${v[3]}%</small><small>${esc(v[4])}</small></button>`)
+      .join("")}</div>`;
+    h += `<h3 class="hq">2. Testemunhas <span class="cnt">${(JG.wit || []).length}/2</span></h3><p class="hbase">Quem tem boa Lábia convence o juiz. Quem tem menos de 4 atrapalha-se.</p><div class="jgw">${wits
+      .map((c) => {
+        const on = (JG.wit || []).includes(c.i),
+          l = est(c)[3];
+        return `<button class="mosb ${on ? "sel" : ""}" data-jgwit="${c.i}"><span class="cav">${pic(c)}</span><b>${esc(c.nm)}</b><small>Lábia ${l} · ${l < 4 ? "−6%" : "+" + Math.round(l * 1.5) + "%"}</small></button>`;
+      })
+      .join("") || `<p class="eqb">Não tens ninguém para testemunhar.</p>`}</div>`;
+    h += `<h3 class="hq">3. Suborno</h3><div class="jgo">${Object.entries(JGB)
+      .map(([kk, v]) => `<button class="obb ${JG.br === kk ? "sel" : ""}" data-jgbr="${kk}"><b>${v[0]} ${v[1]}</b><small>${v[2] ? eur(v[2]) + " sujos · +" + (v[3] + (kk === "jz" && jgJudge() ? 10 : 0)) + "%" : "Sem risco"}</small>${v[4] ? `<small>${Math.round((kk === "jz" && jgJudge() ? 0.1 : v[4]) * 100)}% de ser descoberto</small>` : ""}</button>`)
+      .join("")}</div>`;
+    h += `<div class="opsum"><h3>🔨 Hipóteses de absolvição: ${k.ch}%</h3><small>Começa em ${k.base}% (estrelas e inspetor) · advogado +${k.law}% · testemunhas ${k.wit >= 0 ? "+" : ""}${k.wit}% · suborno +${k.brv}%</small><small>Se não forem absolvidos, ainda há 20% de hipóteses de pena suspensa com multa. Senão, vão para Custoias 3 dias.</small><button class="hgo" data-jggo>🔨 Ouvir a sentença</button></div>`;
+    $("jgBox").innerHTML = h;
+    if (!$("dJg").open)
+      try {
+        $("dJg").showModal();
+      } catch (e) {}
+  }
+  function jgGo() {
+    if (!JG) return;
+    const k = jgCalc(),
+      law = JG.law === "bea" ? 0 : JGL[JG.law][2],
+      br = JGB[JG.br];
+    if (euros < law) return toast(`O advogado custa ${eur(law)} limpos.`);
+    if (sujo < br[2]) return toast(`O suborno precisa de ${eur(br[2])} sujos.`);
+    euros -= law;
+    sujo -= br[2];
+    let ch = k.ch,
+      found = false;
+    if (br[2] && Math.random() < k.risk) {
+      found = true;
+      ch = Math.max(2, ch - (JG.br === "jz" ? 35 : 25));
+    }
+    const r = Math.random() * 100;
+    let res, msg;
+    if (r < ch) {
+      res = "abs";
+      wanted = Math.max(0, wanted - 1);
+      ST.abs = (ST.abs || 0) + 1;
+      msg = "Absolvidos! A Dupla sai pela porta da frente do tribunal, de sorriso na cara. −1 estrela de procurado.";
+    } else if (r < ch + 20) {
+      res = "sus";
+      const f = Math.min(euros, 3000);
+      euros -= f;
+      msg = `Pena suspensa. Pagam ${eur(f)} de multa e saem em liberdade, mas o juiz não gostou nada de vos ver.`;
+    } else {
+      res = "pr";
+      PR = { on: 1, t: Date.now(), until: Date.now() + 3 * 864e5, next: Date.now(), tries: 0 };
+      msg = "Condenados! A Dupla vai para a prisão de Custoias durante 3 dias. Enquanto lá estiverem, os negócios rendem metade, as caves param e não há golpes. A não ser que fujam…";
+    }
+    if (found) msg = `🚨 O suborno foi descoberto em pleno julgamento! ${msg}`;
+    JG = null;
+    obLog("⚖️", msg);
+    save();
+    hud();
+    golpes();
+    ach();
+    sfx(res === "abs" ? "Lendária" : "alarm");
+    $("jgBox").innerHTML = `<div class="cine pcine ${res === "pr" ? "raid" : ""}"><div class="lbx t"></div><svg class="scn" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="${res === "abs" ? "#1f4d2e" : res === "sus" ? "#4d3a1f" : "#3a0d1a"}"/><text x="180" y="105" text-anchor="middle" font-size="70">${res === "abs" ? "🕊️" : res === "sus" ? "💶" : "⛓️"}</text></svg><div class="lbx b"></div><div class="stamp">${res === "abs" ? "ABSOLVIDOS" : res === "sus" ? "PENA SUSPENSA" : "CONDENADOS"}</div></div><p class="hp">${esc(msg)}</p>${res === "pr" ? `<button class="hgo" data-prgo>⛓️ Ir para Custoias</button>` : `<button class="hgo" data-jgclose>Continuar</button>`}`;
+  }
+  /* --- prisão de Custoias --- */
+  const PRG0 = () => ({ st: 0, lives: 2, route: "tunel", helper: null, run: false });
+  let PRG = null;
+  const PRR = {
+    tunel: ["🥄", "Túnel com a colher", ["Escavar o último metro", "Passar por baixo do pátio", "Sair no esgoto da rua"], "Zeca Colher"],
+    roupa: ["🧺", "Camião da lavandaria", ["Esconder no cesto da roupa", "Passar o portão no camião", "Saltar com o camião em andamento"], "Big Gil"],
+    lencol: ["🪢", "Corda de lençóis", ["Serrar as grades da janela", "Descer pela corda", "Saltar o muro de fora"], "Tó Lençol"],
+  };
+  function prGuard() {
+    const G = ["Guarda Ferraz", "Guarda Lurdes", "Chefe Santos"],
+      n = G[Math.floor(Date.now() / (4 * 36e5)) % 3];
+    return D.find((c) => c.nm === n);
+  }
+  function prZone() {
+    const g = prGuard(),
+      h = PRG && PRG.helper != null ? D[PRG.helper] : null;
+    let z = 22;
+    if (h) z += h.nm === PRR[PRG.route][3] ? 14 : h.nm === "Mestre Chaves" ? 10 : 6;
+    if (setOn("cs")) z += 10;
+    if (g) {
+      z += g.nm === "Guarda Ferraz" ? -6 : g.nm === "Chefe Santos" ? -4 : 4;
+      if (cnt[g.i]) z += 6;
+    }
+    return Math.max(10, Math.min(60, z));
+  }
+  function prUI() {
+    if (!PR.on) return;
+    if (!PRG) PRG = PRG0();
+    const g = prGuard(),
+      helpers = D.filter((c) => c.f === "cus" && cnt[c.i]),
+      cd = (PR.next || 0) > Date.now();
+    let h = `<div class="jgh"><em>⛓️</em><div><small>Estabelecimento Prisional de Custoias</small><h2 class="hti">Plano de fuga</h2><small>Pena até ${new Date(PR.until).toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" })} às ${new Date(PR.until).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}</small></div></div>`;
+    if (PRG.run) {
+      const R = PRR[PRG.route];
+      h += `<div class="prg"><p class="hbase">${R[0]} ${esc(R[1])} · Passo ${PRG.st + 1} de 3 · ${"❤️".repeat(PRG.lives)}${"🖤".repeat(2 - PRG.lives)}</p><h3>${esc(R[2][PRG.st])}</h3><div class="prbar" id="prBar"><i class="prz" style="left:${PRG.zx}%;width:${PRG.z}%"></i><b class="prc" id="prC"></b></div><p class="hbase">Toca em «Agora!» quando o cursor estiver na zona verde. ${g ? `O ${esc(g.nm)} anda a fazer a ronda.` : ""}</p><button class="hgo prnow" data-prnow>Agora!</button></div>`;
+      $("jgBox").innerHTML = h;
+      prLoop();
+      return;
+    }
+    h += `<p class="hbase">De serviço: ${g ? `<b>${esc(g.nm)}</b> (${g.nm === "Guarda Ferraz" ? "nunca dorme: mais difícil" : g.nm === "Chefe Santos" ? "tem as chaves todas: difícil" : "distrai-se com as novelas: mais fácil"})${cnt[g.i] ? " · deve-te um favor e faz vista grossa" : ""}` : "ninguém"}.</p>`;
+    h += `<h3 class="hq">1. Por onde fogem?</h3><div class="jgo">${Object.entries(PRR)
+      .map(([k, r]) => `<button class="obb ${PRG.route === k ? "sel" : ""}" data-prroute="${k}"><b>${r[0]} ${esc(r[1])}</b><small>Ideal com ${esc(r[3])}</small></button>`)
+      .join("")}</div>`;
+    h += `<h3 class="hq">2. Quem ajuda?</h3><div class="jgw">${helpers
+      .map((c) => `<button class="mosb ${PRG.helper === c.i ? "sel" : ""}" data-prhelp="${c.i}"><span class="cav">${pic(c)}</span><b>${esc(c.nm)}</b><small>${esc(c.nk)}</small></button>`)
+      .join("") || `<p class="eqb">Não tens colegas de cela. As cartas da ⛓️ Malta de Custoias saem nos pacotes.</p>`}</div>`;
+    h += `<div class="opsum"><h3>🟩 Zona segura: ${prZone()}%</h3><small>Três passos. Tens duas vidas: se falhares duas vezes, apanham-vos e a pena aumenta um dia.</small><button class="hgo" data-prstart ${cd ? "disabled" : ""}>${cd ? `⏳ Próxima tentativa daqui a ${obLeft(PR.next)}` : "🏃 Tentar fugir"}</button><button class="bb" data-jgclose>Esperar na cela</button></div>`;
+    $("jgBox").innerHTML = h;
+  }
+  function prOpen() {
+    if (!PR.on) return;
+    prUI();
+    if (!$("dJg").open)
+      try {
+        $("dJg").showModal();
+      } catch (e) {}
+  }
+  function prNewStage() {
+    PRG.z = prZone() - PRG.st * 3;
+    PRG.zx = Math.round(5 + Math.random() * (90 - PRG.z));
+    PRG.t0 = performance.now();
+    PRG.sp = 0.8 + PRG.st * 0.3;
+  }
+  function prPos() {
+    const f = (((performance.now() - PRG.t0) / 1000) * PRG.sp) % 2;
+    return (f < 1 ? f : 2 - f) * 100;
+  }
+  function prLoop() {
+    const c = $("prC");
+    if (!c || !PRG || !PRG.run) return;
+    c.style.left = prPos() + "%";
+    requestAnimationFrame(prLoop);
+  }
+  function prNow() {
+    if (!PRG || !PRG.run) return;
+    const p = prPos(),
+      ok = p >= PRG.zx && p <= PRG.zx + PRG.z;
+    if (ok) {
+      sfx("click");
+      PRG.st++;
+      if (PRG.st >= 3) {
+        PRG.run = false;
+        PR = { on: 0 };
+        wanted = wUp(wanted + 1);
+        maxW = Math.max(maxW, wanted);
+        ST.esc = (ST.esc || 0) + 1;
+        obLog("⛓️", "A Dupla fugiu de Custoias! Toda a polícia do Porto anda à procura deles.");
+        save();
+        hud();
+        golpes();
+        ach();
+        sfx("Lendária");
+        $("jgBox").innerHTML = `<div class="cine pcine"><div class="lbx t"></div><svg class="scn" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="#10142c"/><text x="180" y="108" text-anchor="middle" font-size="70">🏃‍♀️🏃‍♂️</text></svg><div class="lbx b"></div><div class="stamp">FUGIRAM!</div></div><p class="hp">A Dupla Venera fugiu de Custoias! Estão livres, mas com mais uma estrela de procurado.</p><button class="hgo" data-jgclose>Continuar</button>`;
+        return;
+      }
+      prNewStage();
+      prUI();
+    } else {
+      PRG.lives--;
+      sfx("fail");
+      if (PRG.lives <= 0) {
+        PRG.run = false;
+        PR.until += 864e5;
+        PR.next = Date.now() + 4 * 36e5;
+        PR.tries = (PR.tries || 0) + 1;
+        save();
+        toast("🚨 Apanhados a meio da fuga! Mais um dia de pena. Podes tentar outra vez daqui a 4 horas.");
+        prUI();
+        return;
+      }
+      toast("😬 Por pouco! O guarda olhou para trás. Tenta outra vez.");
+      prNewStage();
+      prUI();
+    }
+  }
+  function prTick() {
+    if (PR.on && Date.now() >= PR.until) {
+      PR = { on: 0 };
+      wanted = 0;
+      obLog("⛓️", "A Dupla cumpriu a pena e saiu de Custoias com a ficha limpa.");
+      toast("🔓 A Dupla cumpriu a pena e saiu de Custoias. Ficha limpa: 0 estrelas.", "ok");
+      return true;
+    }
+    return false;
+  }
+  function prBanner() {
+    if (!PR.on) return "";
+    return `<div class="hxb"><em>⛓️</em><div><strong>A Dupla está presa em Custoias</strong><small>Sai a ${new Date(PR.until).toLocaleDateString("pt-PT", { weekday: "long", day: "numeric" })} às ${new Date(PR.until).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}. Os negócios rendem metade e as caves estão paradas.</small><button class="bb" data-propen>🏃 Plano de fuga</button></div></div>`;
+  }
+  /* --- leilão de domingo --- */
+  function auWin() {
+    const d = new Date();
+    return d.getDay() === 0 && d.getHours() >= 19;
+  }
+  function auNext() {
+    const d = new Date(),
+      n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + ((7 - d.getDay()) % 7), 19, 0, 0);
+    if (n <= d) n.setDate(n.getDate() + 7);
+    return n;
+  }
+  function auEnsure() {
+    if (!auWin() || AU.wk === wkKey()) return false;
+    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L";
+    let pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Lendária");
+    if (!pool.length) pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Épica");
+    if (!pool.length) pool = D.filter((c) => ok(c) && c.r === "Lendária");
+    const lot = pool[Math.floor(Math.random() * pool.length)],
+      wk = wkKey(),
+      rv = parseInt(wk.replace(/\D/g, "").slice(-2), 10) % 2 ? "lx" : "corvos",
+      base = { Lendária: 8000, Épica: 3500, Rara: 1500 }[lot.r] || 3000;
+    AU = { wk, lot: lot.i, rv, st: Math.round((base * 0.6) / 500) * 500, bid: Math.round((base * 0.6) / 500) * 500, by: "", max: Math.round((base * (0.9 + Math.random() * 0.9) * (rv === "lx" ? 1.15 : 1)) / 100) * 100, done: 0, res: "", log: [] };
+    toast(`🔨 O leilão do mercado negro abriu! Hoje há ${lot.nm} (${lot.r}). Vai à 🛒 Loja → Mercado negro.`, "ok");
+    return true;
+  }
+  function auRv() {
+    return AU.rv === "lx" ? ["🚋", "Duarte «O Alfacinha»"] : ["🐦‍⬛", "Vítor Corvo"];
+  }
+  function auBid(step) {
+    if (!auWin() || AU.wk !== wkKey() || AU.done) return;
+    const nb = AU.by ? AU.bid + step : AU.st;
+    if (sujo < nb) return toast(`Precisas de ${eur(nb)} sujos para licitar.`);
+    const [re, rn] = auRv();
+    AU.bid = nb;
+    AU.by = "me";
+    AU.log.unshift(`🙋 Tu: ${eur(nb)}`);
+    if (AU.max > nb) {
+      const rb = Math.min(AU.max, nb + [500, 1000, 1500][Math.floor(Math.random() * 3)]);
+      AU.bid = rb;
+      AU.by = "rv";
+      AU.log.unshift(`${re} ${rn}: ${eur(rb)}`);
+      sfx("click");
+    } else {
+      AU.done = 1;
+      AU.res = "win";
+      sujo -= nb;
+      cnt[AU.lot] = (cnt[AU.lot] || 0) + 1;
+      ST.auw = (ST.auw || 0) + 1;
+      AU.log.unshift(`🔨 ${rn} desistiu. Vendido à Dupla por ${eur(nb)}!`);
+      obLog("🔨", `Ganhaste ${D[AU.lot].nm} no leilão por ${eur(nb)} sujos.`);
+      album();
+      ach();
+      sfx("Lendária");
+      toast(`🔨 Vendido! ${D[AU.lot].nm} é teu por ${eur(nb)} sujos.`, "ok");
+    }
+    AU.log = AU.log.slice(0, 8);
+    save();
+    hud();
+    auUI();
+  }
+  function auQuit() {
+    if (AU.done) return;
+    const [re, rn] = auRv();
+    AU.done = 1;
+    AU.res = "lose";
+    AU.log.unshift(`${re} ${rn} levou a carta por ${eur(AU.bid)}.`);
+    obLog("🔨", `${rn} ganhou o leilão de domingo.`);
+    save();
+    auUI();
+  }
+  function auSpy() {
+    const c = catOn();
+    if (setOn("ct")) return `🐈 Os gatos do bairro ouviram tudo: o rival não passa dos ${eur(AU.max)}.`;
+    if (c && est(c)[0] >= 8) return `🐈 ${c.nm} espiou: o rival não deve passar dos ${eur(Math.round((AU.max * 1.1) / 500) * 500)}.`;
+    if (c) return `🐈 ${c.nm} espiou: o rival traz entre ${eur(Math.round((AU.max * 0.75) / 500) * 500)} e ${eur(Math.round((AU.max * 1.25) / 500) * 500)}.`;
+    return "";
+  }
+  function auUI() {
+    const el = $("auBox");
+    if (!el) return;
+    if (AU.wk && AU.wk !== wkKey() && !AU.done) {
+      AU.done = 1;
+      AU.res = "lose";
+    }
+    if (auWin() && AU.wk === wkKey()) {
+      const c = D[AU.lot],
+        [re, rn] = auRv();
+      el.innerHTML = `<div class="auc"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Paga-se em dinheiro sujo · ${re} Contra ${esc(rn)} · fecha à meia-noite</small></div></div><div class="aug"><div class="aucard">${front(c)}</div><div class="aus"><small>Lance atual</small><b>${AU.by ? eur(AU.bid) : "—"}</b><small>${AU.by === "rv" ? `${re} ${esc(rn)} está a ganhar` : AU.by === "me" ? "Estás a ganhar" : `Base: ${eur(AU.st)}`}</small>${auSpy() ? `<p class="auspy">${esc(auSpy())}</p>` : ""}${
+        AU.done
+          ? `<p class="hp">${AU.res === "win" ? "🏆 A carta é tua!" : `😤 ${esc(rn)} levou a carta.`}</p>`
+          : `<div class="aub">${AU.by ? [500, 1000, 2500].map((s) => `<button class="bb buy" data-aubid="${s}">+${eur(s)}</button>`).join("") : `<button class="bb buy" data-aubid="0">🙋 Abrir com ${eur(AU.st)}</button>`}<button class="bb" data-auquit>🏳️ Desistir</button></div>`
+      }</div></div>${AU.log.length ? `<ul class="obl">${AU.log.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
+    } else {
+      const n = auNext(),
+        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${D[AU.lot].nm}.` : "") : "";
+      el.innerHTML = `<div class="auc off"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Todos os domingos das 19h à meia-noite há uma carta rara a leilão, contra os Corvos ou os Alfacinhas. Paga-se em sujo. Abre daqui a ${obLeft(n.getTime())}.${last ? " " + esc(last) : ""}</small></div></div></div>`;
+    }
+  }
+  /* --- desafio semanal do Alfacinha --- */
+  const LXT = {
+    rt: ["🚐", "Faz 3 entregas de carrinha sem seres apanhado", () => OB.s.rt || 0, 3],
+    rot: ["⚡", "Ganha 8 pacotes na Rotina", () => PB.tot || 0, 8],
+    pk: ["🎴", "Abre 12 pacotes", () => packs || 0, 12],
+    heist: ["🎯", "Faz o golpe da semana com sucesso", () => ST.win || 0, 1],
+    gym: ["🏋️", "Treina 4 vezes no ginásio", () => ST.gym || 0, 4],
+    au: ["🔨", "Ganha o leilão de domingo", () => ST.auw || 0, 1],
+  };
+  function lxTick() {
+    const wk = wkKey();
+    if (LX.wk === wk) {
+      if (!LX.done && LXT[LX.k] && LXT[LX.k][2]() - LX.b >= LXT[LX.k][3]) {
+        LX.done = 1;
+        LX.res = "win";
+        PB.g++;
+        euros += 2000;
+        ST.lxw = (ST.lxw || 0) + 1;
+        obLog("🚋", "Ganhaste o desafio do Alfacinha: +1 Pacote Dourado e 2 000 €.");
+        toast("🚋 Ganhaste o desafio do Alfacinha! +1 Pacote Dourado e 2 000 €. Ele voltou para Lisboa de cabeça baixa.", "ok");
+        return true;
+      }
+      return false;
+    }
+    if (LX.wk && !LX.done) {
+      const f = Math.min(euros, 1000);
+      euros -= f;
+      obLog("🚋", `Perdeste o desafio do Alfacinha e pagaste ${eur(f)} da aposta.`);
+      toast(`🚋 O Alfacinha ganhou a aposta da semana passada. Pagaste ${eur(f)}.`);
+    }
+    const ks = Object.keys(LXT),
+      k = ks[Math.floor(Math.random() * ks.length)];
+    LX = { wk, k, b: LXT[k][2](), done: 0, res: "" };
+    return true;
+  }
+  function lxCard() {
+    if (!LX.wk || !LXT[LX.k]) return "";
+    const t = LXT[LX.k],
+      p = Math.min(t[3], Math.max(0, t[2]() - LX.b));
+    return `<button class="tdc ${LX.done ? "ok" : "todo"}" data-td="lx"><em>🚋</em><strong>Desafio do Alfacinha</strong><small>${LX.done ? "Ganhaste esta semana" : `${t[0]} ${esc(t[1])} · ${p}/${t[3]}`}</small></button>`;
+  }
+  /* --- coleções com bónus --- */
+  function setsHTML() {
+    return `<h3 class="hq">🧩 Coleções com bónus</h3><div class="sets">${SETS.map(([k, e, n, f, d]) => {
+      const l = D.filter(f),
+        h = l.filter((c) => cnt[c.i]).length,
+        ok = l.length && h === l.length;
+      return `<div class="set ${ok ? "on" : ""}"><b>${e} ${esc(n)}</b><small>${h}/${l.length} · ${esc(d)}</small><i><s style="width:${l.length ? Math.round((h / l.length) * 100) : 0}%"></s></i></div>`;
+    }).join("")}</div>`;
+  }
+  /* --- eventos --- */
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const dr = t.closest("[data-dtr]");
+    if (dr) {
+      const [i, k] = dr.dataset.dtr.split(":");
+      dtStart(+i, k);
+      return;
+    }
+    const co = t.closest("[data-caton]");
+    if (co) {
+      CTS.on = +co.dataset.caton;
+      save();
+      if (MSUB === "base") baseUI();
+      toast(`🐈 ${D[CTS.on].nm} está de serviço. Ouvidos atentos.`, "ok");
+      return;
+    }
+    if (t.closest("[data-catoff]")) {
+      CTS.on = null;
+      save();
+      if (MSUB === "base") baseUI();
+      return;
+    }
+    if (t.closest("[data-insfk]")) {
+      if (euros < 1500 || (INS.fk || 0) > Date.now()) return;
+      euros -= 1500;
+      INS.lv = Math.max(0, INS.lv - 25);
+      INS.fk = Date.now() + 864e5;
+      save();
+      hud();
+      golpes();
+      toast("🗂️ Pistas falsas plantadas. O Inspetor Brás foi atrás de um fantasma para Gaia.", "ok");
+      return;
+    }
+    const jl = t.closest("[data-jglaw]");
+    if (jl && JG) {
+      JG.law = jl.dataset.jglaw;
+      jgOpen();
+      return;
+    }
+    const jw = t.closest("[data-jgwit]");
+    if (jw && JG) {
+      const i = +jw.dataset.jgwit;
+      JG.wit = JG.wit || [];
+      if (JG.wit.includes(i)) JG.wit = JG.wit.filter((x) => x !== i);
+      else if (JG.wit.length < 2) JG.wit.push(i);
+      jgOpen();
+      return;
+    }
+    const jb = t.closest("[data-jgbr]");
+    if (jb && JG) {
+      JG.br = jb.dataset.jgbr;
+      jgOpen();
+      return;
+    }
+    if (t.closest("[data-jggo]")) {
+      jgGo();
+      return;
+    }
+    if (t.closest("[data-jgclose]")) {
+      PRG = null;
+      $("dJg").close();
+      return;
+    }
+    if (t.closest("[data-prgo]") || t.closest("[data-propen]")) {
+      PRG = null;
+      prOpen();
+      return;
+    }
+    const prr = t.closest("[data-prroute]");
+    if (prr && PRG) {
+      PRG.route = prr.dataset.prroute;
+      prUI();
+      return;
+    }
+    const prh = t.closest("[data-prhelp]");
+    if (prh && PRG) {
+      const i = +prh.dataset.prhelp;
+      PRG.helper = PRG.helper === i ? null : i;
+      prUI();
+      return;
+    }
+    if (t.closest("[data-prstart]")) {
+      if (!PR.on || (PR.next || 0) > Date.now()) return;
+      PRG.run = true;
+      PRG.st = 0;
+      PRG.lives = 2;
+      prNewStage();
+      prUI();
+      return;
+    }
+    if (t.closest("[data-prnow]")) {
+      prNow();
+      return;
+    }
+    const ab = t.closest("[data-aubid]");
+    if (ab) {
+      auBid(+ab.dataset.aubid);
+      return;
+    }
+    if (t.closest("[data-auquit]")) {
+      auQuit();
+      return;
+    }
+  });
+  document.addEventListener("change", (e) => {
+    const j = e.target.closest("#jtSel");
+    if (j) {
+      const v = +j.value;
+      JT.f = v >= 0 ? v : null;
+      save();
+      golpes();
+      planUI();
+      if (JT.f != null) toast(`🍽️ Jantar de equipa: ${D[JT.f].nm}. Energia para o golpe: +${jtB()}%.`, "ok");
+    }
+  });
+  $("dJg").addEventListener("close", () => {
+    if (PRG) PRG.run = false;
+  });
+  function x12Tick() {
+    let ch = false;
+    insTick();
+    if (dtTick()) ch = true;
+    if (prTick()) ch = true;
+    if (auEnsure()) ch = true;
+    if (lxTick()) ch = true;
+    if (ch) {
+      save();
+      hud();
+      golpes();
+      ach();
+    }
+    if (location.hash.slice(1) === "loja" && LSUB === "mn") auUI();
+    if (location.hash.slice(1) === "mapa" && MSUB === "base" && DT.cur) baseUI();
+  }
+  if (!ST.v12) {
+    const now = Date.now();
+    OB.et = now + (4.5 + Math.random()) * 864e5;
+    OB.mt = Math.max(OB.mt || 0, now + 6 * 864e5);
+    OB.ct = Math.max(OB.ct || 0, now + 4 * 864e5);
+    ST.v12 = 1;
+    save();
+  }
+  setInterval(x12Tick, 30000);
+  setTimeout(() => {
+    x12Tick();
+    if (JG) jgOpen();
+  }, 3000);
   loadPH().then(() => {
     if (PH.size) {
       album();
