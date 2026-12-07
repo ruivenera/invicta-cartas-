@@ -1145,7 +1145,7 @@ html.noscroll body {
     stroke-dashoffset: -24;
   }
 }
-.pin {
+button.pin {
   position: absolute;
   transform: translate(-50%, -50%);
   width: 46px;
@@ -1157,27 +1157,27 @@ html.noscroll body {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
   animation: v7pin 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
-.pin.it {
+button.pin.it {
   width: 36px;
   height: 36px;
   border-color: #9ad4df;
 }
-.pin .im {
+button.pin .im {
   display: block;
   width: 100%;
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
 }
-.pin .im svg,
-.pin .im img {
+button.pin .im svg,
+button.pin .im img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 24%;
   display: block;
 }
-.pin em {
+button.pin em {
   position: absolute;
   right: -8px;
   bottom: -6px;
@@ -1914,7 +1914,7 @@ html.noscroll body {
   font-weight: 600;
 }
 .cx {
-  background: #f6f1e7;
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 10px 12px;
@@ -2020,7 +2020,7 @@ html.noscroll body {
   .board .chalk,
   .gye.anim,
   #mk .pqr,
-  .pin {
+  button.pin {
     animation: none;
   }
 }
@@ -11022,6 +11022,56 @@ footer.wrap p {
   color: #fff;
   border-color: #454d6b;
 }
+/* Invicta 13.1: escola */
+.schg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+.schb {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  min-height: 110px;
+}
+.schb:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+.schb em {
+  font-style: normal;
+  font-size: 28px;
+}
+.schb b {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.schb small {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: auto;
+}
+.schb.won {
+  border-color: #7dffb5;
+}
+.schn {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.mgcgo,
+.mgnstop {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
 
 </style>
 </head>
@@ -18139,7 +18189,7 @@ footer.wrap p {
       "Mãe do Rui. Planeia um golpe como quem planeia o almoço de domingo: horários, plano B e comida para todos. Na Velha Guarda, nenhum plano saía sem a assinatura dela.",
       [10, 5, 7, 9],
       "Baixa",
-      { sk: "#e3b897", h: "liso", hc: "#3a2a20", o: "#8e1b3a", m: "smile", a: ["glasses", "hoops"], sp: "cerebro" },
+      { sk: "#d29b76", h: "pony", round: 1, nat: 1, hc: "#d2ab70", hr: "#5a4230", bc: "#4a3222", strand: 1, o: "#8e1b3a", m: "bigsmile", eye: "#3a2414", a: ["flor"], sp: "cerebro" },
       1,
     ],
   ].forEach((x) => {
@@ -18441,13 +18491,13 @@ footer.wrap p {
       skDD = shade(sk, 0.66),
       lip = L.lips || (fem ? shade("#b8475a", L.s > 3 ? 0.7 : 1) : shade(sk, 0.62));
     const grey = /^#(c|d|e|b)/i.test(hc),
-      brow = grey ? "#8a8a8a" : shade(hc, hc === "#e3c07a" || hc === "#e8c77c" ? 0.75 : 1);
+      brow = L.bc || (grey ? "#8a8a8a" : shade(hc, hc === "#e3c07a" || hc === "#e8c77c" ? 0.75 : 1));
     let s = `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
   <linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(f.c[0], 0.55)}"/><stop offset=".55" stop-color="${f.c[0]}"/><stop offset="1" stop-color="${f.c[1]}"/></linearGradient>
   <radialGradient id="${u}b"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="#ffd38a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
   <radialGradient id="${u}s" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="${skL}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${skD}"/></radialGradient>
   <radialGradient id="${u}sf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(94.2 95.3) scale(54 73.5)"><stop offset="0" stop-color="${skL}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${skD}"/></radialGradient>
-  <linearGradient id="${u}h" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${shade(hc, 1.35)}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${shade(hc, 0.7)}"/></linearGradient>
+  <linearGradient id="${u}h" x1="0" y1="0" x2=".3" y2="1">${L.hr ? `<stop offset="0" stop-color="${L.hr}"/><stop offset=".38" stop-color="${shade(L.hr, 1.15)}"/><stop offset=".62" stop-color="${hc}"/><stop offset="1" stop-color="${shade(hc, 1.1)}"/>` : `<stop offset="0" stop-color="${shade(hc, 1.35)}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${shade(hc, 0.7)}"/>`}</linearGradient>
   <linearGradient id="${u}o" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${shade(o, 1.22)}"/><stop offset=".6" stop-color="${o}"/><stop offset="1" stop-color="${shade(o, 0.62)}"/></linearGradient>
   <radialGradient id="${u}v" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
   <linearGradient id="${u}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset=".5" stop-color="#0d0f14"/><stop offset="1" stop-color="#262a33"/></linearGradient>
@@ -18484,7 +18534,7 @@ footer.wrap p {
     // head
     if (L.tilt) s += `<g transform="rotate(${L.tilt} 100 152)">`;
     s += `<ellipse cx="64" cy="113" rx="7.5" ry="11" fill="${skD}"/><ellipse cx="136" cy="113" rx="7.5" ry="11" fill="${skD}"/><path d="M62 108q3-4 4 2q-1 6-3 2M138 108q-3-4-4 2q1 6 3 2" stroke="${skDD}" stroke-width="1.4" fill="none"/>`;
-    s += `<path d="${L.yng ? "M64 104C62 70 82 60 100 60C118 60 138 70 136 104C136 128 123 150 100 152C77 150 64 128 64 104Z" : "M64 104C62 70 82 60 100 60C118 60 138 70 136 104C135 132 122 156 100 158C78 156 65 132 64 104Z"}" fill="url(#${u}s)"/>`;
+    s += `<path d="${L.round ? "M62 104C60 70 82 60 100 60C118 60 140 70 138 104C138 133 124 154 100 156C76 154 62 133 62 104Z" : L.yng ? "M64 104C62 70 82 60 100 60C118 60 138 70 136 104C136 128 123 150 100 152C77 150 64 128 64 104Z" : "M64 104C62 70 82 60 100 60C118 60 138 70 136 104C135 132 122 156 100 158C78 156 65 132 64 104Z"}" fill="url(#${u}s)"/>`;
     s += `<path d="M118 70C132 80 138 96 136 112C134 136 120 154 100 158C114 148 124 128 124 104C124 88 122 76 118 70Z" fill="${skDD}" opacity=".35"/>${L.h === "part" ? "" : `<path d="M66 96C66 120 74 140 88 152" stroke="${acc}" stroke-width="2" fill="none" opacity=".5"/>`}`;
     s += `<ellipse cx="78" cy="125" rx="9" ry="4.5" fill="#e0606a" opacity="${fem ? 0.26 : 0.14}"/><ellipse cx="122" cy="125" rx="9" ry="4.5" fill="#e0606a" opacity="${fem ? 0.26 : 0.14}"/>`;
     if (L.b === "boxed")
@@ -18505,7 +18555,7 @@ footer.wrap p {
     };
     if (L.m === "soft")
       s += `<path d="M86 137Q93 131.2 100 134Q107 131.2 114 137Q100 140.2 86 137Z" fill="${shade(lip, 0.92)}"/><path d="M86 137Q100 151.5 114 137Q100 141.4 86 137Z" fill="${shade(lip, 1.08)}"/><path d="M87 137.2Q100 141 113 137.2" stroke="${shade(lip, 0.62)}" stroke-width="1" fill="none"/><path d="M95.5 143.4q4.5 1.6 9 0" stroke="#fff" stroke-width="1.1" opacity=".32" fill="none"/><path d="M86 136.5q-2.5-.6-3.6-3.2M114 136.5q2.5-.6 3.6-3.2" stroke="${skDD}" stroke-width="1.1" fill="none" opacity=".8"/>`;
-    else if (fem && L.m !== "grin")
+    else if (fem && L.m !== "grin" && L.m !== "bigsmile")
       s += `<path d="M89 136Q94 132.5 100 134.5Q106 132.5 111 136Q100 139 89 136Z" fill="${lip}"/><path d="M89 136Q100 146 111 136Q100 140 89 136Z" fill="${shade(lip, 1.12)}"/><path d="M96 140q4 1.5 8 0" stroke="#fff" stroke-width="1" opacity=".5"/>`;
     else s += M[L.m] || M.flat;
     if (L.b === "must" || L.b === "full")
@@ -18523,7 +18573,7 @@ footer.wrap p {
           pc = L.bad ? 111.0 : 111.89;
         return `<path d="M${cx - 11} 108Q${cx} 101.2 ${cx + 11} 108Q${cx} ${lb} ${cx - 11} 108Z" fill="#f4eee6"/><circle cx="${cx}" cy="108.4" r="4.5" fill="${eye}"/><circle cx="${cx}" cy="108.4" r="2.2" fill="#0e0907"/><circle cx="${cx + 1.5}" cy="107.3" r="1.1" fill="#fff" opacity=".9"/><path d="M${cx - 6} 105.61Q${cx} 103.59 ${cx + 6} 105.61L${cx + 6} 100L${cx - 6} 100Z" fill="url(#${u}sf)"/><path d="M${cx - 6} ${pb}Q${cx} ${pc} ${cx + 6} ${pb}L${cx + 6} 115L${cx - 6} 115Z" fill="url(#${u}sf)"/><path d="M${cx - 12} 107.8Q${cx} 102.6 ${cx + 12} 107.8" stroke="#1a110d" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M${cx - 10.5} 104.2Q${cx} 99.4 ${cx + 11} 103.8" stroke="${skDD}" stroke-width="1.1" fill="none" opacity=".6"/><path d="M${cx - 9.5} ${L.bad ? 109.9 : 110.6}Q${cx} ${L.bad ? 111.6 : 112.6} ${cx + 9.5} ${L.bad ? 109.9 : 110.6}" stroke="${skDD}" stroke-width="${L.bad ? 1.1 : 0.8}" fill="none" opacity=".65"/><path d="M${cx - 8} 114.2Q${cx} 116.6 ${cx + 8} 114.2" stroke="${skDD}" stroke-width=".9" fill="none" opacity=".3"/>`;
       }
-      return `<path d="M${cx - 11} 108Q${cx} ${fem ? 98.5 : 100} ${cx + 11} 108Q${cx} ${lb} ${cx - 11} 108Z" fill="#fbf7f2"/><circle cx="${cx}" cy="${sq ? 107.4 : 108.3}" r="4.6" fill="${eye}"/><circle cx="${cx}" cy="${sq ? 107.4 : 108.3}" r="2.2" fill="#120c0a"/><circle cx="${cx + 1.6}" cy="${sq ? 105.8 : 106.6}" r="1.3" fill="#fff"/>${sq ? `<path d="M${cx - 11.5} 108Q${cx} ${lb} ${cx + 11.5} 108L${cx + 11.5} 115L${cx - 11.5} 115Z" fill="url(#${u}sf)"/><path d="M${cx - 10} 108.4Q${cx} ${lb + 0.2} ${cx + 10} 108.4" stroke="#241815" stroke-width=".9" fill="none" opacity=".55"/><path d="M${cx - 9} 112Q${cx} 115.6 ${cx + 9} 112" stroke="${skDD}" stroke-width="1.1" fill="none" opacity=".6"/><path d="M${cx + d * 13} 107.5l${d * 3.4} 1.2M${cx + d * 12.6} 110l${d * 3} 2.4" stroke="${skDD}" stroke-width=".9" opacity=".55"/>` : ""}<path d="M${cx - 12} 107.5Q${cx} ${fem ? 97 : 99} ${cx + 12} 107.5" stroke="#241815" stroke-width="${fem ? 2.6 : 1.8}" fill="none" stroke-linecap="round"/>${fem ? `<path d="M${cx + d * 11} 106.5l${d * (L.wing ? 7 : 4)} ${L.wing ? -4.4 : -3}" stroke="#241815" stroke-width="${L.wing ? 2.4 : 2}" stroke-linecap="round"/>` : ""}${L.wing ? `<path d="M${cx + d * 8.5} 103l${d * 1.6} -1.6" stroke="#241815" stroke-width="1" stroke-linecap="round"/><path d="M${cx + d * 4} 112.6Q${cx + d * 9} 111.6 ${cx + d * 12} 108.4" stroke="#241815" stroke-width=".9" fill="none" opacity=".55"/>` : ""}<path d="M${cx - 9} 113Q${cx} 116 ${cx + 9} 113" stroke="${skDD}" stroke-width="1" fill="none" opacity=".5"/>`;
+      return `<path d="M${cx - 11} 108Q${cx} ${fem ? 98.5 : 100} ${cx + 11} 108Q${cx} ${lb} ${cx - 11} 108Z" fill="#fbf7f2"/><circle cx="${cx}" cy="${sq ? 107.4 : 108.3}" r="4.6" fill="${eye}"/><circle cx="${cx}" cy="${sq ? 107.4 : 108.3}" r="2.2" fill="#120c0a"/><circle cx="${cx + 1.6}" cy="${sq ? 105.8 : 106.6}" r="1.3" fill="#fff"/>${sq ? `<path d="M${cx - 11.5} 108Q${cx} ${lb} ${cx + 11.5} 108L${cx + 11.5} 115L${cx - 11.5} 115Z" fill="url(#${u}sf)"/><path d="M${cx - 10} 108.4Q${cx} ${lb + 0.2} ${cx + 10} 108.4" stroke="#241815" stroke-width=".9" fill="none" opacity=".55"/><path d="M${cx - 9} 112Q${cx} 115.6 ${cx + 9} 112" stroke="${skDD}" stroke-width="1.1" fill="none" opacity=".6"/><path d="M${cx + d * 13} 107.5l${d * 3.4} 1.2M${cx + d * 12.6} 110l${d * 3} 2.4" stroke="${skDD}" stroke-width=".9" opacity=".55"/>` : ""}<path d="M${cx - 12} 107.5Q${cx} ${fem ? 97 : 99} ${cx + 12} 107.5" stroke="#241815" stroke-width="${fem ? (L.nat ? 1.9 : 2.6) : 1.8}" fill="none" stroke-linecap="round"/>${fem && !L.nat ? `<path d="M${cx + d * 11} 106.5l${d * (L.wing ? 7 : 4)} ${L.wing ? -4.4 : -3}" stroke="#241815" stroke-width="${L.wing ? 2.4 : 2}" stroke-linecap="round"/>` : ""}${L.wing ? `<path d="M${cx + d * 8.5} 103l${d * 1.6} -1.6" stroke="#241815" stroke-width="1" stroke-linecap="round"/><path d="M${cx + d * 4} 112.6Q${cx + d * 9} 111.6 ${cx + d * 12} 108.4" stroke="#241815" stroke-width=".9" fill="none" opacity=".55"/>` : ""}<path d="M${cx - 9} 113Q${cx} 116 ${cx + 9} 113" stroke="${skDD}" stroke-width="1" fill="none" opacity=".5"/>`;
     };
     s += eyeG(84, true) + eyeG(116, false);
     if (A.includes("mask")) s += maskSVG(L);
@@ -18545,6 +18595,7 @@ footer.wrap p {
         buzz: `<path d="M64 100C62 70 78 60 100 60C122 60 138 70 136 100C130 82 116 74 100 74C84 74 70 82 64 100Z" fill="url(#${u}h)" opacity=".92"/>`,
         long: `<path d="M60 114C58 66 80 52 100 52C120 52 142 66 140 114C134 88 120 70 100 70C88 74 72 86 60 114Z" fill="url(#${u}h)"/><path d="M98 54Q84 66 72 96M104 56Q122 70 132 100" ${hs}/>`,
         braids: `<path d="M63 102C60 62 140 62 137 102C132 84 118 76 100 76C82 76 68 84 63 102Z" fill="url(#${u}h)"/><g ${hs}>${[80, 92, 104, 116].map((x) => `<path d="M${x} 66q2 14 -4 30"/>`).join("")}</g>`,
+        pony: `<path d="M63 100C60 66 78 56 100 56C122 56 140 66 137 100C131 84 119 75 100 75C81 75 69 84 63 100Z" fill="url(#${u}h)"/><path d="M96 57Q90 66 84 78M104 57Q114 64 122 76M80 64Q72 76 68 92" stroke="${shade(hc, 1.25)}" stroke-width="1.3" fill="none" opacity=".55"/>`,
         bun: `<circle cx="100" cy="52" r="16" fill="url(#${u}h)"/><path d="M90 46q10-6 20 0" ${hs}/><path d="M63 100C60 68 78 58 100 58C122 58 140 68 137 100C130 84 118 76 100 76C82 76 70 84 63 100Z" fill="url(#${u}h)"/><path d="M74 72Q100 62 126 72" ${hs}/>`,
         fluffy: `<g fill="url(#${u}h)">${Array.from({ length: 11 }, (_, k) => {
           const a = Math.PI * (1.02 + k * 0.096),
@@ -18602,6 +18653,18 @@ footer.wrap p {
       s += `<path d="M60 122C57 154 56 186 59 216L74 220C70 190 70 156 70 132Z" fill="url(#${u}h)"/><path d="M140 122C143 154 144 186 141 216L126 220C130 190 130 156 130 132Z" fill="url(#${u}h)"/><path d="M64 140Q62 180 66 214M136 140Q138 180 134 214" stroke="${shade(hc, 2.4)}" stroke-width="1" fill="none" opacity=".35"/>`;
     if (A.includes("shades"))
       s += `<path d="M72 101h24v8q0 8-12 8t-12-8Z" fill="url(#${u}gl)"/><path d="M104 101h24v8q0 8-12 8t-12-8Z" fill="url(#${u}gl)"/><path d="M70 101h60M96 104h8" stroke="#0d0f14" stroke-width="2.6"/><path d="M76 106l8-4M108 106l8-4" stroke="#fff" stroke-width="1.6" opacity=".5"/>`;
+    if (L.strand)
+      s += `<path d="M68 90C62 102 62 116 66 128" stroke="url(#${u}h)" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M132 90C138 102 138 114 135 124" stroke="url(#${u}h)" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    if (A.includes("flor"))
+      s += [
+        [62, 130],
+        [138, 130],
+      ]
+        .map(
+          ([x, y]) =>
+            `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-3.6" rx="2.5" ry="3.6" fill="#ffd21f" stroke="#e0a800" stroke-width=".6" transform="rotate(${a})"/>`).join("")}<circle r="1.9" fill="#e08a00"/></g>`,
+        )
+        .join("");
     if (A.includes("hoops"))
       s += `<circle cx="63" cy="129" r="6.5" fill="none" stroke="url(#${u}au)" stroke-width="2.6"/><circle cx="137" cy="129" r="6.5" fill="none" stroke="url(#${u}au)" stroke-width="2.6"/>`;
     if (A.includes("pearl"))
@@ -19002,6 +19065,15 @@ footer.wrap p {
     { nm: "Palmira Félix", e: "💶", fx: "+10% de lucro em todos os golpes ganhos.", p: { k: "lav", n: 20000, t: "Lava 20 000 € de dinheiro sujo. A Madrinha quer as contas em ordem." } },
     { nm: "António Júlio Soares", e: "🚓", fx: "−10 de alerta no início do golpe e menos um carro da polícia na perseguição.", p: { k: "all", n: 5, t: "Junta as cartas dos outros cinco mestres. O Patriarca é o último a entrar." } },
   ];
+  const SCH = [
+    { k: "cams", e: "🕶️", n: "Corredor das câmaras", d: "Atravessa o corredor sem que a câmara te veja." },
+    { k: "code", e: "💻", n: "Código do alarme", d: "Memoriza a sequência de luzes e repete-a." },
+    { k: "fios", e: "✂️", n: "Alarme de fios", d: "Lê a nota do técnico e corta o fio certo." },
+    { k: "agulha", e: "🔓", n: "Ponteiro do cofre", d: "Para o ponteiro em cima da zona verde." },
+    { k: "disco", e: "🔐", n: "Disco de combinação", d: "Roda o disco com o dedo e fixa cada número no clique." },
+    { k: "fuga", e: "🚐", n: "Fuga ao piquete", d: "Leva a carrinha ao esconderijo antes de o piquete te apanhar." },
+  ];
+  const SCHP = 250;
   const TRK = {
     f: ["🐽", "Farejar", 0, "Faro +1 por nível. No nível 2, fareja toupeiras mesmo sem faro apurado."],
     m: ["🦷", "Morder", 1, "Mordida +1 por nível e +4 de defesa nas caves por nível."],
@@ -20702,11 +20774,19 @@ footer.wrap p {
 
   /* ---------- som ---------- */
   let AC = null,
+    acOld = false,
     sndOn = true;
   try {
     sndOn = localStorage.getItem("invictaSom") !== "0";
   } catch (e) {}
   function ac() {
+    if (AC && (acOld || AC.state === "closed")) {
+      try {
+        if (AC.state !== "closed") AC.close();
+      } catch (e) {}
+      AC = null;
+    }
+    acOld = false;
     if (!AC) {
       try {
         AC = new (window.AudioContext || window.webkitAudioContext)();
@@ -20714,9 +20794,37 @@ footer.wrap p {
         AC = null;
       }
     }
-    if (AC && AC.state === "suspended") AC.resume().catch(() => {});
+    if (AC && AC.state !== "running") AC.resume().catch(() => {});
     return AC;
   }
+  /* no iPhone, o som fica preso quando a app vai para segundo plano: no toque seguinte, o som volta a ligar */
+  function acUnlock() {
+    if (!sndOn) return;
+    const a = ac();
+    if (!a) return;
+    try {
+      const b = a.createBuffer(1, 1, 22050),
+        src = a.createBufferSource();
+      src.buffer = b;
+      src.connect(a.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+  ["touchend", "click", "keydown"].forEach((k) =>
+    document.addEventListener(
+      k,
+      () => {
+        if (sndOn && (!AC || acOld || AC.state !== "running")) acUnlock();
+      },
+      { capture: true, passive: true },
+    ),
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && AC) acOld = true;
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted && AC) acOld = true;
+  });
   function tone(f, d, type, v, w) {
     const a = sndOn && ac();
     if (!a) return;
@@ -25070,8 +25178,8 @@ footer.wrap p {
     }
     mcStart(duo, why);
   }
-  function mcStart(duo, why) {
-    const g = H.g,
+  function mcStart(duo, why, tr) {
+    const g = tr ? { pl: tr.pl } : H.g,
       rural = duo.f === "gni" || ZPOL[g.pl] === "gni",
       R = Math.random;
     let p,
@@ -25098,7 +25206,7 @@ footer.wrap p {
         (i) => !blk.has(i) && i !== p && i !== goal && Math.floor(i / MCC) <= 2 && mcD(i, p) >= d0 && mcD(i, p) <= d0 + 1,
       );
     const c = cand.length ? cand[Math.floor(R() * cand.length)] : (goal + 2) % MCC,
-      car = carOf(),
+      car = tr ? null : carOf(),
       sts = STREETS[g.pl] || ["Rua Direita", "Rua da Igreja", "Estrada Nacional", "Caminho Velho", "Rua do Comércio"];
     MC = {
       duo,
@@ -25115,12 +25223,15 @@ footer.wrap p {
       skip: rural ? 3 : 4,
       known,
       moves: 0,
-      ab: {
-        turbo: 1 + Math.floor(spLv("fuga") / 2) + (car && est(car)[0] >= 9 ? 1 : 0),
-        pneu: spLv("tiro") >= 2 ? 1 : 0,
-        sem: spLv("hacker") >= 2 ? 1 : 0,
-        troca: spLv("disfarce") >= 3 ? 1 : 0,
-      },
+      ab: tr
+        ? { turbo: 1, pneu: 1, sem: 0, troca: 0 }
+        : {
+            turbo: 1 + Math.floor(spLv("fuga") / 2) + (car && est(car)[0] >= 9 ? 1 : 0),
+            pneu: spLv("tiro") >= 2 ? 1 : 0,
+            sem: spLv("hacker") >= 2 ? 1 : 0,
+            troca: spLv("disfarce") >= 3 ? 1 : 0,
+          },
+      tr: tr || null,
       st: [sts[Math.floor(R() * sts.length)], sts[Math.floor(R() * sts.length)]],
       hr: 1 + Math.floor(R() * (MCR - 2)),
       vc: 1 + Math.floor(R() * (MCC - 2)),
@@ -25129,8 +25240,8 @@ footer.wrap p {
     if (MC.st[0] === MC.st[1] && sts.length > 1) MC.st[1] = sts[(sts.indexOf(MC.st[0]) + 1) % sts.length];
     const f = POLF[duo.f],
       pc = (i) => (i > -1 && cnt[i] ? pic(D[i]) : `<span class="unk">?</span>`);
-    $("hbox").innerHTML =
-      hHead(5) +
+    (tr ? tr.el : $("hbox")).innerHTML =
+      (tr ? "" : hHead(5)) +
       `<div class="mch" style="--pc:${f.col}"><div class="mcd"><span class="im">${pc(duo.ai)}</span><span class="im">${pc(duo.bi)}</span></div><div><small>🚨 Piquete da ${f.n} atrás de vocês</small><strong>${esc(duo.a)} e ${esc(duo.b)}</strong><p>${esc(why)}${known ? " Conheces os dois: ganhaste uma rua de avanço." : ""}</p></div></div><div class="mcw">${mcBoard()}</div><p class="vres" id="mcMsg" aria-live="polite"></p><div class="mcab" id="mcAb"></div>`;
     mcDraw();
     sfx("alarm");
@@ -25220,7 +25331,9 @@ footer.wrap p {
           ? `<button class="bb" data-mab="${k}" ${M.over || (k === "turbo" && M.turbo) ? "disabled" : ""}><b>${e} ${n} ×${A[k]}</b><small>${d}</small></button>`
           : "";
     $("mcAb").innerHTML = M.over
-      ? `<button class="hgo" data-mcgo>🏁 Para a reta final</button>`
+      ? M.tr
+        ? ""
+        : `<button class="hgo" data-mcgo>🏁 Para a reta final</button>`
       : bt("turbo", "⚡", "Turbo", "Andas duas ruas seguidas.") +
           bt("pneu", "🎯", "Furar pneu", "O piquete fica parado dois turnos.") +
           bt("sem", "💻", "Semáforos", "Todos os sinais a vermelho para eles.") +
@@ -25291,6 +25404,15 @@ footer.wrap p {
     const M = MC;
     if (!M || M.over) return;
     M.over = true;
+    if (M.tr) {
+      M.msg = win ? `🏠 Chegaste ao esconderijo! ${M.duo.a} e ${M.duo.b} ficaram a ver navios.` : `🚨 ${M.duo.a} e ${M.duo.b} encostaram a carrinha à berma.`;
+      sfx(win ? "Rara" : "bad");
+      mcDraw();
+      $("mcMsg").className = "vres " + (win ? "pos" : "neg");
+      const cb = M.tr.done;
+      setTimeout(() => cb({ ok: win }), 300);
+      return;
+    }
     if (win) {
       H.rb += 10;
       H.log.push(`🚨 Piquete despistado em ${M.moves} ruas (+10%)`);
@@ -27079,7 +27201,7 @@ footer.wrap p {
       requestAnimationFrame(() => {
         if (!route.map) {
           route.map = 1;
-          setZoom(innerWidth < 860 ? 2.2 : 1.35, 552, 520);
+          setZoom(innerWidth < 860 ? 1.7 : 1.2, 470, 440);
         } else markers();
       });
   }
@@ -30312,32 +30434,41 @@ footer.wrap p {
       else if (ready) act = `<button class="hgo vgb" data-vgget="${c.i}">🎁 Receber a carta</button>`;
       else act = `<span class="vgpb" aria-hidden="true"><i style="width:${((pr[0] / pr[1]) * 100).toFixed(0)}%"></i></span><small class="vgq">${fm(pr[0])} de ${fm(pr[1])}</small>`;
       return `<div class="vgt ${has ? "has" : ""}"><button class="vgp" ${has ? `data-vgv="${c.i}" aria-label="Ver a carta de ${esc(c.nm)}"` : 'tabindex="-1" aria-hidden="true"'}>${pic(c)}</button><div class="vgx"><b>${esc(c.nm)}</b><small>${esc(c.nk)} · ${esc(c.role)}</small>${has ? "" : `<p>${esc(m.p.t)}</p>`}<p class="vgfx"><span>Na equipa:</span> ${m.e} ${esc(m.fx)}</p>${act}</div></div>`;
-    }).join("")}</div><div class="vgsch"><b>🎓 Escola da Velha Guarda</b><p>Treina os minijogos novos quando quiseres, sem ganhar nem perder nada. Nos golpes, o alarme pode ter fios em vez de código e o cofre pode ter um disco de combinação.</p><div class="bkrow"><button class="bb" data-vgtr="fios" data-vgpr="0">✂️ Treinar os fios</button><button class="bb" data-vgtr="disco" data-vgpr="0">🔐 Treinar o disco</button></div></div>`;
+    }).join("")}</div>${schHTML()}`;
+  }
+  function schHTML() {
+    const hj = schToday();
+    return `<div class="vgsch"><b>🎓 Escola da Velha Guarda</b><p>Todos os minijogos dos golpes, dois por dia. Amanhã são outros. Podes repetir à vontade e a primeira vitória de cada um, hoje, dá ${eur(SCHP)} limpos.</p><div class="schg">${hj
+      .map((k) => {
+        const G = SCH.find((x) => x.k === k),
+          w = schWon(k);
+        return `<button class="schb ${w ? "won" : ""}" data-vgtr="${k}" data-vgpr="0"><em>${G.e}</em><b>${esc(G.n)}</b><small>${w ? "✅ Prémio de hoje ganho" : `🎁 ${eur(SCHP)} na primeira vitória`}</small></button>`;
+      })
+      .join("")}</div><small class="schn">Na Escola: ${SCH.map((x) => x.e).join(" ")} · cada dia dois diferentes</small></div>`;
   }
   function vgTrain(k, prova) {
+    if (!prova && !schToday().includes(k)) {
+      toast(`🎓 Hoje a Escola treina ${schToday()
+        .map((x) => SCH.find((y) => y.k === x).n.toLowerCase())
+        .join(" e ")}.`);
+      return;
+    }
     vgRound({ k, prova: !!prova, round: 0 });
   }
   function vgRound(st) {
     const fios = st.k === "fios",
-      title = st.prova
-        ? fios
-          ? "🔧 Prova do Nuno: três fios seguidos"
-          : "🔐 Prova da Alessandra: disco de três números"
-        : fios
-          ? "✂️ Treino: alarme de fios"
-          : "🔐 Treino: disco de combinação",
+      G = SCH.find((x) => x.k === st.k) || SCH[2],
+      title = st.prova ? (fios ? "🔧 Prova do Nuno: três fios seguidos" : "🔐 Prova da Alessandra: disco de três números") : `${G.e} ${G.n}`,
       sub = st.prova
         ? fios
           ? `Fio ${st.round + 1} de 3. Se errares um, recomeças do primeiro.`
           : "Três números sem errar nenhum. Roda o disco com o dedo e fixa quando ouvires o clique."
-        : fios
-          ? "Treino livre. Lê a nota e corta o fio certo."
-          : "Treino livre. Roda o disco, escuta o 🩺 e fixa no clique.";
+        : `Escola da Velha Guarda. ${G.d}${schWon(st.k) ? " O prémio de hoje já está ganho." : ` A primeira vitória de hoje dá ${eur(SCHP)}.`}`;
     $("mgDlg").innerHTML = `<div class="mgh"><h2 class="hti">${title}</h2><p class="hp">${sub}</p></div><div id="mgBox2"></div><div class="mgfoot" id="mgFoot"></div><button class="hx" data-close>Fechar</button>`;
     if (!$("dMg").open) $("dMg").showModal();
     const box = $("mgBox2"),
       say = (ok, msg) => {
-        const r = $("mgR");
+        const r = box.querySelector("#mgR") || box.querySelector("#mcMsg");
         if (r) {
           r.textContent = msg;
           r.className = "vres " + (ok ? "pos" : "neg");
@@ -30350,13 +30481,23 @@ footer.wrap p {
       won = (nm) => {
         const c = vgGive(nm);
         $("mgFoot").innerHTML = c ? `<button class="hgo" data-vgv="${c.i}">🌈 Ver a carta de ${esc(c.nm)}</button>` : "";
+      },
+      tres = (ok, msg) => {
+        const pz = ok ? schPrize(st.k) : 0;
+        say(ok, msg + (pz ? ` +${eur(pz)} do prémio de hoje!` : ""));
+        if (pz) toast(`🎓 Prémio da Escola: +${eur(pz)} limpos.`, "ok");
+        again();
       };
+    if (!st.prova && st.k !== "fios" && st.k !== "disco") {
+      if (st.k === "cams") mgCams(box, { T: 2.1 + Math.random() * 0.5 }, (r) => tres(r.ok === r.n, r.ok === r.n ? "🕶️ Passaste as três marcas sem seres visto!" : `🚨 Passaste ${r.ok} de ${r.n} marcas sem seres visto.`));
+      else if (st.k === "code") mgCode(box, { len: 4 + (Math.random() < 0.5 ? 1 : 0) }, (r) => tres(r.ok, r.ok ? "💻 Código certo! Alarme desligado." : "❌ Código errado. O alarme ficou em modo silencioso."));
+      else if (st.k === "agulha") mgNeedle(box, { arc: 48 + Math.floor(Math.random() * 10), speed: 210 + Math.random() * 60 }, (r) => tres(r.v >= 8, r.v === 12 ? "🔓 Perfeito, mesmo no meio!" : r.v === 8 ? "🔓 Aberta!" : r.v === 3 ? "😬 Por pouco. Não conta como vitória." : "🚨 Disparou o alarme."));
+      else if (st.k === "fuga") mgFuga(box, (r) => tres(r.ok, r.ok ? "🏠 Despistaste o piquete!" : "🚨 O piquete apanhou-te."));
+      return;
+    }
     if (fios)
       mgWires(box, { n: st.prova ? 5 : 4 + Math.floor(Math.random() * 2), time: st.prova ? 12 : 15, hard: st.prova || Math.random() < 0.5 }, (r) => {
-        if (!st.prova) {
-          say(r.ok, r.ok ? (r.fast ? "✂️ Fio certo, e num instante!" : "✂️ Fio certo!") : r.why === "time" ? "⏰ Acabou o tempo." : "💥 Fio errado. O certo está assinalado.");
-          return again();
-        }
+        if (!st.prova) return tres(r.ok, r.ok ? (r.fast ? "✂️ Fio certo, e num instante!" : "✂️ Fio certo!") : r.why === "time" ? "⏰ Acabou o tempo." : "💥 Fio errado. O certo está assinalado.");
         if (!r.ok) {
           say(false, (r.why === "time" ? "⏰ Acabou o tempo." : "💥 Fio errado.") + " Recomeça do primeiro fio.");
           return again("🔁 Recomeçar a prova");
@@ -30378,8 +30519,10 @@ footer.wrap p {
           say(true, "🔓 Abriu à primeira! A Alessandra aprova.");
           return won("Alessandra Fidalgo");
         }
-        say(ok, ok ? (r.v === 12 ? "🔓 Perfeito! Os três números à primeira." : "🔓 Aberto!") : r.timeout ? "⏰ Acabou o tempo. Os números certos estão por baixo." : "❌ Houve números errados. Os certos estão por baixo.");
-        again(st.prova ? "🔁 Tentar a prova outra vez" : "");
+        const m = ok ? (r.v === 12 ? "🔓 Perfeito! Os três números à primeira." : "🔓 Aberto!") : r.timeout ? "⏰ Acabou o tempo. Os números certos estão por baixo." : "❌ Houve números errados. Os certos estão por baixo.";
+        if (!st.prova) return tres(ok, m);
+        say(ok, m);
+        again("🔁 Tentar a prova outra vez");
       });
   }
   function vgIntro() {
@@ -30559,9 +30702,170 @@ footer.wrap p {
   $("dMg").addEventListener("close", () => {
     if ($("dMg").open) return;
     if (!$("dHeist").open) MG = null;
+    if (MC && MC.tr) MC = null;
     $("mgDlg").innerHTML = "";
     vgUI();
   });
+  /* ================= Invicta 13.1: Escola da Velha Guarda com todos os minijogos ================= */
+  function schToday() {
+    const d = new Date(),
+      n = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() - new Date(2026, 0, 1).getTime()) / 864e5),
+      a = ((n % 6) + 6) % 6;
+    let b = (((n * 2 + 3) % 6) + 6) % 6;
+    if (b === a) b = (b + 1) % 6;
+    return [SCH[a].k, SCH[b].k];
+  }
+  function schWon(k) {
+    return VG.c.sd === today() && (VG.c.sw || "").split(",").includes(k);
+  }
+  function schPrize(k) {
+    if (VG.c.sd !== today()) {
+      VG.c.sd = today();
+      VG.c.sw = "";
+    }
+    if (schWon(k) || !schToday().includes(k)) return 0;
+    VG.c.sw = (VG.c.sw ? VG.c.sw + "," : "") + k;
+    euros += SCHP;
+    save();
+    hud();
+    return SCHP;
+  }
+  function mgCams(el, o, done) {
+    const n = 3,
+      xs = [36, 112, 190, 268],
+      T = o.T || 2.3,
+      me = { i: 0, ok: 0, busy: false, th: 0, t0: performance.now(), end: false };
+    el.innerHTML = `<svg class="cor" viewBox="0 0 320 170" role="img" aria-label="Corredor com uma câmara de vigilância"><rect width="320" height="170" fill="#121729"/><rect width="320" height="18" fill="#0b0f1e"/><g stroke="#1c2340" stroke-width="2">${[60, 120, 180, 240, 300].map((x) => `<path d="M${x} 18V140"/>`).join("")}</g><path d="M0 140H320V170H0Z" fill="#1d2440"/><path class="cone2" d="M160 22L160 140Z" fill="#ffe066" opacity=".26"/>${xs
+      .slice(1)
+      .map((x, k) => `<g class="mk" data-mk="${k + 1}"><ellipse cx="${x}" cy="148" rx="13" ry="4" fill="none" stroke="#7dffb5" stroke-dasharray="3 3"/></g>`)
+      .join(
+        "",
+      )}<rect x="298" y="70" width="20" height="70" fill="#6b4f2a"/><circle cx="302" cy="106" r="2" fill="#f2c14e"/><rect x="151" y="6" width="18" height="12" rx="3" fill="#8a93a8"/><circle class="rec" cx="160" cy="22" r="4" fill="#ff5d7a"/><g class="thief2" style="transform:translate(${xs[0]}px,140px);transition:transform .6s ease"><circle cy="-36" r="7" fill="#05060d"/><path d="M-8-29h16l3 22h-7l-2 7h-4l-2-7h-7Z" fill="#05060d"/><path d="M-5-38h10" stroke="#ff5d7a" stroke-width="2"/></g></svg><div class="vres" id="mgR" aria-live="polite">Marca 1 de ${n}</div><button class="hgo mgcgo">🕶️ Avançar</button>`;
+    const cone = el.querySelector(".cone2"),
+      svg = el.querySelector(".cor"),
+      r = (a) => (160 + 118 * Math.tan((a * Math.PI) / 180)).toFixed(1);
+    const tick = (now) => {
+      if (me.end || !el.isConnected) return;
+      me.th = 52 * Math.sin(((now - me.t0) / 1000 / T) * 2 * Math.PI);
+      cone.setAttribute("d", `M160 22L${r(me.th - 13)} 140L${r(me.th + 13)} 140Z`);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    el.querySelector(".mgcgo").addEventListener("click", () => {
+      if (me.end || me.busy) return;
+      me.busy = true;
+      const x = xs[me.i + 1],
+        ang = (Math.atan((x - 160) / 118) * 180) / Math.PI,
+        seen = Math.abs(ang - me.th) < 15,
+        res = el.querySelector("#mgR");
+      el.querySelector(".thief2").style.transform = `translate(${x}px,140px)`;
+      me.i++;
+      if (seen) {
+        res.textContent = "🚨 A câmara apanhou-te!";
+        res.className = "vres neg";
+        sfx("alarm");
+        svg.classList.add("caught");
+        setTimeout(() => svg.classList.remove("caught"), 700);
+      } else {
+        me.ok++;
+        res.textContent = "✅ Passaste sem ser visto.";
+        res.className = "vres pos";
+        sfx("click");
+      }
+      const m = el.querySelector(`[data-mk="${me.i}"]`);
+      if (m) m.classList.add(seen ? "bad" : "ok");
+      if (me.i >= n) {
+        me.end = true;
+        el.querySelector(".mgcgo").disabled = true;
+        setTimeout(() => done({ ok: me.ok, n }), 500);
+      } else setTimeout(() => (me.busy = false), 650);
+    });
+  }
+  function mgCode(el, o, done) {
+    const len = o.len || 4,
+      seq = Array.from({ length: len }, () => Math.floor(Math.random() * 4)),
+      me = { i: 0, on: false, end: false };
+    el.innerHTML = `<div class="pads">${PADC.map((c, k) => `<button class="pad" data-pad2="${k}" style="--pc:${c}" disabled aria-label="Botão ${k + 1}">${PADS[k]}</button>`).join("")}</div><div class="kdots">${seq.map(() => "<i></i>").join("")}</div><div class="vres" id="mgR" aria-live="polite">A mostrar o código…</div>`;
+    const lit = (k) => {
+      const b = el.querySelector(`[data-pad2="${k}"]`);
+      if (!b) return;
+      b.classList.add("lit");
+      tone(PADF[k], 0.3, "square", 0.04);
+      setTimeout(() => b.classList.remove("lit"), 380);
+    };
+    const gap = RM ? 900 : 720;
+    seq.forEach((k, j) =>
+      setTimeout(() => {
+        if (el.isConnected && !me.end) lit(k);
+      }, 700 + j * gap),
+    );
+    setTimeout(
+      () => {
+        if (!el.isConnected || me.end) return;
+        me.on = true;
+        el.querySelectorAll("[data-pad2]").forEach((b) => (b.disabled = false));
+        el.querySelector("#mgR").textContent = `A tua vez: 0 de ${len}`;
+      },
+      700 + len * gap,
+    );
+    const fin = (ok) => {
+      me.end = true;
+      me.on = false;
+      el.querySelectorAll("[data-pad2]").forEach((b) => (b.disabled = true));
+      done({ ok });
+    };
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pad2]");
+      if (!b || !me.on || me.end) return;
+      const k = +b.dataset.pad2;
+      lit(k);
+      if (seq[me.i] === k) {
+        me.i++;
+        const d = el.querySelectorAll(".kdots i")[me.i - 1];
+        if (d) d.className = "ok";
+        el.querySelector("#mgR").textContent = `A tua vez: ${me.i} de ${len}`;
+        if (me.i === len) fin(true);
+      } else fin(false);
+    });
+  }
+  function mgNeedle(el, o, done) {
+    const arc = o.arc || 50,
+      start = 40 + Math.random() * 260,
+      speed = o.speed || 230,
+      me = { ang: 0, t0: performance.now(), run: true };
+    const R = 80,
+      pt = (a) => [100 + R * Math.cos(((a - 90) * Math.PI) / 180), 100 + R * Math.sin(((a - 90) * Math.PI) / 180)],
+      arcP = (a0, a1) => {
+        const [p, q] = pt(a0),
+          [r, s] = pt(a1);
+        return `M${p.toFixed(1)} ${q.toFixed(1)}A${R} ${R} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${r.toFixed(1)} ${s.toFixed(1)}`;
+      };
+    el.innerHTML = `<div class="vault"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#20263a" stroke="#8a93a8" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="#343c55" stroke-width="16"/><path d="${arcP(start - 12, start + arc + 12)}" stroke="#f2c94c" stroke-width="16" fill="none"/><path d="${arcP(start, start + arc)}" stroke="#2bb673" stroke-width="16" fill="none"/><path d="${arcP(start + arc / 3, start + (arc * 2) / 3)}" stroke="#7dffb5" stroke-width="16" fill="none"/>${Array.from({ length: 36 }, (_, k) => `<path d="M100 8v${k % 3 ? 6 : 12}" stroke="#8a93a8" stroke-width="2" transform="rotate(${k * 10} 100 100)"/>`).join("")}<g class="needle2"><path d="M100 100L100 22" stroke="#ff5d7a" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="12" fill="#e6e9f2"/><circle cx="100" cy="100" r="5" fill="#20263a"/></g></svg><div class="vres" id="mgR" aria-live="polite"></div></div><button class="hgo mgnstop">🔓 Parar</button>`;
+    const nd = el.querySelector(".needle2");
+    const tick = (now) => {
+      if (!me.run || !el.isConnected) return;
+      me.ang = (((now - me.t0) / 1000) * speed) % 360;
+      nd.setAttribute("transform", `rotate(${me.ang.toFixed(1)} 100 100)`);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    const stop = () => {
+      if (!me.run) return;
+      me.run = false;
+      el.querySelector(".mgnstop").disabled = true;
+      const d = (((me.ang - start) % 360) + 360) % 360;
+      const v = d >= arc / 3 && d <= (arc * 2) / 3 ? 12 : d <= arc ? 8 : d >= 360 - 12 || d <= arc + 12 ? 3 : -6;
+      done({ v });
+    };
+    el.querySelector(".mgnstop").addEventListener("click", stop);
+    el.querySelector(".vault svg").addEventListener("click", stop);
+  }
+  function mgFuga(el, done) {
+    if (!$("dHeist").open) $("hbox").innerHTML = "";
+    const d = duoObj(DUOS[Math.floor(Math.random() * DUOS.length)]),
+      pl = ["Baixa", "Ribeira", "Boavista", "Matosinhos", "Gaia", "Serra de Valongo"][Math.floor(Math.random() * 6)];
+    mcStart(d, `Treino na Escola: o piquete está em ${pl}. Leva a carrinha ao esconderijo.`, { el, pl, done });
+  }
   if (R12) {
     const r = R12;
     R12 = null;

@@ -1120,7 +1120,7 @@ html.noscroll body {
     stroke-dashoffset: -24;
   }
 }
-.pin {
+button.pin {
   position: absolute;
   transform: translate(-50%, -50%);
   width: 46px;
@@ -1132,27 +1132,27 @@ html.noscroll body {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
   animation: v7pin 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
-.pin.it {
+button.pin.it {
   width: 36px;
   height: 36px;
   border-color: #9ad4df;
 }
-.pin .im {
+button.pin .im {
   display: block;
   width: 100%;
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
 }
-.pin .im svg,
-.pin .im img {
+button.pin .im svg,
+button.pin .im img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 24%;
   display: block;
 }
-.pin em {
+button.pin em {
   position: absolute;
   right: -8px;
   bottom: -6px;
@@ -1889,7 +1889,7 @@ html.noscroll body {
   font-weight: 600;
 }
 .cx {
-  background: #f6f1e7;
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 10px 12px;
@@ -1995,7 +1995,7 @@ html.noscroll body {
   .board .chalk,
   .gye.anim,
   #mk .pqr,
-  .pin {
+  button.pin {
     animation: none;
   }
 }
@@ -10996,4 +10996,54 @@ footer.wrap p {
   background: #2a3048;
   color: #fff;
   border-color: #454d6b;
+}
+/* Invicta 13.1: escola */
+.schg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+.schb {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  min-height: 110px;
+}
+.schb:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+.schb em {
+  font-style: normal;
+  font-size: 28px;
+}
+.schb b {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.schb small {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: auto;
+}
+.schb.won {
+  border-color: #7dffb5;
+}
+.schn {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.mgcgo,
+.mgnstop {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
 }
