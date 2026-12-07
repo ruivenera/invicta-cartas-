@@ -6714,6 +6714,132 @@
   P12("Tó Lençol", "O Alpinista", "cus", "Rara", "Colega de cela · cordas de lençóis", "Faz uma corda com quatro lençóis em dez minutos. Já desceu de três prisões diferentes.", [6, 6, 9, 5], "Matosinhos", { s: 0, h: "long", hc: "#7a3b12", o: "#e67e22", m: "smirk", sp: "fuga" });
   P12("Mestre Chaves", "O Serralheiro", "cus", "Épica", "Colega de cela · faz chaves de sabão", "Copia qualquer chave para uma barra de sabão. A prisão inteira tem medo dele e do sabão.", [10, 4, 5, 7], "Matosinhos", { s: 2, h: "buzz", hc: "#151515", o: "#e67e22", m: "flat", a: ["chain"], sp: "cofre" });
   P12("Big Gil", "O Armário", "cus", "Épica", "Colega de cela · músculo", "Ninguém se mete com o Big Gil no pátio. Quando ele se encosta a uma porta, a porta cede.", [4, 10, 6, 6], "Matosinhos", { s: 2, h: "buzz", hc: "#151515", o: "#e67e22", b: "full", m: "flat", sp: "musculo" });
+  /* ================= Invicta 13: Velha Guarda e Natal ================= */
+  {
+    const ks = Object.keys(F),
+      at = ks.indexOf("V") + 1,
+      tail = ks.slice(at),
+      keep = {};
+    tail.forEach((k) => {
+      keep[k] = F[k];
+      delete F[k];
+    });
+    F.VG = {
+      n: "A Velha Guarda",
+      e: "👑",
+      d: "Os chefes da antiga Guarda da Invicta e a família da Dupla. Cartas holográficas que não saem em pacotes: cada mestre só entra na coleção de quem passar a prova dele.",
+      c: ["#5b3fa8", "#efe6ff", "#140b2e"],
+      k: "#8a6fd1",
+    };
+    F.NT = {
+      n: "Natal na Invicta",
+      e: "🎄",
+      d: "Edição limitada. Estas cartas só saem no Pacote de Natal até 6 de janeiro de 2027 e depois nunca mais.",
+      c: ["#c8102e", "#ffe3e3", "#0f3d24"],
+      k: "#1f8a4c",
+    };
+    tail.forEach((k) => (F[k] = keep[k]));
+    FGRP.esp.f.push("NT");
+  }
+  [
+    [
+      "António Júlio Soares",
+      "O Patriarca",
+      "Antigo GNI · mestre do crime",
+      "Avô do Rui. Passou a vida fardado na GNI e conhece todos os truques da polícia por dentro. Depois de se reformar, passou a usá-los do outro lado. É o chefe da Velha Guarda.",
+      [10, 7, 8, 9],
+      "Baixa",
+      { sk: "#e0b48f", h: "short", hc: "#d6d6d6", b: "must", o: "#2e4a32", m: "smirk", t: "kepi", tc: "#2e6b3f", a: ["badge"], sp: "vigia" },
+    ],
+    [
+      "Palmira Félix",
+      "A Madrinha",
+      "Mestre da Velha Guarda",
+      "Avó do Rui. Na Velha Guarda, ninguém dava um passo sem a bênção dela. Sabe onde está o dinheiro de meio Porto e quem o deve à outra metade.",
+      [10, 4, 5, 10],
+      "Bolhão",
+      { sk: "#e8bf9c", h: "bun", hc: "#e6e6e6", o: "#6a2c4a", m: "smile", a: ["pearl", "glasses"], sp: "cerebro" },
+      1,
+    ],
+    [
+      "Carlos Fidalgo",
+      "O Brincalhão",
+      "Mestre da distração · pai da Wadilla",
+      "Pai da Wadilla. Conta uma anedota e o segurança esquece-se de onde deixou as chaves. Na Velha Guarda, era ele que fazia rir os guardas enquanto os outros esvaziavam o cofre.",
+      [7, 6, 6, 10],
+      "Foz",
+      { sk: "#b07a52", h: "short", hc: "#2a2a2a", b: "trim", o: "#ff8c42", m: "bigsmile", sp: "disfarce" },
+    ],
+    [
+      "Alessandra Fidalgo",
+      "A Especialista",
+      "Especialista brasileira · mãe da Wadilla",
+      "Mãe da Wadilla. Chegou do Brasil com uma mala pequena e uma fama enorme: não há fechadura que lhe resista. Foi ela que ensinou a Wadilla a sorrir enquanto trabalha.",
+      [10, 5, 6, 9],
+      "Foz",
+      { sk: "#a8704a", h: "long", hc: "#2b1a12", o: "#009c3b", m: "smile", a: ["hoops"], sp: "cofre" },
+      1,
+    ],
+    [
+      "Nuno Venera",
+      "O Mecânico",
+      "Mecânico · pai do Rui",
+      "Pai do Rui. Afina um motor de ouvido e corta o fio certo de um alarme de olhos fechados. Na Velha Guarda, os carros de fuga saíam todos da oficina dele.",
+      [8, 8, 10, 6],
+      "Campanhã",
+      { sk: "#dcae88", h: "short", hc: "#4a4a4a", b: "stub", o: "#1f4e79", m: "grin", t: "cap", tc: "#1f4e79", sp: "fuga" },
+    ],
+    [
+      "Sónia Soares",
+      "A Estratega",
+      "Mestre de planeamento · mãe do Rui",
+      "Mãe do Rui. Planeia um golpe como quem planeia o almoço de domingo: horários, plano B e comida para todos. Na Velha Guarda, nenhum plano saía sem a assinatura dela.",
+      [10, 5, 7, 9],
+      "Baixa",
+      { sk: "#e3b897", h: "liso", hc: "#3a2a20", o: "#8e1b3a", m: "smile", a: ["glasses", "hoops"], sp: "cerebro" },
+      1,
+    ],
+  ].forEach((x) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "VG", r: "Lendária", role: x[2], bio: x[3], st: x[4], pl: x[5], br: "👑 Velha Guarda", lk: x[6], hx: 1, holo: 1 });
+    if (x[7]) FEM12.push(x[0]);
+  });
+  // Natal: pessoas
+  [
+    ["Pai Natal de Gaia", "O Chaminé", "Lendária", "Assaltante de chaminés", "Entra pelas chaminés de Gaia na noite de 24 e sai com mais do que levou. Ninguém chama a polícia ao Pai Natal.", [9, 7, 8, 10], "Gaia", { sk: "#f0c8a8", h: "short", hc: "#f4f4f4", b: "full", o: "#c8102e", m: "bigsmile", t: "santa", tc: "#c8102e", sp: "disfarce" }],
+    ["Mãe Natal da Ribeira", "A Contabilista", "Épica", "Guarda os livros do Pai Natal", "Faz as contas às prendas e às joias. Diz que a lista dos bem-comportados é, na verdade, a lista dos alvos.", [9, 4, 6, 10], "Ribeira", { sk: "#f0c8a8", h: "bun", hc: "#f0f0f0", o: "#c8102e", m: "smile", a: ["glasses", "pearl"], sp: "cerebro" }, 1],
+    ["Duende de Santa Catarina", "Mãos Leves", "Rara", "Carteirista das compras de Natal", "Veste-se de duende à porta das lojas e tira carteiras no meio da multidão. E ainda deseja boas festas.", [8, 3, 7, 8], "Baixa", { s: 0, h: "short", hc: "#c46a2b", o: "#1f8a4c", m: "grin", t: "santa", tc: "#1f8a4c", a: ["frek"], sp: "disfarce" }],
+    ["Tio Zé das Janeiras", "O Cantor", "Comum", "Canta as Janeiras de porta em porta", "Canta as Janeiras de porta em porta. Enquanto a família ouve, a equipa ouve os cofres.", [6, 5, 4, 8], "Campanhã", { s: 1, h: "short", hc: "#5a3b22", b: "must", o: "#7a4a1f", m: "bigsmile", t: "flat", tc: "#3a2a20", sp: "vigia" }],
+  ].forEach((x) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "NT", r: x[2], role: x[3], bio: x[4], st: x[5], pl: x[6], br: "🎄 Edição de Natal", lk: x[7], ed: "natal" });
+    if (x[8]) FEM12.push(x[0]);
+  });
+  // Natal: objetos e lugares
+  [
+    ["Bacalhau da Consoada", "Com todos", "food", "Épica", "Comida de Natal", "Bacalhau, batatas, couve, ovo e azeite a sério. Depois da consoada, a equipa aguenta a noite inteira.", [9, 9, 5, 9], { xm: "bac" }],
+    ["Rabanadas da Avó Palmira", "Receita secreta", "food", "Rara", "Doce de Natal", "Ninguém faz rabanadas como a avó Palmira. Quem come três aguenta um golpe inteiro.", [10, 8, 8, 10], { xm: "rab" }],
+    ["Bolo-Rei com Fava", "Quem tem a fava paga", "food", "Comum", "Doce de Natal", "Quem apanha a fava paga o próximo bolo. E o próximo golpe.", [7, 6, 7, 8], { xm: "bolo" }],
+    ["Embrulho Armadilhado", "Não abrir antes do dia 25", "gear", "Rara", "Equipamento · bloqueador", "Laço vermelho por fora, bloqueador de sinal por dentro. Debaixo de uma árvore de Natal, ninguém desconfia.", [7, 8, 9, 7], { xm: "emb" }],
+    ["Camisola de Natal", "Com renas", "gear", "Comum", "Disfarce", "Ninguém desconfia de alguém com uma camisola de renas. Em dezembro, meia cidade anda assim.", [5, 6, 4, 9], { xm: "cam" }],
+    ["Árvore dos Aliados", "Luzes por todo o lado", "plc", "Lendária", "+5% nos golpes da Baixa e do Bolhão", "A árvore gigante dos Aliados atrai milhares de pessoas. Entre luzes e fotografias, ninguém repara numa equipa a trabalhar.", [10, 7, 6, 9], { xm: "arv", z: ["Baixa", "Bolhão"], b: 5 }],
+    ["Presépio da Ribeira", "Figuras de barro", "plc", "Épica", "+4% nos golpes da Ribeira", "Montado no cais com figuras de barro. Os turistas param para ver e a polícia para por causa dos turistas.", [8, 6, 6, 8], { xm: "pres", z: ["Ribeira"], b: 4 }],
+    ["Carrinha das Prendas", "Entregas ao domicílio", "car", "Épica", "Carrinha · entregas de Natal", "Branca, cheia de laços e de caixas. Em dezembro pode parar a qualquer porta sem ninguém perguntar nada.", [6, 7, 9, 8], { xm: "van" }],
+  ].forEach((x) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "NT", kind: x[2], r: x[3], role: x[4], bio: x[5], st: x[6], br: "🎄 Edição de Natal", lk: x[7], ed: "natal" });
+  });
+  [
+    [["Rui Venera", "Nuno Venera", "Sónia Soares"], "A família Venera", 6, "Sónia: “Comeste antes de vir?” Rui: “Mãe, estamos a meio de um cofre.”"],
+    [["Rui Venera", "António Júlio Soares", "Palmira Félix"], "Os avós", 5, "Palmira: “No meu tempo, isto abria-se com um gancho de cabelo.” António: “E ainda abre.”"],
+    [["Wadilla Amorim", "Carlos Fidalgo", "Alessandra Fidalgo"], "A família Fidalgo", 6, "Alessandra: “Sorri, filha. Ninguém revista quem sorri.” Carlos: “Então foi daí que ela aprendeu.”"],
+    [["Nuno Venera", "Sónia Soares"], "Plano e motor", 4, "Sónia: “Às 3h12 o carro tem de estar à porta.” Nuno: “Às 3h11 já lá está.”"],
+    [["Carlos Fidalgo", "Alessandra Fidalgo"], "O casal Fidalgo", 4, "Carlos: “Eu conto uma anedota e tu abres o cofre?” Alessandra: “Conta duas. Este é alemão.”"],
+    [["António Júlio Soares", "Palmira Félix"], "Os mestres", 5, "Palmira: “Tu tens a farda, eu tenho a lábia.” António: “E a Invicta nunca percebeu nada.”"],
+  ].forEach(([ns, t, v, l]) => {
+    const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
+    if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
+  });
   const N = D.length;
   {
     const ru = D.find((c) => c.nm === "Rui Venera"),
@@ -6934,6 +7060,7 @@
     return g;
   }
   function art(c) {
+    if (c.lk && c.lk.xm) return xmasArt(c, "a" + uid++);
     if (c.kind) {
       const u = "a" + uid++;
       if (c.kind === "dog") return dogArt(c, u);
@@ -7172,6 +7299,7 @@
         wrap: `<path d="M60 100C52 44 148 44 140 100C130 80 70 80 60 100Z" fill="url(#${u}t)"/><path d="M64 84Q100 58 138 86M62 94Q100 70 138 96" stroke="${shade(tc, 0.7)}" stroke-width="2" fill="none"/><circle cx="128" cy="62" r="9" fill="${shade(tc, 1.25)}"/>`,
         flat: `<path d="M60 94C56 66 78 54 104 54C130 54 144 66 143 84L152 92C132 99 82 100 60 94Z" fill="url(#${u}t)"/><path d="M58 93Q104 103 152 92L154 99Q104 111 56 100Z" fill="${shade(tc, 0.7)}"/><path d="M74 62Q104 52 134 64" stroke="${shade(tc, 1.5)}" stroke-width="1.4" fill="none" opacity=".5"/>`,
         band: `<path d="M62 88Q100 66 138 88L137 98Q100 77 63 98Z" fill="url(#${u}t)"/><path d="M137 90q10-2 14 6q-8 2-12 0Z" fill="${shade(tc, 0.8)}"/><g fill="#fff" opacity=".7"><circle cx="80" cy="86" r="1.3"/><circle cx="96" cy="81" r="1.3"/><circle cx="112" cy="81" r="1.3"/><circle cx="126" cy="86" r="1.3"/></g>`,
+        santa: `<path d="M63 86C60 56 84 42 106 45C130 49 151 71 158 110L146 106C140 80 124 64 104 62C88 62 74 70 70 86Z" fill="url(#${u}t)"/><path d="M106 45C130 49 151 71 158 110" stroke="#fff" stroke-width="2" fill="none" opacity=".18"/><rect x="57" y="76" width="86" height="15" rx="7.5" fill="#f8f8f6"/><path d="M62 80q38-6 76 0" stroke="#e3e3df" stroke-width="2" fill="none"/><circle cx="154" cy="113" r="9.5" fill="#f8f8f6"/>`,
         chef: `<rect x="66" y="58" width="68" height="30" rx="4" fill="#fbfbfb"/><g fill="#fbfbfb"><circle cx="76" cy="52" r="14"/><circle cx="100" cy="44" r="17"/><circle cx="124" cy="52" r="14"/></g><path d="M66 80h68M84 60v20M100 58v22M116 60v20" stroke="#ddd" stroke-width="1.6"/>`,
       }[L.t] || "");
     return s + (L.tilt ? "</g>" : "") + `<rect width="200" height="240" fill="url(#${u}v)"/></svg>`;
@@ -7184,7 +7312,7 @@
     if (c.kind === "sec" && !cnt[c.i]) return mystery(c);
     const f = F[c.f],
       n = cnt[c.i] || 0;
-    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${n ? "" : " lock"}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${!c.kind ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
+    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
   }
   function back(c) {
     const f = F[c.f];
@@ -7209,7 +7337,7 @@
         (v, k) =>
           `<div class="st"><span>${(c.kind ? STL[c.kind] : STN)[k]}</span><i><b style="width:${Math.min(100, (v / 12) * 100).toFixed(0)}%"></b></i><span>${v}</span></div>`,
       )
-      .join("")}<div class="bk-foot"><span>${f.e} ${esc(f.n)}</span><span>${c.no}/${N} · ${esc(c.r)}</span></div></div></div>`;
+      .join("")}<div class="bk-foot"><span>${f.e} ${esc(f.n)}</span><span>${c.no}/${N} · ${c.holo ? "Holográfica" : esc(c.r)}</span></div></div></div>`;
   }
   const $ = (id) => document.getElementById(id);
   let cnt = {},
@@ -7305,14 +7433,6 @@
       if (r.lim) LIM = Object.assign(LIM, r.lim);
       if (r.ob) OB = Object.assign(OB, r.ob);
       if (r.dg) DG = Object.assign(DG, r.dg);
-      if (r.dt) DT = Object.assign(DT, r.dt);
-      if (r.jg) JG = r.jg;
-      if (r.pr) PR = r.pr;
-      if (r.au) AU = r.au;
-      if (r.cts) CTS = r.cts;
-      if (r.ins) INS = Object.assign(INS, r.ins);
-      if (r.lx) LX = r.lx;
-      if (r.jt) JT = r.jt;
     }
   } catch (e) {}
   try {
@@ -7508,6 +7628,37 @@
     INS = { lv: 0, t: 0, fk: 0 },
     LX = { wk: "" },
     JT = { f: null };
+  let XM = { free: 0, g25: 0, d: "", n: 0, op: 0 },
+    VG = { c: { wires: 0, combo: 0, rol: 0, lav: 0 } },
+    MG = null,
+    HL = null;
+  /* estes estados dependem de constantes declaradas mais abaixo: lêem-se já e aplicam-se no fim do arranque */
+  let R12 = null;
+  try {
+    R12 = JSON.parse(localStorage.getItem("invictaCartas") || "null");
+  } catch (e) {}
+  /* ---------- Invicta 13: constantes ---------- */
+  const XMS = new Date(2026, 11, 1).getTime(),
+    XME = new Date(2027, 0, 7).getTime(),
+    XMP = 1500,
+    XMD = 3,
+    XMW = { Comum: 40, Rara: 32, Épica: 20, Lendária: 8 };
+  const WCOL = [
+    ["vermelho", "#e63946"],
+    ["azul", "#2f6fde"],
+    ["amarelo", "#f2c94c"],
+    ["verde", "#2bb673"],
+    ["branco", "#f4f4f2"],
+    ["preto", "#25252e"],
+  ];
+  const VGM = [
+    { nm: "Sónia Soares", e: "📋", fx: "+4 segundos nos minijogos com tempo e +3% nos golpes com plano.", p: { k: "gift", t: "Prenda de boas-vindas: a mãe chega sempre primeiro." } },
+    { nm: "Nuno Venera", e: "🔧", fx: "No alarme de fios, risca um fio errado. +2% em cada escolha da fuga.", p: { k: "wires", t: "Prova do mecânico: corta o fio certo três vezes seguidas." } },
+    { nm: "Alessandra Fidalgo", e: "🔐", fx: "No cofre, a zona verde fica maior e o disco de combinação aceita um número ao lado.", p: { k: "combo", t: "Prova da especialista: abre um disco de três números sem errar nenhum." } },
+    { nm: "Carlos Fidalgo", e: "😂", fx: "Nos imprevistos, conta uma anedota: resulta sempre e dá +8%.", p: { k: "rol", n: 1, t: "Acerta na roleta da entrada. O Carlos só entra na equipa de quem tem sorte." } },
+    { nm: "Palmira Félix", e: "💶", fx: "+10% de lucro em todos os golpes ganhos.", p: { k: "lav", n: 20000, t: "Lava 20 000 € de dinheiro sujo. A Madrinha quer as contas em ordem." } },
+    { nm: "António Júlio Soares", e: "🚓", fx: "−10 de alerta no início do golpe e menos um carro da polícia na perseguição.", p: { k: "all", n: 5, t: "Junta as cartas dos outros cinco mestres. O Patriarca é o último a entrar." } },
+  ];
   const TRK = {
     f: ["🐽", "Farejar", 0, "Faro +1 por nível. No nível 2, fareja toupeiras mesmo sem faro apurado."],
     m: ["🦷", "Morder", 1, "Mordida +1 por nível e +4 de defesa nas caves por nível."],
@@ -7540,6 +7691,8 @@
     ["pf", "🥪", "Tasca do Porto", (c) => PORTO.includes(c.nm), "+2% a mais no jantar de equipa"],
     ["pl", "🏛️", "Postais do Porto", (c) => c.kind === "plc", "+2% em todos os golpes"],
     ["cs", "⛓️", "Malta de Custoias", (c) => c.f === "cus", "Fuga de Custoias muito mais fácil"],
+    ["vgs", "👑", "A Velha Guarda", (c) => c.f === "VG", "+3% em todos os golpes"],
+    ["nts", "🎄", "Natal na Invicta", (c) => c.f === "NT", "+2% em todos os golpes, para sempre"],
     ["hv", "🔫", "Arsenal pesado", (c) => ["Espingarda G3 da Tropa", "Pistola Glok 17", "Caçadeira do Avô", "Pistola de Bolso"].includes(c.nm), "+2% em todos os golpes"],
   ];
   const setOn = (k) => {
@@ -7723,6 +7876,8 @@
           ins: INS,
           lx: LX,
           jt: JT,
+          xm: XM,
+          vg: VG,
         }),
       );
     } catch (e) {}
@@ -7755,7 +7910,7 @@
     WG = { Comum: 0, Rara: 30, Épica: 16, Lendária: 8, Mítica: 6, Secreta: 0 };
   function draw(gold) {
     const w = gold && gold !== true ? gold : gold ? WG : W,
-      wf = (c) => (c.hx ? 0 : w[c.r]),
+      wf = (c) => (c.hx || c.ed ? 0 : w[c.r]),
       tot = D.reduce((a, c) => a + wf(c), 0);
     let x = Math.random() * tot;
     for (const c of D) {
@@ -7824,7 +7979,7 @@
   $("flipB").addEventListener("click", () => $("fi").classList.toggle("b"));
   $("fi").addEventListener("click", () => $("fi").classList.toggle("b"));
   $("openBtn").addEventListener("click", useNormal);
-  $("again").addEventListener("click", useNormal);
+  $("again").addEventListener("click", () => (PK && PK.xm ? xmBuy() : useNormal()));
   let armed = false;
   $("reset").addEventListener("click", () => {
     if (!armed) {
@@ -7879,6 +8034,8 @@
     INS = { lv: 0, t: 0, fk: 0 };
     LX = { wk: "" };
     JT = { f: null };
+    XM = { free: 0, g25: 0, d: "", n: 0, op: 0 };
+    VG = { c: { wires: 0, combo: 0, rol: 0, lav: 0 } };
     csApply();
     pbUI();
     ficha();
@@ -9173,7 +9330,11 @@
       ["🏗️", "Quartel-general", "Põe uma sala da base no nível 3.", Object.values(BS.lv || {}).some((v) => v >= 3)],
       ["🕳️", "Cave à prova de rusga", "Põe duas melhorias na mesma cave.", BIZ.some((c) => cvList(c).length >= 2)],
       ...obAch(),
-      ["📚", "Álbum completo", "Junta todas as cartas.", D.every((c) => cnt[c.i])],
+      ["📚", "Álbum completo", "Junta todas as cartas (as de Natal não contam).", D.every((c) => cnt[c.i] || c.ed)],
+      ["🌈", "Holográfica", "Ganha a primeira carta da Velha Guarda.", D.some((c) => c.f === "VG" && cnt[c.i])],
+      ["👑", "A Velha Guarda", "Junta os seis mestres da Velha Guarda.", D.filter((c) => c.f === "VG").every((c) => cnt[c.i])],
+      ["🎄", "Feliz Natal", "Abre o primeiro Pacote de Natal.", (XM.op || 0) >= 1],
+      ["🎅", "Natal completo", "Junta todas as cartas de Natal.", D.filter((c) => c.ed === "natal").every((c) => cnt[c.i])],
     ];
     $("ach").innerHTML = A.map(
       (a) =>
@@ -9381,8 +9542,8 @@
     }
     if (PK.rev.every(Boolean)) {
       $("revAll").hidden = true;
-      $("again").hidden = PB.n < 1;
-      $("again").textContent = "🎴 Abrir outro (" + PB.n + ")";
+      $("again").hidden = PK.xm ? !xmCan() : PB.n < 1;
+      $("again").textContent = PK.xm ? (XM.free > 0 ? `🎁 Abrir outro de Natal (${XM.free})` : `🎄 Abrir outro · ${eur(XMP)}`) : "🎴 Abrir outro (" + PB.n + ")";
       $("packClose").hidden = false;
     }
   }
@@ -9611,6 +9772,10 @@
     if (pqNow().z === g.pl) H.alert += 10;
     H.alert = Math.max(0, H.alert - 5 * ((BS.lv || {}).rad || 0));
     H.lm = (H.tac && H.tac.lm) || 1;
+    H.am = Math.random() < 0.5 ? "fios" : "codigo";
+    H.vm = Array.from({ length: H.locks }, () => (Math.random() < 0.5 ? "combo" : "dial"));
+    if (vgIn("António Júlio Soares")) H.alert = Math.max(0, H.alert - 10);
+    if (pt && vgIn("Sónia Soares")) H.tb += 3;
     if (pt) ST.plans = (ST.plans || 0) + 1;
     if (bondsIn(t).filter((b) => b.v > 0).length >= 3) ST.bond3 = 1;
     hIntro();
@@ -9775,6 +9940,7 @@
     PADF = [330, 392, 494, 587],
     PADS = ["▲", "●", "■", "◆"];
   function hHack() {
+    if (H.am === "fios") return hWires();
     const tech = Math.max(0, ...H.t.filter((x) => x.sl === "gear" && x.c).map((x) => est(x.c)[2]));
     let len = Math.max(2, 3 + Math.floor(H.g.diff / 40) - Math.floor(spLv("hacker") / 2));
     if (tech >= 9) len = Math.max(3, len - 1);
@@ -9845,9 +10011,10 @@
   /* fase 3: cofre */
   function hVault() {
     hk = null;
+    if (H.vm && H.vm[H.lk] === "combo") return hCombo();
     const g = H.g,
       tech = Math.max(0, ...H.t.filter((x) => x.sl === "gear" && x.c).map((x) => est(x.c)[2]));
-    const arc = Math.max(22, Math.min(84, 72 - g.diff * 0.5 + tech * 1.5 + spLv("cofre") * 5)),
+    const arc = Math.max(22, Math.min(84, 72 - g.diff * 0.5 + tech * 1.5 + spLv("cofre") * 5)) + (vgIn("Alessandra Fidalgo") ? 12 : 0),
       start = 40 + Math.random() * 260,
       speed = (150 + g.diff * 2.2) * (H.lk * 0.15 + 1) * (1 - 0.05 * spLv("cofre"));
     dial = { arc, start, speed, ang: 0, t0: performance.now(), run: true };
@@ -9986,14 +10153,15 @@
   ];
   function hEvent() {
     dial = null;
-    const ev = pickEv();
+    let ev = pickEv();
+    if (vgIn("Carlos Fidalgo")) ev = Object.assign({}, ev, { o: ev.o.concat([["😂 O Carlos conta uma anedota", -2]]) });
     H.evt = ev;
     $("hbox").innerHTML =
       hHead(4) +
       `<div class="evc"><em>${ev.e}</em><p>${esc(ev.t)}</p></div><h3 class="hq">O que fazem?</h3><div class="apps">${ev.o
         .map(([n, idx], j) => {
           if (idx < 0)
-            return `<button class="app" data-hev="${j}"><strong>${n}</strong><span>Tens a carta dele: resulta sempre.</span><b>🟢</b></button>`;
+            return `<button class="app" data-hev="${j}"><strong>${n}</strong><span>${idx === -2 ? "O Carlos Fidalgo está na equipa: resulta sempre." : "Tens a carta dele: resulta sempre."}</span><b>🟢</b></button>`;
           const b = bestOf(idx);
           return `<button class="app" data-hev="${j}"><strong>${n}</strong><span>${STN[idx]} ${b.v} · ${esc(b.c.nm)}</span><b>${b.v >= 9 ? "🟢" : b.v >= 7 ? "🟡" : "🔴"}</b></button>`;
         })
@@ -10004,6 +10172,15 @@
     const ev = H.evt;
     if (!ev) return;
     H.evt = null;
+    if (ev.o[j][1] === -2) {
+      H.eb += 8;
+      H.log.push("😂 Imprevisto: o Carlos contou uma anedota (+8%)");
+      $("hbox").innerHTML =
+        hHead(4) +
+        `<div class="evc ok"><em>😂</em><p>${esc("O Carlos contou a anedota do bacalhau e ninguém se lembrou de mais nada. +8%")}</p></div><button class="hgo" data-hs="route">🚗 Correr para o carro</button>`;
+      sfx("lock");
+      return;
+    }
     if (ev.o[j][1] < 0) {
       H.eb += 8;
       H.log.push(`${ev.e} Imprevisto: ${ev.hero ? ev.hero.nm : "herói"} despistado (+8%)`);
@@ -10069,6 +10246,7 @@
       car = carOf(),
       v = car ? est(car)[o.s] : 5;
     let d = Math.round((v - 6) * 1.5 + Math.random() * 6 - 3) + (H.app === "fast" ? 2 : 0);
+    if (vgIn("Nuno Venera")) d += 2;
     d = Math.max(-6, Math.min(8, d));
     H.rb += d;
     if (d < 0) H.alert += 10;
@@ -10087,7 +10265,7 @@
   }
   function hChase() {
     const fc = finalChance(),
-      nc = Math.max(1, Math.min(3, 1 + Math.floor(H.alert / 40)) - (spLv("tiro") >= 3 ? 1 : 0) - (H.pl && H.pl.t.f === "tro" ? 1 : 0));
+      nc = Math.max(1, Math.min(3, 1 + Math.floor(H.alert / 40)) - (spLv("tiro") >= 3 ? 1 : 0) - (H.pl && H.pl.t.f === "tro" ? 1 : 0) - (vgIn("António Júlio Soares") ? 1 : 0));
     const rows = H.quick
       ? ""
       : `<div class="sum">${[
@@ -10203,6 +10381,10 @@
         gain = Math.round(gain * 1.15);
         extra.push("✨ Golpe limpo, sem erros: +15% de lucro");
       }
+      if (vgIn("Palmira Félix")) {
+        gain = Math.round(gain * 1.1);
+        extra.push("👑 A Palmira sabia onde estava o resto do dinheiro: +10% de lucro");
+      }
       sujo += gain;
       done[g.id] = true;
       let add = evCalm() ? 0 : a.st;
@@ -10256,6 +10438,7 @@
     }
   }
   function hStop() {
+    MG = null;
     dial = null;
     if (cam) cam.run = false;
     cam = null;
@@ -10469,7 +10652,15 @@
       off = offers().filter((c, j) => !MN.b.includes(j)).length,
       own = D.filter((c) => cnt[c.i]).length,
       nb = BIZ.filter((c) => biz[c.i]).length;
+    const vgo = VGM.filter((m) => vgHas(m.nm)).length,
+      vgr = VGM.find((m) => vgReady(m.nm)),
+      xmL = D.filter((c) => c.ed === "natal"),
+      xmO = xmL.filter((c) => cnt[c.i]).length;
     $("dash").innerHTML = [
+      ...(xmOn()
+        ? [["loja", "🎄", "Pacote de Natal", `${xmO} de ${xmL.length} cartas de Natal`, XM.free > 0 ? `🎁 Tens ${XM.free} grátis à espera` : `Só até 6 de janeiro · faltam ${xmLeft()} dias`, 'data-lsx="pk"']]
+        : []),
+      ["golpes", "👑", "Velha Guarda", `${vgo} de 6 mestres`, vgr ? `🎁 A carta de ${vgr.nm} está pronta` : vgo >= 6 ? "Todos os mestres na coleção" : "Cartas holográficas com prova", 'data-gsx="equipa"'],
       [
         "golpes",
         "🎯",
@@ -10491,7 +10682,7 @@
     ]
       .map(
         (x) =>
-          `<a class="dc" href="#${x[0]}"><em>${x[1]}</em><span>${x[2]}</span><strong>${esc(x[3])}</strong><small>${esc(x[4])}</small></a>`,
+          `<a class="dc" href="#${x[0]}"${x[5] ? " " + x[5] : ""}><em>${x[1]}</em><span>${x[2]}</span><strong>${esc(x[3])}</strong><small>${esc(x[4])}</small></a>`,
       )
       .join("");
     fillLast($("dash"));
@@ -10518,7 +10709,7 @@
       used = new Set(),
       sl = ["Rara", "Épica", "Lendária", r() < 0.15 ? "Mítica" : "Lendária"];
     return sl.map((rr) => {
-      const pool = D.filter((c) => c.r === rr && !c.hx && !used.has(c.i));
+      const pool = D.filter((c) => c.r === rr && !c.hx && !c.ed && !used.has(c.i));
       const c = pool[Math.floor(r() * pool.length)];
       used.add(c.i);
       return c;
@@ -10545,9 +10736,10 @@
     document.querySelectorAll("[data-pk]").forEach((b) => {
       const k = b.dataset.pk;
       limDay();
-      b.disabled = k === "gold" ? !PB.g && (euros < GOLD || LIM.gn >= 1) : k === "legend" ? euros < LEG || LIM.ln >= 1 : !PB.n;
+      b.disabled = k === "gold" ? !PB.g && (euros < GOLD || LIM.gn >= 1) : k === "legend" ? euros < LEG || LIM.ln >= 1 : k === "xmas" ? !xmCan() : !PB.n;
       if (k === "legend") b.textContent = LIM.ln >= 1 ? "✅ Comprado esta semana" : "Abrir · 15 000 €";
     });
+    xmUI();
     pbUI();
     const br = 3000 * wanted;
     $("bribeBtn").disabled = !wanted || wanted >= 6 || !canPay(br);
@@ -10668,7 +10860,8 @@
         euros -= LEG;
         LIM.ln++;
         openPack("legend");
-      } else useNormal();
+      } else if (k === "xmas") xmBuy();
+      else useNormal();
       shop();
       return;
     }
@@ -13313,6 +13506,7 @@
     if (s === "plan") planUI();
     if (s === "gym") gymUI();
     if (s === "equipa") {
+      vgUI();
       crewUI();
       duoUI();
       tmEdUI();
@@ -14579,6 +14773,8 @@
   }
   function mEv(k, v, z) {
     if (v === 0 || v < 0) return;
+    if (k === "lavar") VG.c.lav = (VG.c.lav || 0) + (v || 0);
+    if (k === "roleta") VG.c.rol = (VG.c.rol || 0) + (v || 1);
     misGen();
     let ch = false;
     MS.l.forEach((m) => {
@@ -14834,7 +15030,7 @@
   function leiNew() {
     leiDay();
     if (LE.n >= 3 || LE.c) return;
-    const pool = D.filter((c) => !c.kind && !["L", "V", "S"].includes(c.f) && c.r !== "Mítica" && c.r !== "Secreta"),
+    const pool = D.filter((c) => !c.kind && !["L", "V", "S", "VG"].includes(c.f) && !c.ed && c.r !== "Mítica" && c.r !== "Secreta"),
       R = pool.filter((c) => c.f === "R"),
       src = Math.random() < 0.4 && R.length ? R : pool,
       cul = src[Math.floor(Math.random() * src.length)];
@@ -17053,11 +17249,11 @@
     if (!l.length) return false;
     const c = l[Math.floor(Math.random() * l.length)],
       b = BX[c.i],
-      P = D.filter((x) => !x.kind && cnt[x.i] && x.f !== "V" && x.f !== "L");
+      P = D.filter((x) => !x.kind && cnt[x.i] && x.f !== "V" && x.f !== "L" && x.f !== "VG");
     if (P.length < 3) return false;
     for (let tries = 0; tries < 8; tries++) {
       const sus = [];
-      if (b.ch != null && cnt[b.ch] && D[b.ch].f !== "V" && D[b.ch].f !== "L") sus.push(b.ch);
+      if (b.ch != null && cnt[b.ch] && D[b.ch].f !== "V" && D[b.ch].f !== "L" && D[b.ch].f !== "VG") sus.push(b.ch);
       while (sus.length < 3) {
         const x = P[Math.floor(Math.random() * P.length)].i;
         if (!sus.includes(x)) sus.push(x);
@@ -17697,7 +17893,7 @@
     return ({ Comum: 1, Rara: 2, Épica: 3, Lendária: 4, Mítica: 4 }[f.r] || 1) + (PORTO.includes(f.nm) ? 1 : 0) + (setOn("pf") ? 2 : 0);
   }
   function setB() {
-    return (setOn("vf") ? 3 : 0) + (setOn("pl") ? 2 : 0) + (setOn("hv") ? 2 : 0);
+    return (setOn("vf") ? 3 : 0) + (setOn("pl") ? 2 : 0) + (setOn("hv") ? 2 : 0) + (setOn("vgs") ? 3 : 0) + (setOn("nts") ? 2 : 0);
   }
   function insKnow() {
     const b = D.find((c) => c.nm === "Brás Cardoso");
@@ -18034,7 +18230,7 @@
   }
   function auEnsure() {
     if (!auWin() || AU.wk === wkKey()) return false;
-    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L";
+    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L" && !c.hx && !c.ed;
     let pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Lendária");
     if (!pool.length) pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Épica");
     if (!pool.length) pool = D.filter((c) => ok(c) && c.r === "Lendária");
@@ -18317,6 +18513,737 @@
     x12Tick();
     if (JG) jgOpen();
   }, 3000);
+  /* ================= Invicta 13: Natal, Velha Guarda e minijogos ================= */
+  function xmasArt(c, u) {
+    const k = c.lk.xm,
+      snow = Array.from(
+        { length: 28 },
+        (_, j) =>
+          `<circle cx="${(rnd(j * 7 + c.i) * 200).toFixed(0)}" cy="${(rnd(j * 11 + c.i * 3) * 240).toFixed(0)}" r="${(0.8 + rnd(j * 5 + c.i) * 1.8).toFixed(1)}" fill="#fff" opacity="${(0.35 + rnd(j + c.i * 2) * 0.5).toFixed(2)}"/>`,
+      ).join("");
+    let s = `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}x" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a3a"/><stop offset=".62" stop-color="#2a1030"/><stop offset="1" stop-color="#5a0f22"/></linearGradient><radialGradient id="${u}g" cx=".5" cy=".58" r=".55"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient><linearGradient id="${u}au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7514"/><stop offset=".5" stop-color="#ffe38a"/><stop offset="1" stop-color="#b98a1c"/></linearGradient><linearGradient id="${u}tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb673"/><stop offset="1" stop-color="#0f5a2e"/></linearGradient></defs><rect width="200" height="240" fill="url(#${u}x)"/><circle cx="100" cy="140" r="120" fill="url(#${u}g)"/><g>${snow}</g>`;
+    const plate = (y) =>
+      `<ellipse cx="100" cy="${y + 7}" rx="88" ry="30" fill="#000" opacity=".3"/><ellipse cx="100" cy="${y}" rx="88" ry="30" fill="#f6f2ea"/><ellipse cx="100" cy="${y - 2}" rx="70" ry="21" fill="#e9e2d6"/><ellipse cx="100" cy="${y}" rx="84" ry="28" fill="none" stroke="#1f4e9c" stroke-width="2.5" opacity=".65"/>`;
+    const dots = (n, x0, y0, w, h, col, r, seed) =>
+      `<g fill="${col}">${Array.from({ length: n }, (_, j) => `<circle cx="${(x0 + rnd(seed + j * 3) * w).toFixed(1)}" cy="${(y0 + rnd(seed + j * 7 + 1) * h).toFixed(1)}" r="${r}"/>`).join("")}</g>`;
+    const lights = (pts) =>
+      pts.map(([x, y], j) => `<circle class="xtw" cx="${x}" cy="${y}" r="3.4" fill="${["#ff3b3b", "#ffd166", "#4cc9f0", "#f72585", "#7dffb5"][j % 5]}" style="animation-delay:${((j * 0.37) % 2).toFixed(2)}s"/>`).join("");
+    const A = {
+      bac: () =>
+        plate(176) +
+        `<g><path d="M38 172q8-24 32-16q-2 20-32 16Z" fill="#2f7d3a"/><path d="M46 184q14-18 32-8q-10 16-32 8Z" fill="#3f9a4a"/><path d="M44 172q12-6 22-12M54 182q10-4 18-8" stroke="#a6d98a" stroke-width="1.5" fill="none" opacity=".7"/></g><g fill="#f2d27a" stroke="#c9a24a" stroke-width="1.5"><ellipse cx="146" cy="166" rx="16" ry="11"/><ellipse cx="160" cy="180" rx="13" ry="9"/><ellipse cx="132" cy="184" rx="12" ry="8"/></g><ellipse cx="66" cy="192" rx="13" ry="8.5" fill="#fff"/><circle cx="66" cy="192" r="5.2" fill="#f2b632"/><path d="M72 150q28-20 62-6q8 12 2 24q-32 14-62 4q-10-10-2-22Z" fill="#f4ede0" stroke="#d8c8ae" stroke-width="2"/><path d="M78 152q26-13 54-4" stroke="#e0b86a" stroke-width="5" fill="none" opacity=".75"/><g stroke="#d8c8ae" stroke-width="1.5" fill="none">${[88, 100, 112, 124].map((x) => `<path d="M${x} 150q4 8 0 18"/>`).join("")}</g><path d="M66 162q32 12 70-2" stroke="#e8c23a" stroke-width="3" fill="none" opacity=".6"/><g fill="#f6e7c8" stroke="#c9a24a" stroke-width=".8"><ellipse cx="104" cy="142" rx="3" ry="2"/><ellipse cx="92" cy="146" rx="2.6" ry="1.8"/></g>`,
+      rab: () =>
+        plate(184) +
+        [
+          [0, 0, -8],
+          [12, -16, 6],
+          [-10, -30, -4],
+        ]
+          .map(
+            ([dx, dy, r]) =>
+              `<g transform="translate(${100 + dx} ${168 + dy}) rotate(${r})"><rect x="-46" y="-15" width="92" height="34" rx="12" fill="#a4561a"/><rect x="-42" y="-20" width="84" height="31" rx="11" fill="#e3a14a"/><path d="M-34-8q34-9 68 0" stroke="#f6d08a" stroke-width="4" fill="none" opacity=".7"/></g>`,
+          )
+          .join("") +
+        dots(40, 50, 128, 100, 50, "#fff", 1.3, 11) +
+        dots(26, 54, 132, 92, 44, "#7a3b12", 1.1, 29) +
+        `<path d="M150 196q10-6 20 0" stroke="#d98c2a" stroke-width="4" fill="none" opacity=".7"/>`,
+      bolo: () =>
+        plate(186) +
+        `<ellipse cx="100" cy="170" rx="72" ry="30" fill="#9c5a1c"/><ellipse cx="100" cy="163" rx="72" ry="30" fill="#d9944a"/><ellipse cx="100" cy="162" rx="27" ry="10" fill="#8a4a14"/><ellipse cx="100" cy="164" rx="24" ry="8" fill="#e9e2d6"/>` +
+        Array.from({ length: 14 }, (_, j) => {
+          const a = (j / 14) * Math.PI * 2,
+            x = 100 + 49 * Math.cos(a),
+            y = 163 + 20 * Math.sin(a);
+          return `<rect x="${(x - 5).toFixed(1)}" y="${(y - 3.5).toFixed(1)}" width="10" height="7" rx="2.5" fill="${["#d62828", "#2bb673", "#f77f00", "#ffd166"][j % 4]}" transform="rotate(${((j * 37) % 60) - 30} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+        }).join("") +
+        dots(34, 34, 140, 132, 46, "#fff", 1.2, 53) +
+        `<ellipse cx="156" cy="204" rx="8" ry="5" fill="#8a5a2a"/><path d="M151 203q5-3 10 0" stroke="#b5814a" stroke-width="1.2" fill="none"/>`,
+      emb: () =>
+        `<ellipse cx="100" cy="208" rx="72" ry="12" fill="#000" opacity=".35"/><rect x="40" y="104" width="120" height="100" rx="6" fill="#b50f2a"/><rect x="34" y="88" width="132" height="26" rx="6" fill="#e0243f"/><rect x="92" y="88" width="16" height="116" fill="url(#${u}au)"/><rect x="40" y="132" width="120" height="13" fill="url(#${u}au)" opacity=".9"/><path d="M100 88q-30-34-44-14q-6 14 44 14Z" fill="url(#${u}au)"/><path d="M100 88q30-34 44-14q6 14-44 14Z" fill="url(#${u}au)"/><path d="M150 88V52" stroke="#aeb4bd" stroke-width="3"/><circle class="xblink" cx="150" cy="50" r="5.5" fill="#ff3b3b"/><g transform="rotate(-8 76 172)"><rect x="48" y="160" width="58" height="24" rx="4" fill="#f6f2ea"/><text x="77" y="176" text-anchor="middle" font-size="9" font-weight="800" font-family="Inter,sans-serif" fill="#b50f2a">NÃO ABRIR</text></g>`,
+      cam: () =>
+        `<path d="M58 54l42 12 42-12 36 42-18 22-16-12v100H56V106l-16 12-18-22Z" fill="#b5122b"/><path d="M80 58q20 16 40 0" stroke="#1f8a4c" stroke-width="8" fill="none"/><rect x="56" y="104" width="88" height="18" fill="#f4f4f2"/><path d="M56 122l11-14 11 14 11-14 11 14 11-14 11 14 11-14 11 14" fill="#1f8a4c"/><rect x="56" y="190" width="88" height="14" fill="#f4f4f2"/><path d="M56 190l11 12 11-12 11 12 11-12 11 12 11-12 11 12 11-12" fill="#1f8a4c"/><g fill="#f4f4f2">${[
+          [78, 150],
+          [122, 150],
+          [100, 170],
+        ]
+          .map(([x, y]) => `<path d="M${x} ${y - 10}v20M${x - 9} ${y - 5}l18 10M${x - 9} ${y + 5}l18-10" stroke="#f4f4f2" stroke-width="2.6" stroke-linecap="round"/>`)
+          .join("")}</g><path d="M40 118l-16 70h16l14-60Z" fill="#9c0f24"/><path d="M160 118l16 70h-16l-14-60Z" fill="#9c0f24"/>`,
+      arv: () =>
+        `<g fill="#16213f"><rect x="0" y="146" width="44" height="94"/><rect x="156" y="138" width="44" height="102"/><rect x="58" y="104" width="84" height="136"/><rect x="88" y="52" width="24" height="56"/><path d="M84 54l16-18 16 18Z"/></g><g fill="#ffd38a" opacity=".35">${[66, 80, 120, 134].map((x) => `<rect x="${x}" y="118" width="6" height="9"/><rect x="${x}" y="140" width="6" height="9"/>`).join("")}</g><rect x="92" y="196" width="16" height="22" fill="#5a3415"/><path d="M100 50L64 104h18L52 146h22L40 198h120l-34-52h22l-30-42h18Z" fill="url(#${u}tr)"/><path d="M70 100q30 16 60 0M60 142q40 18 80 0M48 192q52 20 104 0" stroke="url(#${u}au)" stroke-width="2.6" fill="none"/>${lights([
+          [84, 96],
+          [100, 104],
+          [116, 96],
+          [72, 136],
+          [92, 148],
+          [110, 148],
+          [128, 136],
+          [58, 184],
+          [80, 196],
+          [100, 200],
+          [120, 196],
+          [142, 184],
+          [100, 78],
+          [88, 122],
+          [114, 122],
+          [70, 166],
+          [132, 166],
+        ])}<path d="M100 30l4.2 9 9.8 1.2-7.2 6.8 1.9 9.6L100 52l-8.7 4.6 1.9-9.6-7.2-6.8 9.8-1.2Z" fill="url(#${u}au)"/><rect y="216" width="200" height="24" fill="#e9eef7" opacity=".85"/>`,
+      pres: () =>
+        `<g stroke="#ffe38a" stroke-width="1.4" opacity=".55">${[0, 45, 90, 135].map((a) => `<path d="M100 22v36" transform="rotate(${a} 100 40)"/>`).join("")}</g><path d="M100 26l4 9 9.6 1.2-7 6.6 1.8 9.4L100 48l-8.4 4.2 1.8-9.4-7-6.6 9.6-1.2Z" fill="url(#${u}au)"/><path d="M34 122L100 78L166 122Z" fill="#6b3a1f"/><path d="M34 122L100 78L166 122" stroke="#3a2010" stroke-width="3" fill="none"/><rect x="46" y="120" width="108" height="74" fill="#2a1a10"/><rect x="46" y="120" width="7" height="74" fill="#7a4a24"/><rect x="147" y="120" width="7" height="74" fill="#7a4a24"/><g fill="#e9c98a" opacity=".5">${dots(18, 50, 186, 100, 8, "#e9c98a", 1.6, 91)}</g><path d="M66 194q0-40 13-42q13 2 13 42Z" fill="#2f6fde"/><circle cx="79" cy="146" r="8" fill="#f0c8a8"/><path d="M71 146q8-12 16 0" fill="#2f6fde"/><path d="M118 194q0-46 14-48q14 2 14 48Z" fill="#7a4a24"/><circle cx="132" cy="140" r="8" fill="#e0b48f"/><path d="M124 136q8-6 16 0" stroke="#5a3b22" stroke-width="3" fill="none"/><path d="M90 194h28l-4-12h-20Z" fill="#c98a2b"/><ellipse cx="104" cy="182" rx="8" ry="4.5" fill="#f6f2ea"/><circle cx="104" cy="179" r="3" fill="#f0c8a8"/><rect y="194" width="200" height="46" fill="#14213d"/><path d="M0 214q50-8 100 0t100 0M0 228q50-8 100 0t100 0" stroke="#2f8fb0" stroke-width="2.4" fill="none" opacity=".55"/>`,
+      van: () =>
+        `<g fill="#16213f"><rect x="0" y="120" width="34" height="80"/><rect x="164" y="104" width="36" height="96"/></g><ellipse cx="100" cy="200" rx="88" ry="10" fill="#000" opacity=".35"/><g transform="translate(0 6)"><rect x="40" y="62" width="34" height="26" rx="3" fill="#2bb673"/><rect x="54" y="62" width="6" height="26" fill="#ffd166"/><rect x="78" y="54" width="40" height="34" rx="3" fill="#c8102e"/><rect x="94" y="54" width="8" height="34" fill="#ffd166"/><rect x="122" y="68" width="26" height="20" rx="3" fill="#4cc9f0"/><rect x="133" y="68" width="5" height="20" fill="#f4f4f2"/><path d="M98 54q-10-12-16-4q2 6 16 4ZM98 54q10-12 16-4q-2 6-16 4Z" fill="#ffd166"/></g><path d="M20 186V104q0-10 10-10h104l28 34h16q8 0 8 10v48Z" fill="#f4f6f9"/><path d="M136 100l24 28h-24Z" fill="#bfe3ff"/><rect x="20" y="140" width="166" height="11" fill="#c8102e"/><rect x="70" y="94" width="13" height="92" fill="#c8102e"/><path d="M76 140q-18-20-28-8q2 12 28 8ZM76 140q18-20 28-8q-2 12-28 8Z" fill="#e0243f"/><text x="118" y="176" text-anchor="middle" font-size="12" font-weight="800" font-family="Righteous,Inter,sans-serif" fill="#c8102e" letter-spacing="1">PRENDAS</text><rect x="174" y="154" width="10" height="6" rx="2" fill="#ffd166"/>${wheel(52, 188, 15)}${wheel(150, 188, 15)}`,
+    };
+    s += (A[k] || A.emb)();
+    return s + `</svg>`;
+  }
+  /* --- motor dos minijogos novos --- */
+  function cdist(a, b) {
+    const d = Math.abs(a - b) % 40;
+    return Math.min(d, 40 - d);
+  }
+  function wRule(w) {
+    const nOf = (c) => w.filter((x) => x === c).length,
+      first = (c) => w.indexOf(c),
+      last = (c) => w.lastIndexOf(c),
+      nm = (c) => WCOL[c][0],
+      R = [];
+    for (let c = 0; c < WCOL.length; c++) {
+      const n = nOf(c);
+      if (n === 1) R.push({ t: `Corta o único fio ${nm(c)}.`, a: first(c), h: 0 });
+      if (n === 1 && first(c) < w.length - 1) R.push({ t: `Corta o fio que está logo abaixo do fio ${nm(c)}.`, a: first(c) + 1, h: 1 });
+      if (n >= 2) R.push({ t: `Há mais do que um fio ${nm(c)}. Corta o último.`, a: last(c), h: 1 });
+      if (n >= 2) R.push({ t: `Corta o segundo fio ${nm(c)} a contar de cima.`, a: w.indexOf(c, first(c) + 1), h: 1 });
+      if (n === 0 && w.length >= 3) R.push({ t: `Se não houver nenhum fio ${nm(c)}, corta o terceiro fio. Se houver, corta o primeiro.`, a: 2, h: 2 });
+    }
+    const r = nOf(0),
+      b = nOf(1);
+    if (r >= 1 && b >= 1) R.push({ t: "Se houver mais fios vermelhos do que azuis, corta o primeiro vermelho. Se não, corta o último azul.", a: r > b ? first(0) : last(1), h: 2 });
+    return R;
+  }
+  function mgWires(el, o, done) {
+    const n = o.n || 4;
+    let w = [],
+      R = [];
+    for (let tries = 0; tries < 50 && !R.length; tries++) {
+      w = Array.from({ length: n }, () => Math.floor(Math.random() * WCOL.length));
+      R = wRule(w).filter((x) => x.h >= (o.hard ? 1 : 0));
+    }
+    if (!R.length) R = wRule(w);
+    const rule = R[Math.floor(Math.random() * R.length)],
+      wrong = w.map((_, k) => k).filter((k) => k !== rule.a),
+      safe = o.safe ? wrong[Math.floor(Math.random() * wrong.length)] : -1,
+      T = o.time * 1000,
+      me = (MG = { k: "w", t0: performance.now(), end: false });
+    const wave = () => {
+      const a = Math.random() * 16 - 8,
+        b = Math.random() * 16 - 8;
+      return [`M8 20C44 ${(20 + a).toFixed(1)} 96 ${(20 - a).toFixed(1)} 150 20`, `M150 20C204 ${(20 + b).toFixed(1)} 256 ${(20 - b).toFixed(1)} 292 20`];
+    };
+    el.innerHTML = `<div class="mgw"><div class="mgnote"><b>📝 Nota do técnico</b><p>${esc(rule.t)}</p></div><div class="mgtime" aria-hidden="true"><i id="mgT"></i></div><div class="wbox">${w
+      .map((c, k) => {
+        const [p1, p2] = wave();
+        return `<button class="wire${k === safe ? " safe" : ""}" data-wire="${k}" style="--wc:${WCOL[c][1]}" aria-label="Fio ${k + 1}, ${WCOL[c][0]}${k === safe ? ". O Nuno diz que não é este" : ""}"><span class="wn">${k + 1}</span><svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><g class="wl"><path d="${p1}" class="wo"/><path d="${p1}" class="wc"/></g><g class="wr"><path d="${p2}" class="wo"/><path d="${p2}" class="wc"/></g></svg>${k === safe ? `<span class="wsafe">🔧 este não</span>` : ""}</button>`;
+      })
+      .join("")}</div><div class="vres" id="mgR" aria-live="polite">Lê a nota e corta um fio.</div></div>`;
+    const bar = el.querySelector("#mgT");
+    const fin = (ok, k, why) => {
+      if (me.end) return;
+      me.end = true;
+      if (MG === me) MG = null;
+      el.querySelectorAll("[data-wire]").forEach((b) => (b.disabled = true));
+      if (k != null) {
+        const b = el.querySelector(`[data-wire="${k}"]`);
+        if (b) b.classList.add("cut", ok ? "good" : "bad");
+      }
+      if (!ok) {
+        const ab = el.querySelector(`[data-wire="${rule.a}"]`);
+        if (ab) ab.classList.add("ans");
+      }
+      done({ ok, fast: ok && performance.now() - me.t0 < T * 0.5, why });
+    };
+    me.cut = (k) => {
+      sfx("click");
+      fin(k === rule.a, k, k === rule.a ? "" : "wrong");
+    };
+    const tick = (now) => {
+      if (me.end) return;
+      if (!el.isConnected) {
+        me.end = true;
+        if (MG === me) MG = null;
+        return;
+      }
+      const f = Math.max(0, 1 - (now - me.t0) / T);
+      bar.style.width = (f * 100).toFixed(1) + "%";
+      bar.classList.toggle("low", f < 0.3);
+      if (f <= 0) return fin(false, null, "time");
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  function mgCombo(el, o, done) {
+    const n = o.n || 3,
+      tol = o.tol || 0,
+      R = o.R || 5,
+      T = o.time * 1000,
+      tg = [];
+    while (tg.length < n) {
+      const v = Math.floor(Math.random() * 40);
+      if (!tg.length || cdist(v, tg[tg.length - 1]) >= 8) tg.push(v);
+    }
+    const start = Math.floor(Math.random() * 40);
+    const me = (MG = { k: "c", rot: -start * 9, val: start, j: 0, res: [], t0: performance.now(), end: false });
+    const ticks = Array.from(
+      { length: 40 },
+      (_, k) =>
+        `<path d="M110 12v${k % 5 ? 7 : 13}" stroke="#c9ced8" stroke-width="${k % 5 ? 1.5 : 2.6}" transform="rotate(${k * 9} 110 110)"/>${k % 5 ? "" : `<text x="110" y="40" text-anchor="middle" font-size="12" font-weight="700" font-family="Inter,sans-serif" fill="#e6e9f2" transform="rotate(${k * 9} 110 110)">${k}</text>`}`,
+    ).join("");
+    const grip = Array.from({ length: 24 }, (_, k) => `<path d="M110 54v8" stroke="#5b6488" stroke-width="2" transform="rotate(${k * 15} 110 110)"/>`).join("");
+    el.innerHTML = `<div class="mgc"><div class="cslots">${tg.map((_, j) => `<span id="cs${j}" class="${j === 0 ? "on" : ""}">?</span>`).join("")}</div><div class="mgtime" aria-hidden="true"><i id="mgT"></i></div><div class="cdial" id="cdial"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="106" fill="#11141f" stroke="#8a93a8" stroke-width="4"/><g id="cdg" transform="rotate(${me.rot} 110 110)">${ticks}<circle cx="110" cy="110" r="60" fill="#2a3048" stroke="#454d6b" stroke-width="3"/>${grip}</g><path d="M110 3l-9 13h18Z" fill="#ff5d7a"/><circle cx="110" cy="110" r="32" fill="#e6e9f2"/></svg><b class="cnum" id="cnum">${start}</b></div><div class="cear"><span>🩺 Ouvido</span><i><b id="cearB"></b></i><em id="cclk"></em></div><div class="crow"><button class="bb cstep" data-cstep="-1" aria-label="Número anterior">◀</button><button class="hgo" data-cfix>🔒 Fixar</button><button class="bb cstep" data-cstep="1" aria-label="Número seguinte">▶</button></div><div class="vres" id="mgR" aria-live="polite">Roda o disco com o dedo e escuta.</div></div>`;
+    const dial = el.querySelector("#cdial"),
+      g = el.querySelector("#cdg"),
+      bar = el.querySelector("#mgT");
+    const upd = (st) => {
+      if (me.j >= n) return;
+      const d = cdist(me.val, tg[me.j]),
+        p = d > R ? 0 : 1 - d / (R + 1);
+      el.querySelector("#cnum").textContent = me.val;
+      el.querySelector("#cearB").style.width = (p * 100).toFixed(0) + "%";
+      dial.classList.toggle("hot", d === 0);
+      el.querySelector("#cclk").textContent = d === 0 ? "clique!" : "";
+      if (st) tone(d === 0 ? 1700 : 700 + p * 500, d === 0 ? 0.07 : 0.025, "square", d === 0 ? 0.05 : 0.012);
+    };
+    const set = (rot) => {
+      me.rot = rot;
+      g.setAttribute("transform", `rotate(${rot.toFixed(1)} 110 110)`);
+      const v = (((Math.round(-rot / 9) % 40) + 40) % 40) | 0;
+      if (v !== me.val) {
+        me.val = v;
+        upd(true);
+      }
+    };
+    const fin = (timeout) => {
+      if (me.end) return;
+      me.end = true;
+      if (MG === me) MG = null;
+      el.querySelectorAll("[data-cfix],[data-cstep]").forEach((b) => (b.disabled = true));
+      dial.classList.remove("hot");
+      const ex = me.res.filter((x) => x === "ex").length,
+        miss = me.res.filter((x) => x === "miss").length + (timeout ? n - me.res.length : 0);
+      tg.forEach((v, j) => {
+        const s = el.querySelector("#cs" + j);
+        if (s && me.res[j] !== "ex") s.insertAdjacentHTML("beforeend", `<small>${v}</small>`);
+      });
+      const v = miss === 0 ? (ex === n ? 12 : 8) : miss === 1 && !timeout ? 3 : -6;
+      done({ v, ex, miss, timeout });
+    };
+    me.step = (dir) => set(me.rot - dir * 9);
+    me.fix = () => {
+      if (me.end) return;
+      const d = cdist(me.val, tg[me.j]),
+        q = d <= tol ? "ex" : d === tol + 1 ? "near" : "miss";
+      me.res.push(q);
+      const s = el.querySelector("#cs" + me.j);
+      if (s) {
+        s.textContent = me.val;
+        s.className = q;
+      }
+      sfx(q === "miss" ? "bad" : "click");
+      me.j++;
+      if (me.j >= n) return fin(false);
+      el.querySelector("#cs" + me.j).classList.add("on");
+      const r = el.querySelector("#mgR");
+      r.textContent = q === "miss" ? "❌ Não era esse. Vamos ao número seguinte." : q === "near" ? "😬 Quase! Vamos ao número seguinte." : "✅ Clique! Vamos ao número seguinte.";
+      r.className = "vres " + (q === "miss" ? "neg" : "pos");
+      upd(false);
+    };
+    let a0 = null;
+    const ang = (e) => {
+      const r = dial.getBoundingClientRect();
+      return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
+    };
+    dial.addEventListener("pointerdown", (e) => {
+      if (me.end) return;
+      a0 = ang(e);
+      try {
+        dial.setPointerCapture(e.pointerId);
+      } catch (x) {}
+      e.preventDefault();
+    });
+    dial.addEventListener("pointermove", (e) => {
+      if (a0 == null || me.end) return;
+      const a = ang(e);
+      let d = a - a0;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      a0 = a;
+      set(me.rot + d);
+    });
+    const up = () => (a0 = null);
+    dial.addEventListener("pointerup", up);
+    dial.addEventListener("pointercancel", up);
+    upd(false);
+    const tick = (now) => {
+      if (me.end) return;
+      if (!el.isConnected) {
+        me.end = true;
+        if (MG === me) MG = null;
+        return;
+      }
+      const f = Math.max(0, 1 - (now - me.t0) / T);
+      bar.style.width = (f * 100).toFixed(1) + "%";
+      bar.classList.toggle("low", f < 0.3);
+      if (f <= 0) return fin(true);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const wi = t.closest("[data-wire]");
+    if (wi && MG && MG.k === "w" && !MG.end) {
+      MG.cut(+wi.dataset.wire);
+      return;
+    }
+    const cs = t.closest("[data-cstep]");
+    if (cs && MG && MG.k === "c" && !MG.end) {
+      MG.step(+cs.dataset.cstep);
+      return;
+    }
+    if (t.closest("[data-cfix]") && MG && MG.k === "c" && !MG.end) {
+      MG.fix();
+      return;
+    }
+    const tr = t.closest("[data-vgtr]");
+    if (tr) {
+      vgTrain(tr.dataset.vgtr, tr.dataset.vgpr === "1");
+      return;
+    }
+    const gt = t.closest("[data-vgget]");
+    if (gt) {
+      const c = D[+gt.dataset.vgget];
+      if (c && vgReady(c.nm)) {
+        vgGive(c.nm);
+        view(c.i);
+      }
+      return;
+    }
+    const vv = t.closest("[data-vgv]");
+    if (vv) {
+      if ($("dMg").open) $("dMg").close();
+      view(+vv.dataset.vgv);
+      return;
+    }
+    const gx = t.closest("[data-gsx]");
+    if (gx) setTimeout(() => gsSet(gx.dataset.gsx), 60);
+    const lx = t.closest("[data-lsx]");
+    if (lx) setTimeout(() => lsSet(lx.dataset.lsx), 60);
+  });
+  /* --- minijogos dentro do golpe --- */
+  function vgIn(nm) {
+    return !!(H && H.t && crewOf().some((x) => x.c && x.c.nm === nm));
+  }
+  function mgTime(s) {
+    return s + (vgIn("Sónia Soares") ? 4 : 0);
+  }
+  function hTech() {
+    return Math.max(0, ...H.t.filter((x) => x.sl === "gear" && x.c).map((x) => est(x.c)[2]));
+  }
+  function hWires() {
+    hk = null;
+    const g = H.g,
+      n = Math.min(6, 4 + (g.diff >= 50 ? 1 : 0) + (g.diff >= 75 ? 1 : 0)),
+      time = mgTime(Math.max(8, 13 - Math.floor(g.diff / 25)) + spLv("hacker") + (hTech() >= 9 ? 2 : 0)),
+      nuno = vgIn("Nuno Venera");
+    $("hbox").innerHTML =
+      hHead(2) +
+      `<p class="hp">Este alarme não tem código: tem fios. Lê a nota do técnico e corta o fio certo antes que o tempo acabe.${nuno ? " O Nuno já riscou um fio errado." : ""}</p><div id="mgBox"></div>`;
+    mgWires($("mgBox"), { n, time, hard: g.diff >= 60, safe: nuno }, (r) => {
+      const res = $("mgR");
+      if (r.ok) {
+        const v = r.fast ? 10 : 8;
+        H.hb += v;
+        VG.c.wires = (VG.c.wires || 0) + 1;
+        if (res) {
+          res.textContent = `✂️ Fio certo! Alarme desligado. +${v}%`;
+          res.className = "vres pos";
+        }
+        sfx("lock");
+        H.log.push(`✂️ Alarme: fio certo cortado${r.fast ? " num instante" : ""}`);
+      } else {
+        H.hb -= 5;
+        H.alert += 20;
+        H.clean = false;
+        if (res) {
+          res.textContent = r.why === "time" ? "⏰ Acabou o tempo! O alarme ficou em modo silencioso. −5%" : "💥 Fio errado! O alarme ficou em modo silencioso. −5%";
+          res.className = "vres neg";
+        }
+        sfx("alarm");
+        H.log.push(r.why === "time" ? "✂️ Alarme: acabou o tempo dos fios" : "✂️ Alarme: fio errado");
+      }
+      later(hVault, 1600);
+    });
+  }
+  function hCombo() {
+    dial = null;
+    const g = H.g,
+      n = g.diff >= 50 || H.lk > 0 ? 3 : 2,
+      ale = vgIn("Alessandra Fidalgo"),
+      steth = H.t.some((x) => x.c && x.c.nm === "Estetoscópio de Cofre"),
+      R = 5 + (steth || hTech() >= 8 ? 2 : 0) + Math.min(3, spLv("cofre")),
+      time = mgTime((n === 3 ? 26 : 18) + 2 * spLv("cofre"));
+    $("hbox").innerHTML =
+      hHead(3) +
+      `<p class="hp">Fechadura ${H.lk + 1} de ${H.locks}: disco de combinação. Roda o disco com o dedo e escuta. Quando o 🩺 encher e aparecer “clique!”, carrega em “Fixar”.${ale ? " A Alessandra ouve por ti: um número ao lado também conta." : ""}</p><div id="mgBox"></div>`;
+    mgCombo($("mgBox"), { n, time, tol: ale ? 1 : 0, R }, (r) => {
+      const res = $("mgR");
+      H.lb += r.v;
+      if (r.v === 12) H.perfect++;
+      if (r.v < 0) {
+        H.alert += 15;
+        H.clean = false;
+      } else VG.c.combo = (VG.c.combo || 0) + 1;
+      if (res) {
+        res.textContent =
+          r.v === 12 ? "🔓 Perfeito! +12%" : r.v === 8 ? "🔓 Aberta! +8%" : r.v === 3 ? "😬 Abriu à justa. +3%" : r.timeout ? "⏰ Acabou o tempo! Disparou um alarme. −6%" : "🚨 Números errados! Disparou um alarme. −6%";
+        res.className = "vres " + (r.v > 0 ? "pos" : "neg");
+      }
+      sfx(r.v > 0 ? "lock" : "alarm");
+      H.lk++;
+      later(() => {
+        if (H.lk < H.locks) hVault();
+        else {
+          H.log.push(`🔓 Cofre: ${H.locks} fechadura${H.locks > 1 ? "s" : ""}, ${H.perfect} perfeita${H.perfect === 1 ? "" : "s"} (${H.lb >= 0 ? "+" : ""}${H.lb}%)`);
+          hEvent();
+        }
+      }, 1600);
+    });
+  }
+  /* --- Velha Guarda --- */
+  function vgCard(nm) {
+    return D.find((x) => x.f === "VG" && x.nm === nm);
+  }
+  function vgHas(nm) {
+    const c = vgCard(nm);
+    return !!(c && cnt[c.i]);
+  }
+  function vgProg(m) {
+    const p = m.p;
+    if (p.k === "gift") return [1, 1];
+    if (p.k === "wires" || p.k === "combo") return null;
+    if (p.k === "all") return [VGM.filter((x) => x.p.k !== "all" && vgHas(x.nm)).length, 5];
+    return [Math.min(p.n, VG.c[p.k] || 0), p.n];
+  }
+  function vgReady(nm) {
+    const m = VGM.find((x) => x.nm === nm),
+      pr = m && vgProg(m);
+    return !!(pr && pr[0] >= pr[1] && !vgHas(nm));
+  }
+  function vgGive(nm) {
+    const c = vgCard(nm);
+    if (!c || cnt[c.i]) return c;
+    cnt[c.i] = 1;
+    save();
+    chips();
+    album();
+    ach();
+    vgUI();
+    sfx("Mítica");
+    toast(`🌈 ${c.nm} entrou na tua coleção! Passa o dedo pela carta para a veres brilhar.`, "ok");
+    return c;
+  }
+  function vgUI() {
+    const el = $("vgBox");
+    if (!el) return;
+    const own = VGM.filter((m) => vgHas(m.nm)).length,
+      fm = (v) => v.toLocaleString("pt-PT");
+    el.innerHTML = `<div class="vghd"><b>👑 ${own} de 6 mestres</b><span class="vgbar"><i style="width:${((own / 6) * 100).toFixed(0)}%"></i></span></div><div class="vgl">${VGM.map((m) => {
+      const c = vgCard(m.nm);
+      if (!c) return "";
+      const has = cnt[c.i],
+        pr = vgProg(m),
+        ready = pr && pr[0] >= pr[1];
+      let act = "";
+      if (has) act = `<span class="vgok">✅ Na coleção · toca no retrato para a veres</span>`;
+      else if (m.p.k === "wires") act = `<button class="bb vgb" data-vgtr="fios" data-vgpr="1">🔧 Fazer a prova</button>`;
+      else if (m.p.k === "combo") act = `<button class="bb vgb" data-vgtr="disco" data-vgpr="1">🔐 Fazer a prova</button>`;
+      else if (ready) act = `<button class="hgo vgb" data-vgget="${c.i}">🎁 Receber a carta</button>`;
+      else act = `<span class="vgpb" aria-hidden="true"><i style="width:${((pr[0] / pr[1]) * 100).toFixed(0)}%"></i></span><small class="vgq">${fm(pr[0])} de ${fm(pr[1])}</small>`;
+      return `<div class="vgt ${has ? "has" : ""}"><button class="vgp" ${has ? `data-vgv="${c.i}" aria-label="Ver a carta de ${esc(c.nm)}"` : 'tabindex="-1" aria-hidden="true"'}>${pic(c)}</button><div class="vgx"><b>${esc(c.nm)}</b><small>${esc(c.nk)} · ${esc(c.role)}</small>${has ? "" : `<p>${esc(m.p.t)}</p>`}<p class="vgfx"><span>Na equipa:</span> ${m.e} ${esc(m.fx)}</p>${act}</div></div>`;
+    }).join("")}</div><div class="vgsch"><b>🎓 Escola da Velha Guarda</b><p>Treina os minijogos novos quando quiseres, sem ganhar nem perder nada. Nos golpes, o alarme pode ter fios em vez de código e o cofre pode ter um disco de combinação.</p><div class="bkrow"><button class="bb" data-vgtr="fios" data-vgpr="0">✂️ Treinar os fios</button><button class="bb" data-vgtr="disco" data-vgpr="0">🔐 Treinar o disco</button></div></div>`;
+  }
+  function vgTrain(k, prova) {
+    vgRound({ k, prova: !!prova, round: 0 });
+  }
+  function vgRound(st) {
+    const fios = st.k === "fios",
+      title = st.prova
+        ? fios
+          ? "🔧 Prova do Nuno: três fios seguidos"
+          : "🔐 Prova da Alessandra: disco de três números"
+        : fios
+          ? "✂️ Treino: alarme de fios"
+          : "🔐 Treino: disco de combinação",
+      sub = st.prova
+        ? fios
+          ? `Fio ${st.round + 1} de 3. Se errares um, recomeças do primeiro.`
+          : "Três números sem errar nenhum. Roda o disco com o dedo e fixa quando ouvires o clique."
+        : fios
+          ? "Treino livre. Lê a nota e corta o fio certo."
+          : "Treino livre. Roda o disco, escuta o 🩺 e fixa no clique.";
+    $("mgDlg").innerHTML = `<div class="mgh"><h2 class="hti">${title}</h2><p class="hp">${sub}</p></div><div id="mgBox2"></div><div class="mgfoot" id="mgFoot"></div><button class="hx" data-close>Fechar</button>`;
+    if (!$("dMg").open) $("dMg").showModal();
+    const box = $("mgBox2"),
+      say = (ok, msg) => {
+        const r = $("mgR");
+        if (r) {
+          r.textContent = msg;
+          r.className = "vres " + (ok ? "pos" : "neg");
+        }
+        sfx(ok ? "lock" : "bad");
+      },
+      again = (lab) => {
+        $("mgFoot").innerHTML = `<button class="hgo" data-vgtr="${st.k}" data-vgpr="${st.prova ? 1 : 0}">${lab || "🔁 Outra vez"}</button>`;
+      },
+      won = (nm) => {
+        const c = vgGive(nm);
+        $("mgFoot").innerHTML = c ? `<button class="hgo" data-vgv="${c.i}">🌈 Ver a carta de ${esc(c.nm)}</button>` : "";
+      };
+    if (fios)
+      mgWires(box, { n: st.prova ? 5 : 4 + Math.floor(Math.random() * 2), time: st.prova ? 12 : 15, hard: st.prova || Math.random() < 0.5 }, (r) => {
+        if (!st.prova) {
+          say(r.ok, r.ok ? (r.fast ? "✂️ Fio certo, e num instante!" : "✂️ Fio certo!") : r.why === "time" ? "⏰ Acabou o tempo." : "💥 Fio errado. O certo está assinalado.");
+          return again();
+        }
+        if (!r.ok) {
+          say(false, (r.why === "time" ? "⏰ Acabou o tempo." : "💥 Fio errado.") + " Recomeça do primeiro fio.");
+          return again("🔁 Recomeçar a prova");
+        }
+        st.round++;
+        if (st.round >= 3) {
+          say(true, "✂️ Três fios certos seguidos! O Nuno está orgulhoso.");
+          return won("Nuno Venera");
+        }
+        say(true, `✂️ Certo! Já vais em ${st.round} de 3.`);
+        setTimeout(() => {
+          if ($("dMg").open && $("mgBox2") === box) vgRound(st);
+        }, 1300);
+      });
+    else
+      mgCombo(box, { n: 3, time: st.prova ? 30 : 34, tol: 0, R: st.prova ? 5 : 6 }, (r) => {
+        const ok = r.miss === 0 && !r.timeout;
+        if (st.prova && ok) {
+          say(true, "🔓 Abriu à primeira! A Alessandra aprova.");
+          return won("Alessandra Fidalgo");
+        }
+        say(ok, ok ? (r.v === 12 ? "🔓 Perfeito! Os três números à primeira." : "🔓 Aberto!") : r.timeout ? "⏰ Acabou o tempo. Os números certos estão por baixo." : "❌ Houve números errados. Os certos estão por baixo.");
+        again(st.prova ? "🔁 Tentar a prova outra vez" : "");
+      });
+  }
+  function vgIntro() {
+    if (ST.v13) return;
+    ST.v13 = 1;
+    const s = vgCard("Sónia Soares");
+    if (s) cnt[s.i] = Math.max(1, cnt[s.i] || 0);
+    if (xmOn()) XM.free = (XM.free || 0) + 1;
+    save();
+    chips();
+    album();
+    ach();
+    setTimeout(function w13() {
+      const o = $("opening");
+      if (o && !o.hidden) return setTimeout(w13, 900);
+      toast(`👑 A Velha Guarda chegou! A Sónia Soares já está na coleção. Vê os outros mestres em 🎯 Golpes → Equipa.${xmOn() ? " 🎄 E tens um Pacote de Natal grátis na Loja." : ""}`, "ok");
+    }, 5600);
+  }
+  /* --- Edição de Natal --- */
+  function xmOn() {
+    const t = Date.now();
+    return t >= XMS && t < XME;
+  }
+  function xmDay() {
+    if (XM.d !== today()) {
+      XM.d = today();
+      XM.n = 0;
+    }
+  }
+  function xmLeft() {
+    return Math.max(0, Math.ceil((XME - Date.now()) / 864e5));
+  }
+  function xmCan() {
+    if (!xmOn()) return false;
+    xmDay();
+    return XM.free > 0 || (XM.n < XMD && euros >= XMP);
+  }
+  function xmGift() {
+    if (!xmOn()) return;
+    const d = new Date();
+    if (d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25) && XM.g25 !== d.getFullYear()) {
+      XM.g25 = d.getFullYear();
+      XM.free = (XM.free || 0) + 2;
+      save();
+      toast("🎁 Feliz Natal! A Velha Guarda deixou-te 2 Pacotes de Natal grátis na 🛒 Loja.", "ok");
+    }
+  }
+  function xmDraw(miss) {
+    const pool = D.filter((c) => c.ed === "natal"),
+      cr = {};
+    pool.forEach((c) => (cr[c.r] = (cr[c.r] || 0) + 1));
+    const src = miss ? pool.filter((c) => !cnt[c.i]) : pool,
+      wf = (c) => (XMW[c.r] || 10) / cr[c.r],
+      tot = src.reduce((a, c) => a + wf(c), 0);
+    let x = Math.random() * tot;
+    for (const c of src) {
+      x -= wf(c);
+      if (x < 0) return c;
+    }
+    return src[src.length - 1];
+  }
+  function xmBuy() {
+    if (!xmOn()) {
+      toast("🎄 A Edição de Natal já terminou.");
+      return;
+    }
+    xmDay();
+    let free = false;
+    if (XM.free > 0) {
+      XM.free--;
+      free = true;
+    } else {
+      if (XM.n >= XMD) {
+        toast(`🎄 Já abriste ${XMD} Pacotes de Natal hoje. Amanhã há mais.`);
+        return;
+      }
+      if (euros < XMP) {
+        toast(`🎄 O Pacote de Natal custa ${eur(XMP)} limpos.`);
+        return;
+      }
+      euros -= XMP;
+      XM.n++;
+    }
+    XM.op = (XM.op || 0) + 1;
+    const got = [xmDraw(), xmDraw(), xmDraw()];
+    if (D.some((c) => c.ed === "natal" && !cnt[c.i]) && got.every((c) => cnt[c.i])) got[2] = xmDraw(true);
+    packs++;
+    const isNew = got.map((c) => {
+        const n = !cnt[c.i];
+        cnt[c.i] = (cnt[c.i] || 0) + 1;
+        return n;
+      }),
+      shy = got.map((c) => {
+        const y = !SH[c.i] && Math.random() < 0.06;
+        if (y) {
+          SH[c.i] = 1;
+          ST.shiny = (ST.shiny || 0) + 1;
+        }
+        return y;
+      });
+    save();
+    stats();
+    album();
+    zone();
+    golpes();
+    ach();
+    ficha();
+    packStage(got, false);
+    PK.isNew = isNew;
+    PK.shy = shy;
+    PK.xm = 1;
+    $("pT").textContent = free ? "🎁 Pacote de Natal grátis" : "🎄 Pacote de Natal";
+    const fo = $("foil");
+    if (fo) {
+      fo.classList.add("xmas");
+      const sm = fo.querySelector("small");
+      if (sm) sm.textContent = "3 cartas · Edição de Natal";
+    }
+    mEv("pacote", 1);
+    mEv("nova", isNew.filter(Boolean).length);
+    xmUI();
+    if (!$("dPack").open) $("dPack").showModal();
+  }
+  function xmUI() {
+    const el = $("pkX");
+    if (!el) return;
+    const on = xmOn();
+    el.hidden = !on;
+    if (!on) return;
+    xmDay();
+    const L = D.filter((c) => c.ed === "natal"),
+      own = L.filter((c) => cnt[c.i]).length,
+      left = xmLeft();
+    $("pkXn").textContent = `${own} de ${L.length} cartas de Natal · ${left === 1 ? "último dia" : `faltam ${left} dias`}`;
+    const b = el.querySelector('[data-pk="xmas"]');
+    if (b) {
+      b.textContent = XM.free > 0 ? `🎁 Abrir grátis (${XM.free})` : XM.n >= XMD ? "✅ Já abriste 3 hoje" : `Abrir · ${eur(XMP)}`;
+      b.disabled = !xmCan();
+    }
+  }
+  /* --- holográficas: brilham quando o dedo passa por cima --- */
+  function holoOff() {
+    if (HL) {
+      HL.classList.remove("hlon");
+      HL = null;
+    }
+  }
+  function holoTouch(e) {
+    const p = e.touches && e.touches[0];
+    if (!p) return;
+    const el = document.elementFromPoint(p.clientX, p.clientY),
+      c = el && el.closest(".card.holo:not(.lock),.vgt.has .vgp");
+    if (HL && HL !== c) holoOff();
+    if (!c) return;
+    const r = c.getBoundingClientRect(),
+      px = Math.min(1, Math.max(0, (p.clientX - r.left) / r.width)),
+      py = Math.min(1, Math.max(0, (p.clientY - r.top) / r.height));
+    c.style.setProperty("--hx", (px * 100).toFixed(0) + "%");
+    c.style.setProperty("--hy", (py * 100).toFixed(0) + "%");
+    c.classList.add("hlon");
+    HL = c;
+  }
+  document.addEventListener("touchstart", holoTouch, { passive: true });
+  document.addEventListener("touchmove", holoTouch, { passive: true });
+  document.addEventListener("touchend", () => setTimeout(holoOff, 450), { passive: true });
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const c = e.target.closest && e.target.closest(".card.holo:not(.lock),.vgt.has .vgp");
+    if (HL && HL !== c) holoOff();
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--hx", (((e.clientX - r.left) / r.width) * 100).toFixed(0) + "%");
+    c.style.setProperty("--hy", (((e.clientY - r.top) / r.height) * 100).toFixed(0) + "%");
+    c.classList.add("hlon");
+    HL = c;
+  });
+  $("dMg").addEventListener("close", () => {
+    if ($("dMg").open) return;
+    if (!$("dHeist").open) MG = null;
+    $("mgDlg").innerHTML = "";
+    vgUI();
+  });
+  if (R12) {
+    const r = R12;
+    R12 = null;
+    try {
+      if (r.dt) DT = Object.assign(DT, r.dt);
+      if (r.jg) JG = r.jg;
+      if (r.pr) PR = Object.assign(PR, r.pr);
+      if (r.au) AU = r.au;
+      if (r.cts) CTS = r.cts;
+      if (r.ins) INS = Object.assign(INS, r.ins);
+      if (r.lx) LX = r.lx;
+      if (r.jt) JT = r.jt;
+      if (r.xm) XM = Object.assign(XM, r.xm);
+      if (r.vg && r.vg.c) VG.c = Object.assign(VG.c, r.vg.c);
+    } catch (e) {}
+    save();
+    try {
+      hud();
+      route();
+    } catch (e) {}
+  }
+  vgIntro();
+  xmGift();
+  xmUI();
+  vgUI();
   loadPH().then(() => {
     if (PH.size) {
       album();

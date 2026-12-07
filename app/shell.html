@@ -97,6 +97,9 @@
     <li><em>💵</em><div><strong>Dinheiro sujo e limpo</strong><span>Os golpes pagam em dinheiro sujo. Serve para o mercado negro e subornos. Para pacotes, negócios e melhorias, lava-o primeiro nos teus negócios.</span></div></li>
     <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas operações com a carta certa, um chefe e um ritmo. Rendem sujo, mas a PJI investiga.</span></div></li>
     <li><em>⚖️</em><div><strong>Tribunal e Custoias</strong><span>Se um golpe correr mal, a Judiciária pode apanhar a Dupla. No julgamento escolhes o advogado, as testemunhas e o suborno. Se forem condenados, vão 3 dias para Custoias: os negócios rendem metade e as caves param, a não ser que fujam com a ajuda dos colegas de cela.</span></div></li>
+    <li><em>👑</em><div><strong>A Velha Guarda</strong><span>Seis mestres em cartas holográficas, que brilham quando passas o dedo por cima. Cada um tem uma prova e, na equipa, ajuda num momento do golpe. Vê-os em 🎯 Golpes → Equipa.</span></div></li>
+    <li><em>✂️</em><div><strong>Fios e disco do cofre</strong><span>Nos golpes, o alarme pode ter fios em vez de código: lê a nota e corta o fio certo antes do tempo acabar. O cofre pode ter um disco de combinação: roda-o com o dedo e fixa cada número quando ouvires o clique. Treina na Escola da Velha Guarda.</span></div></li>
+    <li><em>🎄</em><div><strong>Edição de Natal</strong><span>Até 6 de janeiro há um Pacote de Natal na 🛒 Loja, com 12 cartas que depois nunca mais saem. Nos dias 24 e 25 há prendas.</span></div></li>
     <li><em>🔨</em><div><strong>Leilão de domingo</strong><span>Todos os domingos das 19h à meia-noite há uma carta rara a leilão no Mercado negro, contra os Corvos ou os Alfacinhas de Lisboa. Paga-se em sujo.</span></div></li>
     <li><em>🕵️</em><div><strong>Inspetor e Alfacinha</strong><span>O Inspetor Brás persegue a Dupla a cada golpe: quando chega ao máximo, os golpes ficam mais difíceis. O Alfacinha de Lisboa lança um desafio por semana, com prémio ou multa.</span></div></li>
     <li><em>📰</em><div><strong>Jornal da Invicta</strong><span>Todos os dias há uma manchete que muda alguma coisa: chuva, festas, greves, operações stop… Vê-a em 📅 Hoje.</span></div></li>
@@ -127,6 +130,7 @@
   <div><h2 style="font-size:clamp(28px,4vw,40px)">🗂️ Ficha criminal</h2><div class="rk" style="margin-top:14px"><small>Nível de reputação</small><h3 id="fRank">Carteirista</h3><div class="rbar"><i id="fBar"></i></div><small id="fNext"></small><div class="ranks"><span data-rk="0">Carteirista</span><span data-rk="1">Batedor</span><span data-rk="2">Assaltante</span><span data-rk="3">Profissional</span><span data-rk="4">Mestre do Cofre</span><span data-rk="5">Lenda da Invicta</span></div></div><div class="fstats" id="fStats"></div></div>
 </div></section>
 
+<section class="vgsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>👑 A Velha Guarda</h2><p class="lede">Os chefes da antiga Guarda da Invicta e a família da Dupla. Seis cartas holográficas que não saem em pacotes: cada mestre tem uma prova e, na equipa, ajuda à sua maneira.</p><div id="vgBox"></div></div></section>
 <section class="duosec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>💰 A equipa da Dupla Venera</h2><p class="lede">Enquanto o Rui e a Wadilla estão fora, os golpes são feitos pela equipa deles: as tuas cartas de pessoas, exceto a Lei & Ordem e os heróis. Os chefes mandam ordens por mensagem e voltam quando encontrares as cartas deles.</p><div class="duo" id="duo"></div></div></section>
 <section class="plansec" data-view="golpes" data-sub="plan"><div class="wrap"><h2>📋 Sala de planeamento</h2><p class="lede">Escolhe o golpe, põe cada carta no seu papel e decide as táticas no placar. O plano fica guardado e é usado quando executares o golpe.</p><div id="planBox"></div></div></section>
 <section class="gymsec" data-view="golpes" data-sub="gym"><div class="wrap"><h2>🏋️ Ginásio da equipa</h2><p class="lede">As cartas treinam devagar, em tempo real. Cada treino dá +1 para sempre numa estatística. O Bruno e a Carina aprendem a dobrar.</p><div id="gymBox"></div></div></section>
@@ -285,6 +289,7 @@
 </div></div></dialog>
 <dialog id="dHeist" class="heist"><div class="hv"><div class="hbox" id="hbox"></div></div></dialog>
 <dialog id="dJg" class="heist" aria-label="Tribunal e prisão"><div class="hv"><div class="hbox" id="jgBox"></div></div></dialog>
+<dialog id="dMg" class="heist mgdlg" aria-label="Escola da Velha Guarda"><div class="hv"><div class="hbox" id="mgDlg"></div></div></dialog>
 <dialog id="dBiz" class="heist"><div class="hv"><div class="hbox" id="bzBox"></div></div></dialog>
 <dialog id="dPol" class="heist"><div class="hv"><div class="hbox" id="polBox"></div></div></dialog>
 
@@ -294,6 +299,7 @@
   <h2>🛒 Loja</h2><p class="lede">Pacotes, cartas raras no mercado negro e serviços para manter a Judiciária longe.</p>
   <div class="pkinfo" id="pkInfo" data-sl="pk"></div>
   <div class="pks" data-sl="pk">
+    <div class="pkc x" id="pkX" hidden><em>🎄</em><strong>Pacote de Natal</strong><p>3 cartas da edição limitada de Natal, com pelo menos uma nova enquanto te faltarem. Só até 6 de janeiro: depois, estas cartas nunca mais saem. Até 3 por dia.</p><small class="pkxn" id="pkXn"></small><button data-pk="xmas">Abrir · 1 500 €</button></div>
     <div class="pkc n"><em>🎴</em><strong>Pacote Invicta</strong><p>3 cartas de qualquer raridade. Ganhas um por dia no prémio diário, mais na ⚡ Rotina e um extra se acertares na roleta da entrada.</p><button data-pk="normal">Abrir</button></div>
     <div class="pkc g"><em>🏆</em><strong>Pacote Dourado</strong><p>3 cartas, nunca comuns, com mais hipóteses de Lendárias e Míticas. Com euros, só podes comprar 1 por dia. Os que ganhas na Rotina não contam.</p><button data-pk="gold">Abrir · 2 500 €</button></div>
     <div class="pkc l"><em>🌟</em><strong>Pacote Lendário</strong><p>Duas cartas douradas e uma Lendária garantida, com hipótese de Mítica. Só 1 por semana.</p><button data-pk="legend">Abrir · 15 000 €</button></div>
