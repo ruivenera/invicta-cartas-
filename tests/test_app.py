@@ -62,6 +62,7 @@ def test_todas_as_vistas_abrem(app):
 
 def test_alfinetes_do_mapa_em_sitios_diferentes(app):
     app.open(NOVO)
+    app.ev("ST.att=1;save();ulScan()")
     app.ev("location.hash='mapa'")
     app.page.wait_for_timeout(300)
     app.ev("msSet('mapa')")
@@ -124,4 +125,22 @@ def test_golpes_novos_e_repetidos_por_semana(app):
     for _ in range(3):
         assert app.ev("(()=>{const H0=H;startHeist(0);const ok=!!(H&&H!==H0);if(ok){hxCommit();$('dHeist').close()}return ok})()")
     assert not app.ev("(()=>{const H0=H;startHeist(0);return !!(H&&H!==H0)})()")
+    assert app.errors == []
+
+
+def test_desbloqueio_progressivo(app):
+    app.open(NOVO)
+    assert not app.ev("ulOk('neg')")
+    app.page.click('#tabs a[data-t="negocios"]')
+    app.page.wait_for_timeout(200)
+    assert app.ev("location.hash") in ("", "#inicio")
+    app.ev("ST.att=1;save()")
+    assert app.ev("ulOk('neg')")
+    assert app.errors == []
+
+
+def test_quem_ja_jogava_fica_com_tudo_aberto(app):
+    app.open({"c": {"0": 1}, "p": 40, "st": {"v13": 1, "v12": 1, "dogs": 1, "win": 4, "att": 5}})
+    assert app.ev("Object.keys(ulDef()).every(k=>ulOk(k))")
+    assert app.ev("Object.keys(ST.uln||{}).length") == 0
     assert app.errors == []

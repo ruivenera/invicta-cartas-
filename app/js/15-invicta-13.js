@@ -558,7 +558,7 @@
     setTimeout(function w13() {
       const o = $("opening");
       if (o && !o.hidden) return setTimeout(w13, 900);
-      toast(`👑 A Velha Guarda chegou! A Sónia Soares já está na coleção. Vê os outros mestres em 🎯 Golpes → Equipa.${xmOn() ? " 🎄 E tens um Pacote de Natal grátis na Loja." : ""}`, "ok");
+      toast(`👑 A Velha Guarda chegou! A Sónia Soares já está na coleção.${ulOk("plan") ? " Vê os outros mestres em 🎯 Golpes → Equipa." : ""}${xmOn() ? " 🎄 E tens um Pacote de Natal grátis na Loja." : ""}`, "ok");
     }, 5600);
   }
   /* --- Edição de Natal --- */

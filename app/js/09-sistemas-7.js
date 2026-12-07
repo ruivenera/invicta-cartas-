@@ -634,6 +634,7 @@
   }
   /* sub-separadores dos golpes */
   function gsSet(s) {
+    if (!ulSub("gs", s)) s = "golpes";
     GSUB = s;
     document.querySelectorAll("[data-sub]").forEach((el) => el.classList.toggle("subhide", el.dataset.sub !== s));
     document.querySelectorAll("[data-gs]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.gs === s ? "true" : "false"));

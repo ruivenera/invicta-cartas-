@@ -3,6 +3,12 @@
   function route() {
     let v = location.hash.slice(1);
     if (!VIEWS.includes(v)) v = "inicio";
+    if (!ulView(v)) {
+      const u = ulDef()[v === "policia" ? "pol" : "neg"];
+      toast(`🔒 ${u.e} ${u.n}: ${u.how}`);
+      v = "inicio";
+      history.replaceState(null, "", "#inicio");
+    }
     document.querySelectorAll("[data-view]").forEach((el) => {
       el.hidden = !el.dataset.view.split(" ").includes(v);
     });
@@ -27,6 +33,7 @@
       dash();
       siSet(ISUB);
     }
+    ulUI();
   }
   addEventListener("hashchange", route);
   function go(v) {
@@ -74,6 +81,14 @@
     ]
       .map(
         (x) =>
+          (() => {
+            const uk = { Negócios: "neg", "Mercado negro": "mn", Dinheiro: "neg", "Velha Guarda": "plan", Polícia: "pol" }[x[2]];
+            if (uk && !ulOk(uk)) {
+              const u = ulDef()[uk];
+              return `<div class="dc lkd" data-ulk="${uk}"><em>🔒</em><span>${esc(x[2])}</span><strong>Por desbloquear</strong><small>${esc(u.how)}</small></div>`;
+            }
+            return "";
+          })() ||
           `<a class="dc" href="#${x[0]}"${x[5] ? " " + x[5] : ""}><em>${x[1]}</em><span>${x[2]}</span><strong>${esc(x[3])}</strong><small>${esc(x[4])}</small></a>`,
       )
       .join("");

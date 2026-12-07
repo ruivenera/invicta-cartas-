@@ -11089,6 +11089,132 @@ footer.wrap p {
   color: var(--mut);
   font-size: 12px;
 }
+/* Invicta 13.4: desbloqueios */
+.ullk {
+  opacity: 0.45;
+  position: relative;
+}
+.ullk::after {
+  content: "🔒";
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 10px;
+}
+.ulnew {
+  position: relative;
+}
+.ulnew::after {
+  content: "NOVO";
+  position: absolute;
+  top: 0;
+  right: 2px;
+  font-size: 8px;
+  font-weight: 800;
+  background: #ff5d7a;
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 4px;
+}
+.dc.lkd {
+  opacity: 0.7;
+  border-style: dashed;
+}
+.ulnb {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 14px;
+  align-items: start;
+  padding: 16px;
+  margin-bottom: var(--sp4, 18px);
+  border-radius: var(--rad, 18px);
+  background: linear-gradient(135deg, #1f2a6b, #3b2a63 55%, #b04a5a);
+  color: #fff;
+  box-shadow: var(--sh, none);
+}
+.ulnb > em {
+  font-style: normal;
+  font-size: 30px;
+}
+.ulnb small {
+  opacity: 0.8;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ulnb b {
+  display: block;
+  font-size: 18px;
+}
+.ulnb p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  opacity: 0.92;
+  line-height: 1.4;
+}
+.ulnbb {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.ullist {
+  margin-bottom: var(--sp5, 28px);
+}
+.ulg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+}
+.ulc {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+}
+.ulc.on {
+  border-style: solid;
+}
+.ulc em {
+  font-style: normal;
+  font-size: 24px;
+}
+.ulc b {
+  display: block;
+  font-size: 14.5px;
+}
+.ulc small {
+  color: var(--mut);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.ulb {
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--line);
+  margin-top: 6px;
+  overflow: hidden;
+}
+.ulb i {
+  display: block;
+  height: 100%;
+  background: #2f8fb0;
+  border-radius: 6px;
+}
+.fpd li.lk {
+  opacity: 0.6;
+}
+.fpd li.lk small {
+  display: block;
+  color: var(--mut);
+  font-size: 12px;
+}
 
 </style>
 </head>
@@ -11145,10 +11271,10 @@ footer.wrap p {
   <div class="rfoot"><span id="rday"></span><button class="bb" id="rlogB">📓 Diário</button></div>
   <div id="rlog" hidden></div>
 </div></section>
-<section class="dash" data-view="inicio" data-si="hoje"><div class="wrap"><div class="tday" id="tday"></div><div id="fpBox"></div><div class="msbox" id="misBox"></div><div class="dgrid" id="dash"></div></div></section>
+<section class="dash" data-view="inicio" data-si="hoje"><div class="wrap"><div id="ulBox"></div><div class="tday" id="tday"></div><div id="fpBox"></div><div class="msbox" id="misBox"></div><div class="dgrid" id="dash"></div></div></section>
 <section class="chatsec" data-view="inicio" data-si="hoje"><div class="wrap"><h2>💬 Grupo da equipa</h2><div class="chat" id="chat"></div></div></section>
 <section class="tick" data-view="inicio" data-si="hoje"><div class="wrap"><div class="tk"><b>📰 Última hora</b><span id="tkT"></span></div></div></section>
-<section class="story" id="historia" data-view="inicio" data-si="historia"><div class="wrap"><details class="sdet" open><summary>📖 A história e o guia do jogo</summary><div class="sg">
+<section class="story" id="historia" data-view="inicio" data-si="historia"><div class="wrap"><div id="ulList" class="ullist"></div><details class="sdet" open><summary>📖 A história e o guia do jogo</summary><div class="sg">
   <div>
     <h2>📖 Inverno na Invicta</h2>
     <p>O Porto enche-se de turistas, as caves de Gaia de garrafas centenárias e os cofres da Caixa Geral de Desconfiança de dinheiro que ninguém sabe explicar. Na Foz, uma dupla decide que chegou a hora.</p>
@@ -22141,6 +22267,12 @@ footer.wrap p {
   function route() {
     let v = location.hash.slice(1);
     if (!VIEWS.includes(v)) v = "inicio";
+    if (!ulView(v)) {
+      const u = ulDef()[v === "policia" ? "pol" : "neg"];
+      toast(`🔒 ${u.e} ${u.n}: ${u.how}`);
+      v = "inicio";
+      history.replaceState(null, "", "#inicio");
+    }
     document.querySelectorAll("[data-view]").forEach((el) => {
       el.hidden = !el.dataset.view.split(" ").includes(v);
     });
@@ -22165,6 +22297,7 @@ footer.wrap p {
       dash();
       siSet(ISUB);
     }
+    ulUI();
   }
   addEventListener("hashchange", route);
   function go(v) {
@@ -22212,6 +22345,14 @@ footer.wrap p {
     ]
       .map(
         (x) =>
+          (() => {
+            const uk = { Negócios: "neg", "Mercado negro": "mn", Dinheiro: "neg", "Velha Guarda": "plan", Polícia: "pol" }[x[2]];
+            if (uk && !ulOk(uk)) {
+              const u = ulDef()[uk];
+              return `<div class="dc lkd" data-ulk="${uk}"><em>🔒</em><span>${esc(x[2])}</span><strong>Por desbloquear</strong><small>${esc(u.how)}</small></div>`;
+            }
+            return "";
+          })() ||
           `<a class="dc" href="#${x[0]}"${x[5] ? " " + x[5] : ""}><em>${x[1]}</em><span>${x[2]}</span><strong>${esc(x[3])}</strong><small>${esc(x[4])}</small></a>`,
       )
       .join("");
@@ -25032,6 +25173,7 @@ footer.wrap p {
   }
   /* sub-separadores dos golpes */
   function gsSet(s) {
+    if (!ulSub("gs", s)) s = "golpes";
     GSUB = s;
     document.querySelectorAll("[data-sub]").forEach((el) => el.classList.toggle("subhide", el.dataset.sub !== s));
     document.querySelectorAll("[data-gs]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.gs === s ? "true" : "false"));
@@ -25657,6 +25799,7 @@ footer.wrap p {
     if (s === "hoje") fpUI();
   }
   function lsSet(s) {
+    if (!ulSub("ls", s)) s = "pk";
     LSUB = s;
     document.querySelectorAll("[data-sl]").forEach((el) => el.classList.toggle("subhide", el.dataset.sl !== s));
     document.querySelectorAll("[data-ls]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ls === s ? "true" : "false"));
@@ -25677,7 +25820,7 @@ footer.wrap p {
    <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
-   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button><button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
+   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${!ulOk("riv") ? "" : RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button>${ulOk("neg") ? `<button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>` : ""}${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() && ulOk("mn") ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
     fillLast(el.querySelector(".tdg"));
   }
   function pkInfo() {
@@ -25998,7 +26141,7 @@ footer.wrap p {
       else rvBadge();
       return;
     }
-    if (!rvOwnBiz().length) return;
+    if (!rvOwnBiz().length || !ulOk("riv")) return;
     rvWeek();
     if (RV.wdone || now < RV.at || document.querySelector("dialog[open]")) return;
     const op = $("opening");
@@ -27101,7 +27244,7 @@ footer.wrap p {
   }
   /* --- separador Negócios --- */
   function negSet(s) {
-    NSUB = s || "meus";
+    NSUB = ulSub("ns", s) ? s || "meus" : "meus";
     document.querySelectorAll("[data-ns]").forEach((el) => el.classList.toggle("subhide", el.dataset.ns !== NSUB));
     document.querySelectorAll("[data-nss]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.nss === NSUB ? "true" : "false"));
     negRefresh();
@@ -27273,7 +27416,7 @@ footer.wrap p {
     toast(`${BROOM[k][0]} ${BROOM[k][1]} no nível ${nx}!`, "ok");
   }
   function msSet(s) {
-    MSUB = s || "mapa";
+    MSUB = ulSub("ms", s) ? s || "mapa" : "mapa";
     document.querySelectorAll("[data-mp]").forEach((el) => el.classList.toggle("subhide", el.dataset.mp !== MSUB));
     document.querySelectorAll("[data-mss]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mss === MSUB ? "true" : "false"));
     if (MSUB === "base") baseUI();
@@ -27822,13 +27965,13 @@ footer.wrap p {
       ["rol", "🎰", "Joga a roleta da entrada", () => !!IN.d, () => go("inicio")],
       ["view", "🔎", "Abre uma carta tua no álbum", () => !!FP.ok.view, () => (go("colecao"), cmSet("album"))],
       ["rot", "⚡", "Ganha um pacote na Rotina", () => (PB.tot || 0) > 0, () => (go("inicio"), siSet("rotina"))],
-      ["biz", "🏪", "Tem o primeiro negócio", () => Object.keys(biz).length > 0, () => (go("negocios"), negSet(mbDue() ? "meus" : "venda"))],
-      ["gym", "🏋️", "Treina alguém no ginásio", () => (ST.gym || 0) > 0 || GY.s.some(Boolean), () => (go("golpes"), gsSet("gym"))],
-      ["eq", "🎒", "Equipa uma pessoa no plano", () => Object.values(EQ).some((e) => e && Object.values(e).some((v) => v != null)), () => (go("golpes"), gsSet("plan"))],
-      ["tm", "⭐", "Guarda uma equipa", () => TM.some(Boolean), () => (go("golpes"), gsSet("equipa"))],
       ["heist", "🎯", "Faz o primeiro golpe", () => (ST.att || 0) > 0, () => (go("golpes"), gsSet("golpes"))],
-      ["base", "🏠", "Melhora uma sala da base", () => Object.values(BS.lv || {}).some((v) => v > 0), () => (go("mapa"), msSet("base"))],
-      ["com", "💬", "Espreita a Comunidade", () => !!FP.ok.com, () => (go("colecao"), cmSet("com"))],
+      ["biz", "🏪", "Tem o primeiro negócio", () => Object.keys(biz).length > 0, () => (go("negocios"), negSet(mbDue() ? "meus" : "venda")), "neg"],
+      ["eq", "🎒", "Equipa uma pessoa no plano", () => Object.values(EQ).some((e) => e && Object.values(e).some((v) => v != null)), () => (go("golpes"), gsSet("plan")), "plan"],
+      ["tm", "⭐", "Guarda uma equipa", () => TM.some(Boolean), () => (go("golpes"), gsSet("equipa")), "plan"],
+      ["gym", "🏋️", "Treina alguém no ginásio", () => (ST.gym || 0) > 0 || GY.s.some(Boolean), () => (go("golpes"), gsSet("gym")), "gym"],
+      ["base", "🏠", "Melhora uma sala da base", () => Object.values(BS.lv || {}).some((v) => v > 0), () => (go("mapa"), msSet("base")), "base"],
+      ["com", "💬", "Espreita a Comunidade", () => !!FP.ok.com, () => (go("colecao"), cmSet("com")), "com"],
       ["bk", "☁️", "Guarda a cópia na nuvem", () => !!(BK && BK.t), () => (go("inicio"), siSet("cfg"))],
     ];
   }
@@ -27843,8 +27986,9 @@ footer.wrap p {
       n = l.filter((x) => x[3]()).length,
       all = n === l.length;
     el.innerHTML = `<details class="fpd" ${open || n === 0 || all ? "open" : ""}><summary><span>🧭 Primeiros passos</span><b>${n}/${l.length}</b><span class="fpbar"><i style="width:${Math.round((n / l.length) * 100)}%"></i></span></summary><ol class="fpl">${l
-      .map(([k, e, t, ok]) => {
+      .map(([k, e, t, ok, , uk]) => {
         const d = ok();
+        if (!d && uk && !ulOk(uk)) return `<li class="lk"><em>🔒</em><span>${t}<small>${esc(ulDef()[uk].how)}</small></span></li>`;
         return `<li class="${d ? "ok" : ""}"><em>${d ? "✅" : e}</em><span>${t}</span>${d ? "" : `<button class="bb" data-fpgo="${k}">Ir</button>`}</li>`;
       })
       .join("")}</ol>${
@@ -27929,7 +28073,7 @@ footer.wrap p {
   }
   /* --- coleção: álbum e comunidade --- */
   function cmSet(s) {
-    CMSUB = s || "album";
+    CMSUB = ulSub("cm", s) ? s || "album" : "album";
     document.querySelectorAll("[data-cm]").forEach((el) => el.classList.toggle("subhide", el.dataset.cm !== CMSUB));
     document.querySelectorAll("[data-cms]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cms === CMSUB ? "true" : "false"));
     if (CMSUB === "com") {
@@ -29891,6 +30035,7 @@ footer.wrap p {
     au: ["🔨", "Ganha o leilão de domingo", () => ST.auw || 0, 1],
   };
   function lxTick() {
+    if (!ulOk("lx")) return false;
     const wk = wkKey();
     if (LX.wk === wk) {
       if (!LX.done && LXT[LX.k] && LXT[LX.k][2]() - LX.b >= LXT[LX.k][3]) {
@@ -29917,7 +30062,7 @@ footer.wrap p {
     return true;
   }
   function lxCard() {
-    if (!LX.wk || !LXT[LX.k]) return "";
+    if (!ulOk("lx") || !LX.wk || !LXT[LX.k]) return "";
     const t = LXT[LX.k],
       p = Math.min(t[3], Math.max(0, t[2]() - LX.b));
     return `<button class="tdc ${LX.done ? "ok" : "todo"}" data-td="lx"><em>🚋</em><strong>Desafio do Alfacinha</strong><small>${LX.done ? "Ganhaste esta semana" : `${t[0]} ${esc(t[1])} · ${p}/${t[3]}`}</small></button>`;
@@ -30639,7 +30784,7 @@ footer.wrap p {
     setTimeout(function w13() {
       const o = $("opening");
       if (o && !o.hidden) return setTimeout(w13, 900);
-      toast(`👑 A Velha Guarda chegou! A Sónia Soares já está na coleção. Vê os outros mestres em 🎯 Golpes → Equipa.${xmOn() ? " 🎄 E tens um Pacote de Natal grátis na Loja." : ""}`, "ok");
+      toast(`👑 A Velha Guarda chegou! A Sónia Soares já está na coleção.${ulOk("plan") ? " Vê os outros mestres em 🎯 Golpes → Equipa." : ""}${xmOn() ? " 🎄 E tens um Pacote de Natal grátis na Loja." : ""}`, "ok");
     }, 5600);
   }
   /* --- Edição de Natal --- */
@@ -31090,6 +31235,195 @@ footer.wrap p {
       setTimeout(() => location.reload(), 700);
     }
   });
+  /* ================= Invicta 13.4: desbloqueio progressivo ================= */
+  /* Quem começa vê primeiro o essencial (Rotina, pacotes, coleção e golpes); o resto abre por etapas.
+     Quem já tinha progresso fica com tudo aberto. As definições vêm de uma função para poderem ser usadas no arranque. */
+  function ulDef() {
+    if (ulDef.c) return ulDef.c;
+    const nb = () => Object.keys(biz).filter((k) => biz[k]).length,
+      own = () => D.filter((c) => cnt[c.i]).length,
+      ppl = () => D.filter((c) => !c.kind && cnt[c.i]).length,
+      att = () => ST.att || 0,
+      win = () => ST.win || 0;
+    ulDef.c = {
+      neg: { e: "🏪", n: "Negócios e Mapa", how: "Faz o primeiro golpe.", d: "Negócios que rendem dinheiro por hora, o negócio de boas-vindas e o mapa da Invicta.", ok: () => att() >= 1, p: () => [att(), 1] },
+      serv: { e: "🧺", n: "Serviços da Loja", how: "Faz o primeiro golpe.", d: "Lavar dinheiro sujo, esconder a Dupla e chamar a advogada.", ok: () => att() >= 1 || sujo > 0 || wanted > 0, p: () => [att(), 1] },
+      plan: { e: "📋", n: "Planeamento, Equipa e Velha Guarda", how: "Faz 2 golpes ou compra um negócio.", d: "Sala de planeamento com táticas, equipas guardadas, laços entre cartas e os mestres da Velha Guarda.", ok: () => att() >= 2 || nb() >= 1, p: () => [Math.min(2, att()), 2] },
+      pol: { e: "🚓", n: "Polícia", how: "Faz 2 golpes.", d: "Quem anda atrás da Dupla e, com 3 cartas de polícia, o Modo Lei.", ok: () => att() >= 2 || wanted >= 2, p: () => [Math.min(2, att()), 2] },
+      gym: { e: "🏋️", n: "Ginásio", how: "Conclui 2 golpes.", d: "Treinos que sobem as estatísticas das cartas.", ok: () => win() >= 2, p: () => [Math.min(2, win()), 2] },
+      riv: { e: "⚔️", n: "Rivais: os Corvos", how: "Conclui 2 golpes e tem um negócio.", d: "Os Corvos atacam um negócio por semana. Defende-o ou paga proteção.", ok: () => win() >= 2 && nb() >= 1, p: () => [Math.min(2, win()) + Math.min(1, nb()), 3] },
+      cave: { e: "🕳️", n: "Caves e submundo", how: "Tem 2 negócios.", d: "Operações escondidas nas caves dos negócios, com eventos, toupeiras e rotas.", ok: () => nb() >= 2, p: () => [Math.min(2, nb()), 2] },
+      base: { e: "🏠", n: "Base de planeamento", how: "Conclui 3 golpes.", d: "Sete salas para melhorar, com bónus para sempre, e os postos dos cães.", ok: () => win() >= 3, p: () => [Math.min(3, win()), 3] },
+      lx: { e: "🚋", n: "Desafios do Alfacinha", how: "Conclui 3 golpes.", d: "Um desafio por semana da quadrilha de Lisboa, com prémio ou multa.", ok: () => win() >= 3, p: () => [Math.min(3, win()), 3] },
+      mn: { e: "🕶️", n: "Mercado negro e leilão", how: "Junta 40 cartas.", d: "Cartas raras a pronto e o leilão de domingo contra os rivais.", ok: () => own() >= 40, p: () => [Math.min(40, own()), 40] },
+      com: { e: "💬", n: "Comunidade", how: "Junta 15 pessoas.", d: "O bairro ganha vida: boatos e candidatos à equipa Venera.", ok: () => ppl() >= 15, p: () => [Math.min(15, ppl()), 15] },
+    };
+    return ulDef.c;
+  }
+  function ulInit() {
+    if (ulInit.done) return;
+    ulInit.done = 1;
+    if (!ST.ul) ST.ul = {};
+    if (!ST.uln) ST.uln = {};
+    if (!ST.v134) {
+      ST.v134 = 1;
+      /* quem já jogava: tudo o que já cumpria fica aberto sem avisos, e quem já ia adiantado fica com tudo */
+      const vet = (ST.win || 0) >= 3 || packs >= 30 || Object.keys(biz).length >= 2;
+      Object.entries(ulDef()).forEach(([k, u]) => {
+        let ok = vet;
+        try {
+          ok = ok || u.ok();
+        } catch (e) {}
+        if (ok) ST.ul[k] = 1;
+      });
+    }
+  }
+  function ulOk(k) {
+    ulInit();
+    if (ST.ul[k]) return true;
+    const u = ulDef()[k];
+    if (!u) return true;
+    let ok = false;
+    try {
+      ok = !!u.ok();
+    } catch (e) {}
+    if (ok) {
+      ST.ul[k] = 1;
+      if (ulOk.ready) {
+        ST.uln[k] = 1;
+        setTimeout(() => {
+          toast(`🔓 Desbloqueaste: ${u.e} ${u.n}! ${u.d}`, "ok");
+          sfx("Épica");
+          ulUI();
+        }, 400);
+      }
+    }
+    return ok;
+  }
+  function ulScan() {
+    Object.keys(ulDef()).forEach((k) => ulOk(k));
+  }
+  function ulView(v) {
+    const k = v === "negocios" || v === "mapa" ? "neg" : v === "policia" ? "pol" : "";
+    if (!k) return true;
+    const ok = ulOk(k);
+    if (ok && ST.uln && ST.uln[k]) delete ST.uln[k];
+    return ok;
+  }
+  function ulSub(kind, s) {
+    const m = {
+      gs: { plan: "plan", equipa: "plan", gym: "gym", rivais: "riv" },
+      ls: { mn: "mn", sv: "serv" },
+      cm: { com: "com" },
+      ns: { caves: "cave" },
+      ms: { base: "base" },
+    }[kind];
+    const k = m && m[s];
+    const ok = !k || ulOk(k);
+    if (k && ok && ST.uln && ST.uln[k]) {
+      delete ST.uln[k];
+      setTimeout(ulUI, 0);
+    }
+    return ok;
+  }
+  function ulUI() {
+    const sel = [
+      ['#tabs a[data-t="negocios"]', "neg"],
+      ['#tabs a[data-t="mapa"]', "neg"],
+      ['#tabs a[data-t="policia"]', "pol"],
+      ['[data-gs="plan"]', "plan"],
+      ['[data-gs="equipa"]', "plan"],
+      ['[data-gs="gym"]', "gym"],
+      ['[data-gs="rivais"]', "riv"],
+      ['[data-ls="mn"]', "mn"],
+      ['[data-ls="sv"]', "serv"],
+      ['[data-cms="com"]', "com"],
+      ['[data-nss="caves"]', "cave"],
+      ['[data-mss="base"]', "base"],
+    ];
+    sel.forEach(([q, k]) =>
+      document.querySelectorAll(q).forEach((el) => {
+        const lk = !ulOk(k);
+        el.classList.toggle("ullk", lk);
+        el.classList.toggle("ulnew", !lk && !!ST.uln[k]);
+        if (lk) el.dataset.ulk = k;
+        else delete el.dataset.ulk;
+      }),
+    );
+    const L = $("ulList");
+    if (L) {
+      const D2 = ulDef(),
+        ks = Object.keys(D2),
+        n = ks.filter((k) => ulOk(k)).length;
+      L.innerHTML = `<h3 class="hq">🔓 O que vais desbloquear · ${n} de ${ks.length}</h3><div class="ulg">${ks
+        .map((k) => {
+          const u = D2[k],
+            ok = ulOk(k),
+            p = ok ? null : u.p();
+          return `<div class="ulc ${ok ? "on" : ""}"><em>${ok ? u.e : "🔒"}</em><div><b>${esc(u.n)}</b><small>${ok ? esc(u.d) : esc(u.how)}</small>${p ? `<span class="ulb"><i style="width:${Math.round((p[0] / p[1]) * 100)}%"></i></span>` : ""}</div></div>`;
+        })
+        .join("")}</div>`;
+    }
+    const B = $("ulBox");
+    if (B) {
+      const k = Object.keys(ST.uln || {}).find((x) => ST.uln[x]);
+      const u = k && ulDef()[k];
+      B.innerHTML = u
+        ? `<div class="ulnb"><em>🔓</em><div><small>Desbloqueaste</small><b>${u.e} ${esc(u.n)}</b><p>${esc(u.d)}</p></div><div class="ulnbb"><button class="hgo" data-ulgo="${k}">Ver</button><button class="bb" data-ulok="${k}">OK</button></div></div>`
+        : "";
+    }
+  }
+  function ulGo(k) {
+    const go2 = {
+      neg: () => (go("negocios"), negSet("meus")),
+      serv: () => (go("loja"), lsSet("sv")),
+      plan: () => (go("golpes"), gsSet("plan")),
+      pol: () => go("policia"),
+      gym: () => (go("golpes"), gsSet("gym")),
+      riv: () => (go("golpes"), gsSet("rivais")),
+      cave: () => (go("negocios"), negSet("caves")),
+      base: () => (go("mapa"), msSet("base")),
+      lx: () => (go("inicio"), siSet("hoje")),
+      mn: () => (go("loja"), lsSet("mn")),
+      com: () => (go("colecao"), cmSet("com")),
+    }[k];
+    if (go2) setTimeout(go2, 0);
+  }
+  document.addEventListener(
+    "click",
+    (e) => {
+      const el = e.target.closest && e.target.closest(".ullk");
+      if (!el) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const u = ulDef()[el.dataset.ulk];
+      if (u) toast(`🔒 ${u.e} ${u.n}: ${u.how}`);
+      sfx("click");
+    },
+    true,
+  );
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const g = t.closest("[data-ulgo]"),
+      o = t.closest("[data-ulok]");
+    if (!g && !o) return;
+    const k = (g || o).dataset[g ? "ulgo" : "ulok"];
+    delete ST.uln[k];
+    save();
+    ulUI();
+    if (g) ulGo(k);
+  });
+  setInterval(() => {
+    const b = Object.keys(ST.ul || {}).length;
+    ulScan();
+    if (Object.keys(ST.ul || {}).length !== b) {
+      save();
+      ulUI();
+    }
+  }, 4000);
+  ulOk.ready = true;
+  ulScan();
+  ulUI();
   loadPH().then(() => {
     if (PH.size) {
       album();

@@ -463,6 +463,7 @@
     au: ["🔨", "Ganha o leilão de domingo", () => ST.auw || 0, 1],
   };
   function lxTick() {
+    if (!ulOk("lx")) return false;
     const wk = wkKey();
     if (LX.wk === wk) {
       if (!LX.done && LXT[LX.k] && LXT[LX.k][2]() - LX.b >= LXT[LX.k][3]) {
@@ -489,7 +490,7 @@
     return true;
   }
   function lxCard() {
-    if (!LX.wk || !LXT[LX.k]) return "";
+    if (!ulOk("lx") || !LX.wk || !LXT[LX.k]) return "";
     const t = LXT[LX.k],
       p = Math.min(t[3], Math.max(0, t[2]() - LX.b));
     return `<button class="tdc ${LX.done ? "ok" : "todo"}" data-td="lx"><em>🚋</em><strong>Desafio do Alfacinha</strong><small>${LX.done ? "Ganhaste esta semana" : `${t[0]} ${esc(t[1])} · ${p}/${t[3]}`}</small></button>`;

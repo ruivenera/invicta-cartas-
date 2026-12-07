@@ -75,7 +75,7 @@
   }
   /* --- separador Negócios --- */
   function negSet(s) {
-    NSUB = s || "meus";
+    NSUB = ulSub("ns", s) ? s || "meus" : "meus";
     document.querySelectorAll("[data-ns]").forEach((el) => el.classList.toggle("subhide", el.dataset.ns !== NSUB));
     document.querySelectorAll("[data-nss]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.nss === NSUB ? "true" : "false"));
     negRefresh();
@@ -247,7 +247,7 @@
     toast(`${BROOM[k][0]} ${BROOM[k][1]} no nível ${nx}!`, "ok");
   }
   function msSet(s) {
-    MSUB = s || "mapa";
+    MSUB = ulSub("ms", s) ? s || "mapa" : "mapa";
     document.querySelectorAll("[data-mp]").forEach((el) => el.classList.toggle("subhide", el.dataset.mp !== MSUB));
     document.querySelectorAll("[data-mss]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mss === MSUB ? "true" : "false"));
     if (MSUB === "base") baseUI();

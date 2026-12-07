@@ -250,13 +250,13 @@
       ["rol", "🎰", "Joga a roleta da entrada", () => !!IN.d, () => go("inicio")],
       ["view", "🔎", "Abre uma carta tua no álbum", () => !!FP.ok.view, () => (go("colecao"), cmSet("album"))],
       ["rot", "⚡", "Ganha um pacote na Rotina", () => (PB.tot || 0) > 0, () => (go("inicio"), siSet("rotina"))],
-      ["biz", "🏪", "Tem o primeiro negócio", () => Object.keys(biz).length > 0, () => (go("negocios"), negSet(mbDue() ? "meus" : "venda"))],
-      ["gym", "🏋️", "Treina alguém no ginásio", () => (ST.gym || 0) > 0 || GY.s.some(Boolean), () => (go("golpes"), gsSet("gym"))],
-      ["eq", "🎒", "Equipa uma pessoa no plano", () => Object.values(EQ).some((e) => e && Object.values(e).some((v) => v != null)), () => (go("golpes"), gsSet("plan"))],
-      ["tm", "⭐", "Guarda uma equipa", () => TM.some(Boolean), () => (go("golpes"), gsSet("equipa"))],
       ["heist", "🎯", "Faz o primeiro golpe", () => (ST.att || 0) > 0, () => (go("golpes"), gsSet("golpes"))],
-      ["base", "🏠", "Melhora uma sala da base", () => Object.values(BS.lv || {}).some((v) => v > 0), () => (go("mapa"), msSet("base"))],
-      ["com", "💬", "Espreita a Comunidade", () => !!FP.ok.com, () => (go("colecao"), cmSet("com"))],
+      ["biz", "🏪", "Tem o primeiro negócio", () => Object.keys(biz).length > 0, () => (go("negocios"), negSet(mbDue() ? "meus" : "venda")), "neg"],
+      ["eq", "🎒", "Equipa uma pessoa no plano", () => Object.values(EQ).some((e) => e && Object.values(e).some((v) => v != null)), () => (go("golpes"), gsSet("plan")), "plan"],
+      ["tm", "⭐", "Guarda uma equipa", () => TM.some(Boolean), () => (go("golpes"), gsSet("equipa")), "plan"],
+      ["gym", "🏋️", "Treina alguém no ginásio", () => (ST.gym || 0) > 0 || GY.s.some(Boolean), () => (go("golpes"), gsSet("gym")), "gym"],
+      ["base", "🏠", "Melhora uma sala da base", () => Object.values(BS.lv || {}).some((v) => v > 0), () => (go("mapa"), msSet("base")), "base"],
+      ["com", "💬", "Espreita a Comunidade", () => !!FP.ok.com, () => (go("colecao"), cmSet("com")), "com"],
       ["bk", "☁️", "Guarda a cópia na nuvem", () => !!(BK && BK.t), () => (go("inicio"), siSet("cfg"))],
     ];
   }
@@ -271,8 +271,9 @@
       n = l.filter((x) => x[3]()).length,
       all = n === l.length;
     el.innerHTML = `<details class="fpd" ${open || n === 0 || all ? "open" : ""}><summary><span>🧭 Primeiros passos</span><b>${n}/${l.length}</b><span class="fpbar"><i style="width:${Math.round((n / l.length) * 100)}%"></i></span></summary><ol class="fpl">${l
-      .map(([k, e, t, ok]) => {
+      .map(([k, e, t, ok, , uk]) => {
         const d = ok();
+        if (!d && uk && !ulOk(uk)) return `<li class="lk"><em>🔒</em><span>${t}<small>${esc(ulDef()[uk].how)}</small></span></li>`;
         return `<li class="${d ? "ok" : ""}"><em>${d ? "✅" : e}</em><span>${t}</span>${d ? "" : `<button class="bb" data-fpgo="${k}">Ir</button>`}</li>`;
       })
       .join("")}</ol>${
@@ -357,7 +358,7 @@
   }
   /* --- coleção: álbum e comunidade --- */
   function cmSet(s) {
-    CMSUB = s || "album";
+    CMSUB = ulSub("cm", s) ? s || "album" : "album";
     document.querySelectorAll("[data-cm]").forEach((el) => el.classList.toggle("subhide", el.dataset.cm !== CMSUB));
     document.querySelectorAll("[data-cms]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cms === CMSUB ? "true" : "false"));
     if (CMSUB === "com") {
