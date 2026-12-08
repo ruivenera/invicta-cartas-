@@ -133,12 +133,17 @@
     const v = famLoad();
     if (!famOn() || !v.code || FAMBUSY) return false;
     FAMBUSY = true;
-    const seen = v.seen.slice(0, 80);
+    const seen = v.seen.slice(0, 80),
+      mq = (v.mq || []).slice(0, 10),
+      dt = dlSnap(),
+      dth = JSON.stringify(dt);
     const av = avLoad(),
-      r = await famPost(v.code + "/sync", { ...famAuth(), nm: v.nm, av: v.av, pub: famPub(), seen, did: av.on && av.did ? av.did : null });
+      r = await famPost(v.code + "/sync", { ...famAuth(), nm: v.nm, av: v.av, pub: famPub(), seen, did: av.on && av.did ? av.did : null, mu: mq.length ? mq : undefined, dt: dt && dth !== v.dth ? dt : undefined });
     FAMBUSY = false;
     if (r.j && r.j.ok) {
       v.seen = v.seen.filter((t) => !seen.includes(t));
+      v.mq = (v.mq || []).slice(mq.length);
+      if (dt) v.dth = dth;
       famView(r.j);
       return true;
     }
@@ -161,6 +166,9 @@
     v.fnm = j.nm || v.fnm;
     famApplyAll(j);
     famNotify(j);
+    try {
+      dlAfter(j);
+    } catch (e) {}
     famSave();
     famBadge();
     if (ISUB === "fam") famUI();
@@ -248,9 +256,69 @@
     }
   }
   function famBadge() {
-    const n = famIn().length,
+    const v = famLoad(),
+      n = famIn().length + muNew(),
       b = document.querySelector('[data-is="fam"]');
     if (b) b.classList.toggle("dotb", n > 0);
+  }
+  /* ---------- mural da família ---------- */
+  var MUALL = false;
+  function famMu(k, tx) {
+    const v = famLoad();
+    if (!v.code || !famOn()) return;
+    v.mq = (v.mq || []).concat([{ k, tx: String(tx).slice(0, 140) }]).slice(-10);
+    famSave();
+    clearTimeout(famMu.t);
+    famMu.t = setTimeout(() => famSync(true), 4000);
+  }
+  function famMuCards(got, isNew, shy) {
+    got.forEach((c, k) => {
+      if (shy && shy[k]) famMu("brilho", `tirou ${c.nm} ✨ brilhante.`);
+      else if (isNew[k] && (["Lendária", "Mítica", "Secreta"].includes(c.r) || c.holo)) famMu("carta", `abriu a carta ${c.r} ${c.nm}.`);
+    });
+  }
+  function muNew() {
+    const v = famLoad(),
+      j = v.st;
+    if (!j || !j.mu) return 0;
+    return j.mu.filter((e) => e.p !== v.pid && e.id > (v.mus || 0)).length;
+  }
+  function muIcon(k) {
+    return { txt: "💬", carta: "🎴", nivel: "🏆", golpe: "🎯", troca: "🔄", duelo: "⚔️", entrou: "👋", tesouro: "👑", vg: "🌈", brilho: "✨" }[k] || "📰";
+  }
+  function muHTML() {
+    const v = famLoad(),
+      j = v.st,
+      L = ((j && j.mu) || []).slice(0, 15),
+      RE = ["👏", "😂", "😮", "🔥", "❤️"];
+    return `<div class="mur"><div class="t1h"><b>📰 Mural da família</b><span>${L.length ? famAgo(L[0].t) : ""}</span></div><div class="murw"><input id="muTx" maxlength="140" placeholder="Escreve à família…" autocomplete="off"><button class="hgo" data-musend aria-label="Publicar no mural">➤</button></div>${
+      L.length
+        ? `<ol class="murl">${L.map((e, q) => {
+            const m = j.ms.find((x) => x.pid === e.p),
+              re = e.re || {};
+            return `<li class="${e.p === v.pid ? "me" : ""} ${e.id > (v.mus || 0) && e.p !== v.pid ? "nv" : ""}"><span class="famav">${esc((m && m.av) || "🙂")}</span><div><p>${e.k === "txt" ? "" : muIcon(e.k) + " "}<b>${esc(m ? m.nm : "Alguém")}</b> ${e.k === "txt" ? `<q>${esc(e.tx)}</q>` : esc(e.tx)}</p><small>${famAgo(e.t)}</small><div class="mure">${RE.map((r) => {
+              const l = re[r] || [];
+              return `<button class="${l.includes(v.pid) ? "on" : ""}" data-mure="${e.id}" data-r="${r}" aria-label="Reagir com ${r}">${r}${l.length ? ` <b>${l.length}</b>` : ""}</button>`;
+            }).join("")}</div></div></li>`.replace("<li ", q >= 4 && !MUALL ? '<li hidden ' : "<li ");
+          }).join("")}</ol>${L.length > 4 && !MUALL ? `<button class="famlink mumore" data-muall>Ver mais ${L.length - 4}</button>` : ""}`
+        : `<p class="famnote">Ainda não há nada no mural. As cartas raras, os níveis da temporada, as trocas e os duelos aparecem aqui sozinhos.</p>`
+    }</div>`;
+  }
+  async function muSend() {
+    const v = famLoad(),
+      i = $("muTx"),
+      tx = ((i && i.value) || "").trim();
+    if (!tx) return;
+    const r = await famPost(v.code + "/mural", { ...famAuth(), tx });
+    if (r.j && r.j.ok) {
+      famView(r.j);
+      sfx("click");
+    } else toast("📰 " + r.j.err);
+  }
+  async function muReact(id, re) {
+    const v = famLoad(),
+      r = await famPost(v.code + "/reagir", { ...famAuth(), id, r: re });
+    if (r.j && r.j.ok) famView(r.j);
   }
   /* ---------- meta da semana e ranking ---------- */
   function famGoal() {
@@ -326,7 +394,16 @@
   function famUI() {
     const el = $("famBox");
     if (!el) return;
-    const v = famLoad();
+    const v = famLoad(),
+      mi = $("muTx"),
+      keepTx = mi ? [mi.value, document.activeElement === mi] : null;
+    setTimeout(() => {
+      const n = $("muTx");
+      if (n && keepTx && keepTx[0]) {
+        n.value = keepTx[0];
+        if (keepTx[1]) n.focus();
+      }
+    }, 0);
     if (!famOn()) {
       el.innerHTML = `<div class="fam"><h2>👨‍👩‍👧 A família na Invicta</h2><p>Trocas de cartas, meta da semana e ranking da temporada só funcionam na app instalada, que fala com o servidor da Invicta.</p>${famHow()}</div>`;
       return;
@@ -355,7 +432,8 @@
           inb = t.para === me;
         return `<div class="ftr"><div class="ftrc"><span class="im">${g ? pic(g) : "?"}</span><small>${inb ? "Recebes" : "Dás"}</small><b>${esc(g ? g.nm : "?")}</b></div><em>${w ? "⇄" : "🎁"}</em><div class="ftrc"><span class="im">${w ? pic(w) : "🎁"}</span><small>${inb ? "Dás" : "Recebes"}</small><b>${w ? esc(w.nm) : "Nada, é prenda"}</b></div><p>${inb ? `De ${esc(famName(t.de))}` : `Para ${esc(famName(t.para))}`} · ${famAgo(t.t)}${t.st !== "aberta" ? ` · ${{ aceite: "✅ aceite", recusada: "❌ recusada", cancelada: "↩️ cancelada", expirada: "⏰ expirou" }[t.st] || t.st}` : ""}</p>${act || ""}</div>`;
       };
-    el.innerHTML = `<div class="fam"><div class="famh"><h2>👨‍👩‍👧 ${esc(j.nm || "A família")}</h2><button class="famcode" data-finv aria-label="Convidar com o código ${famFmt(j.code)}">Código <b>${famFmt(j.code)}</b> · 📨 Convidar</button></div>${
+    const muTop = (j.mu || []).reduce((a, e) => Math.max(a, e.id), 0);
+    el.innerHTML = `<div class="fam"><div class="famh"><h2>👨‍👩‍👧 ${esc(j.nm || "A família")}</h2><button class="famcode" data-finv aria-label="Convidar com o código ${famFmt(j.code)}">Código <b>${famFmt(j.code)}</b> · 📨 Convidar</button></div>${muHTML()}${dlHTML()}${
       G
         ? `<div class="famgoal ${G.ok ? "ok" : ""}"><div class="t1h"><b>🤝 Meta da semana</b><span>${Math.min(G.p, G.n)} / ${G.n}</span></div><p>${G.e} Juntos: ${G.n} ${esc(G.t)}. Tu já contribuíste com ${G.mine}.</p><div class="t1lv"><i><s style="width:${Math.min(100, Math.round((G.p / G.n) * 100))}%"></s></i></div>${
             G.got ? `<p class="famnote">✅ Prémio desta semana recebido. Para a semana há outra meta.</p>` : G.ok ? `<button class="hgo" data-fgoal>🎁 Receber: 1 Pacote Dourado + 2 pacotes</button>` : `<small>Prémio: 1 Pacote Dourado e 2 pacotes para cada um.</small>`
@@ -374,6 +452,11 @@
       .map((a) => `<button class="${a === v.av ? "on" : ""}" data-fav="${a}" aria-label="Boneco ${a}">${a}</button>`)
       .join("")}</div><button class="hgo" data-fprof>💾 Guardar</button><button class="sec famout" data-fsair>Sair da família</button></div></details></div>`;
     avUI();
+    if (muTop > (v.mus || 0)) {
+      v.mus = muTop;
+      famSave();
+      famBadge();
+    }
   }
   /* ---------- criar, entrar, sair ---------- */
   function famNmIn() {
@@ -589,6 +672,13 @@
       return;
     }
     if (t.closest("[data-fsair]")) return famLeave();
+    if (t.closest("[data-musend]")) return muSend();
+    if (t.closest("[data-muall]")) {
+      MUALL = true;
+      return famUI();
+    }
+    const mr = t.closest("[data-mure]");
+    if (mr) return muReact(+mr.dataset.mure, mr.dataset.r);
     const ok = t.closest("[data-fok]");
     if (ok) return famAnswer(ok.dataset.fok, true);
     const no = t.closest("[data-fno]");
@@ -620,6 +710,12 @@
       else TRD.to = null;
       TRD.q = "";
       return famTradeUI();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.id === "muTx" && e.key === "Enter") {
+      e.preventDefault();
+      muSend();
     }
   });
   document.addEventListener("input", (e) => {

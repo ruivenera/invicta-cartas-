@@ -21,6 +21,7 @@
   }
   function avCats() {
     return [
+      ["duelo", "⚔️", "Duelos da família"],
       ["troca", "🔄", "Trocas na família"],
       ["neg", "💶", "Negócios cheios"],
       ["golpe", "🎯", "Golpe novo disponível"],
@@ -108,6 +109,11 @@
         }
       if (!capOn(6)) add("temp", capDate(6) + 10 * 36e5 + 5 * 6e4, "👑 O Grande Golpe abriu", sxLv() >= 40 ? "Tens nível para tentar. Boa sorte debaixo da Sé!" : "Precisas do nível 40 do passe para tentar.");
       if (PR.on && PR.until) add("pr", PR.until, "⛓️ A Dupla saiu de Custoias", "Os negócios voltam a render tudo.");
+      if (famLoad().code) {
+        let t = dlT0() + 10 * 36e5;
+        while (t < now + 60000) t += 7 * 864e5;
+        add("duelo", t, t - 10 * 36e5 === dlT0() ? "⚔️ Os duelos da família abriram!" : "⚔️ Nova jornada de duelos", "Desafia cada pessoa da família uma vez esta semana. Quem acabar em 1.º ganha um Pacote Dourado.");
+      }
     } catch (e) {}
     const off = avLoad().off;
     return E.filter((e) => !off.includes(e.k))

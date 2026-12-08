@@ -1,6 +1,6 @@
 {
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "14.3";
+  const APPV = "14.4";
   let errShown = false;
   function errLog(m, st) {
     try {

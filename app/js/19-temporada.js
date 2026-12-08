@@ -101,6 +101,7 @@
       got = [];
     for (let l = l0 + 1; l <= l1; l++) got.push([l, sxGive(l)]);
     S.lv = l1;
+    if (Math.floor(l1 / 5) > Math.floor(l0 / 5)) famMu("nivel", `chegou ao nível ${l1} da Temporada 1.`);
     save();
     if (got.length) {
       const last = got[got.length - 1];
@@ -231,6 +232,7 @@
       S.gg.w = (S.gg.w || 0) + 1;
       const pz = first ? 250000 : 50000;
       euros += pz;
+      if (first) famMu("tesouro", "encontrou O Tesouro da Invicta no Grande Golpe! 👑");
       if (c && !cnt[c.i]) cnt[c.i] = 1;
       save();
       chips();

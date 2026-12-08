@@ -162,3 +162,33 @@ test("avisos: cifra aes128gcm com o cabeçalho certo e JWT ES256", async () => {
   assert.equal(JSON.parse(Buffer.from(b, "base64url")).aud, "https://web.push.apple.com");
   assert.ok(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, kp.publicKey, Buffer.from(sig, "base64url"), new TextEncoder().encode(a + "." + b)));
 });
+
+test("família: mural com reações e duelos uma vez por semana", async () => {
+  const { env, sent } = envAv();
+  const code = (await call(env, "/api/fam/criar", RUI)).json.code;
+  await call(env, `/api/fam/${code}/entrar`, BRU);
+  const m = await call(env, `/api/fam/${code}/mural`, { ...RUI, tx: "Quem quer trocar a Dona Glória?" });
+  assert.equal(m.json.mu[0].tx, "Quem quer trocar a Dona Glória?");
+  const id = m.json.mu[0].id;
+  const r1 = await call(env, `/api/fam/${code}/reagir`, { ...BRU, id, r: "😂" });
+  assert.deepEqual(r1.json.mu[0].re["😂"], [BRU.pid]);
+  const r2 = await call(env, `/api/fam/${code}/reagir`, { ...BRU, id, r: "😂" });
+  assert.equal(r2.json.mu[0].re["😂"], undefined);
+  assert.equal((await call(env, `/api/fam/${code}/reagir`, { ...BRU, id, r: "💩" })).status, 400);
+  // acontecimentos automáticos chegam pelo sync
+  const s = await call(env, `/api/fam/${code}/sync`, { ...BRU, mu: [{ k: "carta", tx: "abriu a carta Lendária Albano Lopes." }] });
+  assert.equal(s.json.mu[0].tx, "abriu a carta Lendária Albano Lopes.");
+  // equipa de duelo
+  const dt = { c: [1, 2, 3, 4, 5].map((i) => ({ i, nm: "C" + i, r: "Comum", st: [5, 6, 7, 99] })), tac: "rap" };
+  const s2 = await call(env, `/api/fam/${code}/sync`, { ...BRU, dt });
+  assert.equal(s2.json.ms.find((x) => x.pid === BRU.pid).dt.c[0].st[3], 20);
+  await call(env, "/api/push/registar", { ...DEV("telebruno1"), sub: SUB("b"), ev: [] });
+  await call(env, `/api/fam/${code}/sync`, { ...BRU, did: "telebruno1" });
+  const d1 = await call(env, `/api/fam/${code}/duelo`, { ...RUI, wk: "2026-W51", d: BRU.pid, sc: [3, 2], log: ["R1"] });
+  assert.equal(d1.json.dl.length, 1);
+  assert.match(d1.json.mu[0].tx, /venceu Bruno no duelo: 3-2/);
+  assert.match(sent.at(-1).t, /Rui desafiou-te/);
+  assert.equal((await call(env, `/api/fam/${code}/duelo`, { ...RUI, wk: "2026-W51", d: BRU.pid, sc: [1, 4] })).status, 409);
+  assert.equal((await call(env, `/api/fam/${code}/duelo`, { ...BRU, wk: "2026-W51", d: RUI.pid, sc: [4, 4] })).status, 400);
+  assert.equal((await call(env, `/api/fam/${code}/duelo`, { ...BRU, wk: "2026-W51", d: RUI.pid, sc: [2, 3] })).json.dl.length, 2);
+});

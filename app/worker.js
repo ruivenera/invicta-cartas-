@@ -75,7 +75,7 @@ async function famApi(request, env, url) {
     }
     return jres({ ok: false, err: "Não deu para criar a família. Tenta outra vez." }, 503);
   }
-  const m = url.pathname.match(/^\/api\/fam\/([A-Za-z0-9-]+)\/(entrar|sync|troca|responder|cancelar|sair)$/);
+  const m = url.pathname.match(/^\/api\/fam\/([A-Za-z0-9-]+)\/(entrar|sync|troca|responder|cancelar|sair|mural|reagir|duelo)$/);
   if (!m) return jres({ ok: false, err: "Não encontrado." }, 404);
   const code = m[1].replace(/-/g, "").toUpperCase();
   if (!okFam(code)) return jres({ ok: false, err: "Código de família inválido." }, 400);
@@ -103,6 +103,13 @@ function cleanPub(p) {
   if (s.length > 12000) return {};
   return p;
 }
+const MU_RE = ["👏", "😂", "😮", "🔥", "❤️"];
+function cleanTeam(t) {
+  if (!t || typeof t !== "object" || !Array.isArray(t.c) || t.c.length < 1 || t.c.length > 5) return null;
+  const c = t.c.map((x) => ({ i: Math.floor(+x.i) || 0, nm: s20(x.nm, 60), r: s20(x.r, 12), st: (Array.isArray(x.st) ? x.st : []).slice(0, 4).map((v) => Math.max(0, Math.min(20, Math.floor(+v) || 0))), lc: x.lc ? 1 : 0 }));
+  if (c.some((x) => x.st.length !== 4)) return null;
+  return { c, tac: ["rap", "eq", "res"].includes(t.tac) ? t.tac : "eq", t: Date.now() };
+}
 export class Familia {
   constructor(state, env) {
     this.state = state;
@@ -113,7 +120,7 @@ export class Familia {
     const m = this.f.ms[pid];
     if (!m || !m.did || !this.env || !this.env.AV) return;
     try {
-      await this.env.AV.get(this.env.AV.idFromName("avisos")).fetch("https://avisos/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ did: m.did, k: "troca", ...msg }) });
+      await this.env.AV.get(this.env.AV.idFromName("avisos")).fetch("https://avisos/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ did: m.did, k: msg.k || "troca", ...msg }) });
     } catch (e) {}
   }
   async load() {
@@ -136,9 +143,18 @@ export class Familia {
       dono: f.dono,
       me: pid,
       now: Date.now(),
-      ms: Object.entries(f.ms).map(([id, m]) => ({ pid: id, nm: m.nm, av: m.av, pub: m.pub || {}, t: m.t || 0 })),
+      ms: Object.entries(f.ms).map(([id, m]) => ({ pid: id, nm: m.nm, av: m.av, pub: m.pub || {}, t: m.t || 0, dt: m.dt || null })),
       tr: f.tr.filter((t) => t.de === pid || t.para === pid).slice(-40).reverse(),
+      mu: (f.mu || []).slice(-40).reverse(),
+      dl: (f.dl || []).slice(-80),
     };
+  }
+  mural(p, k, tx) {
+    const f = this.f;
+    f.mu = f.mu || [];
+    f.seq = (f.seq || 0) + 1;
+    f.mu.push({ id: f.seq, t: Date.now(), p, k: s20(k, 10) || "txt", tx: s20(tx, 140), re: {} });
+    if (f.mu.length > 120) f.mu = f.mu.slice(-120);
   }
   tidy() {
     const now = Date.now();
@@ -158,7 +174,8 @@ export class Familia {
       now = Date.now();
     if (op === "criar") {
       if (f) return famRes({ ok: false, err: "Código já usado." }, 409);
-      this.f = { code: b.code, nm: s20(b.fnm, 30) || "A família", dono: pid, t: now, ms: { [pid]: { nm: s20(b.nm) || "Jogador", av: s20(b.av, 8) || "🙂", kh, t: now, j: now } }, tr: [] };
+      this.f = { code: b.code, nm: s20(b.fnm, 30) || "A família", dono: pid, t: now, ms: { [pid]: { nm: s20(b.nm) || "Jogador", av: s20(b.av, 8) || "🙂", kh, t: now, j: now } }, tr: [], mu: [], dl: [] };
+      this.mural(pid, "entrou", "criou a família " + this.f.nm + ".");
       await this.keep();
       return famRes(this.view(pid));
     }
@@ -170,6 +187,7 @@ export class Familia {
       } else {
         if (Object.keys(f.ms).length >= FAM_MAX) return famRes({ ok: false, err: `A família já tem ${FAM_MAX} pessoas.` }, 409);
         f.ms[pid] = { nm: s20(b.nm) || "Jogador", av: s20(b.av, 8) || "🙂", kh, t: now, j: now };
+        this.mural(pid, "entrou", "entrou na família. Bem-vindo!");
       }
       if (b.nm) f.ms[pid].nm = s20(b.nm) || f.ms[pid].nm;
       if (b.av) f.ms[pid].av = s20(b.av, 8) || f.ms[pid].av;
@@ -184,6 +202,18 @@ export class Familia {
       if (b.nm) me.nm = s20(b.nm) || me.nm;
       if (b.av) me.av = s20(b.av, 8) || me.av;
       if (b.did === null || okId(b.did)) me.did = b.did || null;
+      if (b.dt) {
+        const dt = cleanTeam(b.dt);
+        if (dt) me.dt = dt;
+      }
+      if (Array.isArray(b.mu)) {
+        const day = new Date().toISOString().slice(0, 10);
+        if (me.mud !== day) {
+          me.mud = day;
+          me.mun = 0;
+        }
+        for (const e of b.mu.slice(0, 10)) if (e && e.tx && (me.mun = (me.mun || 0) + 1) <= 40) this.mural(pid, e.k, e.tx);
+      }
       if (Array.isArray(b.seen))
         for (const tid of b.seen.slice(0, 80)) {
           const t = f.tr.find((x) => x.tid === tid);
@@ -222,8 +252,55 @@ export class Familia {
       }
       Object.assign(t, { st: op === "cancelar" ? "cancelada" : b.ok ? "aceite" : "recusada", tf: now });
       await this.keep();
+      if (op === "responder" && b.ok) this.mural(pid, "troca", t.want ? `trocou ${t.want.nm} por ${t.give.nm} com ${f.ms[t.de] ? f.ms[t.de].nm : "alguém"}.` : `recebeu ${t.give.nm} de prenda de ${f.ms[t.de] ? f.ms[t.de].nm : "alguém"}.`);
+      if (op === "responder" && b.ok) await this.keep();
       if (op === "responder")
         await this.avisar(t.de, b.ok ? { t: `✅ ${me.nm} aceitou a troca`, b: t.want ? `Recebes ${t.want.nm}. Abre a Invicta para a ver na coleção.` : `${t.give.nm} já é de ${me.nm}.` } : { t: `↩️ ${me.nm} recusou a troca`, b: `${t.give.nm} volta para ti.` });
+      return famRes(this.view(pid));
+    }
+    if (op === "mural") {
+      const tx = s20(b.tx, 140);
+      if (!tx) return famRes({ ok: false, err: "Escreve alguma coisa." }, 400);
+      const day = new Date().toISOString().slice(0, 10);
+      if (me.mud !== day) {
+        me.mud = day;
+        me.mun = 0;
+      }
+      if ((me.mun = (me.mun || 0) + 1) > 40) return famRes({ ok: false, err: "Já escreveste muito hoje. Amanhã há mais." }, 429);
+      this.mural(pid, "txt", tx);
+      await this.keep();
+      return famRes(this.view(pid));
+    }
+    if (op === "reagir") {
+      const e = (f.mu || []).find((x) => x.id === +b.id),
+        r = String(b.r || "");
+      if (!e || !MU_RE.includes(r)) return famRes({ ok: false, err: "Reação inválida." }, 400);
+      e.re = e.re || {};
+      const l = (e.re[r] = e.re[r] || []),
+        k = l.indexOf(pid);
+      if (k >= 0) l.splice(k, 1);
+      else l.push(pid);
+      if (!l.length) delete e.re[r];
+      await this.keep();
+      return famRes(this.view(pid));
+    }
+    if (op === "duelo") {
+      const wk = String(b.wk || ""),
+        d = String(b.d || ""),
+        sc = Array.isArray(b.sc) ? b.sc.map((x) => Math.max(0, Math.min(5, Math.floor(+x) || 0))) : null;
+      if (!/^\d{4}-W\d{2}$/.test(wk) || !sc || sc.length !== 2 || sc[0] + sc[1] > 5) return famRes({ ok: false, err: "Duelo inválido." }, 400);
+      if (!f.ms[d] || d === pid) return famRes({ ok: false, err: "Essa pessoa não está na família." }, 400);
+      f.dl = f.dl || [];
+      if (f.dl.some((x) => x.wk === wk && x.a === pid && x.d === d)) return famRes({ ...this.view(pid), ok: false, err: "Já desafiaste esta pessoa esta semana." }, 409);
+      f.seq = (f.seq || 0) + 1;
+      const log = Array.isArray(b.log) ? b.log.slice(0, 5).map((x) => s20(x, 80)) : [];
+      f.dl.push({ id: f.seq, wk, a: pid, d, sc, t: now, log });
+      if (f.dl.length > 400) f.dl = f.dl.slice(-400);
+      const dn = f.ms[d].nm,
+        res = sc[0] > sc[1] ? "venceu" : sc[0] < sc[1] ? "perdeu com" : "empatou com";
+      this.mural(pid, "duelo", `${res} ${dn} no duelo: ${sc[0]}-${sc[1]}.`);
+      await this.keep();
+      await this.avisar(d, { k: "duelo", t: `⚔️ ${me.nm} desafiou-te para um duelo`, b: sc[0] > sc[1] ? `A tua equipa perdeu ${sc[1]}-${sc[0]}. Vinga-te em Início → Família.` : sc[0] < sc[1] ? `A tua equipa defendeu-se e ganhou ${sc[1]}-${sc[0]}!` : `Empataram ${sc[0]}-${sc[1]}.` });
       return famRes(this.view(pid));
     }
     if (op === "sair") {
@@ -306,7 +383,7 @@ async function vapidHeader(v, endpoint, sub) {
   return `vapid t=${h}.${b64u(sig)}, k=${v.pub}`;
 }
 const okSub = (s) => s && typeof s === "object" && /^https:\/\/[^\s]{10,600}$/.test(String(s.endpoint || "")) && s.keys && /^[A-Za-z0-9_-]{80,100}$/.test(String(s.keys.p256dh || "")) && /^[A-Za-z0-9_-]{16,30}$/.test(String(s.keys.auth || ""));
-const AV_CATS = ["troca", "neg", "golpe", "gym", "leilao", "mb", "rot", "temp", "pr", "fam"];
+const AV_CATS = ["duelo", "troca", "neg", "golpe", "gym", "leilao", "mb", "rot", "temp", "pr", "fam"];
 export class Avisos {
   constructor(state, env) {
     this.state = state;

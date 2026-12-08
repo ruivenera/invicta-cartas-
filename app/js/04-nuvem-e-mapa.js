@@ -248,6 +248,7 @@
     mEv("pacote", 1);
     mEv("nova", isNew.filter(Boolean).length);
     sxAdd(10 + 5 * isNew.filter(Boolean).length, "pacote");
+    famMuCards(got, isNew, shy);
     gullMaybe();
     if (legend) $("pT").textContent = "🌟 Pacote Lendário";
     if (!$("dPack").open) $("dPack").showModal();

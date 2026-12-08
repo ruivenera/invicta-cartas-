@@ -396,3 +396,25 @@
     K(0, "Bandeira da Temporada 1", "Lenda da Invicta", "gear", "Lendária", "Troféu da temporada", "Só a tem quem chegou ao fim do passe da primeira temporada. Prémio do nível 60.", [10, 10, 10, 10], { t1: "🏴", col: "#c8102e" }, Object.assign({ plv: 60 }, X));
     K(0, "O Tesouro da Invicta", "Duzentos anos escondido", "gear", "Lendária", "Tesouro da temporada", "Lingotes, moedas e joias da antiga Casa da Moeda, escondidos debaixo da Sé durante duzentos anos. Agora são da Dupla Venera. Só se ganha no Grande Golpe.", [10, 10, 10, 10], { t1: "👑", col: "#ffd200" }, { hx: 1, holo: 1, gg: 1 });
   }
+  /* ================= Invicta 14.4: mais negócios famosos do Porto (em versão Invicta) ================= */
+  [
+    ["Café Guaraná", "Jazz e croissants nos Aliados.", "Rara", "Baixa", "🎷", "#7a3b12", 530, 430, 7000, 300, [6, 8, 5, 8], "Café histórico dos Aliados, com murais nas paredes e piano ao fim da tarde. Os advogados do tribunal combinam aqui o que não dizem lá dentro."],
+    ["Cervejaria Gazelinha", "Cachorrinhos desde sempre.", "Rara", "Baixa", "🌭", "#c8102e", 612, 416, 6000, 270, [7, 7, 4, 7], "Balcão comprido, cachorrinhos estaladiços e fino bem tirado. Às duas da manhã ainda há fila, e na fila ouve-se tudo."],
+    ["Leitaria da Quinta do Laço", "Éclairs com fila à porta.", "Rara", "Baixa", "🥐", "#e46f8f", 540, 522, 6500, 280, [6, 8, 4, 9], "Éclairs de todas as cores numa leitaria antiga. Ninguém desconfia de uma caixa de bolos, por mais pesada que seja."],
+    ["Padaria Ribeirinha", "O bolo-rei mais famoso da cidade.", "Comum", "Baixa", "🥖", "#c98a2b", 478, 476, 3200, 150, [5, 6, 4, 7], "Em dezembro a fila dá a volta ao quarteirão por causa do bolo-rei. Uma fila destas é o melhor disfarce do Porto."],
+    ["Rota dos Chás", "Chá, jardim e conversas baixinhas.", "Comum", "Baixa", "🍵", "#2f6f5f", 462, 502, 2800, 130, [4, 6, 6, 7], "Casa de chá escondida numa rua de galerias de arte. O jardim das traseiras tem uma porta que dá para outra rua."],
+    ["A Pérola do Mercado", "Mercearia fina desde 1917.", "Rara", "Bolhão", "🫙", "#1f6f8b", 626, 506, 7500, 320, [6, 8, 6, 9], "Fachada de azulejo, frutos secos, chás e vinhos finos. Por trás do balcão, a mercearia guarda mais do que passas."],
+    ["Confeitaria do Bulhão", "Pão de ló quentinho.", "Comum", "Bolhão", "🍰", "#d4a017", 676, 440, 3000, 140, [5, 6, 4, 6], "Pão de ló, regueifas e um café de balcão. A dona sabe a que horas passa cada patrulha."],
+    ["Cufrinha", "A francesinha que divide famílias.", "Rara", "Boavista", "🥪", "#b5402a", 430, 520, 6800, 290, [7, 7, 5, 7], "Há quem jure que é a melhor francesinha do Porto e quem jure o contrário. Enquanto discutem, ninguém olha para a carrinha à porta."],
+    ["Casa da Músika", "Concertos dentro de uma pedra branca.", "Lendária", "Boavista", "🎼", "#5f6b85", 404, 450, 38000, 1600, [9, 10, 8, 10], "Uma sala de concertos que parece uma pedra caída do céu na Rotunda. Durante uma sinfonia, ninguém ouve um cofre a abrir."],
+    ["Café Piolhinho", "O café dos estudantes desde sempre.", "Comum", "Paranhos", "🎓", "#2b2d42", 628, 344, 2600, 120, [4, 5, 4, 8], "Mesas riscadas com nomes de várias gerações de estudantes. Os melhores informadores da cidade ainda andam a acabar o curso."],
+    ["O Gavetão", "Marisco que chega de manhã.", "Épica", "Matosinhos", "🦞", "#c8102e", 196, 396, 15000, 640, [8, 9, 6, 8], "Marisqueira de Matosinhos com aquário de lagostas à porta. As caixas de gelo que saem pelas traseiras nem sempre levam marisco."],
+    ["Caves Calém-te", "Vinho do Porto e boca fechada.", "Épica", "Gaia", "🍷", "#8e1b3a", 566, 726, 14500, 620, [8, 9, 7, 9], "Caves junto ao rio, com provas guiadas para turistas. O nome diz tudo: quem trabalha cá aprende depressa a calar-se."],
+    ["Teleférico do Cais", "A melhor vista sobre Gaia.", "Rara", "Gaia", "🚡", "#2f8fb0", 600, 680, 8000, 340, [6, 8, 6, 7], "Cabines por cima das caves e dos telhados. Do alto vê-se cada barco, cada rua e cada carro da polícia."],
+    ["Hard Clube", "Concertos no antigo mercado.", "Rara", "Ribeira", "🎸", "#1a1a1a", 540, 612, 7800, 330, [6, 7, 5, 8], "Um mercado de ferro transformado em sala de concertos. Com a música alta, combinar um golpe ao balcão é fácil."],
+    ["Casa do Pastel com Queijo", "Bacalhau com queijo da serra. Sim, a sério.", "Comum", "Ribeira", "🧀", "#e3b04b", 586, 624, 3400, 160, [5, 7, 3, 6], "Pastéis de bacalhau recheados com queijo da serra. Os puristas ainda não perdoaram, mas os turistas fazem fila."],
+    ["Escalada da Ponte", "Lá em cima, o Porto aos teus pés.", "Rara", "Ribeira", "🧗", "#5b6b80", 612, 642, 7200, 310, [6, 8, 6, 6], "Sobem o arco da ponte com capacete e corda. Lá de cima, a Ribeira inteira parece um mapa de golpes."],
+  ].forEach((x, k) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "brand", kind: "brand", r: x[2], role: "Negócio · " + x[3], bio: x[11], st: x[10], pl: x[3], br: x[4] + " " + x[1], lk: { em: x[4], col: x[5] }, bz: { bi: 51 + k, x: x[6], y: x[7], price: x[8], inc: x[9], req: null } });
+  });

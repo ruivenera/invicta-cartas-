@@ -428,6 +428,7 @@
     if (!c || cnt[c.i]) return c;
     cnt[c.i] = 1;
     save();
+    famMu("vg", `juntou ${c.nm} da Velha Guarda à coleção.`);
     chips();
     album();
     ach();
@@ -655,6 +656,7 @@
     PK.shy = shy;
     PK.xm = 1;
     sxAdd(10 + 5 * isNew.filter(Boolean).length, "pacote");
+    famMuCards(got, isNew, shy);
     $("pT").textContent = free ? "🎁 Pacote de Natal grátis" : "🎄 Pacote de Natal";
     const fo = $("foil");
     if (fo) {

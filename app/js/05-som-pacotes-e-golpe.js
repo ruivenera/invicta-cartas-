@@ -1049,6 +1049,7 @@
     ST.hd = today();
     useAdd(H.t, win);
     sxAdd(win ? (first ? 150 : 60) : 30, "golpe");
+    if (win && first) famMu("golpe", `fez o golpe novo ${g.n}.`);
     if (win) {
       mEv("golpe", 1);
       mEv("zona", 1, g.pl);
