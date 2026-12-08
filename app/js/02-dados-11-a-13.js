@@ -543,6 +543,78 @@
     const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
     if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
   });
+  /* ================= Invicta 15.2: gangues do Porto ================= */
+  /* Os Corvos crescem para 10 e chegam duas gangues novas: a Confraria das Pipas (Gaia e Ribeira)
+     e os Lobos da Lota (Matosinhos, Leixões e a costa até Vila do Conde). */
+  {
+    const ks = Object.keys(F),
+      at = ks.indexOf("BR") + 1,
+      tail = ks.slice(at),
+      keep = {};
+    tail.forEach((k) => {
+      keep[k] = F[k];
+      delete F[k];
+    });
+    F.CP = {
+      n: "A Confraria das Pipas",
+      e: "🍷",
+      d: "Velhas famílias do vinho do Porto que trocaram as vinhas pelo contrabando. Mandam nas caves de Gaia, nos rabelos e nas noites da Ribeira. Cada carta deles que tenhas é um informador.",
+      c: ["#5c1a2b", "#f6e3e8", "#2a0a14"],
+      k: "#7b1e3b",
+    };
+    F.LL = {
+      n: "Os Lobos da Lota",
+      e: "🐺",
+      d: "Pescadores, estivadores e mestres de traineira. Mandam na lota de Matosinhos, no porto de Leixões e na costa até Vila do Conde. Cada carta deles que tenhas é um informador.",
+      c: ["#0f4c5c", "#e3f2f5", "#04212a"],
+      k: "#1b7a8c",
+    };
+    tail.forEach((k) => (F[k] = keep[k]));
+    const G = (f, nm, nk, r, role, bio, st, pl, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f, r, role, bio, st, pl, br: { R: "🐦‍⬛ Os Corvos", CP: "🍷 Confraria das Pipas", LL: "🐺 Lobos da Lota" }[f], lk });
+      if (fem) FEM12.push(nm);
+    };
+    /* mais quatro Corvos */
+    G("R", "Ezequiel Corvo", "O Corvo Velho", "Épica", "Fundador dos Corvos · pai do Vítor", "Fundou os Corvos nos anos 80 com uma carrinha de fruta e muita paciência. Hoje joga à sueca no café de Campanhã e ainda é ele quem decide quem entra na família.", [9, 5, 5, 8], "Campanhã", { s: 2, h: "bald", hc: "#cfcfcf", b: "must", o: "#2a2a2a", m: "flat", t: "flat", tc: "#2a2a2a", a: ["glasses"], sp: "cerebro" });
+    G("R", "Lurdes da Vandoma", "A Agiota", "Rara", "Agiota da Feira da Vandoma", "Vende tachos usados na Feira da Vandoma aos sábados e empresta dinheiro a juros de 30% o resto da semana. Nunca se esquece de uma dívida, nem de quem a deve.", [8, 3, 4, 9], "Campanhã", { s: 1, h: "curly", hc: "#5a2a14", o: "#7a1f3d", m: "smirk", a: ["pearl", "hoops"], sp: "disfarce" }, 1);
+    G("R", "Nando Desmancha", "Chave Inglesa", "Épica", "Chefe do desmanche de Rio Tinto", "Desmonta um carro inteiro em quarenta minutos. As peças já estão à venda na internet antes de o dono dar pela falta.", [7, 8, 8, 4], "Rio Tinto", { s: 0, h: "buzz", hc: "#2a1a0e", b: "stub", o: "#1f3a5f", m: "grin", t: "cap", tc: "#141414", a: ["tat"], sp: "cofre" });
+    G("R", "Tó Chaimite", "O Tanque", "Comum", "Motorista das carrinhas dos Corvos", "Conduz a carrinha dos Corvos pela VCI com a carga a abanar. Diz que nunca foi apanhado porque a polícia não consegue ler a matrícula, de tão suja que está.", [4, 7, 9, 4], "Gondomar", { s: 3, h: "short", hc: "#141414", b: "full", o: "#4a4a4a", m: "smile", sp: "fuga" });
+    /* a Confraria das Pipas */
+    G("CP", "Comendador Amável Pipa", "O Barão do Douro", "Lendária", "Chefe da Confraria das Pipas", "Herdou três caves em Gaia e uma dívida enorme. Pagou-a em dez anos a vender Porto vintage que nunca viu uma vinha. Brinda a tudo, até às próprias ameaças.", [10, 4, 5, 10], "Gaia", { s: 0, h: "slick", hc: "#d9d9d9", b: "must", o: "#5c1a2b", suit: 1, m: "smirk", a: ["rolex", "pstud"], sp: "cerebro" });
+    G("CP", "Dona Generosa Lagares", "A Provadora", "Épica", "Provadora-chefe das caves de Gaia", "Prova um vinho e diz o ano, a quinta e quanta água lhe deitaram. Mistura o carrascão com o vintage com tanto jeito que os turistas pagam o triplo.", [9, 3, 4, 9], "Gaia", { s: 1, h: "bun", hc: "#8a8a8a", o: "#7b1e3b", m: "soft", a: ["pearl", "glasses"], sp: "disfarce" }, 1);
+    G("CP", "Mestre Teotónio do Rabelo", "O Barqueiro", "Épica", "Mestre de barco rabelo da Confraria", "Leva pipas rio abaixo de noite, sem luzes, guiado pelas pontes. Conhece cada pedra do Douro e cada guarda do cais.", [6, 7, 10, 5], "Ribeira", { s: 2, h: "short", hc: "#4a3420", b: "full", o: "#20435c", m: "grin", t: "beanie", tc: "#1b2a4a", sp: "fuga" });
+    G("CP", "Bento Tanoeiro", "Mãos de Aduela", "Rara", "Tanoeiro das caves", "Faz pipas com fundo falso onde cabem dez mil euros e um homem pequeno. Também as faz para guardar vinho, quando lhe pedem.", [7, 9, 4, 4], "Gaia", { s: 1, h: "bald", hc: "#3b2414", b: "boxed", o: "#6b4a2a", m: "flat", sp: "cofre" });
+    G("CP", "Lourenço Sommelier", "O Nariz Fino", "Rara", "Sommelier do casino das caves", "Serve vinho no casino escondido debaixo das caves e lê as cartas dos jogadores no reflexo dos copos.", [8, 4, 5, 9], "Gaia", { s: 0, h: "slickfade", hc: "#1a1a1a", o: "#141414", suit: 1, m: "smirk", a: ["stud"], sp: "vigia" });
+    G("CP", "Leonor das Caves", "Seis Línguas", "Rara", "Guia das visitas às caves", "Leva quarenta turistas por hora às caves e, enquanto eles provam o vinho, ela prova as carteiras. Fala seis línguas e mente em todas.", [7, 4, 6, 9], "Gaia", { s: 0, h: "pony", hc: "#d4a017", o: "#7b1e3b", m: "bigsmile", a: ["hoops"], sp: "disfarce" }, 1);
+    G("CP", "Zé Lagareiro", "Pés de Uva", "Comum", "Pisador de uvas da Confraria", "Pisa uvas descalço nas vindimas e faz o trabalho pesado o resto do ano. Carrega duas pipas de uma vez pela rampa do cais.", [4, 8, 5, 5], "Avintes", { s: 2, h: "curly", hc: "#2a1a0e", o: "#5a7a2a", m: "grin", sp: "musculo" });
+    G("CP", "Rosário das Pipas", "Voz de Veludo", "Comum", "Fadista da casa de fados da Confraria", "Canta fado na Ribeira enquanto os turistas choram. É a chorar que ninguém repara nos telemóveis a desaparecer das mesas.", [5, 3, 4, 9], "Ribeira", { s: 1, h: "long", hc: "#141414", o: "#141414", m: "soft", a: ["flor"], sp: "disfarce" }, 1);
+    G("CP", "Albertina do Cais", "Copo a Copo", "Comum", "Vendedora de vinho a copo na Afurada", "Vende vinho a copo no cais da Afurada. Quem compra três copos fica a saber por onde anda a polícia nessa noite.", [6, 5, 5, 8], "Afurada", { s: 1, h: "bun", hc: "#3a2a20", o: "#2f6fde", m: "bigsmile", t: "wrap", tc: "#7b1e3b", sp: "vigia" }, 1);
+    G("CP", "Rolhas", "Escadinhas", "Comum", "Moço de recados da Confraria", "Corre as escadas da Ribeira com encomendas embrulhadas em papel de jornal. Sobe a Rua da Bainharia em trinta segundos, com a encomenda e sem fôlego.", [5, 5, 9, 5], "Ribeira", { s: 2, h: "buzz", hc: "#141414", o: "#e3b04b", m: "grin", t: "cap", tc: "#7b1e3b", sp: "fuga" });
+    /* os Lobos da Lota */
+    G("LL", "Arrais Belmiro Tubarão", "O Tubarão", "Lendária", "Chefe dos Lobos da Lota", "Manda na lota de Matosinhos desde que o pai lhe deixou três traineiras e um caderno de dívidas. Ninguém vende peixe sem ele saber, e ninguém o contraria duas vezes.", [9, 9, 6, 8], "Matosinhos", { s: 2, h: "short", hc: "#9a9a9a", b: "full", o: "#0f4c5c", m: "smirk", t: "capt", a: ["chain"], sp: "cerebro" });
+    G("LL", "Ti Celeste da Lota", "A Leiloeira", "Épica", "Leiloeira da lota de Matosinhos", "Leiloa o peixe às 5 da manhã a gritar números que só os Lobos entendem. Metade do peixe sai pela porta das traseiras, sem papel nenhum.", [9, 4, 4, 10], "Matosinhos", { s: 1, h: "bun", hc: "#5a5a5a", o: "#2f6fde", m: "bigsmile", t: "wrap", tc: "#0f4c5c", a: ["hoops"], sp: "disfarce" }, 1);
+    G("LL", "Valentim das Gruas", "Mãos de Ferro", "Épica", "Operador de gruas de Leixões", "Mexe contentores de quarenta toneladas como se fossem peças de Lego. Às vezes um contentor muda de número a meio do caminho.", [8, 7, 7, 5], "Leixões", { s: 0, h: "buzz", hc: "#3b2414", b: "stub", o: "#f4a300", m: "flat", t: "cap", tc: "#f4a300", sp: "cofre" });
+    G("LL", "Faneca da Lancha", "Vinte Minutos", "Rara", "Piloto da lancha dos Lobos", "Leva a lancha da Póvoa a Leixões em vinte minutos e sem luzes. Diz que vai à pesca, mas nunca traz peixe.", [6, 6, 10, 4], "Póvoa de Varzim", { s: 1, h: "long", hc: "#d4a017", o: "#1d4ed8", m: "grin", a: ["shades"], sp: "fuga" });
+    G("LL", "Bruto do Cais", "Bruto", "Rara", "Estivador de Leixões", "Carrega sacos de cem quilos e homens de oitenta. No cais toda a gente lhe chama Bruto e ninguém lhe pergunta o nome verdadeiro.", [3, 10, 5, 4], "Leixões", { s: 3, h: "bald", hc: "#141414", b: "full", o: "#2a2a2a", m: "flat", a: ["tat"], sp: "musculo" });
+    G("LL", "Graça da Conserveira", "Lata Cheia", "Rara", "Encarregada da fábrica de conservas", "Nas latas de sardinha da fábrica dela às vezes não vai sardinha. Sabe exatamente quais, e quanto valem.", [8, 5, 4, 8], "Matosinhos", { s: 0, h: "curly", hc: "#7a4a2a", o: "#c8102e", m: "smirk", t: "wrap", tc: "#f4f6f9", sp: "disfarce" }, 1);
+    G("LL", "Carvalhal das Redes", "Olho de Gaivota", "Comum", "Remendador de redes do molhe", "Remenda redes no molhe de Leça e repara em todos os barcos que entram. Conta os de fora, os da polícia e os que não deviam estar ali.", [7, 5, 4, 6], "Leça da Palmeira", { s: 2, h: "short", hc: "#cfcfcf", b: "must", o: "#5a7a2a", m: "soft", t: "beanie", tc: "#0f4c5c", sp: "vigia" });
+    G("LL", "Tiago Mergulhador", "Pulmão de Aço", "Comum", "Mergulhador do porto de Leixões", "Mergulha no porto para «limpar os cascos» dos navios. Volta sempre à superfície com sacos estanques que não são lixo.", [6, 7, 6, 4], "Leixões", { s: 0, h: "crop", hc: "#141414", o: "#141414", m: "flat", sp: "cofre" });
+    G("LL", "Esperança Varina", "Canastra", "Comum", "Peixeira da Póvoa", "Leva a canastra à cabeça da Póvoa a Matosinhos. Debaixo do peixe, as encomendas dos Lobos viajam sem ninguém olhar.", [5, 6, 6, 8], "Póvoa de Varzim", { s: 1, h: "bun", hc: "#141414", o: "#141414", m: "bigsmile", t: "wrap", tc: "#141414", a: ["hoops"], sp: "disfarce" }, 1);
+    G("LL", "Moço Pescada", "Pernas de Gaivota", "Comum", "Ajudante de traineira", "Ajudante na traineira do Tubarão. Enjoa no mar, mas em terra corre mais depressa do que qualquer polícia de Vila do Conde.", [4, 6, 9, 5], "Vila do Conde", { s: 2, h: "curly", hc: "#141414", o: "#f4a300", m: "grin", t: "beanie", tc: "#c8102e", sp: "fuga" });
+  }
+  [
+    [["Vítor Corvo", "Ezequiel Corvo"], "Pai e filho Corvo", 4, "Ezequiel: “No meu tempo bastava uma pena.” Vítor: “Ainda basta, pai.”"],
+    [["Nando Desmancha", "Tó Chaimite"], "Desmanche e entrega", 3, "Tó: “A carrinha está cheia.” Nando: “Então desmonta a carrinha também.”"],
+    [["Comendador Amável Pipa", "Dona Generosa Lagares"], "O vinho da casa", 4, "Generosa: “Este tem água a mais, Comendador.” Amável: “Então é para os turistas.”"],
+    [["Mestre Teotónio do Rabelo", "Rolhas"], "Rio e escadas", 3, "Rolhas: “Já está no barco!” Teotónio: “Então sobe e não olhes para trás.”"],
+    [["Arrais Belmiro Tubarão", "Ti Celeste da Lota"], "A lota é nossa", 4, "Celeste: “Cento e vinte, cento e trinta…” Tubarão: “Vendido. Aos Lobos.”"],
+    [["Faneca da Lancha", "Valentim das Gruas"], "Do mar ao contentor", 3, "Valentim: “O contentor 14 é teu.” Faneca: “Às duas da manhã, como sempre.”"],
+    [["Comendador Amável Pipa", "Arrais Belmiro Tubarão"], "Velhos rivais do Douro", -3, "Tubarão: “O rio é meu até à barra.” Amável: “E o vinho é meu até à última gota.”"],
+  ].forEach(([ns, t, v, l]) => {
+    const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
+    if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
+  });
   /* ---------- Invicta 15.0: estatísticas de acordo com a raridade e o trabalho ----------
      Cada carta fica com um total que depende só da raridade (±1 para não serem todas iguais)
      e, nas pessoas, a forma dos números puxa para o que o trabalho pede. */

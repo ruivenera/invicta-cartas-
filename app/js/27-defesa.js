@@ -2,14 +2,17 @@
   /* Os ataques dos Corvos aos negócios e à base, e o contra-ataque, jogam-se carta a carta, como o duelo da família:
      escolhes a carta e a estatística, usas trunfos e ganha quem vencer mais rounds. Em empate, ganha quem defende.
      Só funções e var aqui. */
-  function dfFoes(n, extra) {
-    const R = D.filter((c) => c.f === "R" && !c.kind).sort((a, b) => a.st.reduce((x, y) => x + y, 0) - b.st.reduce((x, y) => x + y, 0)),
-      lv = RV.lv || 1;
+  /* cartas da gangue gk (Corvos por defeito): quanto mais forte a gangue, mais fortes as cartas que aparecem */
+  function dfFoes(n, extra, gk, boss) {
+    gk = gk || "R";
+    const R = D.filter((c) => c.f === gk && !c.kind).sort((a, b) => a.st.reduce((x, y) => x + y, 0) - b.st.reduce((x, y) => x + y, 0)),
+      lv = gqLv(gk);
     let pick;
-    if (n >= R.length - 1) pick = R.slice(-n);
+    if (n >= R.length) pick = R.slice();
     else {
-      const off = Math.min(R.length - n, Math.max(0, lv - 1));
+      const off = Math.round(((R.length - n) * Math.max(0, lv - 1)) / 4);
       pick = R.slice(off, off + n);
+      if (boss && !pick.includes(R[R.length - 1])) pick = pick.slice(1).concat(R[R.length - 1]);
     }
     const b = Math.floor(Math.max(0, lv - 1) * 0.75) + (extra || 0);
     return pick
@@ -21,10 +24,11 @@
     const L = BS.lv || {};
     return [L.cmd || 0, L.ars || 0, L.gar || 0, L.rad || 0].map((v) => Math.min(2, v));
   }
-  function dfMine(n, kind) {
-    let ids = rvSel().slice();
+  function dfMine(n, kind, gk) {
+    gk = gk || "R";
+    let ids = rvSel().filter((i) => D[i].f !== gk);
     const pool = rvCands()
-      .filter((c) => !ids.includes(c.i))
+      .filter((c) => !ids.includes(c.i) && c.f !== gk)
       .sort((a, b) => defPow(b) - defPow(a));
     while (ids.length < n && pool.length) ids.push(pool.shift().i);
     ids = ids.slice(0, n);
@@ -35,7 +39,8 @@
   function dfAvg(l) {
     return l.length ? Math.round((l.reduce((a, x) => a + x.st.reduce((p, q) => p + q, 0), 0) / l.length) * 10) / 10 : 0;
   }
-  function dfStart(kind) {
+  function dfStart(kind, arg) {
+    if (["gv", "gb", "gc", "gr"].includes(kind)) return gqStart(kind, arg);
     if (kind === "biz" && !RV.a) return;
     if (kind === "ctr" && (RV.a || RV.cw < 2)) return;
     if (kind === "base" && !dfBaseOn()) return;
@@ -50,7 +55,7 @@
     if (tun) ex.tun = ["⛏️ Reforço do túnel (+2)", 2];
     if (kind === "biz" && bzSec(c.i)) ex.seg = ["🛡️ Seguranças (+2)", 2];
     if (dg && kind !== "ctr") ex.dog = [`🐕 ${dg.nm} (+${Math.min(3, 1 + Math.floor(est(dg)[1] / 5))})`, Math.min(3, 1 + Math.floor(est(dg)[1] / 5))];
-    const op = dfFoes(n, kind === "biz" ? 0 : 1),
+    const op = dfFoes(n, kind === "biz" ? 0 : 1, "R", kind === "ctr"),
       spy = 1 + (rvIntel() >= 3 ? 1 : 0),
       tr = { spy, adr: 1, gm: 1 };
     Object.keys(ex).forEach((k) => (tr[k] = 1));
@@ -61,6 +66,7 @@
     }[kind];
     DLM = {
       mode: kind,
+      def: kind !== "ctr",
       n,
       wk: "",
       o: { nm: kind === "ctr" ? "Esconderijo dos Corvos" : "Os Corvos", av: "🐦‍⬛" },
@@ -92,7 +98,13 @@
     if (!$("dDuel").open) $("dDuel").showModal();
   }
   function dfEnd(M, forfeit) {
-    const won = M.sc[0] > M.sc[1] || (M.mode !== "ctr" && M.sc[0] === M.sc[1] && !forfeit);
+    const won = M.sc[0] > M.sc[1] || (M.def && M.sc[0] === M.sc[1] && !forfeit);
+    if (M.gq) {
+      gqEnd(M, won);
+      sxAdd(won ? 60 : 20, "defesa");
+      if (won) fireworks();
+      return;
+    }
     if (M.mode === "biz") {
       rvDefend(won);
       M.endH = won ? "Negócio defendido!" : "Os Corvos levaram a melhor";

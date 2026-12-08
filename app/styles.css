@@ -13495,3 +13495,159 @@ body.fr-t1 .card::after {
   font-size: 13.5px;
   opacity: 0.85;
 }
+/* ===== Invicta 15.2: gangues do Porto ===== */
+.gqsec {
+  padding: 8px 0 28px;
+}
+.gqsec h2 {
+  margin-bottom: 4px;
+}
+.gqb {
+  pointer-events: none;
+}
+.gqv {
+  cursor: pointer;
+}
+.gqv.on circle:first-child {
+  stroke: #fff;
+}
+.gqt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.gqtb {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+.gqtb em {
+  font-style: normal;
+  font-size: 24px;
+}
+.gqtb b {
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+}
+.gqtb small {
+  font-size: 11px;
+  color: #c8930c;
+  letter-spacing: -1px;
+}
+.gqtb.on {
+  border-color: var(--gc);
+  background: color-mix(in srgb, var(--gc) 14%, var(--panel));
+}
+.gqh {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: linear-gradient(150deg, var(--gc), color-mix(in srgb, var(--gc) 60%, #000));
+  color: #fff;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.gqh em {
+  font-style: normal;
+  font-size: 34px;
+  line-height: 1;
+}
+.gqh > div {
+  display: grid;
+  gap: 3px;
+}
+.gqh b {
+  font-size: 18px;
+}
+.gqh p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.92;
+}
+.gqh small {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.gql {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 10px;
+}
+.gqn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gqn .ngr {
+  margin: 0;
+}
+.gqn .hrow2 .bb,
+.gqp .hrow2 .bb {
+  flex: 1;
+}
+.gqm {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.gqmi {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 2px;
+  color: var(--ink);
+  font: inherit;
+}
+.gqmi .im {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  background: color-mix(in srgb, var(--mut) 15%, transparent);
+}
+.gqmi .im svg,
+.gqmi .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gqmi small {
+  font-size: 10.5px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--mut);
+}
+.gqmi.lk {
+  opacity: 0.6;
+}
+.gqp {
+  margin-top: 10px;
+  border-left: 4px solid var(--gc);
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--gc) 10%, transparent);
+  display: grid;
+  gap: 4px;
+}
+.gqp small {
+  color: var(--mut);
+  font-size: 12.5px;
+}

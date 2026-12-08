@@ -636,12 +636,16 @@
           on = sel.t === "g" && sel.v === gk;
         return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "🔒" : dn ? "✓" : "🎯"}</text></g>`;
       }).join("");
-    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + patrolSVG(k);
+    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + patrolSVG(k);
   }
   function panel() {
     let h = "";
     if (sel.t === "n") {
       $("mpanel").innerHTML = ngPanel(sel.v);
+      return;
+    }
+    if (sel.t === "v") {
+      $("mpanel").innerHTML = gqVanPanel(sel.v);
       return;
     }
     if (sel.t === "z") {
@@ -650,14 +654,14 @@
         bs = BIZ.filter((c) => c.pl === z[0]),
         gs = GO.map((g, k) => [g, k]).filter(([g]) => g.pl === z[0]);
       const zp = POLF[ZPOL[z[0]] || "psi"];
-      h = `<div class="pk">Zona</div><h3>${z[4]} ${esc(z[0])}</h3><p class="zd">${esc(z[5])}</p><p class="zpol" style="--pc:${zp.col}">${zp.e} Policiamento: ${zp.full}</p>${znPanelHTML(z[0])}`;
+      h = `<div class="pk">Zona</div><h3>${z[4]} ${esc(z[0])}</h3><p class="zd">${esc(z[5])}</p><p class="zpol" style="--pc:${zp.col}">${zp.e} Policiamento: ${zp.full}</p>${((G) => (G ? `<p class="zpol" style="--pc:${G.col}">${G.e} Território de ${esc(G.n)}</p>` : ""))(gqL().find((G) => G.z.includes(z[0])))}${znPanelHTML(z[0])}`;
       if (bs.length) h += `<h4>🏪 Negócios</h4>${bs.map(bRow).join("")}`;
       if (gs.length)
         h += `<h4>🎯 Golpes</h4>${gs.map(([g, k]) => `<button class="glink" data-gsel="${k}">${g.e} ${esc(g.n)} <span>${done[g.id] ? "✅" : unlocked(k) ? "Disponível" : "🔒"}</span></button>`).join("")}`;
       h += `<h4>👤 Quem anda por cá</h4>${ch.length ? `<div class="zc">${ch.map((c) => front(c)).join("")}</div>` : `<p class="zd">Ninguém desta série vive aqui.</p>`}`;
     } else if (sel.t === "b") {
       const c = D[sel.v];
-      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${esc(c.nm)}</h3><p class="zd">“${esc(c.nk)}”</p><p>${esc(c.bio)}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}</div></div>`;
+      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${esc(c.nm)}</h3><p class="zd">“${esc(c.nk)}”</p><p>${esc(c.bio)}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}${gqBizPanel(c)}</div></div>`;
     } else {
       h = `<div class="pk">Golpe · ${esc(GO[sel.v].pl)}</div>` + gCard(sel.v);
     }
@@ -1701,7 +1705,7 @@
       ],
       ["🛡️", "Ninguém toca no que é nosso", "Defende cinco ataques dos Corvos.", RV.w >= 5],
       ["🏴", "Bandeira negra", "Faz um contra-ataque bem-sucedido aos Corvos.", RV.cd >= 1],
-      ["🐦‍⬛", "Rede de informadores", "Junta as seis cartas dos Corvos.", D.filter((c) => c.f === "R").every((c) => cnt[c.i])],
+      ["🐦‍⬛", "Rede de informadores", "Junta todas as cartas dos Corvos.", D.filter((c) => c.f === "R").every((c) => cnt[c.i])],
       ["🚔", "Do lado da lei", "Fecha o primeiro caso no Modo Lei.", (LE.ok || 0) >= 1],
       ["🎖️", "Sargento", "Chega a Sargento no Modo Lei.", leiRank() >= 3],
       ["🗓️", "Semana cumprida", "Abre o baú da semana.", (ST.chest || 0) >= 1],

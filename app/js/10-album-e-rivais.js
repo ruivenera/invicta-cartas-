@@ -535,7 +535,7 @@
       s = rvSel(),
       it = rvIntel();
     const stars = "★".repeat(RV.lv) + "☆".repeat(5 - RV.lv);
-    let h = dfCard() + `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">🐦‍⬛</span>`}</span><div><small>Gangue rival</small><strong>Os Corvos</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de 6 cartas dos Corvos (+${it * 3}%)</p></div></div>`;
+    let h = dfCard() + `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">🐦‍⬛</span>`}</span><div><small>Gangue rival</small><strong>Os Corvos</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de ${D.filter((c) => c.f === "R").length} cartas dos Corvos${it >= 3 ? " · espiar 2 vezes na defesa" : ""}</p></div></div>`;
     if (RV.last)
       h += `<div class="rvres ${RV.last.win ? "w" : "l"}"><strong>${RV.last.win ? "✅" : "❌"} ${esc(RV.last.h)}</strong><p>${esc(RV.last.x)}</p><small>${esc(RV.last.d)}</small></div>`;
     if (RV.a) {
@@ -571,6 +571,7 @@
         .join("")}</ul>`;
     el.innerHTML = h;
     rvBadge();
+    gqUI();
   }
   /* --- estatísticas da coleção --- */
   function csSumUI() {

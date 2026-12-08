@@ -69,6 +69,10 @@
       add = (pr, e, t, s, at) => L.push({ pr, e, t, s, at });
     if (dfBaseOn()) add(100, "🏠", "Defender a base dos Corvos", `Faltam ${dfLeft()} · 5 rounds carta a carta`, 'data-dfbase');
     if (RV.a) add(95, "🚨", `Defender o ${D[RV.a.b].nm}`, `Os Corvos estão lá · faltam ${rvLeft()}`, 'data-td="rival"');
+    const gr = gqS().ra;
+    if (gr && gr.on) add(96, gqOf(gr.g).e, `Defender o ${D[gr.b].nm}`, `${gqOf(gr.g).n} vieram vingar-se · faltam ${obLeft(gr.end)}`, "data-gqr");
+    const gv = gqVans()[0];
+    if (gv && ulOk("riv")) add(45, "🚐", `Emboscar a carrinha d${gv.G.k === "CP" ? "a" : "os"} ${gv.G.n.replace(/^(Os|A) /, "")}`, `${eur(gv.v)} em ${gdName(gv.op)} · chega daqui a ${obLeft(gv.dep + gv.dur)}`, `data-gqv="${gv.id}"`);
     if (DY.d !== today()) add(90, "🎁", "Recolher o pacote diário", "3 cartas grátis, todos os dias", 'data-td="daily"');
     if (PB.n > 0) add(85, "🎴", `Abrir ${PB.n} ${PB.n === 1 ? "pacote" : "pacotes"}`, "Cartas novas para a coleção e para a equipa", 'data-now="pack"');
     const gk = GO.findIndex((g, k) => unlocked(k) && !done[g.id]);
