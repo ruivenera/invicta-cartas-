@@ -1,6 +1,12 @@
 {
+  /* ---------- modo leve: aplica-se logo, antes de desenhar, para os telemóveis mais lentos ---------- */
+  var INIT_T0 = performance.now();
+  try {
+    const L = JSON.parse(localStorage.getItem("invictaLeve") || "{}");
+    if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
+  } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "14.6";
+  const APPV = "14.7";
   let errShown = false;
   function errLog(m, st) {
     try {

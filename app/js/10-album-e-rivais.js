@@ -70,8 +70,46 @@
     ownUI();
     afUI();
   }
+  /* A coleção só se desenha quando está à vista, e cada carta só ganha a arte quando chega perto do ecrã.
+     Antes, cada mudança redesenhava as 600 cartas (dezenas de milhares de elementos) e travava os telemóveis. */
+  function albumVis() {
+    const a = $("album"),
+      sec = a && a.closest("section");
+    return document.body.dataset.v === "colecao" && !(sec && sec.classList.contains("subhide"));
+  }
+  function albumCard(c) {
+    const h = front(c, packs && !cnt[c.i] ? "no" : "");
+    return favHas(c.i) ? h.replace(/<\/button>$/, `<i class="favh" aria-label="Favorita">❤️</i></button>`) : h;
+  }
+  function albumFill(el) {
+    if (!el.isConnected || !el.classList.contains("ph")) return;
+    const c = D[+el.dataset.i];
+    if (c) el.outerHTML = albumCard(c);
+  }
+  function albumIO() {
+    if (albumIO.o !== undefined) return albumIO.o;
+    albumIO.o =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  albumIO.o.unobserve(e.target);
+                  albumFill(e.target);
+                }
+              }),
+            { rootMargin: "900px 0px" },
+          )
+        : null;
+    return albumIO.o;
+  }
   function album() {
     ownUI();
+    if (!albumVis()) {
+      album.dirty = true;
+      return;
+    }
+    album.dirty = false;
     const l = scopeList().filter(ownOk),
       RO = { Mítica: 0, Secreta: 0.5, Lendária: 1, Épica: 2, Rara: 3, Comum: 4 };
     if (AS === "n") l.sort((a, b) => ordOf(a) - ordOf(b));
@@ -87,6 +125,9 @@
       miss: "🎉 Não te falta nenhuma carta aqui.",
       shiny: "Ainda não tens cartas brilhantes aqui. Cada carta de um pacote tem 5% de hipótese de sair ✨ brilhante (8% nos dourados).",
     };
+    const io = albumIO();
+    let nPh = 0;
+    if (io) io.disconnect();
     $("album").innerHTML =
       Object.entries(F)
         .map(([k, f]) => {
@@ -95,13 +136,11 @@
           const t = D.filter((c) => c.f === k),
             g = t.filter((c) => cnt[c.i]).length;
           return `<section class="fac"><div class="fh"><div><h2>${f.e} ${esc(f.n)}</h2><p>${esc(f.d)}</p></div><span>${g}/${t.length}</span></div><div class="grid">${list
-            .map((c) => {
-              const h = front(c, packs && !cnt[c.i] ? "no" : "");
-              return favHas(c.i) ? h.replace(/<\/button>$/, `<i class="favh" aria-label="Favorita">❤️</i></button>`) : h;
-            })
+            .map((c) => (io && nPh++ > 12 ? `<button class="card ph" data-i="${c.i}" aria-label="${esc(c.nm)}"></button>` : albumCard(c)))
             .join("")}</div></section>`;
         })
         .join("") || `<p class="aempty">${afCount() ? `Nenhuma carta com estes filtros. <button class="afclr" data-afclr>✕ Limpar filtros</button>` : em[OWN]}</p>`;
+    if (io) $("album").querySelectorAll(".card.ph").forEach((el) => io.observe(el));
     $("fan").innerHTML = [5, 20, CORSA].map((i) => front(D[i])).join("");
     csSumUI();
     if ($("csd") && $("csd").open) csUI();
@@ -121,6 +160,7 @@
     if (s === "hoje") fpUI();
     if (s === "fam") famUI();
     if (s === "fam" || s === "cfg") avUI();
+    if (s === "cfg") leveUI();
   }
   function lsSet(s) {
     if (!ulSub("ls", s)) s = "pk";

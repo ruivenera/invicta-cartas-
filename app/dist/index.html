@@ -13019,6 +13019,52 @@ body.fr-t1 .card::after {
 .znc .card {
   width: 100%;
 }
+/* ================= Invicta 14.7: mais leve ================= */
+.card.ph {
+  background: linear-gradient(160deg, var(--line), var(--bg));
+  box-shadow: none;
+}
+.im.lz {
+  background: linear-gradient(160deg, var(--line), var(--bg));
+}
+/* modo leve: telemóveis mais lentos */
+.lite .gsub,
+.lite .bar {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite .tabs {
+  background: #10142c;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite .hic {
+  background: rgba(10, 12, 30, 0.82);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite dialog::backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite .card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: none;
+}
+.lite .card *,
+.lite .card::before,
+.lite .card::after,
+.lite .grid .card *,
+.lite .holo,
+.lite .holo::before,
+.lite .holo::after {
+  animation: none !important;
+}
+.lite .fac {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
 
 </style>
 </head>
@@ -13247,7 +13293,7 @@ body.fr-t1 .card::after {
   <div class="bizl" id="bizl"></div></div></section>
 
 
-<section class="cfgsec" data-view="inicio" data-si="cfg"><div class="wrap"><div data-avbox></div>
+<section class="cfgsec" data-view="inicio" data-si="cfg"><div class="wrap"><div data-avbox></div><div data-levebox></div>
   <h2>⚙️ Definições</h2>
   <div class="cfgg">
   <div class="cfgc"><h3>🎨 Fundo da app</h3><div class="cfgo" id="cfgAp"></div><p class="cfgn" id="cfgApN"></p></div>
@@ -13354,8 +13400,14 @@ body.fr-t1 .card::after {
 
 <script>
 {
+  /* ---------- modo leve: aplica-se logo, antes de desenhar, para os telemóveis mais lentos ---------- */
+  var INIT_T0 = performance.now();
+  try {
+    const L = JSON.parse(localStorage.getItem("invictaLeve") || "{}");
+    if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
+  } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "14.6";
+  const APPV = "14.7";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -22176,9 +22228,10 @@ body.fr-t1 .card::after {
   const mro = new ResizeObserver(() => markers());
   mro.observe($("msvg"));
   setInterval(() => {
+    if (document.hidden) return;
     if (incAll()) {
       hud();
-      markers();
+      if (document.body.dataset.v === "mapa") markers();
     }
   }, 30000);
 
@@ -22719,7 +22772,16 @@ body.fr-t1 .card::after {
   const SELL = { Comum: 60, Rara: 180, Épica: 450, Lendária: 1200, Mítica: 10000, Secreta: 0 };
   const GOLD = 2500,
     HIDE = 400;
-  const score = (c) => (est(c).reduce((a, b) => a + b, 0) / 4) * 10;
+  const score = (c) => {
+    const m = score.m;
+    if (!m) return (est(c).reduce((a, b) => a + b, 0) / 4) * 10;
+    let v = m.get(c.i);
+    if (v === undefined) {
+      v = (est(c).reduce((a, b) => a + b, 0) / 4) * 10;
+      m.set(c.i, v);
+    }
+    return v;
+  };
   function elig(c, sl) {
     if (!cnt[c.i]) return false;
     if (sl === "p") return !c.kind && c.f !== "L" && (c.f !== "S" || !!c.lk.anti);
@@ -22731,10 +22793,27 @@ body.fr-t1 .card::after {
     const used = new Set(),
       out = g.slots.map((sl) => ({ sl, c: null })),
       isP = (x) => x.sl === "p" || x.sl === "myth",
-      best = (l) => l.sort((a, b) => score(b) - score(a))[0];
+      best = (l) => {
+        let o, s = -Infinity;
+        for (const c of l) {
+          const v = score(c);
+          if (v > s) {
+            s = v;
+            o = c;
+          }
+        }
+        return o;
+      },
+      base = (sl) => {
+        const B = score.m ? (score.b = score.b || {}) : null;
+        if (B && B[sl]) return B[sl];
+        const l = D.filter((c) => elig(c, sl));
+        if (B) B[sl] = l;
+        return l;
+      };
     out.forEach((x) => {
       if (!isP(x)) return;
-      const o = best(D.filter((c) => elig(c, x.sl) && !used.has(c.i)));
+      const o = best(base(x.sl).filter((c) => !used.has(c.i)));
       if (o) {
         used.add(o.i);
         x.c = o;
@@ -22747,7 +22826,7 @@ body.fr-t1 .card::after {
         .map((y) => (EQ[y.c.i] || {})[x.sl])
         .filter((i) => i != null && D[i] && elig(D[i], x.sl) && !used.has(i))
         .map((i) => D[i]);
-      const o = best(eq) || best(D.filter((c) => elig(c, x.sl) && !used.has(c.i)));
+      const o = best(eq) || best(base(x.sl).filter((c) => !used.has(c.i)));
       if (o) {
         used.add(o.i);
         x.c = o;
@@ -22792,8 +22871,56 @@ body.fr-t1 .card::after {
     const k = Math.min(5, n);
     return "★".repeat(k) + "☆".repeat(5 - k) + (n >= 6 ? " 🪖" : "");
   };
+  /* a lista dos golpes só se desenha quando está à vista; as caras das equipas chegam quando aparecem no ecrã */
   function golpes() {
-    $("gl").innerHTML = prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+    const gl = $("gl"),
+      sec = gl && gl.closest("section");
+    if (!gl) return;
+    if (document.body.dataset.v !== "golpes" || (sec && sec.classList.contains("subhide"))) {
+      golpes.dirty = true;
+      return;
+    }
+    golpes.dirty = false;
+    score.m = new Map();
+    score.b = null;
+    try {
+      gl.innerHTML = prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+    } finally {
+      score.m = null;
+      score.b = null;
+    }
+    lzScan(gl);
+  }
+  function lzPic(c) {
+    return `<span class="im lz" data-pi="${c.i}"></span>`;
+  }
+  function lzIO() {
+    if (lzIO.o !== undefined) return lzIO.o;
+    lzIO.o =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (!e.isIntersecting) return;
+                lzIO.o.unobserve(e.target);
+                const c = D[+e.target.dataset.pi];
+                if (c) e.target.innerHTML = pic(c);
+                e.target.classList.remove("lz");
+              }),
+            { rootMargin: "700px 0px" },
+          )
+        : null;
+    return lzIO.o;
+  }
+  function lzScan(root) {
+    const o = lzIO();
+    root.querySelectorAll(".im.lz").forEach((el) => {
+      if (o) o.observe(el);
+      else {
+        el.innerHTML = pic(D[+el.dataset.pi]);
+        el.classList.remove("lz");
+      }
+    });
   }
   function gCard(k) {
     {
@@ -22805,7 +22932,7 @@ body.fr-t1 .card::after {
         dn = !!done[g.id];
       return `<article class="gp ${lk ? "lock" : ""} ${dn ? "done" : ""}"><div class="gh"><span class="ge">${g.e}</span><div><h3>${esc(g.n)}</h3><div class="gmeta">${wxTag(g)}<span>📍 ${esc(g.pl)}</span><span class="pfc2" style="--pc:${POLF[g.ag].col}">${POLF[g.ag].e} ${POLF[g.ag].n}</span>${g.pj ? `<span class="pfc2" style="--pc:${POLF.pji.col}">🕵️ PJI</span>` : ""}${g.army ? `<span class="pfc2" style="--pc:${POLF.army.col}">🪖 Exército</span>` : ""}<span>Dificuldade ${g.diff}</span><span>💵 ${eur(dn ? Math.round(g.rw * 0.4) : g.rw)}</span>${evBonus(g) ? `<span class="ok">✨ +${evBonus(g)}% bónus</span>` : ""}${dn ? `<span class="ok">✅ Concluído</span>` : ""}${planTeam(g) ? `<span class="ok">📋 Plano pronto</span>` : ""}</div></div></div>
     <p>${lk ? "🔒 Completa o golpe anterior para desbloquear." : esc(g.intro)}</p>
-    <div class="slots">${t.map((x) => (x.c ? `<div class="slot2" title="${esc(x.c.nm)}"><span class="im">${pic(x.c)}</span><b>${esc(x.c.nm)}</b></div>` : `<div class="slot2 miss">Falta: ${SLN[x.sl]}</div>`)).join("")}</div>
+    <div class="slots">${t.map((x) => (x.c ? `<div class="slot2" title="${esc(x.c.nm)}">${lzPic(x.c)}<b>${esc(x.c.nm)}</b></div>` : `<div class="slot2 miss">Falta: ${SLN[x.sl]}</div>`)).join("")}</div>
     <div class="prob"><i><b style="width:${lk ? 0 : ch}%"></b></i><span>${lk ? "🔒 Bloqueado" : ok ? ch + "% de sucesso" : "Equipa incompleta"}</span></div>
     <div class="gbtn">${lk ? "" : `<button class="bb plb" data-plan="${g.id}">📋 Planear</button>`}<button class="go ${ok && hxLeft(dn) > 0 ? "hxw" : ""}" data-g="${k}" ${ok ? "" : "disabled"}>${ok && hxLeft(dn) > 0 ? `🚨 Daqui a ${hxShort(dn)}` : dn ? `🔁 Repetir · restam ${Math.max(0, HXR - hxRep().length)}` : "🎯 Executar golpe"}</button></div></article>`;
     }
@@ -27248,6 +27375,7 @@ body.fr-t1 .card::after {
     GSUB = s;
     document.querySelectorAll("[data-sub]").forEach((el) => el.classList.toggle("subhide", el.dataset.sub !== s));
     document.querySelectorAll("[data-gs]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.gs === s ? "true" : "false"));
+    if (s === "golpes" && golpes.dirty) golpes();
     if (s === "plan") planUI();
     if (s === "gym") gymUI();
     if (s === "equipa") {
@@ -27827,8 +27955,46 @@ body.fr-t1 .card::after {
     ownUI();
     afUI();
   }
+  /* A coleção só se desenha quando está à vista, e cada carta só ganha a arte quando chega perto do ecrã.
+     Antes, cada mudança redesenhava as 600 cartas (dezenas de milhares de elementos) e travava os telemóveis. */
+  function albumVis() {
+    const a = $("album"),
+      sec = a && a.closest("section");
+    return document.body.dataset.v === "colecao" && !(sec && sec.classList.contains("subhide"));
+  }
+  function albumCard(c) {
+    const h = front(c, packs && !cnt[c.i] ? "no" : "");
+    return favHas(c.i) ? h.replace(/<\/button>$/, `<i class="favh" aria-label="Favorita">❤️</i></button>`) : h;
+  }
+  function albumFill(el) {
+    if (!el.isConnected || !el.classList.contains("ph")) return;
+    const c = D[+el.dataset.i];
+    if (c) el.outerHTML = albumCard(c);
+  }
+  function albumIO() {
+    if (albumIO.o !== undefined) return albumIO.o;
+    albumIO.o =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  albumIO.o.unobserve(e.target);
+                  albumFill(e.target);
+                }
+              }),
+            { rootMargin: "900px 0px" },
+          )
+        : null;
+    return albumIO.o;
+  }
   function album() {
     ownUI();
+    if (!albumVis()) {
+      album.dirty = true;
+      return;
+    }
+    album.dirty = false;
     const l = scopeList().filter(ownOk),
       RO = { Mítica: 0, Secreta: 0.5, Lendária: 1, Épica: 2, Rara: 3, Comum: 4 };
     if (AS === "n") l.sort((a, b) => ordOf(a) - ordOf(b));
@@ -27844,6 +28010,9 @@ body.fr-t1 .card::after {
       miss: "🎉 Não te falta nenhuma carta aqui.",
       shiny: "Ainda não tens cartas brilhantes aqui. Cada carta de um pacote tem 5% de hipótese de sair ✨ brilhante (8% nos dourados).",
     };
+    const io = albumIO();
+    let nPh = 0;
+    if (io) io.disconnect();
     $("album").innerHTML =
       Object.entries(F)
         .map(([k, f]) => {
@@ -27852,13 +28021,11 @@ body.fr-t1 .card::after {
           const t = D.filter((c) => c.f === k),
             g = t.filter((c) => cnt[c.i]).length;
           return `<section class="fac"><div class="fh"><div><h2>${f.e} ${esc(f.n)}</h2><p>${esc(f.d)}</p></div><span>${g}/${t.length}</span></div><div class="grid">${list
-            .map((c) => {
-              const h = front(c, packs && !cnt[c.i] ? "no" : "");
-              return favHas(c.i) ? h.replace(/<\/button>$/, `<i class="favh" aria-label="Favorita">❤️</i></button>`) : h;
-            })
+            .map((c) => (io && nPh++ > 12 ? `<button class="card ph" data-i="${c.i}" aria-label="${esc(c.nm)}"></button>` : albumCard(c)))
             .join("")}</div></section>`;
         })
         .join("") || `<p class="aempty">${afCount() ? `Nenhuma carta com estes filtros. <button class="afclr" data-afclr>✕ Limpar filtros</button>` : em[OWN]}</p>`;
+    if (io) $("album").querySelectorAll(".card.ph").forEach((el) => io.observe(el));
     $("fan").innerHTML = [5, 20, CORSA].map((i) => front(D[i])).join("");
     csSumUI();
     if ($("csd") && $("csd").open) csUI();
@@ -27878,6 +28045,7 @@ body.fr-t1 .card::after {
     if (s === "hoje") fpUI();
     if (s === "fam") famUI();
     if (s === "fam" || s === "cfg") avUI();
+    if (s === "cfg") leveUI();
   }
   function lsSet(s) {
     if (!ulSub("ls", s)) s = "pk";
@@ -29506,7 +29674,10 @@ body.fr-t1 .card::after {
     document.querySelectorAll("[data-mp]").forEach((el) => el.classList.toggle("subhide", el.dataset.mp !== MSUB));
     document.querySelectorAll("[data-mss]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mss === MSUB ? "true" : "false"));
     if (MSUB === "base") baseUI();
-    else rtUI();
+    else {
+      rtUI();
+      markers();
+    }
     if (MSUB !== "base")
       requestAnimationFrame(() => {
         if (!route.map) {
@@ -30162,6 +30333,7 @@ body.fr-t1 .card::after {
     CMSUB = ulSub("cm", s) ? s || "album" : "album";
     document.querySelectorAll("[data-cm]").forEach((el) => el.classList.toggle("subhide", el.dataset.cm !== CMSUB));
     document.querySelectorAll("[data-cms]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cms === CMSUB ? "true" : "false"));
+    if (CMSUB === "album" && album.dirty) album();
     if (CMSUB === "bairros") znUI();
     if (CMSUB === "com") {
       if (!FP.ok.com) {
@@ -36042,6 +36214,65 @@ body.fr-t1 .card::after {
       }, 250);
     }
   });
+  /* ================= Invicta 14.7: modo leve ================= */
+  /* Mede quanto tempo o telemóvel demorou a arrancar o jogo. Se for lento, liga sozinho o modo leve:
+     sem desfoque por trás das barras, sem brilhos a mexer nas cartas e com menos sombras. */
+  function leveGet() {
+    try {
+      const L = JSON.parse(localStorage.getItem("invictaLeve") || "{}");
+      return { m: L.m || "auto", slow: !!L.slow, t: L.t || 0 };
+    } catch (e) {
+      return { m: "auto", slow: false, t: 0 };
+    }
+  }
+  function leveSet(L) {
+    try {
+      localStorage.setItem("invictaLeve", JSON.stringify(L));
+    } catch (e) {}
+    leveApply();
+  }
+  function leveOn() {
+    const L = leveGet();
+    return L.m === "on" || (L.m !== "off" && L.slow);
+  }
+  function leveApply() {
+    document.documentElement.classList.toggle("lite", leveOn());
+    leveUI();
+  }
+  function leveCheck(ms) {
+    const L = leveGet();
+    // média suave das últimas aberturas, para um arranque lento isolado não decidir sozinho
+    const t = L.t ? Math.round(L.t * 0.6 + ms * 0.4) : Math.round(ms);
+    L.t = t;
+    L.slow = t > 500 || (matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    leveSet(L);
+  }
+  function leveUI() {
+    const L = leveGet(),
+      on = leveOn();
+    document.querySelectorAll("[data-levebox]").forEach(
+      (el) =>
+        (el.innerHTML = `<div class="avbox"><h3>⚡ Modo leve</h3><p>Tira os desfoques, os brilhos a mexer e algumas sombras, para o jogo correr melhor em telemóveis mais antigos. ${
+          L.m === "auto" ? `Está em automático: ${on ? "este telemóvel é mais lento, por isso está <b>ligado</b>" : "este telemóvel aguenta bem, por isso está <b>desligado</b>"}.` : on ? "Está <b>ligado</b>." : "Está <b>desligado</b>."
+        }</p><div class="afcs">${[
+          ["auto", "🤖 Automático"],
+          ["on", "⚡ Sempre ligado"],
+          ["off", "✨ Sempre desligado"],
+        ]
+          .map(([k, n]) => `<button class="afc" data-leve="${k}" aria-pressed="${L.m === k}">${n}</button>`)
+          .join("")}</div><small class="famnote">Arranque deste telemóvel: ${L.t ? (L.t / 1000).toFixed(1) + " s" : "por medir"}.</small></div>`),
+    );
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-leve]");
+    if (!b) return;
+    const L = leveGet();
+    L.m = b.dataset.leve;
+    leveSet(L);
+    toast(leveOn() ? "⚡ Modo leve ligado." : "✨ Modo leve desligado.", "ok");
+  });
+  leveUI();
+  leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
     if (PH.size) {
       album();

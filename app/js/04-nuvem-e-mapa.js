@@ -803,9 +803,10 @@
   const mro = new ResizeObserver(() => markers());
   mro.observe($("msvg"));
   setInterval(() => {
+    if (document.hidden) return;
     if (incAll()) {
       hud();
-      markers();
+      if (document.body.dataset.v === "mapa") markers();
     }
   }, 30000);
 
@@ -1346,7 +1347,16 @@
   const SELL = { Comum: 60, Rara: 180, Épica: 450, Lendária: 1200, Mítica: 10000, Secreta: 0 };
   const GOLD = 2500,
     HIDE = 400;
-  const score = (c) => (est(c).reduce((a, b) => a + b, 0) / 4) * 10;
+  const score = (c) => {
+    const m = score.m;
+    if (!m) return (est(c).reduce((a, b) => a + b, 0) / 4) * 10;
+    let v = m.get(c.i);
+    if (v === undefined) {
+      v = (est(c).reduce((a, b) => a + b, 0) / 4) * 10;
+      m.set(c.i, v);
+    }
+    return v;
+  };
   function elig(c, sl) {
     if (!cnt[c.i]) return false;
     if (sl === "p") return !c.kind && c.f !== "L" && (c.f !== "S" || !!c.lk.anti);
@@ -1358,10 +1368,27 @@
     const used = new Set(),
       out = g.slots.map((sl) => ({ sl, c: null })),
       isP = (x) => x.sl === "p" || x.sl === "myth",
-      best = (l) => l.sort((a, b) => score(b) - score(a))[0];
+      best = (l) => {
+        let o, s = -Infinity;
+        for (const c of l) {
+          const v = score(c);
+          if (v > s) {
+            s = v;
+            o = c;
+          }
+        }
+        return o;
+      },
+      base = (sl) => {
+        const B = score.m ? (score.b = score.b || {}) : null;
+        if (B && B[sl]) return B[sl];
+        const l = D.filter((c) => elig(c, sl));
+        if (B) B[sl] = l;
+        return l;
+      };
     out.forEach((x) => {
       if (!isP(x)) return;
-      const o = best(D.filter((c) => elig(c, x.sl) && !used.has(c.i)));
+      const o = best(base(x.sl).filter((c) => !used.has(c.i)));
       if (o) {
         used.add(o.i);
         x.c = o;
@@ -1374,7 +1401,7 @@
         .map((y) => (EQ[y.c.i] || {})[x.sl])
         .filter((i) => i != null && D[i] && elig(D[i], x.sl) && !used.has(i))
         .map((i) => D[i]);
-      const o = best(eq) || best(D.filter((c) => elig(c, x.sl) && !used.has(c.i)));
+      const o = best(eq) || best(base(x.sl).filter((c) => !used.has(c.i)));
       if (o) {
         used.add(o.i);
         x.c = o;
@@ -1419,8 +1446,56 @@
     const k = Math.min(5, n);
     return "★".repeat(k) + "☆".repeat(5 - k) + (n >= 6 ? " 🪖" : "");
   };
+  /* a lista dos golpes só se desenha quando está à vista; as caras das equipas chegam quando aparecem no ecrã */
   function golpes() {
-    $("gl").innerHTML = prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+    const gl = $("gl"),
+      sec = gl && gl.closest("section");
+    if (!gl) return;
+    if (document.body.dataset.v !== "golpes" || (sec && sec.classList.contains("subhide"))) {
+      golpes.dirty = true;
+      return;
+    }
+    golpes.dirty = false;
+    score.m = new Map();
+    score.b = null;
+    try {
+      gl.innerHTML = prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+    } finally {
+      score.m = null;
+      score.b = null;
+    }
+    lzScan(gl);
+  }
+  function lzPic(c) {
+    return `<span class="im lz" data-pi="${c.i}"></span>`;
+  }
+  function lzIO() {
+    if (lzIO.o !== undefined) return lzIO.o;
+    lzIO.o =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (!e.isIntersecting) return;
+                lzIO.o.unobserve(e.target);
+                const c = D[+e.target.dataset.pi];
+                if (c) e.target.innerHTML = pic(c);
+                e.target.classList.remove("lz");
+              }),
+            { rootMargin: "700px 0px" },
+          )
+        : null;
+    return lzIO.o;
+  }
+  function lzScan(root) {
+    const o = lzIO();
+    root.querySelectorAll(".im.lz").forEach((el) => {
+      if (o) o.observe(el);
+      else {
+        el.innerHTML = pic(D[+el.dataset.pi]);
+        el.classList.remove("lz");
+      }
+    });
   }
   function gCard(k) {
     {
@@ -1432,7 +1507,7 @@
         dn = !!done[g.id];
       return `<article class="gp ${lk ? "lock" : ""} ${dn ? "done" : ""}"><div class="gh"><span class="ge">${g.e}</span><div><h3>${esc(g.n)}</h3><div class="gmeta">${wxTag(g)}<span>📍 ${esc(g.pl)}</span><span class="pfc2" style="--pc:${POLF[g.ag].col}">${POLF[g.ag].e} ${POLF[g.ag].n}</span>${g.pj ? `<span class="pfc2" style="--pc:${POLF.pji.col}">🕵️ PJI</span>` : ""}${g.army ? `<span class="pfc2" style="--pc:${POLF.army.col}">🪖 Exército</span>` : ""}<span>Dificuldade ${g.diff}</span><span>💵 ${eur(dn ? Math.round(g.rw * 0.4) : g.rw)}</span>${evBonus(g) ? `<span class="ok">✨ +${evBonus(g)}% bónus</span>` : ""}${dn ? `<span class="ok">✅ Concluído</span>` : ""}${planTeam(g) ? `<span class="ok">📋 Plano pronto</span>` : ""}</div></div></div>
     <p>${lk ? "🔒 Completa o golpe anterior para desbloquear." : esc(g.intro)}</p>
-    <div class="slots">${t.map((x) => (x.c ? `<div class="slot2" title="${esc(x.c.nm)}"><span class="im">${pic(x.c)}</span><b>${esc(x.c.nm)}</b></div>` : `<div class="slot2 miss">Falta: ${SLN[x.sl]}</div>`)).join("")}</div>
+    <div class="slots">${t.map((x) => (x.c ? `<div class="slot2" title="${esc(x.c.nm)}">${lzPic(x.c)}<b>${esc(x.c.nm)}</b></div>` : `<div class="slot2 miss">Falta: ${SLN[x.sl]}</div>`)).join("")}</div>
     <div class="prob"><i><b style="width:${lk ? 0 : ch}%"></b></i><span>${lk ? "🔒 Bloqueado" : ok ? ch + "% de sucesso" : "Equipa incompleta"}</span></div>
     <div class="gbtn">${lk ? "" : `<button class="bb plb" data-plan="${g.id}">📋 Planear</button>`}<button class="go ${ok && hxLeft(dn) > 0 ? "hxw" : ""}" data-g="${k}" ${ok ? "" : "disabled"}>${ok && hxLeft(dn) > 0 ? `🚨 Daqui a ${hxShort(dn)}` : dn ? `🔁 Repetir · restam ${Math.max(0, HXR - hxRep().length)}` : "🎯 Executar golpe"}</button></div></article>`;
     }

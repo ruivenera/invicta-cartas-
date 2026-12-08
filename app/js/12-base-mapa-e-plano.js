@@ -251,7 +251,10 @@
     document.querySelectorAll("[data-mp]").forEach((el) => el.classList.toggle("subhide", el.dataset.mp !== MSUB));
     document.querySelectorAll("[data-mss]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mss === MSUB ? "true" : "false"));
     if (MSUB === "base") baseUI();
-    else rtUI();
+    else {
+      rtUI();
+      markers();
+    }
     if (MSUB !== "base")
       requestAnimationFrame(() => {
         if (!route.map) {

@@ -640,6 +640,7 @@
     GSUB = s;
     document.querySelectorAll("[data-sub]").forEach((el) => el.classList.toggle("subhide", el.dataset.sub !== s));
     document.querySelectorAll("[data-gs]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.gs === s ? "true" : "false"));
+    if (s === "golpes" && golpes.dirty) golpes();
     if (s === "plan") planUI();
     if (s === "gym") gymUI();
     if (s === "equipa") {

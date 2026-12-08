@@ -1,0 +1,42 @@
+"""Desempenho: a coleção e os golpes só se desenham quando estão à vista, e o modo leve."""
+
+NOVO = {"st": {"v13": 1, "v12": 1, "dogs": 1}}
+
+
+def test_colecao_desenha_cartas_aos_poucos(app):
+    app.open(NOVO)
+    app.ev("D.forEach(c=>cnt[c.i]=1);document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('colecao')")
+    # todas as cartas estão lá (para filtros e toques), mas só as primeiras têm arte
+    assert app.ev("document.querySelectorAll('#album .card').length") == app.ev("D.length")
+    assert app.ev("document.querySelectorAll('#album .card.ph').length") > 400
+    assert app.ev("document.getElementsByTagName('*').length") < 40000
+    # ao descer, as cartas ganham arte
+    app.ev("document.querySelector('#album .card.ph').scrollIntoView()")
+    app.page.wait_for_timeout(400)
+    vis = app.ev("[...document.querySelectorAll('#album .card')].filter(e=>{const r=e.getBoundingClientRect();return r.top>0&&r.bottom<innerHeight})")
+    assert app.ev("[...document.querySelectorAll('#album .card')].filter(e=>{const r=e.getBoundingClientRect();return r.top>0&&r.bottom<innerHeight&&e.classList.contains('ph')}).length") == 0
+    # tocar numa carta ainda por desenhar abre-a na mesma
+    app.ev("document.querySelectorAll('#album .card.ph')[50].click()")
+    assert app.ev("$('dView').open")
+    assert app.errors == []
+
+
+def test_nada_se_redesenha_escondido(app):
+    app.open(NOVO)
+    app.ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('inicio');$('album').innerHTML='';album();golpes()")
+    assert app.ev("$('album').innerHTML") == ""
+    assert app.ev("album.dirty && golpes.dirty")
+    app.ev("go('colecao')")
+    assert app.ev("document.querySelectorAll('#album .card').length") > 0
+
+
+def test_modo_leve(app):
+    app.open(NOVO)
+    app.ev("leveSet({m:'on',slow:false,t:100})")
+    assert app.ev("document.documentElement.classList.contains('lite')")
+    app.ev("leveSet({m:'auto',slow:false,t:100})")
+    assert not app.ev("document.documentElement.classList.contains('lite')")
+    app.ev("leveCheck(5000);leveCheck(5000)")
+    assert app.ev("document.documentElement.classList.contains('lite')")
+    app.ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close());siSet('cfg')")
+    assert "Modo leve" in app.page.inner_text("[data-levebox]")

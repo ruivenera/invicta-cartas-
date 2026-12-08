@@ -12994,3 +12994,49 @@ body.fr-t1 .card::after {
 .znc .card {
   width: 100%;
 }
+/* ================= Invicta 14.7: mais leve ================= */
+.card.ph {
+  background: linear-gradient(160deg, var(--line), var(--bg));
+  box-shadow: none;
+}
+.im.lz {
+  background: linear-gradient(160deg, var(--line), var(--bg));
+}
+/* modo leve: telemóveis mais lentos */
+.lite .gsub,
+.lite .bar {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite .tabs {
+  background: #10142c;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite .hic {
+  background: rgba(10, 12, 30, 0.82);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite dialog::backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lite .card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: none;
+}
+.lite .card *,
+.lite .card::before,
+.lite .card::after,
+.lite .grid .card *,
+.lite .holo,
+.lite .holo::before,
+.lite .holo::after {
+  animation: none !important;
+}
+.lite .fac {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
