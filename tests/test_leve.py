@@ -60,3 +60,14 @@ def test_cartas_por_desbloquear_so_mostram_o_trabalho(app):
     # na pesquisa, as cartas que não tens só aparecem pelo trabalho
     app.ev(f"delete cnt[{i}];AQ=nq9(D[{i}].nm)")
     assert i not in app.ev("scopeList().map(c=>c.i)")
+
+
+def test_jogador_novo_consegue_fazer_o_primeiro_golpe(app):
+    # telemóvel acabado de instalar, sem nada
+    app.open()
+    assert app.ev("ulOk('plan')")
+    assert app.ev("ST.kit") == 1
+    assert app.ev("(()=>{const g=GO[0],t=planTeam(g)||team(g);return t.every(x=>x.c)&&chance(g,t)>0})()")
+    # o kit não volta a ser dado
+    app.ev("const c=D.find(x=>x.nm==='Kit de Gazuas');delete cnt[c.i];kitCheck()")
+    assert app.ev("!cnt[D.find(x=>x.nm==='Kit de Gazuas').i]")

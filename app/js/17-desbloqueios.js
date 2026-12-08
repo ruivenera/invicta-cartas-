@@ -11,7 +11,7 @@
     ulDef.c = {
       neg: { e: "🏪", n: "Negócios e Mapa", how: "Faz o primeiro golpe.", d: "Negócios que rendem dinheiro por hora, o negócio de boas-vindas e o mapa da Invicta.", ok: () => att() >= 1, p: () => [att(), 1] },
       serv: { e: "🧺", n: "Serviços da Loja", how: "Faz o primeiro golpe.", d: "Lavar dinheiro sujo, esconder a Dupla e chamar a advogada.", ok: () => att() >= 1 || sujo > 0 || wanted > 0, p: () => [att(), 1] },
-      plan: { e: "📋", n: "Planeamento, Equipa e Velha Guarda", how: "Faz 2 golpes ou compra um negócio.", d: "Sala de planeamento com táticas, equipas guardadas, laços entre cartas e os mestres da Velha Guarda.", ok: () => att() >= 2 || nb() >= 1, p: () => [Math.min(2, att()), 2] },
+      plan: { e: "📋", n: "Planeamento, Equipa e Velha Guarda", how: "Aberto desde o início.", d: "Sala de planeamento com táticas, equipas guardadas, laços entre cartas e os mestres da Velha Guarda.", ok: () => true, p: () => [1, 1] },
       pol: { e: "🚓", n: "Polícia", how: "Faz 2 golpes.", d: "Quem anda atrás da Dupla e, com 3 cartas de polícia, o Modo Lei.", ok: () => att() >= 2 || wanted >= 2, p: () => [Math.min(2, att()), 2] },
       gym: { e: "🏋️", n: "Ginásio", how: "Conclui 2 golpes.", d: "Treinos que sobem as estatísticas das cartas.", ok: () => win() >= 2, p: () => [Math.min(2, win()), 2] },
       riv: { e: "⚔️", n: "Rivais: os Corvos", how: "Conclui 2 golpes e tem um negócio.", d: "Os Corvos atacam um negócio por semana. Defende-o ou paga proteção.", ok: () => win() >= 2 && nb() >= 1, p: () => [Math.min(2, win()) + Math.min(1, nb()), 3] },
@@ -187,6 +187,36 @@
   ulOk.ready = true;
   ulScan();
   ulUI();
+  /* --- kit de principiante: ninguém fica sem poder fazer os primeiros golpes por falta de equipamento --- */
+  function kitCheck() {
+    if (ST.kit || (ST.att || 0) >= 5) return;
+    const got = [],
+      give = (nm) => {
+        const c = D.find((x) => x.nm === nm);
+        if (c && !cnt[c.i]) {
+          cnt[c.i] = 1;
+          got.push(c);
+        }
+      };
+    if (!D.some((c) => c.kind === "gear" && cnt[c.i])) give("Kit de Gazuas");
+    if (!D.some((c) => c.kind === "car" && cnt[c.i] && !(c.lk && c.lk.law))) give("Fiat Pontapé");
+    if (!D.some((c) => c.kind === "gun" && cnt[c.i])) give("Martelinho de São João");
+    if (D.filter((c) => !c.kind && cnt[c.i] && c.f !== "L").length < 3) give("Leandro das Mudanças");
+    ST.kit = 1;
+    save();
+    if (!got.length) return;
+    try {
+      chips();
+      album();
+      golpes();
+    } catch (e) {}
+    setTimeout(() => {
+      try {
+        toast(`🎒 Kit de principiante para os primeiros golpes: ${got.map((c) => c.nm).join(", ")}. Vê em Golpes → 📋 Planear.`, "ok");
+      } catch (e) {}
+    }, 3500);
+  }
+  kitCheck();
   /* --- economia: cada negócio que já tens encarece o seguinte em 4% --- */
   function bPrice(c) {
     const n = Object.keys(biz).filter((k) => biz[k]).length;
