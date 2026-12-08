@@ -3406,7 +3406,9 @@ html {
 .mcard .card.lock .cart > svg,
 .mcard .card.lock .cart > img,
 .fan .card.lock .cart > svg,
-.fan .card.lock .cart > img {
+.fan .card.lock .cart > img,
+.card.lock.rev .cart > svg,
+.card.lock.rev .cart > img {
   filter: none;
   transform: none;
 }
@@ -13074,6 +13076,28 @@ body.fr-t1 .card::after {
   font-style: italic;
 }
 
+/* Invicta 15.0: o que a comida e o equipamento dão */
+.fbb {
+  position: absolute;
+  left: 8px;
+  top: 40px;
+  z-index: 3;
+  background: rgba(22, 120, 72, 0.9);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font:
+    700 11px Inter,
+    sans-serif;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+}
+.tags .fbt {
+  background: rgba(46, 204, 113, 0.22);
+  color: #c4f7d6;
+  font-weight: 700;
+}
+
 </style>
 </head>
 <body>
@@ -13149,6 +13173,7 @@ body.fr-t1 .card::after {
     <li><em>🎴</em><div><strong>Cartas e pacotes</strong><span>Todos os dias tens um pacote grátis com 3 cartas em 📅 Hoje. Ganhas mais pacotes na ⚡ Rotina, quando lês, estudas, treinas ou trabalhas com foco, e mais um se acertares na roleta da entrada (uma tentativa por dia). As cartas brilhantes ✨ são raras e valem mais.</span></div></li>
     <li><em>⬆️</em><div><strong>Melhorar cartas</strong><span>Cada carta sobe até ao nível 5. Pagas com repetidas e euros, ou com ✨ pó de cartas, que ganhas a desfazer repetidas nos 🧰 Serviços da Loja.</span></div></li>
     <li><em>🎯</em><div><strong>Golpes por semana</strong><span>Um golpe novo por semana: depois, a polícia anda atrás de vocês durante 7 dias. Os golpes que já fizeste podem repetir-se até 3 vezes por semana, com contagem à parte.</span></div></li>
+    <li><em>📊</em><div><strong>Raridade, trabalho e comida</strong><span>Quanto mais rara a carta, mais pontos tem no total: Comum 22 a 24, Rara 25 a 27, Épica 28 a 30, Lendária 31 a 33, Holográfica 34 a 36 e Mítica 37 a 39. O trabalho decide onde estão os pontos: um taxista tem mais Condução, um hacker mais Astúcia, um segurança mais Músculo e uma peixeira mais Lábia. A comida e a bebida dão +1 (Comum), +2 (Rara) ou +3 (Épica ou melhor) numa área a quem as comer; vês qual no canto da carta.</span></div></li>
     <li><em>📋</em><div><strong>Plano, equipamento e ginásio</strong><span>No 📋 Plano escolhes quem entra, equipas cada pessoa (arma, veículo, equipamento, lanche e relógio) e escolhes as táticas. No 🏋️ Ginásio, as cartas treinam em tempo real e ganham +1 para sempre. Cada treino na mesma estatística custa mais 150 €.</span></div></li>
     <li><em>💵</em><div><strong>Dinheiro sujo e limpo</strong><span>Os golpes pagam em dinheiro sujo. Serve para o mercado negro e subornos. Para pacotes, negócios e melhorias, lava-o primeiro nos teus negócios.</span></div></li>
     <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas operações com a carta certa, um chefe e um ritmo. Rendem sujo, mas a PJI investiga.</span></div></li>
@@ -13415,7 +13440,7 @@ body.fr-t1 .card::after {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "14.9";
+  const APPV = "15.0";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -20260,9 +20285,9 @@ body.fr-t1 .card::after {
   });
   // Natal: objetos e lugares
   [
-    ["Bacalhau da Consoada", "Com todos", "food", "Épica", "Comida de Natal", "Bacalhau, batatas, couve, ovo e azeite a sério. Depois da consoada, a equipa aguenta a noite inteira.", [9, 9, 5, 9], { xm: "bac" }],
-    ["Rabanadas da Avó Palmira", "Receita secreta", "food", "Rara", "Doce de Natal", "Ninguém faz rabanadas como a avó Palmira. Quem come três aguenta um golpe inteiro.", [10, 8, 8, 10], { xm: "rab" }],
-    ["Bolo-Rei com Fava", "Quem tem a fava paga", "food", "Comum", "Doce de Natal", "Quem apanha a fava paga o próximo bolo. E o próximo golpe.", [7, 6, 7, 8], { xm: "bolo" }],
+    ["Bacalhau da Consoada", "Com todos", "food", "Épica", "Comida de Natal", "Bacalhau, batatas, couve, ovo e azeite a sério. Depois da consoada, a equipa aguenta a noite inteira.", [9, 9, 5, 9], { xm: "bac", sb: 1 }],
+    ["Rabanadas da Avó Palmira", "Receita secreta", "food", "Rara", "Doce de Natal", "Ninguém faz rabanadas como a avó Palmira. Quem come três aguenta um golpe inteiro.", [10, 8, 8, 10], { xm: "rab", sb: 0 }],
+    ["Bolo-Rei com Fava", "Quem tem a fava paga", "food", "Comum", "Doce de Natal", "Quem apanha a fava paga o próximo bolo. E o próximo golpe.", [7, 6, 7, 8], { xm: "bolo", sb: 3 }],
     ["Embrulho Armadilhado", "Não abrir antes do dia 25", "gear", "Rara", "Equipamento · bloqueador", "Laço vermelho por fora, bloqueador de sinal por dentro. Debaixo de uma árvore de Natal, ninguém desconfia.", [7, 8, 9, 7], { xm: "emb" }],
     ["Camisola de Natal", "Com renas", "gear", "Comum", "Disfarce", "Ninguém desconfia de alguém com uma camisola de renas. Em dezembro, meia cidade anda assim.", [5, 6, 4, 9], { xm: "cam" }],
     ["Árvore dos Aliados", "Luzes por todo o lado", "plc", "Lendária", "+5% nos golpes da Baixa e do Bolhão", "A árvore gigante dos Aliados atrai milhares de pessoas. Entre luzes e fotografias, ninguém repara numa equipa a trabalhar.", [10, 7, 6, 9], { xm: "arv", z: ["Baixa", "Bolhão"], b: 5 }],
@@ -20505,6 +20530,53 @@ body.fr-t1 .card::after {
     const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
     if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
   });
+  /* ---------- Invicta 15.0: estatísticas de acordo com a raridade e o trabalho ----------
+     Cada carta fica com um total que depende só da raridade (±1 para não serem todas iguais)
+     e, nas pessoas, a forma dos números puxa para o que o trabalho pede. */
+  {
+    const TOT = { Comum: 23, Rara: 26, Épica: 29, Lendária: 32, Mítica: 38, Secreta: 31 },
+      HOLO = 35,
+      /* Astúcia, Músculo, Condução, Lábia */
+      PRF = [
+        [/hacker|cibercrime|engenh|advogad|juiz|médic|medicina|professor|planea|cofre|ourives|crupi|croupier|perit|inspetor|alfarrabista|restaurador|projecionista|controlador|colecionador|guia do mosteiro|senhori|banqueir|herdeir|livros|chaves|arrombador|explosiv|vê tudo|dona das caves/, [4, 1, 1, 2]],
+        [/taxista|motorista|estafeta|carteiro|barqueir|barco|piloto|maquinista|camionista|motociclista|batedor de mota|karting|ralis|tuk-tuk|trânsito|costeiro/, [1, 2, 4, 1]],
+        [/segurança|porteiro|músculo|bombeiro|mudanças|pescador|xávega|estivador|nadador|salvador|vólei|voleibol|treinador|talhante|intervenção|prisional|tratorista|sargento|coronel|super-her|duplo|trampolim|futebol|dragoeiro|corredor|escava|lavadeira|armaduras/, [1, 4, 2, 1]],
+        [/peixeir|vendedor|feirante|cant[ao]|fadista|rapper|florista|barbeiro|empregad|tuno|tuna|dux|praxe|imobili|cartomante|rancho|dançarin|ator|atriz|estrela|influencer|dj |karaoke|cabaré|artista|carteirista|disfarce|distração|guia turístic|gerente|revendedor|arrumador|engraxador|gestora|bobo|músic|carnaval|janeiras/, [2, 1, 1, 4]],
+      ],
+      hs = (s) => {
+        let h = 7;
+        for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+        return h;
+      },
+      fit = (w, T) => {
+        const s = w.reduce((a, b) => a + b, 0) || 1,
+          raw = w.map((x) => (x / s) * T),
+          v = raw.map((x) => Math.max(1, Math.min(10, Math.floor(x))));
+        let left = T - v.reduce((a, b) => a + b, 0);
+        const ord = [0, 1, 2, 3].sort((a, b) => raw[b] - Math.floor(raw[b]) - (raw[a] - Math.floor(raw[a])) || raw[b] - raw[a]);
+        for (let g = 0; left > 0 && g < 40; g++) {
+          const k = ord[g % 4];
+          if (v[k] < 10) (v[k]++, left--);
+        }
+        for (let g = 0; left < 0 && g < 40; g++) {
+          const k = [0, 1, 2, 3].sort((a, b) => v[b] - v[a])[0];
+          if (v[k] > 1) (v[k]--, left++);
+        }
+        return v;
+      };
+    D.forEach((c) => {
+      const T = (c.holo ? HOLO : TOT[c.r] || 26) + ((hs(c.nm) % 3) - 1);
+      let w = c.st.map((x) => Math.max(1, x));
+      if (!c.kind) {
+        const p = (PRF.find(([re]) => re.test(c.role.toLowerCase())) || [])[1];
+        if (p) {
+          const so = w.reduce((a, b) => a + b, 0);
+          w = w.map((x, k) => 0.6 * (x / so) + 0.4 * (p[k] / 8));
+        }
+      }
+      c.st = fit(w, T);
+    });
+  }
   const N = D.length;
   {
     const ru = D.find((c) => c.nm === "Rui Venera"),
@@ -20999,15 +21071,23 @@ body.fr-t1 .card::after {
     const f = F[c.f],
       n = cnt[c.i] || 0,
       hid = !n && !rev;
-    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}${hid ? " hid" : ""}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${hid ? `Carta por descobrir: ${esc(c.role)}` : esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${hid ? "???" : esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind && !hid ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
+    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}${hid ? " hid" : ""}${!n && rev ? " rev" : ""}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${hid ? `Carta por descobrir: ${esc(c.role)}` : esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${hid ? "???" : esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind && !hid ? eqBadge(c) + spBadge(c) : ""}${c.kind === "food" && !hid && foodTxt(c) ? `<span class="fbb" title="Dá ${foodTxt(c)} a quem comer">🍽️ ${foodTxt(c, 1)}</span>` : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
+  }
+  /* o que um item dá a quem o usa, no verso da carta */
+  function eqTag(c) {
+    if (c.kind === "food" && c.lk.sb != null) return `<span class="fbt">🍽️ ${foodTxt(c)} a quem comer</span>`;
+    if (c.kind === "lux" && c.lk.sb != null) return `<span class="fbt">⌚ +${eqPts(c)} ${STN[c.lk.sb]} a quem usar</span>`;
+    const k = { gun: 1, car: 2, gear: 0 }[c.kind];
+    if (k == null || (c.kind === "car" && c.lk.law)) return "";
+    return `<span class="fbt">🎒 +${eqPts(c)} ${STN[k]} a quem usar</span>`;
   }
   /* nome de uma carta: só se vê depois de a teres */
   function cNm(c) {
     return cnt[c.i] ? c.nm : "??? (" + c.role + ")";
   }
-  function back(c) {
+  function back(c, rev) {
     const f = F[c.f];
-    if (!cnt[c.i])
+    if (!cnt[c.i] && !rev)
       return `<div class="card r-${c.r}" style="--fc:${f.k}"><div class="back hidb"><h3>???</h3><div class="nick">${esc(c.role)}</div><p>🔒 Ainda não tens esta carta. Por agora só se sabe o trabalho. O nome, a história e os números aparecem quando a ganhares.</p><div class="tags"><span>${c.kind ? "🏷️ " + esc(c.role) : "👤 " + esc(c.role)}</span></div>${(c.kind ? STL[c.kind] : STN)
         .map((s) => `<div class="st"><span>${s}</span><i><b style="width:0%"></b></i><span>?</span></div>`)
         .join("")}<div class="bk-foot"><span>${f.e} ${esc(f.n)}</span><span>${c.no}/${N} · ${c.holo ? "Holográfica" : esc(c.r)}</span></div></div></div>`;
@@ -21017,7 +21097,7 @@ body.fr-t1 .card::after {
         : c.kind === "sec"
           ? `<span>🔍 Segredo</span><span>🎁 ${esc(c.br)}</span>`
           : c.kind
-            ? `<span>🏷️ ${esc(c.br)}</span><span>🧩 ${esc(c.role)}</span>`
+            ? `<span>🏷️ ${esc(c.br)}</span><span>🧩 ${esc(c.role)}</span>${eqTag(c)}`
             : `<span>📍 ${esc(c.pl)}</span><span>${esc(c.br)}</span>${
                 eqBadge(c)
                   ? `<span>🎒 ${["gun", "car", "gear", "food"]
@@ -21624,7 +21704,8 @@ body.fr-t1 .card::after {
   }
 
   let cur = -1;
-  function view(i) {
+  /* rev: a carta vê-se toda mesmo sem a teres (mercado negro e leilão) */
+  function view(i, rev) {
     const c = D[i];
     if (cnt[i] && !FP.ok.view) {
       FP.ok.view = 1;
@@ -21645,7 +21726,7 @@ body.fr-t1 .card::after {
     $("upg").innerHTML = cnt[i] ? upgUI(c) : "";
     $("eqp").innerHTML = znCardLine(c) + (cnt[i] ? eqUI(c) + cardX(c) : "");
     $("fi").className = "fi";
-    $("fi").innerHTML = `<div>${front(c)}</div><div>${back(c)}</div>`;
+    $("fi").innerHTML = `<div>${front(c, "", rev)}</div><div>${back(c, rev)}</div>`;
     if (!$("dView").open) $("dView").showModal();
   }
   const W = { Comum: 55, Rara: 26, Épica: 12, Lendária: 5.5, Mítica: 1.5, Secreta: 0 },
@@ -21712,7 +21793,7 @@ body.fr-t1 .card::after {
     }
     const cd = e.target.closest(".card[data-i]");
     if (cd && !cd.closest("#fi")) {
-      view(+cd.dataset.i);
+      view(+cd.dataset.i, !!cd.closest("#mnOffers, .aucard"));
     }
   });
   document.querySelectorAll("dialog").forEach((d) =>
@@ -24384,11 +24465,19 @@ body.fr-t1 .card::after {
       Math.min((b ? 14 : 12) + (tr ? 1 : 0) + (SH[c.i] ? 1 : 0) + (dt ? 3 : 0), v + lvl(c) - 1 + (b ? b[k] : 0) + (tr ? tr[k] : 0) + (SH[c.i] ? 1 : 0) + (dt ? dt[k] : 0)),
     );
   };
+  /* pontos que um item dá a quem o usa: comida e bebida dão 1, 2 ou 3 conforme a raridade */
+  function eqPts(it) {
+    return it.kind === "food" ? { Comum: 1, Rara: 2 }[it.r] || 3 : { Comum: 1, Rara: 2, Épica: 2, Lendária: 3, Mítica: 3, Secreta: 2 }[it.r] || 1;
+  }
+  /* "🍽️ +2 Músculo": o que a comida ou a bebida dá a quem a comer */
+  function foodTxt(c, curto) {
+    if (c.kind !== "food" || c.lk.sb == null) return "";
+    return `+${eqPts(c)} ${curto ? STN[c.lk.sb].slice(0, 3) : STN[c.lk.sb]}`;
+  }
   function eqBonus(c) {
     const e = EQ[c.i];
     if (!e) return null;
-    const R = { Comum: 1, Rara: 2, Épica: 2, Lendária: 3, Mítica: 3, Secreta: 2 },
-      b = [0, 0, 0, 0];
+    const b = [0, 0, 0, 0];
     [
       ["gun", 1],
       ["car", 2],
@@ -24397,7 +24486,7 @@ body.fr-t1 .card::after {
       ["lux", -1],
     ].forEach(([s, x]) => {
       const it = e[s] != null ? D[e[s]] : null;
-      if (it && cnt[it.i]) b[x < 0 ? it.lk.sb : x] += R[it.r] || 1;
+      if (it && cnt[it.i]) b[x < 0 ? it.lk.sb : x] += eqPts(it);
     });
     return b;
   }
@@ -24614,7 +24703,7 @@ body.fr-t1 .card::after {
       .map((c, j) => {
         const sold = MN.b.includes(j),
           p = MNP[c.r];
-        return `<div class="mo ${sold ? "sold" : ""}"><div class="mcard">${front(c)}</div><div class="mi2"><strong>${esc(cnt[c.i] ? c.nm : "???")}</strong><small>${esc(c.role)}</small><small>${esc(c.r)} · ${cnt[c.i] ? "já tens " + cnt[c.i] : "🆕 não tens"}</small><button class="bb buy" data-mn="${j}" ${sold || !canPay(p) ? "disabled" : ""}>${sold ? "✅ Comprada" : "💵 " + eur(p)}</button></div></div>`;
+        return `<div class="mo ${sold ? "sold" : ""}"><div class="mcard">${front(c, "", true)}</div><div class="mi2"><strong>${esc(c.nm)}</strong><small>${esc(c.role)}${foodTxt(c) ? " · 🍽️ " + foodTxt(c) : ""}</small><small>${esc(c.r)} · ${cnt[c.i] ? "já tens " + cnt[c.i] : "🆕 não tens"}</small><button class="bb buy" data-mn="${j}" ${sold || !canPay(p) ? "disabled" : ""}>${sold ? "✅ Comprada" : "💵 " + eur(p)}</button></div></div>`;
       })
       .join("");
     document.querySelectorAll("[data-pk]").forEach((b) => {
@@ -25754,7 +25843,7 @@ body.fr-t1 .card::after {
         return `<div class="eqp"><strong>🚓 Carro da polícia</strong><p class="eqb">Este não dá para equipar. Ainda.</p></div>`;
       const o = owner(c.i),
         stat = STN[c.kind === "food" || c.kind === "lux" ? c.lk.sb : EQSL.find((x) => x[0] === c.kind)[3]];
-      return `<div class="eqp"><strong>🎒 ${o ? `Equipado por ${esc(o.nm)}` : "Ninguém usa esta carta"}</strong><p class="eqb">Dá +${EQR[c.r] || 1} de ${stat} a quem a usar.</p><div class="hrow2">${o ? `<button class="bb" data-eqset="-1" data-eqc="${o.i}" data-eqsl="${c.kind}">Tirar</button>` : ""}<button class="bb buy" data-eqto="${c.i}">${o ? "Passar a outra personagem" : "Equipar numa personagem"}</button></div></div>`;
+      return `<div class="eqp"><strong>🎒 ${o ? `Equipado por ${esc(o.nm)}` : "Ninguém usa esta carta"}</strong><p class="eqb">${c.kind === "food" ? `Dá +${eqPts(c)} de ${stat} a quem a comer ou beber.` : `Dá +${eqPts(c)} de ${stat} a quem a usar.`}</p><div class="hrow2">${o ? `<button class="bb" data-eqset="-1" data-eqc="${o.i}" data-eqsl="${c.kind}">Tirar</button>` : ""}<button class="bb buy" data-eqto="${c.i}">${o ? "Passar a outra personagem" : "Equipar numa personagem"}</button></div></div>`;
     }
     return "";
   }
@@ -25768,7 +25857,7 @@ body.fr-t1 .card::after {
         ? list
             .map((x) => {
               const o = owner(x.i);
-              return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-eqset="${x.i}" data-eqc="${ci}" data-eqsl="${s}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${EQR[x.r] || 1} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${o && o.i !== ci ? ` · com ${esc(o.nk)}` : ""}</small></span>${cur2 === x.i ? "<em>✓</em>" : ""}</button>`;
+              return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-eqset="${x.i}" data-eqc="${ci}" data-eqsl="${s}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${eqPts(x)} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${o && o.i !== ci ? ` · com ${esc(o.nk)}` : ""}</small></span>${cur2 === x.i ? "<em>✓</em>" : ""}</button>`;
             })
             .join("")
         : `<p class="eqb">Ainda não tens cartas deste tipo. Abre pacotes para as conseguir.</p>`
@@ -29809,7 +29898,7 @@ body.fr-t1 .card::after {
       l
         .map((x) => {
           const o = owner(x.i);
-          return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-peqset="${c.i}:${s}:${x.i}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${EQR[x.r] || 1} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${x.lk.fx === "tempo" ? " · ⌚ sai a tempo" : ""}${o && o.i !== c.i ? ` · com ${esc(o.nk)}` : ""}</small></span></button>`;
+          return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-peqset="${c.i}:${s}:${x.i}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${eqPts(x)} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${x.lk.fx === "tempo" ? " · ⌚ sai a tempo" : ""}${o && o.i !== c.i ? ` · com ${esc(o.nk)}` : ""}</small></span></button>`;
         })
         .join("") || `<p class="eqb">Ainda não tens cartas deste tipo.</p>`
     }</div><div class="hrow2">${cur2 != null ? `<button class="bb" data-peqset="${c.i}:${s}:-1">Tirar</button>` : ""}<button class="bb" data-peqx>Fechar</button></div></div>`;
@@ -32295,14 +32384,14 @@ body.fr-t1 .card::after {
     if (auWin() && AU.wk === wkKey()) {
       const c = D[AU.lot],
         [re, rn] = auRv();
-      el.innerHTML = `<div class="auc"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Paga-se em dinheiro sujo · ${re} Contra ${esc(rn)} · fecha à meia-noite</small></div></div><div class="aug"><div class="aucard">${front(c)}</div><div class="aus"><small>Lance atual</small><b>${AU.by ? eur(AU.bid) : "—"}</b><small>${AU.by === "rv" ? `${re} ${esc(rn)} está a ganhar` : AU.by === "me" ? "Estás a ganhar" : `Base: ${eur(AU.st)}`}</small>${auSpy() ? `<p class="auspy">${esc(auSpy())}</p>` : ""}${
+      el.innerHTML = `<div class="auc"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Paga-se em dinheiro sujo · ${re} Contra ${esc(rn)} · fecha à meia-noite</small></div></div><div class="aug"><div class="aucard">${front(c, "", true)}</div><div class="aus"><small>Lance atual</small><b>${AU.by ? eur(AU.bid) : "—"}</b><small>${AU.by === "rv" ? `${re} ${esc(rn)} está a ganhar` : AU.by === "me" ? "Estás a ganhar" : `Base: ${eur(AU.st)}`}</small>${auSpy() ? `<p class="auspy">${esc(auSpy())}</p>` : ""}${
         AU.done
           ? `<p class="hp">${AU.res === "win" ? "🏆 A carta é tua!" : `😤 ${esc(rn)} levou a carta.`}</p>`
           : `<div class="aub">${AU.by ? [500, 1000, 2500].map((s) => `<button class="bb buy" data-aubid="${s}">+${eur(s)}</button>`).join("") : `<button class="bb buy" data-aubid="0">🙋 Abrir com ${eur(AU.st)}</button>`}<button class="bb" data-auquit>🏳️ Desistir</button></div>`
       }</div></div>${AU.log.length ? `<ul class="obl">${AU.log.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
     } else {
       const n = auNext(),
-        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${cNm(D[AU.lot])}.` : "") : "";
+        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${D[AU.lot].nm}.` : "") : "";
       el.innerHTML = `<div class="auc off"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Todos os domingos das 19h à meia-noite há uma carta rara a leilão, contra os Corvos ou os Alfacinhas. Paga-se em sujo. Abre daqui a ${obLeft(n.getTime())}.${last ? " " + esc(last) : ""}</small></div></div></div>`;
     }
   }

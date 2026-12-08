@@ -364,7 +364,7 @@
       l
         .map((x) => {
           const o = owner(x.i);
-          return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-peqset="${c.i}:${s}:${x.i}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${EQR[x.r] || 1} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${x.lk.fx === "tempo" ? " · ⌚ sai a tempo" : ""}${o && o.i !== c.i ? ` · com ${esc(o.nk)}` : ""}</small></span></button>`;
+          return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-peqset="${c.i}:${s}:${x.i}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${eqPts(x)} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${x.lk.fx === "tempo" ? " · ⌚ sai a tempo" : ""}${o && o.i !== c.i ? ` · com ${esc(o.nk)}` : ""}</small></span></button>`;
         })
         .join("") || `<p class="eqb">Ainda não tens cartas deste tipo.</p>`
     }</div><div class="hrow2">${cur2 != null ? `<button class="bb" data-peqset="${c.i}:${s}:-1">Tirar</button>` : ""}<button class="bb" data-peqx>Fechar</button></div></div>`;

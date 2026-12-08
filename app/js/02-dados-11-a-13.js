@@ -298,9 +298,9 @@
   });
   // Natal: objetos e lugares
   [
-    ["Bacalhau da Consoada", "Com todos", "food", "Épica", "Comida de Natal", "Bacalhau, batatas, couve, ovo e azeite a sério. Depois da consoada, a equipa aguenta a noite inteira.", [9, 9, 5, 9], { xm: "bac" }],
-    ["Rabanadas da Avó Palmira", "Receita secreta", "food", "Rara", "Doce de Natal", "Ninguém faz rabanadas como a avó Palmira. Quem come três aguenta um golpe inteiro.", [10, 8, 8, 10], { xm: "rab" }],
-    ["Bolo-Rei com Fava", "Quem tem a fava paga", "food", "Comum", "Doce de Natal", "Quem apanha a fava paga o próximo bolo. E o próximo golpe.", [7, 6, 7, 8], { xm: "bolo" }],
+    ["Bacalhau da Consoada", "Com todos", "food", "Épica", "Comida de Natal", "Bacalhau, batatas, couve, ovo e azeite a sério. Depois da consoada, a equipa aguenta a noite inteira.", [9, 9, 5, 9], { xm: "bac", sb: 1 }],
+    ["Rabanadas da Avó Palmira", "Receita secreta", "food", "Rara", "Doce de Natal", "Ninguém faz rabanadas como a avó Palmira. Quem come três aguenta um golpe inteiro.", [10, 8, 8, 10], { xm: "rab", sb: 0 }],
+    ["Bolo-Rei com Fava", "Quem tem a fava paga", "food", "Comum", "Doce de Natal", "Quem apanha a fava paga o próximo bolo. E o próximo golpe.", [7, 6, 7, 8], { xm: "bolo", sb: 3 }],
     ["Embrulho Armadilhado", "Não abrir antes do dia 25", "gear", "Rara", "Equipamento · bloqueador", "Laço vermelho por fora, bloqueador de sinal por dentro. Debaixo de uma árvore de Natal, ninguém desconfia.", [7, 8, 9, 7], { xm: "emb" }],
     ["Camisola de Natal", "Com renas", "gear", "Comum", "Disfarce", "Ninguém desconfia de alguém com uma camisola de renas. Em dezembro, meia cidade anda assim.", [5, 6, 4, 9], { xm: "cam" }],
     ["Árvore dos Aliados", "Luzes por todo o lado", "plc", "Lendária", "+5% nos golpes da Baixa e do Bolhão", "A árvore gigante dos Aliados atrai milhares de pessoas. Entre luzes e fotografias, ninguém repara numa equipa a trabalhar.", [10, 7, 6, 9], { xm: "arv", z: ["Baixa", "Bolhão"], b: 5 }],
@@ -543,3 +543,50 @@
     const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
     if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
   });
+  /* ---------- Invicta 15.0: estatísticas de acordo com a raridade e o trabalho ----------
+     Cada carta fica com um total que depende só da raridade (±1 para não serem todas iguais)
+     e, nas pessoas, a forma dos números puxa para o que o trabalho pede. */
+  {
+    const TOT = { Comum: 23, Rara: 26, Épica: 29, Lendária: 32, Mítica: 38, Secreta: 31 },
+      HOLO = 35,
+      /* Astúcia, Músculo, Condução, Lábia */
+      PRF = [
+        [/hacker|cibercrime|engenh|advogad|juiz|médic|medicina|professor|planea|cofre|ourives|crupi|croupier|perit|inspetor|alfarrabista|restaurador|projecionista|controlador|colecionador|guia do mosteiro|senhori|banqueir|herdeir|livros|chaves|arrombador|explosiv|vê tudo|dona das caves/, [4, 1, 1, 2]],
+        [/taxista|motorista|estafeta|carteiro|barqueir|barco|piloto|maquinista|camionista|motociclista|batedor de mota|karting|ralis|tuk-tuk|trânsito|costeiro/, [1, 2, 4, 1]],
+        [/segurança|porteiro|músculo|bombeiro|mudanças|pescador|xávega|estivador|nadador|salvador|vólei|voleibol|treinador|talhante|intervenção|prisional|tratorista|sargento|coronel|super-her|duplo|trampolim|futebol|dragoeiro|corredor|escava|lavadeira|armaduras/, [1, 4, 2, 1]],
+        [/peixeir|vendedor|feirante|cant[ao]|fadista|rapper|florista|barbeiro|empregad|tuno|tuna|dux|praxe|imobili|cartomante|rancho|dançarin|ator|atriz|estrela|influencer|dj |karaoke|cabaré|artista|carteirista|disfarce|distração|guia turístic|gerente|revendedor|arrumador|engraxador|gestora|bobo|músic|carnaval|janeiras/, [2, 1, 1, 4]],
+      ],
+      hs = (s) => {
+        let h = 7;
+        for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+        return h;
+      },
+      fit = (w, T) => {
+        const s = w.reduce((a, b) => a + b, 0) || 1,
+          raw = w.map((x) => (x / s) * T),
+          v = raw.map((x) => Math.max(1, Math.min(10, Math.floor(x))));
+        let left = T - v.reduce((a, b) => a + b, 0);
+        const ord = [0, 1, 2, 3].sort((a, b) => raw[b] - Math.floor(raw[b]) - (raw[a] - Math.floor(raw[a])) || raw[b] - raw[a]);
+        for (let g = 0; left > 0 && g < 40; g++) {
+          const k = ord[g % 4];
+          if (v[k] < 10) (v[k]++, left--);
+        }
+        for (let g = 0; left < 0 && g < 40; g++) {
+          const k = [0, 1, 2, 3].sort((a, b) => v[b] - v[a])[0];
+          if (v[k] > 1) (v[k]--, left++);
+        }
+        return v;
+      };
+    D.forEach((c) => {
+      const T = (c.holo ? HOLO : TOT[c.r] || 26) + ((hs(c.nm) % 3) - 1);
+      let w = c.st.map((x) => Math.max(1, x));
+      if (!c.kind) {
+        const p = (PRF.find(([re]) => re.test(c.role.toLowerCase())) || [])[1];
+        if (p) {
+          const so = w.reduce((a, b) => a + b, 0);
+          w = w.map((x, k) => 0.6 * (x / so) + 0.4 * (p[k] / 8));
+        }
+      }
+      c.st = fit(w, T);
+    });
+  }

@@ -138,7 +138,7 @@
       .map((c, j) => {
         const sold = MN.b.includes(j),
           p = MNP[c.r];
-        return `<div class="mo ${sold ? "sold" : ""}"><div class="mcard">${front(c)}</div><div class="mi2"><strong>${esc(cnt[c.i] ? c.nm : "???")}</strong><small>${esc(c.role)}</small><small>${esc(c.r)} · ${cnt[c.i] ? "já tens " + cnt[c.i] : "🆕 não tens"}</small><button class="bb buy" data-mn="${j}" ${sold || !canPay(p) ? "disabled" : ""}>${sold ? "✅ Comprada" : "💵 " + eur(p)}</button></div></div>`;
+        return `<div class="mo ${sold ? "sold" : ""}"><div class="mcard">${front(c, "", true)}</div><div class="mi2"><strong>${esc(c.nm)}</strong><small>${esc(c.role)}${foodTxt(c) ? " · 🍽️ " + foodTxt(c) : ""}</small><small>${esc(c.r)} · ${cnt[c.i] ? "já tens " + cnt[c.i] : "🆕 não tens"}</small><button class="bb buy" data-mn="${j}" ${sold || !canPay(p) ? "disabled" : ""}>${sold ? "✅ Comprada" : "💵 " + eur(p)}</button></div></div>`;
       })
       .join("");
     document.querySelectorAll("[data-pk]").forEach((b) => {

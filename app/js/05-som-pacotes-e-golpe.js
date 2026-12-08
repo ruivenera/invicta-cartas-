@@ -1198,11 +1198,19 @@
       Math.min((b ? 14 : 12) + (tr ? 1 : 0) + (SH[c.i] ? 1 : 0) + (dt ? 3 : 0), v + lvl(c) - 1 + (b ? b[k] : 0) + (tr ? tr[k] : 0) + (SH[c.i] ? 1 : 0) + (dt ? dt[k] : 0)),
     );
   };
+  /* pontos que um item dá a quem o usa: comida e bebida dão 1, 2 ou 3 conforme a raridade */
+  function eqPts(it) {
+    return it.kind === "food" ? { Comum: 1, Rara: 2 }[it.r] || 3 : { Comum: 1, Rara: 2, Épica: 2, Lendária: 3, Mítica: 3, Secreta: 2 }[it.r] || 1;
+  }
+  /* "🍽️ +2 Músculo": o que a comida ou a bebida dá a quem a comer */
+  function foodTxt(c, curto) {
+    if (c.kind !== "food" || c.lk.sb == null) return "";
+    return `+${eqPts(c)} ${curto ? STN[c.lk.sb].slice(0, 3) : STN[c.lk.sb]}`;
+  }
   function eqBonus(c) {
     const e = EQ[c.i];
     if (!e) return null;
-    const R = { Comum: 1, Rara: 2, Épica: 2, Lendária: 3, Mítica: 3, Secreta: 2 },
-      b = [0, 0, 0, 0];
+    const b = [0, 0, 0, 0];
     [
       ["gun", 1],
       ["car", 2],
@@ -1211,7 +1219,7 @@
       ["lux", -1],
     ].forEach(([s, x]) => {
       const it = e[s] != null ? D[e[s]] : null;
-      if (it && cnt[it.i]) b[x < 0 ? it.lk.sb : x] += R[it.r] || 1;
+      if (it && cnt[it.i]) b[x < 0 ? it.lk.sb : x] += eqPts(it);
     });
     return b;
   }

@@ -442,14 +442,14 @@
     if (auWin() && AU.wk === wkKey()) {
       const c = D[AU.lot],
         [re, rn] = auRv();
-      el.innerHTML = `<div class="auc"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Paga-se em dinheiro sujo · ${re} Contra ${esc(rn)} · fecha à meia-noite</small></div></div><div class="aug"><div class="aucard">${front(c)}</div><div class="aus"><small>Lance atual</small><b>${AU.by ? eur(AU.bid) : "—"}</b><small>${AU.by === "rv" ? `${re} ${esc(rn)} está a ganhar` : AU.by === "me" ? "Estás a ganhar" : `Base: ${eur(AU.st)}`}</small>${auSpy() ? `<p class="auspy">${esc(auSpy())}</p>` : ""}${
+      el.innerHTML = `<div class="auc"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Paga-se em dinheiro sujo · ${re} Contra ${esc(rn)} · fecha à meia-noite</small></div></div><div class="aug"><div class="aucard">${front(c, "", true)}</div><div class="aus"><small>Lance atual</small><b>${AU.by ? eur(AU.bid) : "—"}</b><small>${AU.by === "rv" ? `${re} ${esc(rn)} está a ganhar` : AU.by === "me" ? "Estás a ganhar" : `Base: ${eur(AU.st)}`}</small>${auSpy() ? `<p class="auspy">${esc(auSpy())}</p>` : ""}${
         AU.done
           ? `<p class="hp">${AU.res === "win" ? "🏆 A carta é tua!" : `😤 ${esc(rn)} levou a carta.`}</p>`
           : `<div class="aub">${AU.by ? [500, 1000, 2500].map((s) => `<button class="bb buy" data-aubid="${s}">+${eur(s)}</button>`).join("") : `<button class="bb buy" data-aubid="0">🙋 Abrir com ${eur(AU.st)}</button>`}<button class="bb" data-auquit>🏳️ Desistir</button></div>`
       }</div></div>${AU.log.length ? `<ul class="obl">${AU.log.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
     } else {
       const n = auNext(),
-        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${cNm(D[AU.lot])}.` : "") : "";
+        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${D[AU.lot].nm}.` : "") : "";
       el.innerHTML = `<div class="auc off"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Todos os domingos das 19h à meia-noite há uma carta rara a leilão, contra os Corvos ou os Alfacinhas. Paga-se em sujo. Abre daqui a ${obLeft(n.getTime())}.${last ? " " + esc(last) : ""}</small></div></div></div>`;
     }
   }

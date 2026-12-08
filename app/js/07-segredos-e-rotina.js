@@ -912,7 +912,7 @@
         return `<div class="eqp"><strong>🚓 Carro da polícia</strong><p class="eqb">Este não dá para equipar. Ainda.</p></div>`;
       const o = owner(c.i),
         stat = STN[c.kind === "food" || c.kind === "lux" ? c.lk.sb : EQSL.find((x) => x[0] === c.kind)[3]];
-      return `<div class="eqp"><strong>🎒 ${o ? `Equipado por ${esc(o.nm)}` : "Ninguém usa esta carta"}</strong><p class="eqb">Dá +${EQR[c.r] || 1} de ${stat} a quem a usar.</p><div class="hrow2">${o ? `<button class="bb" data-eqset="-1" data-eqc="${o.i}" data-eqsl="${c.kind}">Tirar</button>` : ""}<button class="bb buy" data-eqto="${c.i}">${o ? "Passar a outra personagem" : "Equipar numa personagem"}</button></div></div>`;
+      return `<div class="eqp"><strong>🎒 ${o ? `Equipado por ${esc(o.nm)}` : "Ninguém usa esta carta"}</strong><p class="eqb">${c.kind === "food" ? `Dá +${eqPts(c)} de ${stat} a quem a comer ou beber.` : `Dá +${eqPts(c)} de ${stat} a quem a usar.`}</p><div class="hrow2">${o ? `<button class="bb" data-eqset="-1" data-eqc="${o.i}" data-eqsl="${c.kind}">Tirar</button>` : ""}<button class="bb buy" data-eqto="${c.i}">${o ? "Passar a outra personagem" : "Equipar numa personagem"}</button></div></div>`;
     }
     return "";
   }
@@ -926,7 +926,7 @@
         ? list
             .map((x) => {
               const o = owner(x.i);
-              return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-eqset="${x.i}" data-eqc="${ci}" data-eqsl="${s}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${EQR[x.r] || 1} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${o && o.i !== ci ? ` · com ${esc(o.nk)}` : ""}</small></span>${cur2 === x.i ? "<em>✓</em>" : ""}</button>`;
+              return `<button class="eqo ${cur2 === x.i ? "on" : ""}" data-eqset="${x.i}" data-eqc="${ci}" data-eqsl="${s}"><span class="im">${pic(x)}</span><span><b>${esc(x.nm)}</b><small>${esc(x.r)} · +${eqPts(x)} ${STN[s === "food" || s === "lux" ? x.lk.sb : sl[3]]}${o && o.i !== ci ? ` · com ${esc(o.nk)}` : ""}</small></span>${cur2 === x.i ? "<em>✓</em>" : ""}</button>`;
             })
             .join("")
         : `<p class="eqb">Ainda não tens cartas deste tipo. Abre pacotes para as conseguir.</p>`

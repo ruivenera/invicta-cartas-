@@ -182,7 +182,8 @@
   }
 
   let cur = -1;
-  function view(i) {
+  /* rev: a carta vê-se toda mesmo sem a teres (mercado negro e leilão) */
+  function view(i, rev) {
     const c = D[i];
     if (cnt[i] && !FP.ok.view) {
       FP.ok.view = 1;
@@ -203,7 +204,7 @@
     $("upg").innerHTML = cnt[i] ? upgUI(c) : "";
     $("eqp").innerHTML = znCardLine(c) + (cnt[i] ? eqUI(c) + cardX(c) : "");
     $("fi").className = "fi";
-    $("fi").innerHTML = `<div>${front(c)}</div><div>${back(c)}</div>`;
+    $("fi").innerHTML = `<div>${front(c, "", rev)}</div><div>${back(c, rev)}</div>`;
     if (!$("dView").open) $("dView").showModal();
   }
   const W = { Comum: 55, Rara: 26, Épica: 12, Lendária: 5.5, Mítica: 1.5, Secreta: 0 },
@@ -270,7 +271,7 @@
     }
     const cd = e.target.closest(".card[data-i]");
     if (cd && !cd.closest("#fi")) {
-      view(+cd.dataset.i);
+      view(+cd.dataset.i, !!cd.closest("#mnOffers, .aucard"));
     }
   });
   document.querySelectorAll("dialog").forEach((d) =>
