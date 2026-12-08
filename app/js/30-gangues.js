@@ -374,7 +374,7 @@
     if (layers.b)
       gqL().forEach((G) =>
         gqBiz(G).forEach((c) => {
-          s += `<g class="gqb" transform="translate(${c.bz.x + 15} ${c.bz.y - 15}) scale(${k})"><circle r="8.5" fill="${G.col}" stroke="#fff" stroke-width="1.6"/><text y="3.6" text-anchor="middle" font-size="9.5">${G.e}</text></g>`;
+          s += `<g class="gqb" transform="translate(${c.bz.x + 13 * k} ${c.bz.y - 13 * k}) scale(${k})"><circle r="8.5" fill="${G.col}" stroke="#fff" stroke-width="1.6"/><text y="3.6" text-anchor="middle" font-size="9.5">${G.e}</text></g>`;
         }),
       );
     const now = Date.now();

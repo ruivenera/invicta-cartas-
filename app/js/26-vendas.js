@@ -94,6 +94,7 @@
       ["Avintes", "Padeiro da Broa", "🍞", "comes", "noite", "tech", "Esconde as encomendas dentro das broas."],
       ["Leça do Balio", "Irmão Porteiro", "⛪", "jogo", "comes", "noite", "Guarda tudo na cripta do mosteiro."],
       ["São Mamede de Infesta", "Patrão Ramiro", "🏭", "tech", "carga", "jogo", "Fábrica antiga, máquinas novas."],
+      ["Esmoriz", "Fausto das Caravanas", "🏕️", "comes", "noite", "tech", "Vende tudo a partir de uma caravana sem rodas no fundo do parque de campismo."],
     ];
     const l = [];
     R.forEach(([z, n, e, lo, li, ha, d]) => {
@@ -505,7 +506,7 @@
       .map((N) => {
         const kn = ngKnown(N),
           on = sel.t === "n" && sel.v === N.k;
-        return `<g class="ngm ${kn ? "" : "lk"} ${on ? "on" : ""}" data-n="${N.k}" transform="translate(${N.x} ${N.y}) scale(${(kn ? +k : k * 0.7).toFixed(3)})" tabindex="0" role="button" aria-label="Negociante ${esc(kn ? N.n : N.z)}"><path d="M-13 -11h26v18h-9l-4 6-4-6h-9z"/><text y="3" text-anchor="middle" font-size="12">${kn ? N.e : "❔"}</text></g>`;
+        return `<g class="ngm ${kn ? "" : "lk"} ${on ? "on" : ""}" data-n="${N.k}" transform="translate(${N.x} ${N.y}) scale(${(kn ? k * 0.85 : k * 0.6).toFixed(3)})" tabindex="0" role="button" aria-label="Negociante ${esc(kn ? N.n : N.z)}"><path d="M-13 -11h26v18h-9l-4 6-4-6h-9z"/><text y="3" text-anchor="middle" font-size="12">${kn ? N.e : "❔"}</text></g>`;
       })
       .join("");
   }

@@ -13651,3 +13651,71 @@ body.fr-t1 .card::after {
   color: var(--mut);
   font-size: 12.5px;
 }
+/* ===== Invicta 15.3: mapa maior, ruas e estradas ===== */
+.map .strt {
+  display: none;
+}
+.map.z2 .strt {
+  display: inline;
+}
+.map .stl {
+  display: none;
+}
+.map.z3 .stl {
+  display: inline;
+}
+.stl text {
+  font: 600 8px Inter, sans-serif;
+  fill: #5b5f6e;
+  stroke: #fffdf6;
+  stroke-width: 2.4px;
+  paint-order: stroke;
+  letter-spacing: 0.02em;
+}
+.mapfs {
+  overflow: hidden;
+}
+.mapfs .mtools {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 252;
+  margin: 0;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 8px;
+  background: rgba(16, 20, 44, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.mapfs .mtools .zm span {
+  color: #fff;
+}
+.mapfs .mg {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  margin: 0;
+  display: block;
+  background: #2a6f95;
+}
+.mapfs .mapbox {
+  height: 100dvh !important;
+  border-radius: 0;
+  border: 0;
+  padding-top: 60px;
+  padding-bottom: 34vh;
+}
+.mapfs #mpanel {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(env(safe-area-inset-bottom) + 8px);
+  max-height: 30vh;
+  overflow: auto;
+  z-index: 251;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+}
+#zfs {
+  font-size: 16px;
+}

@@ -597,6 +597,8 @@
     return `<div class="brow s-${bstate(c)}"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>${eur(bInc(c))}/h · ${esc(c.r)}${biz[c.i] ? " · ✅ É teu" + (mgrC(c) ? " · 👔" : "") + (opOn(c) ? " · ☠️" : "") : ""}</small></div>${bAction(c)}</div>`;
   }
   function markers() {
+    mpLayout();
+    mpInit();
     const svg = $("msvg"),
       w = svg.getBoundingClientRect().width || 1300,
       k = (1300 / w).toFixed(3);
@@ -606,7 +608,7 @@
       s += BIZ.map((c) => {
         const st = bstate(c),
           on = sel.t === "b" && sel.v === c.i;
-        return `<g class="bm s-${st} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(c.nm)}"><rect x="-15" y="-15" width="30" height="30" rx="9" style="--bc:${c.lk.col}"/><text y="6" text-anchor="middle" font-size="16">${c.lk.em}</text>${st === "own" && pend(c) >= 1 ? `<circle cx="13" cy="-13" r="6" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
+        return `<g class="bm s-${st} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(c.nm)}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${c.lk.col}"/><text y="5.5" text-anchor="middle" font-size="14">${c.lk.em}</text>${st === "own" && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
       }).join("");
     if (layers.z)
       s += Z.map(([n, x, y, sd]) => {
@@ -684,9 +686,11 @@
       svg = $("msvg");
     const r0 = svg.getBoundingClientRect();
     const fx = cx != null ? (cx + 150) / 1300 : (box.scrollLeft + box.clientWidth / 2) / r0.width,
-      fy = cy != null ? (cy + 1050) / 2400 : (box.scrollTop + box.clientHeight / 2) / r0.height;
-    zoom = Math.max(1, Math.min(5, z));
+      fy = cy != null ? (cy + 1050) / 2700 : (box.scrollTop + box.clientHeight / 2) / r0.height;
+    zoom = Math.max(1, Math.min(8, z));
     svg.style.width = zoom * 100 + "%";
+    svg.classList.toggle("z2", zoom >= 1.9);
+    svg.classList.toggle("z3", zoom >= 3.2);
     const r = svg.getBoundingClientRect();
     box.scrollLeft = fx * r.width - box.clientWidth / 2;
     box.scrollTop = fy * r.height - box.clientHeight / 2;
@@ -1322,6 +1326,8 @@
   );
   /* ---------- Invicta 14.6: São Mamede de Infesta ---------- */
   Z.push(["São Mamede de Infesta", 452, 246, "b", "🏭", "Fábricas antigas, cafés de bairro e vizinhos que sabem tudo, entre Leça do Balio e o Porto."]);
+  Z.push(["Esmoriz", 214, 1462, "r", "⛺", "Praia, dunas, a Barrinha e o parque de campismo. No verão há mais caravanas do que casas."]);
+  ZPOL["Esmoriz"] = "gni";
   Object.assign(ZPOL, { Ermesinde: "psi", "Senhora da Hora": "psi", Avintes: "gni", "Leça do Balio": "gni" });
   /* Invicta 11: golpes mais difíceis, com equipas maiores */
   const GOADD = {};

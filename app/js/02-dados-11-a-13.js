@@ -615,6 +615,49 @@
     const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
     if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
   });
+  /* ================= Invicta 15.3: Esmoriz ================= */
+  /* Praia, dunas, a Barrinha e o acampamento. Dez pessoas, quatro negócios e uma caravana. */
+  {
+    const G = (nm, nk, r, role, bio, st, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "BR", r, role, bio, st, pl: "Esmoriz", br: "", lk });
+      if (fem) FEM12.push(nm);
+    };
+    G("Rita da Padaria", "Pão Quente", "Rara", "Dona da Padaria Pa Rita", "Abre a padaria às 5 da manhã e às 6 já sabe tudo o que se passou em Esmoriz durante a noite. O pão dela é tão bom que há quem venha de Espinho de pijama.", [7, 5, 5, 9], { s: 0, h: "pony", hc: "#7a4a2a", o: "#f4f6f9", m: "bigsmile", t: "wrap", tc: "#c98b3a", sp: "vigia" }, 1);
+    G("Zé dos Cachorros", "Molho Secreto", "Comum", "Dono da rulote dos cachorros", "Serve cachorros até às 4 da manhã à saída das festas. O molho é segredo de família e o troco raramente bate certo.", [6, 6, 5, 8], { s: 1, h: "short", hc: "#2a1a0e", b: "stub", o: "#e63946", m: "grin", t: "cap", tc: "#e63946", sp: "disfarce" });
+    G("Fernanda das Tripas", "Doce de Ovos", "Comum", "Faz tripas doces na rulote da praia", "Enrola tripas com doce de ovos ou chocolate na rulote da praia. No verão a fila chega ao paredão, e é na fila que se ouvem os melhores boatos.", [6, 4, 5, 9], { s: 1, h: "curly", hc: "#3a2a20", o: "#f4a261", m: "bigsmile", a: ["hoops"], sp: "disfarce" }, 1);
+    G("Américo do Parque", "O Gerente", "Rara", "Gerente do Acampamento de Esmoriz", "Gere o parque de campismo há trinta anos. Sabe quem chegou, quem saiu sem pagar e em que caravana se joga às cartas a dinheiro.", [8, 5, 5, 8], { s: 0, h: "bald", hc: "#9a9a9a", b: "must", o: "#2a9d8f", m: "smile", a: ["glasses"], sp: "cerebro" });
+    G("Joost da Caravana", "O Holandês", "Rara", "Campista holandês de todos os verões", "Vem da Holanda todos os anos na mesma caravana desde 1998. Fala português com sotaque de Esmoriz e conhece as estradas secundárias melhor do que o GPS.", [7, 4, 8, 6], { s: 0, h: "fluffy", hc: "#e8d18a", b: "full", o: "#f4a300", m: "grin", sp: "fuga" });
+    G("Diogo da Barrinha", "Salva-Vidas", "Rara", "Nadador-salvador da praia de Esmoriz", "Vigia a praia do alto da cadeira e a Barrinha com os binóculos. Já tirou da água três turistas, dois cães e uma mala que ninguém reclamou.", [6, 9, 6, 6], { s: 1, h: "slickfade", hc: "#141414", o: "#e63946", m: "smirk", a: ["shades"], sp: "musculo" });
+    G("Ti Joaquim das Enguias", "Enguias", "Comum", "Pescador de enguias da Barrinha", "Pesca enguias na lagoa da Barrinha antes de o sol nascer. Conhece todos os canais escondidos entre os juncos, e quem lá passa de barco à noite.", [7, 6, 6, 5], { s: 2, h: "short", hc: "#cfcfcf", b: "full", o: "#5a7a2a", m: "soft", t: "beanie", tc: "#0f4c5c", sp: "vigia" });
+    G("Avó Glória do Pão de Ló", "Pão de Ló", "Épica", "Doceira do pão de ló de Ovar", "Faz o pão de ló mais húmido da costa. Nas caixas de papel pardo já viajou muita coisa que não era bolo, e ninguém se atreve a abrir uma caixa da avó Glória.", [9, 3, 4, 10], { s: 0, h: "bun", hc: "#e6e6e6", o: "#7b1e3b", m: "soft", a: ["pearl", "glasses"], sp: "disfarce" }, 1);
+    G("Inês do Surf", "Onda Grande", "Comum", "Surfista e professora de surf", "Dá aulas de surf aos campistas e conhece cada corrente da praia. Quando o mar está mau, é ela quem sabe por onde se sai sem ninguém ver.", [5, 7, 8, 6], { s: 0, h: "long", hc: "#d4a017", o: "#1d4ed8", m: "grin", sp: "fuga" }, 1);
+    G("Licínio da Estação", "O Revisor", "Comum", "Revisor do comboio de Esmoriz", "Pica os bilhetes na Linha do Norte entre Espinho e Ovar há vinte anos. Sabe quem viaja sem bilhete e quem viaja com malas pesadas demais.", [7, 5, 7, 6], { s: 2, h: "short", hc: "#2a1a0e", b: "must", o: "#1f3a5f", m: "flat", t: "kepi", tc: "#1f3a5f", sp: "vigia" });
+  }
+  [
+    ["Padaria Pa Rita", "Pão quente às 5 da manhã.", "Comum", "Esmoriz", "🥖", "#c98b3a", 236, 1470, 3200, 150, [6, 6, 5, 7], "A padaria da Rita abre às 5 da manhã: pão quente, bolos de arroz e o pão de ló da avó Glória. Quem entra cedo sai a saber tudo o que se passou em Esmoriz."],
+    ["Rulote dos Cachorros", "Cachorros até às 4 da manhã.", "Comum", "Esmoriz", "🌭", "#e63946", 214, 1500, 2600, 130, [6, 7, 5, 6], "Cachorros no pão torrado, com molho secreto e queijo a escorrer, até às 4 da manhã. À saída das festas, a fila dá a volta ao quarteirão."],
+    ["Rulote das Tripas", "Tripas doces na areia.", "Comum", "Esmoriz", "🥞", "#f4a261", 156, 1436, 2400, 120, [7, 5, 6, 6], "Tripas doces enroladas na hora, com doce de ovos ou chocolate, mesmo em cima da areia. No verão é a rulote com mais fila da praia de Esmoriz."],
+    ["Acampamento de Esmoriz", "Tendas, caravanas e pinhal.", "Rara", "Esmoriz", "⛺", "#2a9d8f", 178, 1532, 8500, 360, [6, 8, 8, 7], "O parque de campismo entre o pinhal e as dunas, cheio de tendas e caravanas de toda a Europa. Ninguém repara em quem entra e sai de uma caravana a meio da noite."],
+  ].forEach((x, k) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "brand", kind: "brand", r: x[2], role: "Negócio · " + x[3], bio: x[11], st: x[10], pl: x[3], br: x[4] + " " + x[1], lk: { em: x[4], col: x[5] }, bz: { bi: 70 + k, x: x[6], y: x[7], price: x[8], inc: x[9] } });
+  });
+  Object.assign(REVT, { "🥖": "Pão, bolos e pão de ló", "🌭": "Cachorros e bifanas de madrugada", "🥞": "Tripas doces na praia", "⛺": "Tendas, caravanas e bungalows" });
+  {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: "Caravana do Joost", nk: "Casa com Rodas", f: "car", kind: "car", r: "Rara", role: "Caravana", bio: "Uma caravana holandesa de 1998, branca e laranja, com cortinas aos quadrados. Anda devagar, mas cabe lá a equipa inteira e ninguém manda parar uma caravana de turistas.", st: [3, 8, 9, 9], br: "🚐 Caravana", lk: { body: "caravan", col: "#f4a300" } });
+  }
+  POI.push(["🏖️", "Praia de Esmoriz", 140, 1490], ["🌊", "Barrinha de Esmoriz", 214, 1386]);
+  [
+    [["Rita da Padaria", "Avó Glória do Pão de Ló"], "A padaria de Esmoriz", 3, "Glória: “Rita, o pão de ló está pronto.” Rita: “Então vai na caixa de baixo. A de cima é para a encomenda.”"],
+    [["Zé dos Cachorros", "Fernanda das Tripas"], "As rulotes de Esmoriz", 3, "Fernanda: “Doce ou salgado?” Zé: “Primeiro o cachorro, depois a tripa. É a lei da praia.”"],
+    [["Américo do Parque", "Joost da Caravana"], "O acampamento", 3, "Joost: “O lugar de sempre, Américo?” Américo: “O de sempre. E as perguntas de sempre: nenhuma.”"],
+    [["Diogo da Barrinha", "Inês do Surf"], "A praia de Esmoriz", 3, "Inês: “O mar está a puxar para sul.” Diogo: “Então hoje ninguém entra. Nem os de fora.”"],
+  ].forEach(([ns, t, v, l]) => {
+    const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
+    if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
+  });
   /* ---------- Invicta 15.0: estatísticas de acordo com a raridade e o trabalho ----------
      Cada carta fica com um total que depende só da raridade (±1 para não serem todas iguais)
      e, nas pessoas, a forma dos números puxa para o que o trabalho pede. */

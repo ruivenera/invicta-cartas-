@@ -34,7 +34,7 @@ def test_carrinha_vende_a_um_negociante(app):
     app.page.wait_for_timeout(200)
     app.ev("negSet('vendas')")
     app.page.wait_for_timeout(200)
-    assert app.ev("document.querySelectorAll('#vdBox .ngi2').length") == app.ev("ngL().length") == 34
+    assert app.ev("document.querySelectorAll('#vdBox .ngi2').length") == app.ev("ngL().length") == app.ev("Z.length")
     app.ev(f"VDW.a={cv[0]};vdUI()")
     raw = app.ev(f"stkOf(D[{cv[0]}])")
     app.page.click("[data-vdsend]")
@@ -52,7 +52,7 @@ def test_carrinha_vende_a_um_negociante(app):
     app.page.wait_for_timeout(200)
     app.ev("msSet('mapa')")
     app.page.wait_for_timeout(300)
-    assert app.ev("document.querySelectorAll('#mk .ngm').length") == 34
+    assert app.ev("document.querySelectorAll('#mk .ngm').length") == app.ev("ngL().length")
     assert app.errors == []
 
 

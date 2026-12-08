@@ -260,7 +260,7 @@
       requestAnimationFrame(() => {
         if (!route.map) {
           route.map = 1;
-          setZoom(innerWidth < 860 ? 1.7 : 1.2, 470, 440);
+          setZoom(innerWidth < 860 ? 3.2 : 2, 560, 500);
         } else markers();
       });
   }
@@ -290,7 +290,7 @@
         raf = 0;
       const pt = (cx, cy) => {
         const r = $("msvg").getBoundingClientRect();
-        return [((cx - r.left) / r.width) * 1300 - 150, ((cy - r.top) / r.height) * 2400 - 1050];
+        return [((cx - r.left) / r.width) * 1300 - 150, ((cy - r.top) / r.height) * 2700 - 1050];
       };
       box.addEventListener(
         "touchstart",
