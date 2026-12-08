@@ -1110,7 +1110,7 @@
     for (const k in OB.lk) {
       const [a, b] = k.split("-").map(Number),
         o = a === c.i ? b : b === c.i ? a : null;
-      if (o != null && biz[o] && BX[o] && BX[o].op) n++;
+      if (o != null && biz[o] && BX[o] && BX[o].op && tnBuilt(k)) n++;
     }
     return Math.min(3, n);
   }
@@ -1443,6 +1443,10 @@
     OB.rt = OB.rt.filter((r) => {
       if (Date.now() < r.t + r.d) return true;
       ch = true;
+      if (r.n != null) {
+        vnArrive(r);
+        return false;
+      }
       const a = D[r.a],
         b = D[r.b];
       let msg;
@@ -1471,33 +1475,10 @@
   function rtUI() {
     const el = $("rtBox");
     if (!el) return;
-    const caves = BIZ.filter((c) => biz[c.i] && BX[c.i] && BX[c.i].op),
-      own = BIZ.filter((c) => biz[c.i]);
-    let h = `<h3 class="hq">🚐 Rotas de distribuição</h3><p class="hbase">Manda a mercadoria de uma cave numa carrinha para outro negócio teu. Quanto mais longe, mais paga, mas o piquete pode mandar parar. Há duas carrinhas e cada cave só manda uma de 4 em 4 horas.</p>`;
-    if (OB.rt.length)
-      h += `<div class="rtl">${OB.rt
-        .map((r) => {
-          const p = Math.min(1, (Date.now() - r.t) / r.d);
-          return `<div class="rtr"><b>🚐 ${esc(D[r.a].nm)} → ${esc(D[r.b].nm)}</b><small>${r.v != null ? esc(D[r.v].nm) + " · " : ""}carga ${eur(r.cg)} · risco ${Math.round(r.rk * 100)}% · chega daqui a ${obLeft(r.t + r.d)}</small><div class="fpbar"><i style="width:${Math.round(p * 100)}%"></i></div></div>`;
-        })
-        .join("")}</div>`;
-    if (!caves.length) {
-      h += `<p class="rvcalm">Precisas de uma cave com operação montada para mandar carrinhas.</p>`;
-    } else if (own.length < 2) {
-      h += `<p class="rvcalm">Precisas de outro negócio para onde mandar a mercadoria.</p>`;
-    } else {
-      const W = RTW;
-      if (W.a == null || !caves.some((c) => c.i === W.a)) W.a = (caves.find((c) => !rtBusy(c.i) && opOn(c)) || caves[0]).i;
-      const dests = own.filter((c) => c.i !== W.a).sort((x, z) => rtDist(W.a, x.i) - rtDist(W.a, z.i));
-      if (W.b == null || W.b === W.a || !dests.some((c) => c.i === W.b)) W.b = dests[Math.min(dests.length - 1, 2)].i;
-      const cars = D.filter((x) => x.f === "car" && cnt[x.i]).sort((x, z) => est(z)[0] + est(z)[2] - est(x)[0] - est(x)[2]).slice(0, 8),
-        P = rtPlan(W.a, W.b, W.v),
-        busy = rtBusy(W.a),
-        imp = W.v >= 0 && (OB.vc[W.v] || 0) > Date.now();
-      h += `<div class="rtp"><label>Origem<select id="rtA">${caves.map((c) => `<option value="${c.i}" ${c.i === W.a ? "selected" : ""}>🕳️ ${esc(c.nm)}${rtBusy(c.i) ? " · ⏳" : !opOn(c) ? " · parada" : ""}</option>`).join("")}</select></label><label>Destino<select id="rtB">${dests.map((c) => `<option value="${c.i}" ${c.i === W.b ? "selected" : ""}>${c.lk.em} ${esc(c.nm)} · ${rtDist(W.a, c.i).toFixed(1).replace(".", ",")} km</option>`).join("")}</select></label><label>Veículo<select id="rtV"><option value="-1">🚐 Carrinha da cave</option>${cars.map((x) => `<option value="${x.i}" ${x.i === W.v ? "selected" : ""}>${esc(x.nm)} · ${STL.car[0]} ${est(x)[0]} · ${STL.car[2]} ${est(x)[2]}${(OB.vc[x.i] || 0) > Date.now() ? " · apreendido" : ""}</option>`).join("")}</select></label></div><div class="opg rtg"><div><small>📏 Distância</small><b>${P.km.toFixed(1).replace(".", ",")} km</b></div><div><small>⏱️ Viagem</small><b>${Math.round(P.dur / 6e4)} min</b></div><div><small>💵 Carga</small><b>${eur(P.cargo)}</b></div><div><small>🚓 Risco de piquete</small><b>${Math.round(P.risk * 100)}%</b></div></div>${P.bad ? `<p class="pwarn">${P.bad}</p>` : P.boat && P.river ? `<p class="hbase">🌊 Rota pelo rio: metade do risco e +20% de carga.</p>` : P.moto ? `<p class="hbase">🛵 Fura o trânsito: mais rápido e menos risco.</p>` : ""}${mhToday().rt ? `<p class="hbase">📰 ${esc(mhToday().t)}: ${mhToday().rt > 0 ? "+" : ""}${Math.round(mhToday().rt * 100)}% de risco hoje.</p>` : ""}<button class="hgo" data-rtgo ${busy || imp || P.bad || OB.rt.length >= 2 || !opOn(D[W.a]) ? "disabled" : ""}>${OB.rt.length >= 2 ? "🚐 As duas carrinhas estão na estrada" : busy ? `⏳ Esta cave volta a mandar daqui a ${obLeft(OB.rc[W.a] || Date.now())}` : imp ? "🚫 Veículo apreendido" : !opOn(D[W.a]) ? "⏸️ A cave está parada" : "🚐 Mandar a carrinha"}</button>`;
-    }
-    const lg = OB.log.filter((x) => x.e === "🚐" || x.e === "🚓").slice(0, 4);
-    if (lg.length) h += `<ul class="obl">${lg.map((x) => `<li>${x.e} ${esc(x.m)}</li>`).join("")}</ul>`;
+    const st = stkAll();
+    let h = `<h3 class="hq">🚐 Carrinhas e negociantes</h3><p class="hbase">As caves produzem mercadoria e as carrinhas levam-na aos negociantes de cada zona (os 🤝 no mapa). Os túneis entre negócios aparecem a castanho.</p>`;
+    if (OB.rt.length) h += `<div class="rtl">${vnRows()}</div>`;
+    h += `<div class="hrow2"><button class="bb buy" data-vdmap>🚐 ${st >= 1 ? `Vender ${eur(st)} em mercadoria` : "Abrir as vendas"}</button></div>`;
     el.innerHTML = h;
   }
   /* --- mapa: ligações e carrinhas --- */
@@ -1506,11 +1487,14 @@
     for (const key in OB.lk) {
       const [a, b] = key.split("-").map(Number);
       if (!D[a] || !D[b] || !D[a].bz || !D[b].bz) continue;
-      s += `<line class="oblk" x1="${D[a].bz.x}" y1="${D[a].bz.y}" x2="${D[b].bz.x}" y2="${D[b].bz.y}" stroke-width="${(5 * k).toFixed(1)}"/>`;
+      const dig = !tnBuilt(key),
+        mx = (D[a].bz.x + D[b].bz.x) / 2,
+        my = (D[a].bz.y + D[b].bz.y) / 2;
+      s += `<line class="oblk${dig ? " dig" : ""}" x1="${D[a].bz.x}" y1="${D[a].bz.y}" x2="${D[b].bz.x}" y2="${D[b].bz.y}" stroke-width="${(8 * k).toFixed(1)}"${dig ? ` stroke-dasharray="${(6 * k).toFixed(1)} ${(7 * k).toFixed(1)}"` : ""}/>${dig ? "" : `<line class="oblk2" x1="${D[a].bz.x}" y1="${D[a].bz.y}" x2="${D[b].bz.x}" y2="${D[b].bz.y}" stroke-width="${(2.5 * k).toFixed(1)}" stroke-dasharray="${(3 * k).toFixed(1)} ${(6 * k).toFixed(1)}"/>`}<g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) scale(${k})"><circle r="11" class="tnc${dig ? " dig" : ""}"/><text y="4.5" text-anchor="middle" font-size="12">${dig ? "⛏️" : "🟫"}</text></g>`;
     }
     OB.rt.forEach((r) => {
       const A = D[r.a].bz,
-        B = D[r.b].bz,
+        B = r.n != null ? ngL()[r.n] || A : D[r.b].bz,
         p = Math.min(1, (Date.now() - r.t) / r.d),
         x = A.x + (B.x - A.x) * p,
         y = A.y + (B.y - A.y) * p,
@@ -1529,21 +1513,15 @@
         return `<span class="${ok ? "on" : ""}">${b[1]} ${esc(b[2])}</span>`;
       })
       .join("")}</div>`;
-    const pairs = [];
-    tot.forEach((bb) => {
-      const cv = BIZ.filter((c) => biz[c.i] && hasCave(c) && BX[c.i] && BX[c.i].op && bb[3].includes(c.pl));
-      for (let x = 0; x < cv.length; x++) for (let y = x + 1; y < cv.length; y++) pairs.push([cv[x], cv[y], bb]);
-    });
-    h += pairs.length
-      ? `<div class="impl">${pairs
-          .map(([a, b, bb]) => {
-            const on2 = !!OB.lk[lkKey(a.i, b.i)];
-            return on2
-              ? `<span class="lkon">🔗 ${esc(a.nm)} ↔ ${esc(b.nm)} · ligadas</span>`
-              : `<button class="bb" data-oblk="${a.i}-${b.i}">🔗 Ligar ${esc(a.nm)} ↔ ${esc(b.nm)} · 3 000 €</button>`;
+    const tl = Object.keys(OB.lk).filter((k) => k.split("-").every((x) => biz[+x]));
+    h += tl.length
+      ? `<div class="impl">${tl
+          .map((k) => {
+            const [a, b] = k.split("-").map(Number);
+            return `<span class="lkon">${tnBuilt(k) ? "🟫" : "⛏️"} ${esc(D[a].nm)} ↔ ${esc(D[b].nm)}${tnBuilt(k) ? "" : ` · a escavar, falta ${tnLeft(k)}`}</span>`;
           })
-          .join("")}</div><p class="hbase">Cada túnel entre caves do mesmo bairro dá +12% de lucro a cada uma (até +36%), +8 de defesa contra os Corvos e menos risco nas carrinhas.</p>`
-      : `<p class="hbase">Com duas caves a funcionar no mesmo bairro, podes ligá-las por um túnel: +12% de lucro em cada e mais defesa contra os Corvos.</p>`;
+          .join("")}</div><p class="hbase">Cada túnel pronto entre duas caves a funcionar dá +12% de lucro a cada uma (até +36%), mais defesa contra os Corvos e menos risco nas carrinhas. Constrói mais em ⚙️ Gerir, em cada negócio.</p>`
+      : `<p class="hbase">⛏️ Liga negócios por túneis em ⚙️ Gerir, em cada negócio: +12% de lucro entre caves ligadas, menos risco nas carrinhas e reforços contra os Corvos. Os túneis aparecem no mapa.</p>`;
     h += `</div>`;
     const al = [];
     OB.ev.forEach((ev) => {

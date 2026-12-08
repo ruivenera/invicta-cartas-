@@ -176,6 +176,9 @@
   }
   function todayUI() {
     t1UI();
+    nwUI();
+    nowUI();
+    dfUI();
     const el = $("tday");
     if (!el) return;
     pbDay();
@@ -184,8 +187,7 @@
       rt = IN.d === d,
       won = rt && IN.w === d,
       sh = Object.keys(SH).filter((i) => cnt[i]).length;
-    const mh = mhToday();
-    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div><div class="mhd"><em>${mh.e}</em><div><small>📰 Jornal da Invicta · manchete de hoje</small><b>${esc(mh.t)}</b><small>${esc(mh.d)}</small></div></div>${wxStrip()}<div class="tdg">
+    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div><div class="tdg">
    <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
@@ -355,7 +357,7 @@
     const c = D[RV.a.b],
       p = Math.floor(pend(c));
     if (biz[c.i]) biz[c.i] = Date.now();
-    const sj = Math.floor(sujo * 0.15 * (1 - 0.25 * ((BS.lv || {}).cof || 0)));
+    const sj = Math.floor(sujo * 0.15 * (1 - 0.25 * ((BS.lv || {}).cof || 0)) * (bzSec(c.i) ? 0.5 : 1));
     sujo -= sj;
     let cl = 0;
     if (sj < 500) {
@@ -378,17 +380,18 @@
     toast(auto ? `🐦‍⬛ Enquanto estavas fora, os Corvos assaltaram o ${c.nm}: levaram ${lost}.` : `🐦‍⬛ Os Corvos levaram ${lost} do ${c.nm}.`);
     if (GSUB === "rivais") rivUI();
   }
-  function rvDefend() {
+  /* forced: o resultado do duelo de defesa (Invicta 15.1) */
+  function rvDefend(forced) {
     if (!RV.a) return;
-    const ch = rvChance(0);
+    const ch = forced != null ? 1 : rvChance(0);
     if (!ch) {
       toast("Escolhe pelo menos uma carta para defender.");
       return;
     }
     const s = rvSel(),
       c = D[RV.a.b],
-      win = Math.random() * 100 < ch,
-      a = D[s[0]].nm;
+      win = forced != null ? !!forced : Math.random() * 100 < ch,
+      a = s.length ? D[s[0]].nm : "A equipa";
     s.forEach((i) => {
       const u = (US[i] = US[i] || { g: 0, w: 0, d: 0 });
       u.d = (u.d || 0) + 1;
@@ -447,15 +450,15 @@
     sfx("coin");
     rivUI();
   }
-  function rvCounter() {
+  function rvCounter(forced) {
     if (RV.a || RV.cw < 2) return;
-    const ch = rvChance(15);
+    const ch = forced != null ? 1 : rvChance(15);
     if (!ch) {
       toast("Escolhe pelo menos uma carta para o contra-ataque.");
       return;
     }
     const s = rvSel(),
-      win = Math.random() * 100 < ch;
+      win = forced != null ? !!forced : Math.random() * 100 < ch;
     s.forEach((i) => {
       const u = (US[i] = US[i] || { g: 0, w: 0, d: 0 });
       u.d = (u.d || 0) + 1;
@@ -532,7 +535,7 @@
       s = rvSel(),
       it = rvIntel();
     const stars = "★".repeat(RV.lv) + "☆".repeat(5 - RV.lv);
-    let h = `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">🐦‍⬛</span>`}</span><div><small>Gangue rival</small><strong>Os Corvos</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de 6 cartas dos Corvos (+${it * 3}%)</p></div></div>`;
+    let h = dfCard() + `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">🐦‍⬛</span>`}</span><div><small>Gangue rival</small><strong>Os Corvos</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de 6 cartas dos Corvos (+${it * 3}%)</p></div></div>`;
     if (RV.last)
       h += `<div class="rvres ${RV.last.win ? "w" : "l"}"><strong>${RV.last.win ? "✅" : "❌"} ${esc(RV.last.h)}</strong><p>${esc(RV.last.x)}</p><small>${esc(RV.last.d)}</small></div>`;
     if (RV.a) {
@@ -552,13 +555,13 @@
     if (RV.a) {
       const ch = rvChance(0),
         v = 600 * RV.lv;
-      h += `<p class="rvsel">${s.length ? `🛡️ Na defesa: <b>${sn}</b>` : "🛡️ Escolhe até 3 cartas na lista abaixo."}</p><div class="rvact"><button class="bb rvgo" data-rvdef ${ch ? "" : "disabled"}>🛡️ Defender · ${ch}%</button><button class="bb" data-rvpay ${canPay(v) ? "" : "disabled"}>💸 Pagar proteção · ${eur(v)}</button></div>`;
+      h += `<p class="rvsel">${s.length ? `🛡️ Na defesa: <b>${sn}</b>` : "🛡️ Escolhe até 3 cartas na lista abaixo, ou entram sozinhas as mais fortes. A defesa é carta a carta, como no duelo."}</p><div class="rvact"><button class="bb rvgo" data-rvdef>⚔️ Defender em duelo · 3 rounds</button><button class="bb" data-rvpay ${canPay(v) ? "" : "disabled"}>💸 Pagar proteção · ${eur(v)}</button></div>`;
     }
     h += `${tmRow("def")}<h3 class="hq">🛡️ Equipa de defesa <small>(até 3 cartas)</small></h3><div class="rvp">${show.map((c) => `<button class="eqo ${s.includes(c.i) ? "on" : ""}" data-rvp="${c.i}"><span class="im">${pic(c)}</span><span><b>${esc(c.nm)}</b><small>Defesa ${defPow(c)}${spOf(c) ? ` · ${SPC[spOf(c)][0]} ${SPC[spOf(c)][1]}` : ""}</small></span></button>`).join("") || `<p class="eqb">Ainda não tens cartas de pessoas.</p>`}</div>`;
     const bl = bondsIn(s.map((i) => ({ c: D[i] })));
     if (bl.length)
       h += `<p class="rvbond">${bl.map((b) => `${b.v > 0 ? "🤝" : "⚡"} ${esc(b.t)} ${b.v > 0 ? "+" : ""}${b.v}%`).join(" · ")}</p>`;
-    h += `<div class="rvc"><strong>🏴 Contra-ataque ao esconderijo</strong><p>${RV.cw >= 2 ? `Os Corvos estão expostos. Entra no armazém deles em Campanhã com a equipa de defesa.` : `Defende ${2 - RV.cw} ${2 - RV.cw === 1 ? "ataque" : "ataques"} seguidos para descobrires o esconderijo.`} Se correr bem, ganhas muito dinheiro sujo e a carta 🏴 Bandeira dos Corvos, e os Corvos voltam ao nível 1.</p><div class="rvbar"><i style="width:${Math.min(100, (RV.cw / 2) * 100)}%"></i></div>${RV.cw >= 2 && !RV.a ? `<button class="bb rvgo" data-rvctr ${s.length ? "" : "disabled"}>🏴 Contra-atacar · ${rvChance(15)}%</button>` : ""}</div>`;
+    h += `<div class="rvc"><strong>🏴 Contra-ataque ao esconderijo</strong><p>${RV.cw >= 2 ? `Os Corvos estão expostos. Entra no armazém deles em Campanhã com a equipa de defesa.` : `Defende ${2 - RV.cw} ${2 - RV.cw === 1 ? "ataque" : "ataques"} seguidos para descobrires o esconderijo.`} Se correr bem, ganhas muito dinheiro sujo e a carta 🏴 Bandeira dos Corvos, e os Corvos voltam ao nível 1.</p><div class="rvbar"><i style="width:${Math.min(100, (RV.cw / 2) * 100)}%"></i></div>${RV.cw >= 2 && !RV.a ? `<button class="bb rvgo" data-rvctr>🏴 Contra-atacar em duelo · 5 rounds</button>` : ""}</div>`;
     if (RV.log && RV.log.length)
       h += `<h3 class="hq">📜 Histórico</h3><ul class="rvlog">${RV.log
         .map((l) => {
@@ -654,7 +657,7 @@
       return;
     }
     if (t.closest("[data-rvdef]")) {
-      rvDefend();
+      dfStart("biz");
       return;
     }
     if (t.closest("[data-rvpay]")) {
@@ -662,7 +665,7 @@
       return;
     }
     if (t.closest("[data-rvctr]")) {
-      rvCounter();
+      dfStart("ctr");
       return;
     }
     const cf = t.closest("[data-csf]");

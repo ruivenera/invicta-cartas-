@@ -49,6 +49,7 @@
     ];
   }
   function dlTacB(tac, r) {
+    if (!tac || tac === "none") return 0;
     return tac === "rap" ? (r < 2 ? 1 : 0) : tac === "res" ? (r >= 3 ? 1 : 0) : r === 2 ? 2 : 0;
   }
   /* a melhor equipa que cabe no orçamento (para quem ainda não escolheu) */
@@ -268,27 +269,28 @@
     return Math.random() < 0.75 ? o[0] : o[1];
   }
   function dlNewRound() {
-    DLM.cur = { mine: null, stat: dlChooser() === "op" ? dlGhostStat() : null, spy: false, adr: 0, gm: 0, done: false };
+    DLM.cur = { mine: null, stat: dlChooser() === "op" ? dlGhostStat() : null, spy: false, adr: 0, gm: 0, ex: 0, done: false };
     DLM.ph = "pick";
   }
   function dlRender() {
     const M = DLM,
       box = $("dlBox");
     if (!M || !box) return;
-    const dots = Array.from({ length: 5 }, (_, k) => {
+    const NR = M.n || 5,
+      dots = Array.from({ length: NR }, (_, k) => {
         const l = M.log[k];
         return `<i class="${l ? l.w : k === M.r && M.ph !== "intro" && M.ph !== "end" ? "on" : ""}"></i>`;
       }).join(""),
       me = famLoad(),
       head = `<div class="dlsb"><div class="dlpl"><span class="famav">${esc(me.av || "🦊")}</span><b>Tu</b><em>${M.sc[0]}</em></div><div class="dlrd">${dots}</div><div class="dlpl op"><em>${M.sc[1]}</em><b>${esc(M.o.nm)}</b><span class="famav">${esc(M.o.av || "🙂")}</span></div></div>`;
     if (M.ph === "intro") {
-      box.innerHTML = `<div class="dld">${head}<h2 class="hti dlti">⚔️ Duelo da Invicta${M.treino ? " · treino" : ` · Jornada ${dlJor()}`}</h2><div class="dlfan me">${M.my.map((x) => dlCard(x, "sm")).join("")}</div><div class="dlvsb">VS</div><div class="dlfan op">${M.op.map(() => dlBack()).join("")}</div><ul class="dlrules"><li>5 rounds, cada carta joga uma vez.</li><li>Nos rounds 1, 3 e 5 escolhes tu a estatística. Nos rounds 2 e 4 escolhe ${esc(M.o.nm)} e tu respondes com a carta certa.</li><li>Trunfos, um de cada: 🕵️ Espiar, 💪 Adrenalina (+2) e 🎯 Golpe de mestre (até +3).</li>${M.treino ? "<li>No treino não há prémios nem pontos.</li>" : "<li>Se fechares a meio, os rounds que faltam contam como perdidos.</li>"}</ul><div class="ftra"><button class="hgo" data-dlgo>⚔️ Começar</button><button class="sec" data-close>Agora não</button></div></div>`;
+      box.innerHTML = `<div class="dld">${head}<h2 class="hti dlti">${M.ti ? esc(M.ti) : `⚔️ Duelo da Invicta${M.treino ? " · treino" : ` · Jornada ${dlJor()}`}`}</h2>${M.sub ? `<p class="dlsub">${M.sub}</p>` : ""}<div class="dlfan me">${M.my.map((x) => dlCard(x, "sm")).join("")}</div><div class="dlvsb">VS</div><div class="dlfan op">${M.op.map(() => dlBack()).join("")}</div><ul class="dlrules">${M.rules ? M.rules.map((x) => `<li>${x}</li>`).join("") : ""}${M.rules ? "" : `<li>5 rounds, cada carta joga uma vez.</li>`}${M.rules ? "" : `<li>Nos rounds 1, 3 e 5 escolhes tu a estatística. Nos rounds 2 e 4 escolhe ${esc(M.o.nm)} e tu respondes com a carta certa.</li><li>Trunfos, um de cada: 🕵️ Espiar, 💪 Adrenalina (+2) e 🎯 Golpe de mestre (até +3).</li>${M.treino ? "<li>No treino não há prémios nem pontos.</li>" : "<li>Se fechares a meio, os rounds que faltam contam como perdidos.</li>"}`}</ul><div class="ftra"><button class="hgo" data-dlgo>⚔️ Começar</button><button class="sec" data-close>Agora não</button></div></div>`;
       return;
     }
     if (M.ph === "end") {
       const win = M.sc[0] > M.sc[1],
         draw = M.sc[0] === M.sc[1];
-      box.innerHTML = `<div class="dld">${head}<div class="dlend ${win ? "w" : draw ? "e" : "l"}"><em>${win ? "🏆" : draw ? "🤝" : "💥"}</em><h2 class="hti">${win ? "Ganhaste o duelo!" : draw ? "Empate!" : `${esc(M.o.nm)} ganhou`}</h2><b>${M.sc[0]} - ${M.sc[1]}</b><p>${M.treino ? "Treino feito. Quando os duelos abrirem, é a sério." : M.ok ? (win ? "+1 pacote e +100 XP da temporada." : draw ? "+50 XP da temporada." : "+30 XP da temporada. Para a semana há mais.") : "📶 Sem ligação: guardei o resultado e envio quando houver rede."}</p></div><ol class="dllog">${M.log
+      box.innerHTML = `<div class="dld">${head}<div class="dlend ${win ? "w" : draw ? "e" : "l"}"><em>${win ? "🏆" : draw ? "🤝" : "💥"}</em><h2 class="hti">${M.endH ? esc(M.endH) : win ? "Ganhaste o duelo!" : draw ? "Empate!" : `${esc(M.o.nm)} ganhou`}</h2><b>${M.sc[0]} - ${M.sc[1]}</b><p>${M.endTxt ? M.endTxt : M.treino ? "Treino feito. Quando os duelos abrirem, é a sério." : M.ok ? (win ? "+1 pacote e +100 XP da temporada." : draw ? "+50 XP da temporada." : "+30 XP da temporada. Para a semana há mais.") : "📶 Sem ligação: guardei o resultado e envio quando houver rede."}</p></div><ol class="dllog">${M.log
         .map((l, k) => `<li class="${l.w}"><span>R${k + 1}</span>${esc(l.t)}</li>`)
         .join("")}</ol><div class="ftra"><button class="hgo" data-close>Fechar</button></div></div>`;
       if (win && !M.treino) fireworks();
@@ -304,14 +306,15 @@
       ctl = "";
     if (C.done) {
       msg = C.res;
-      ctl = `<button class="hgo" data-dlnx>${M.r >= 4 ? "🏁 Ver o resultado" : `➡️ Round ${M.r + 2}`}</button>`;
+      ctl = `<button class="hgo" data-dlnx>${M.r >= NR - 1 ? "🏁 Ver o resultado" : `➡️ Round ${M.r + 2}`}</button>`;
     } else if (C.mine == null) {
       msg = chooseMe ? `Round ${M.r + 1}: escolhe a carta. Depois escolhes a estatística.` : `Round ${M.r + 1}: ${esc(M.o.nm)} joga em <b>${STN[stat]}</b>. Responde com a tua melhor carta nisso.`;
     } else if (chooseMe && stat == null) {
       msg = `Escolhe a estatística de ${esc(mine.nm)}.`;
       ctl = `<div class="dlstats">${STN.map((s, k) => `<button class="dlsbtn" data-dls="${k}"><small>${s}</small><b>${mine.st[k]}</b></button>`).join("")}</div>`;
     } else {
-      msg = `${esc(mine.nm)} em <b>${STN[stat]}</b>: ${mine.st[stat] + C.adr + C.gm}${C.adr || C.gm ? ` (com +${C.adr + C.gm})` : ""}. Usa um trunfo ou revela.`;
+      const bo = C.adr + C.gm + (C.ex || 0);
+      msg = `${esc(mine.nm)} em <b>${STN[stat]}</b>: ${mine.st[stat] + bo}${bo ? ` (com +${bo})` : ""}. Usa um trunfo ou revela.`;
       ctl = `<button class="hgo dlrev" data-dlrev>⚔️ Revelar</button>`;
     }
     const canSpy = M.tr.spy && !C.spy && !C.done && C.mine == null,
@@ -319,7 +322,9 @@
     box.innerHTML = `<div class="dld">${head}<div class="dlar"><div class="dlslot me ${C.done ? (C.w === "w" ? "win" : C.w === "l" ? "lose" : "") : ""}">${mine ? dlCard(mine, "", stat) : `<div class="dlc ph">?</div>`}${C.done ? `<span class="dlval">${C.mv}</span>` : ""}</div><div class="dlvs">VS</div><div class="dlslot op ${C.done ? (C.w === "l" ? "win" : C.w === "w" ? "lose" : "") : ""}">${showOp ? dlCard(oc, C.done && !C.spyShown ? "flip" : "", stat) : dlBack()}${C.done ? `<span class="dlval">${C.ov}</span>` : ""}</div></div><p class="dlmsg ${C.done ? "ban " + C.w : ""}">${msg}</p>${ctl}${
       C.done
         ? ""
-        : `<div class="dltr"><button data-dlt="spy" ${canSpy ? "" : "disabled"} class="${M.tr.spy ? "" : "used"}">🕵️ Espiar</button><button data-dlt="adr" ${canBoost && M.tr.adr ? "" : "disabled"} class="${M.tr.adr ? "" : "used"}">💪 Adrenalina</button><button data-dlt="gm" ${canBoost && M.tr.gm ? "" : "disabled"} class="${M.tr.gm ? "" : "used"}">🎯 Golpe de mestre</button></div>`
+        : `<div class="dltr"><button data-dlt="spy" ${canSpy ? "" : "disabled"} class="${M.tr.spy ? "" : "used"}">🕵️ Espiar</button><button data-dlt="adr" ${canBoost && M.tr.adr ? "" : "disabled"} class="${M.tr.adr ? "" : "used"}">💪 Adrenalina</button><button data-dlt="gm" ${canBoost && M.tr.gm ? "" : "disabled"} class="${M.tr.gm ? "" : "used"}">🎯 Golpe de mestre</button>${Object.entries(M.ex || {})
+            .map(([k, x]) => `<button data-dlt="${k}" ${canBoost && M.tr[k] ? "" : "disabled"} class="${M.tr[k] ? "" : "used"}">${x[0]}</button>`)
+            .join("")}</div>`
     }<div class="dlhand">${M.hand
       .map((k) => `<button class="dlh ${C.mine === k ? "sel" : ""}" data-dlc="${k}" ${C.mine != null || C.done ? "disabled" : ""}>${dlCard(M.my[k], "sm", stat)}</button>`)
       .join("")}</div><div id="dlMg"></div></div>`;
@@ -344,7 +349,7 @@
       a = M.my[C.mine],
       b = M.op[M.r],
       k = C.stat,
-      mv = a.st[k] + C.adr + C.gm,
+      mv = a.st[k] + C.adr + C.gm + (C.ex || 0),
       ov = b.st[k] + dlTacB(M.otac, M.r);
     let w = mv > ov ? "w" : mv < ov ? "l" : "e";
     let why = "";
@@ -373,7 +378,7 @@
   }
   function dlNext() {
     const M = DLM;
-    if (M.r >= 4) return dlEnd();
+    if (M.r >= (M.n || 5) - 1) return dlEnd();
     M.r++;
     dlNewRound();
     dlRender();
@@ -382,13 +387,17 @@
     const M = DLM;
     if (!M || M.ph === "end") return;
     if (forfeit) {
-      while (M.log.length < 5) {
+      while (M.log.length < (M.n || 5)) {
         M.log.push({ w: "l", t: "Desististe deste round" });
         M.sc[1]++;
       }
     }
     M.ph = "end";
-    if (!M.treino) {
+    if (M.mode) {
+      try {
+        M.onEnd(M, forfeit);
+      } catch (e) {}
+    } else if (!M.treino) {
       const S = dlS();
       S.pend = { wk: M.wk, d: M.pid, sc: M.sc.slice(), log: M.log.map((l) => l.t) };
       save();
@@ -506,7 +515,7 @@
     if (tr) {
       const k = tr.dataset.dlt;
       if (k === "spy" && DLM.tr.spy) {
-        DLM.tr.spy = 0;
+        DLM.tr.spy = Math.max(0, DLM.tr.spy - 1);
         DLM.cur.spy = true;
         sfx("click");
         return dlRender();
@@ -518,6 +527,12 @@
         return dlRender();
       }
       if (k === "gm") return dlGolpe();
+      if (DLM.ex && DLM.ex[k] && DLM.tr[k] && DLM.cur && DLM.cur.mine != null && DLM.cur.stat != null && !DLM.cur.done) {
+        DLM.tr[k] = 0;
+        DLM.cur.ex = (DLM.cur.ex || 0) + DLM.ex[k][1];
+        sfx("lock");
+        return dlRender();
+      }
     }
     if (t.closest("[data-dlrev]")) return dlReveal();
     if (t.closest("[data-dlnx]")) return dlNext();

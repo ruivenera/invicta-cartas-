@@ -566,7 +566,7 @@
   const BIZ = D.filter((c) => c.kind === "brand");
   let zSel = "Baixa",
     sel = { t: "z", v: "Baixa" },
-    layers = { z: true, b: true, g: true, p: false },
+    layers = { z: true, b: true, g: true, p: false, n: true },
     zoom = 1;
   const HMAX = 12;
   function pend(c) {
@@ -587,7 +587,7 @@
       p = Math.floor(pend(c));
     if (s === "own") {
       const o = Math.floor(opPend(c));
-      return `<div class="bact"><button class="bb col" data-col="${c.i}" ${p < 1 && o < 1 ? "disabled" : ""}>💶 ${eur(p)}${o ? ` + 💵 ${eur(o)}` : ""}</button><button class="bb" data-gerir="${c.i}">⚙️ Gerir</button></div>`;
+      return `<div class="bact"><button class="bb col" data-col="${c.i}" ${p < 1 ? "disabled" : ""}>💶 ${eur(p)}</button>${o >= 1 ? `<button class="bb" data-vdgo="${c.i}">🚐 ${eur(o)}</button>` : ""}<button class="bb" data-gerir="${c.i}">⚙️ Gerir</button></div>`;
     }
     if (s === "nocard") return `<button class="bb" disabled>🎴 Precisas da carta</button>`;
     if (s === "req") return `<button class="bb" disabled>🔒 Só depois do Golpe Final</button>`;
@@ -636,10 +636,14 @@
           on = sel.t === "g" && sel.v === gk;
         return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "🔒" : dn ? "✓" : "🎯"}</text></g>`;
       }).join("");
-    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + patrolSVG(k);
+    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + patrolSVG(k);
   }
   function panel() {
     let h = "";
+    if (sel.t === "n") {
+      $("mpanel").innerHTML = ngPanel(sel.v);
+      return;
+    }
     if (sel.t === "z") {
       const z = Z.find((x) => x[0] === sel.v),
         ch = D.filter((c) => !c.kind && c.pl === z[0]),
@@ -715,11 +719,6 @@
     list.forEach((c) => {
       v += Math.floor(pend(c));
       biz[c.i] = Date.now();
-      const o = Math.floor(opPend(c));
-      if (o > 0) {
-        w += o;
-        BX[c.i].ot = Date.now();
-      }
     });
     if (v < 1 && w < 1) {
       note("Ainda não há rendimento para recolher.");
@@ -1431,7 +1430,9 @@
             baseB(g, t) +
             luxB(t) +
             dogB() +
-            x12B(g, t),
+            x12B(g, t) -
+            repPen(g) -
+            dfSab(),
         ),
       ),
     );
@@ -1458,6 +1459,7 @@
       return;
     }
     golpes.dirty = false;
+    gsBarUI();
     score.m = new Map();
     score.b = null;
     try {
@@ -1507,7 +1509,7 @@
         ch = chance(g, t),
         ok = !lk && t.every((x) => x.c),
         dn = !!done[g.id];
-      return `<article class="gp ${lk ? "lock" : ""} ${dn ? "done" : ""}"><div class="gh"><span class="ge">${g.e}</span><div><h3>${esc(g.n)}</h3><div class="gmeta">${wxTag(g)}<span>📍 ${esc(g.pl)}</span><span class="pfc2" style="--pc:${POLF[g.ag].col}">${POLF[g.ag].e} ${POLF[g.ag].n}</span>${g.pj ? `<span class="pfc2" style="--pc:${POLF.pji.col}">🕵️ PJI</span>` : ""}${g.army ? `<span class="pfc2" style="--pc:${POLF.army.col}">🪖 Exército</span>` : ""}<span>Dificuldade ${g.diff}</span><span>💵 ${eur(dn ? Math.round(g.rw * 0.4) : g.rw)}</span>${evBonus(g) ? `<span class="ok">✨ +${evBonus(g)}% bónus</span>` : ""}${dn ? `<span class="ok">✅ Concluído</span>` : ""}${planTeam(g) ? `<span class="ok">📋 Plano pronto</span>` : ""}</div></div></div>
+      return `<article class="gp ${lk ? "lock" : ""} ${dn ? "done" : ""}"><div class="gh"><span class="ge">${g.e}</span><div><h3>${esc(g.n)}</h3><div class="gmeta">${gsTag(g)}${wxTag(g)}<span>📍 ${esc(g.pl)}</span><span class="pfc2" style="--pc:${POLF[g.ag].col}">${POLF[g.ag].e} ${POLF[g.ag].n}</span>${g.pj ? `<span class="pfc2" style="--pc:${POLF.pji.col}">🕵️ PJI</span>` : ""}${g.army ? `<span class="pfc2" style="--pc:${POLF.army.col}">🪖 Exército</span>` : ""}<span>Dificuldade ${g.diff}</span><span>💵 ${eur(dn ? Math.round(g.rw * 0.4) : g.rw)}</span>${evBonus(g) ? `<span class="ok">✨ +${evBonus(g)}% bónus</span>` : ""}${dn ? `<span class="ok">✅ Concluído</span>` : ""}${planTeam(g) ? `<span class="ok">📋 Plano pronto</span>` : ""}</div></div></div>
     <p>${lk ? "🔒 Completa o golpe anterior para desbloquear." : esc(g.intro)}</p>
     <div class="slots">${t.map((x) => (x.c ? `<div class="slot2" title="${esc(x.c.nm)}">${lzPic(x.c)}<b>${esc(x.c.nm)}</b></div>` : `<div class="slot2 miss">Falta: ${SLN[x.sl]}</div>`)).join("")}</div>
     <div class="prob"><i><b style="width:${lk ? 0 : ch}%"></b></i><span>${lk ? "🔒 Bloqueado" : ok ? ch + "% de sucesso" : "Equipa incompleta"}</span></div>
@@ -1610,8 +1612,8 @@
     $("hInc").textContent = eur(incAll()) + "/h";
     const pp = Math.floor(pendAll()),
       po = Math.floor(opAll());
-    $("hPend").textContent = eur(pp + po);
-    $("hCol").disabled = pp + po < 1;
+    $("hPend").textContent = eur(pp) + (po >= 1 ? ` · 📦 ${eur(po)}` : "");
+    $("hCol").disabled = pp < 1;
     $("tE").textContent = eur(euros);
     $("tW").textContent = stars(wanted);
     if (document.body.dataset.v === "inicio") dash();

@@ -78,7 +78,7 @@
       gs: { plan: "plan", equipa: "plan", gym: "gym", rivais: "riv" },
       ls: { mn: "mn", sv: "serv" },
       cm: { com: "com" },
-      ns: { caves: "cave" },
+      ns: { caves: "cave", vendas: "cave" },
       ms: { base: "base" },
     }[kind];
     const k = m && m[s];
@@ -102,6 +102,7 @@
       ['[data-ls="sv"]', "serv"],
       ['[data-cms="com"]', "com"],
       ['[data-nss="caves"]', "cave"],
+      ['[data-nss="vendas"]', "cave"],
       ['[data-mss="base"]', "base"],
     ];
     sel.forEach(([q, k]) =>

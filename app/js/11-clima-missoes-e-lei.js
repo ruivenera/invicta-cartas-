@@ -46,12 +46,16 @@
     if (WX && WX.src === "live" && Date.now() - WX.t < 30 * 6e4) return;
     try {
       const r = await fetch(
-        "https://api.open-meteo.com/v1/forecast?latitude=41.15&longitude=-8.61&current=temperature_2m,weather_code,wind_speed_10m&timezone=Europe%2FLisbon",
+        "https://api.open-meteo.com/v1/forecast?latitude=41.15&longitude=-8.61&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Europe%2FLisbon",
       );
       if (!r.ok) throw 0;
-      const c = (await r.json()).current;
+      const j = await r.json(),
+        c = j.current,
+        dl = j.daily;
       if (!c) throw 0;
       WX = { ty: wxType(c.weather_code), tp: Math.round(c.temperature_2m), w: Math.round(c.wind_speed_10m), src: "live", t: Date.now() };
+      if (dl && Array.isArray(dl.weather_code))
+        WX.fc = dl.weather_code.slice(0, 3).map((k, q) => ({ ty: wxType(k), mx: Math.round(dl.temperature_2m_max[q]), mn: Math.round(dl.temperature_2m_min[q]) }));
       try {
         localStorage.setItem("invictaWx", JSON.stringify(WX));
       } catch (e) {}

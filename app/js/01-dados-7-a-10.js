@@ -2925,7 +2925,7 @@
   const BROOM = {
     cmd: ["🖥️", "Sala de comando", "+1% em todos os golpes por nível."],
     ars: ["🔫", "Arsenal", "+2% por nível nos golpes com arma na equipa."],
-    gar: ["🚗", "Garagem", "+2% por nível nos golpes com veículo na equipa."],
+    gar: ["🚗", "Garagem", "+2% por nível nos golpes com veículo na equipa e +1 carrinha de vendas por nível."],
     gym: ["🏋️", "Ginásio da base", "Treinos 15% mais rápidos por nível."],
     cof: ["🔒", "Cofre", "Protege 25% do dinheiro sujo por nível contra os Corvos e as rusgas."],
     rad: ["📡", "Sala de rádio", "−5 de alerta no início de cada golpe por nível."],

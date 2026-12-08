@@ -142,7 +142,7 @@
   function opPend(c) {
     if (!opOn(c)) return 0;
     const b = BX[c.i];
-    return Math.min(HMAX, (Date.now() - (b.ot || Date.now())) / 3.6e6) * opInc(c);
+    return Math.min(stkH(), (Date.now() - (b.ot || Date.now())) / 3.6e6) * opInc(c);
   }
   function opAll() {
     return BIZ.reduce((a, c) => a + opPend(c), 0);
@@ -600,6 +600,10 @@
       opBuilder(i);
       return;
     }
+    if (mode === "tun") {
+      tnPick(i);
+      return;
+    }
     if (mode === "opold") {
       h += `<h3 class="hq">☠️ Montar operação na cave</h3><p class="hbase">Rende dinheiro sujo e faz subir a investigação da PJI. Com 100%, há rusga.</p><div class="apps">${Object.entries(
         OPT,
@@ -618,11 +622,11 @@
       la = lavAvail(c),
       op1 = Math.floor(opPend(c));
     h += `<div class="bzg">
-   <div class="bzs"><strong>💶 Rendimento limpo</strong><p><b>${eur(bInc(c))}/h</b> · acumula até ${HMAX} h</p><button class="bb col" data-col="${i}" ${p < 1 && op1 < 1 ? "disabled" : ""}>Recolher ${eur(p)}${op1 ? ` + ${eur(op1)} sujos` : ""}</button></div>
+   <div class="bzs"><strong>💶 Rendimento limpo</strong><p><b>${eur(bInc(c))}/h</b> · acumula até ${HMAX} h</p><button class="bb col" data-col="${i}" ${p < 1 ? "disabled" : ""}>Recolher ${eur(p)}</button></div>
    <div class="bzs"><strong>🧺 Lavagem</strong><p>Lava <b>${eur(lavCap(c))}/h</b> com taxa de <b>${lavFee(c)}%</b>. Disponível agora: <b>${eur(la)}</b>.</p><button class="bb lavb" data-lav="${i}" ${la < 1 || sujo < 1 ? "disabled" : ""}>Lavar ${eur(Math.min(la, Math.floor(sujo)))} sujos</button></div>
    <div class="bzs"><strong>👔 Gerente</strong>${m ? `<div class="bzm"><span class="im">${pic(m)}</span><p><b>${esc(m.nm)}</b><br>+${Math.round((mgrMult(c) - 1) * 100)}% rendimento · −${Math.round(mgrS(c, 3) / 2)}% taxa</p></div>` : `<p>Ninguém a gerir. Um bom gerente sobe o rendimento e baixa a taxa de lavagem.</p>`}<button class="bb" data-bzmode="mgr">${m ? "Trocar gerente" : "Escolher gerente"}</button></div>
    <div class="bzs ${op ? "ilg" : ""}"><strong>☠️ Operação na cave</strong>${op ? `<p>${op.n}: <b>${eur(opInc(c))} sujos/h</b> · investigação +${opHeat(c).toLocaleString("pt-PT")}/h${off ? `<br>🚨 Fechada pela PJI até às ${new Date(b.off).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}` : ""}</p><button class="bb" data-bzop="">Desmontar</button>` : hasCave(c) ? `<p>A cave está vazia. Podes montar contrafação, contrabando, jogo ilegal, tráfico ou um negócio obscuro desta zona.</p><button class="bb buy" data-bzmode="op">Montar operação</button>` : `<p>Este negócio não tem cave. Rende só dinheiro limpo.</p>`}</div>
-  </div><p class="hbase">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo: <b>${eur(Math.floor(sujo))}</b> · 💶 Limpo: <b>${eur(euros)}</b></p><button class="hx" data-bzclose>Fechar</button>`;
+  ${bzMore(i)}</div><p class="hbase">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo: <b>${eur(Math.floor(sujo))}</b> · 💶 Limpo: <b>${eur(euros)}</b></p><button class="hx" data-bzclose>Fechar</button>`;
     $("bzBox").innerHTML = h;
     if (!$("dBiz").open) {
       try {

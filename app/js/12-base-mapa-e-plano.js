@@ -83,6 +83,7 @@
   function negRefresh() {
     if (NSUB === "meus") negUI();
     else if (NSUB === "caves") caveUI();
+    else if (NSUB === "vendas") vdUI();
     else bizList();
   }
   function negUI() {
@@ -94,8 +95,8 @@
       pc = Math.floor(pendAll()),
       pd = Math.floor(opAll()),
       la = lavAll();
-    let h = `<div class="ngs"><div><small>💶 Limpo por hora</small><b>${eur(incAll())}</b></div><div><small>💵 Sujo por hora</small><b>${eur(dirtyH)}</b></div><div><small>📥 Por recolher</small><b>${eur(pc)}${pd ? ` + ${eur(pd)}` : ""}</b></div><div><small>🧺 Lavagem disponível</small><b>${eur(la)}</b></div></div>
-  <div class="ngact"><button class="bb col" data-ncol ${pc + pd < 1 ? "disabled" : ""}>💶 Recolher tudo</button><button class="bb buy" data-nlav ${la < 1 || sujo < 1 ? "disabled" : ""}>🧺 Lavar tudo</button></div><p class="hbase ngpj">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo na mão: <b>${eur(Math.floor(sujo))}</b></p>`;
+    let h = `<div class="ngs"><div><small>💶 Limpo por hora</small><b>${eur(incAll())}</b></div><div><small>💵 Sujo por hora</small><b>${eur(dirtyH)}</b></div><div><small>📥 Por recolher</small><b>${eur(pc)}</b></div><div><small>📦 Mercadoria nas caves</small><b>${eur(pd)}</b></div><div><small>🧺 Lavagem disponível</small><b>${eur(la)}</b></div></div>
+  <div class="ngact"><button class="bb col" data-ncol ${pc < 1 ? "disabled" : ""}>💶 Recolher tudo</button>${pd >= 1 ? `<button class="bb" data-vdmap>🚐 Vender mercadoria</button>` : ""}<button class="bb buy" data-nlav ${la < 1 || sujo < 1 ? "disabled" : ""}>🧺 Lavar tudo</button></div><p class="hbase ngpj">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo na mão: <b>${eur(Math.floor(sujo))}</b></p>`;
     h = mbBox() + h;
     if (!own.length) {
       morph(el, h + `<p class="rvcalm">Ainda não tens negócios. Escolhe o negócio grátis acima ou vai a 🛒 À venda: com a carta da marca, compras o negócio e começa a render.</p>`);
@@ -119,7 +120,7 @@
             .join("")}</span>`
         : ""
     }</div>
-    <div class="ngb"><button class="bb col" data-col="${c.i}" ${p < 1 && o < 1 ? "disabled" : ""}>💶 ${eur(p)}${o ? ` + ${eur(o)}` : ""}</button><button class="bb" data-gerir="${c.i}">⚙️ Gerir</button>${cv ? `<button class="bb" data-ncave="${c.i}">🕳️ Cave</button>` : ""}</div></div>`;
+    <div class="ngb"><button class="bb col" data-col="${c.i}" ${p < 1 ? "disabled" : ""}>💶 ${eur(p)}</button>${o >= 1 ? `<button class="bb" data-vdgo="${c.i}">🚐 ${eur(o)}</button>` : ""}<button class="bb" data-gerir="${c.i}">⚙️ Gerir</button>${cv ? `<button class="bb" data-ncave="${c.i}">🕳️ Cave</button>` : ""}${tnOf(c.i).length ? `<span class="ngtn">⛏️ ${tnOf(c.i).length}</span>` : ""}</div></div>`;
       })
       .join("")}</div>`;
     morph(el, h);
@@ -208,7 +209,7 @@
     if (!el) return;
     const L = BS.lv || {},
       tot = Object.values(L).reduce((a, v) => a + v, 0);
-    el.innerHTML = `${baseSVG()}<p class="hbase">⭐ ${tot} de ${Object.keys(BROOM).length * 3} melhorias · O nível 1 só custa dinheiro. Os níveis 2 e 3 precisam da carta da sala.</p><div class="bsrl">${Object.entries(
+    el.innerHTML = `${dfCard()}${baseSVG()}<p class="hbase">🛡️ Os Corvos atacam a base de vez em quando: cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro.</p><p class="hbase">⭐ ${tot} de ${Object.keys(BROOM).length * 3} melhorias · O nível 1 só custa dinheiro. Os níveis 2 e 3 precisam da carta da sala.</p><div class="bsrl">${Object.entries(
       BROOM,
     )
       .map(([k, r]) => {

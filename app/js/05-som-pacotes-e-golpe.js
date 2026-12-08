@@ -1069,6 +1069,8 @@
       }
       sujo += gain;
       done[g.id] = true;
+      gsWin(g, clean).forEach((x) => extra.push(x));
+      nwAdd(g.e, `${g.pl}: ${first ? "golpe espetacular" : "outra vez"} no ${g.n}. A polícia não tem suspeitos.`);
       let add = evCalm() ? 0 : a.st;
       if (H.alert >= 50 && !evCalm()) {
         add++;
