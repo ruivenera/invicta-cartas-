@@ -13040,3 +13040,11 @@ body.fr-t1 .card::after {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+/* cartas por desbloquear: só se vê o trabalho */
+.card.hid .cnp strong {
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+.back.hidb p {
+  font-style: italic;
+}

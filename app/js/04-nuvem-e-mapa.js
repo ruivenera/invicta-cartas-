@@ -198,9 +198,10 @@
     }
     cur = i;
     favBtn(i);
+    $("favB").hidden = $("phB").hidden = !cnt[i];
     $("phX").hidden = !PH.has(i);
-    $("upg").innerHTML = upgUI(c);
-    $("eqp").innerHTML = znCardLine(c) + eqUI(c) + cardX(c);
+    $("upg").innerHTML = cnt[i] ? upgUI(c) : "";
+    $("eqp").innerHTML = znCardLine(c) + (cnt[i] ? eqUI(c) + cardX(c) : "");
     $("fi").className = "fi";
     $("fi").innerHTML = `<div>${front(c)}</div><div>${back(c)}</div>`;
     if (!$("dView").open) $("dView").showModal();

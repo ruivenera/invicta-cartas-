@@ -449,7 +449,7 @@
       }</div></div>${AU.log.length ? `<ul class="obl">${AU.log.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
     } else {
       const n = auNext(),
-        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${D[AU.lot].nm}.` : "") : "";
+        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${cNm(D[AU.lot])}.` : "") : "";
       el.innerHTML = `<div class="auc off"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Todos os domingos das 19h à meia-noite há uma carta rara a leilão, contra os Corvos ou os Alfacinhas. Paga-se em sujo. Abre daqui a ${obLeft(n.getTime())}.${last ? " " + esc(last) : ""}</small></div></div></div>`;
     }
   }

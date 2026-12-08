@@ -486,15 +486,24 @@
   function pic(c) {
     return PH.has(c.i) ? `<img src="${PH.get(c.i)}" alt="">` : c.lk.img ? `<img src="${c.lk.img}" alt="" loading="lazy">` : art(c);
   }
-  function front(c, cls = "") {
+  function front(c, cls = "", rev) {
     if (c.kind === "sec" && !cnt[c.i]) return mystery(c);
     if (c.cap && !capOn(c.cap) && !cnt[c.i]) return capMyst(c);
     const f = F[c.f],
-      n = cnt[c.i] || 0;
-    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
+      n = cnt[c.i] || 0,
+      hid = !n && !rev;
+    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}${hid ? " hid" : ""}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${hid ? `Carta por descobrir: ${esc(c.role)}` : esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${hid ? "???" : esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind && !hid ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
+  }
+  /* nome de uma carta: só se vê depois de a teres */
+  function cNm(c) {
+    return cnt[c.i] ? c.nm : "??? (" + c.role + ")";
   }
   function back(c) {
     const f = F[c.f];
+    if (!cnt[c.i])
+      return `<div class="card r-${c.r}" style="--fc:${f.k}"><div class="back hidb"><h3>???</h3><div class="nick">${esc(c.role)}</div><p>🔒 Ainda não tens esta carta. Por agora só se sabe o trabalho. O nome, a história e os números aparecem quando a ganhares.</p><div class="tags"><span>${c.kind ? "🏷️ " + esc(c.role) : "👤 " + esc(c.role)}</span></div>${(c.kind ? STL[c.kind] : STN)
+        .map((s) => `<div class="st"><span>${s}</span><i><b style="width:0%"></b></i><span>?</span></div>`)
+        .join("")}<div class="bk-foot"><span>${f.e} ${esc(f.n)}</span><span>${c.no}/${N} · ${c.holo ? "Holográfica" : esc(c.r)}</span></div></div></div>`;
     return `<div class="card r-${c.r}" style="--fc:${f.k}"><div class="back"><h3>${esc(c.nm)}</h3><div class="nick">“${esc(c.nk)}” · ${esc(c.role)}</div><p>${esc(c.bio)}</p><div class="tags">${
       c.kind === "event"
         ? `<span>🎯 ${esc(c.br)}</span>`

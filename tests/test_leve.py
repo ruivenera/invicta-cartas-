@@ -40,3 +40,23 @@ def test_modo_leve(app):
     assert app.ev("document.documentElement.classList.contains('lite')")
     app.ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close());siSet('cfg')")
     assert "Modo leve" in app.page.inner_text("[data-levebox]")
+
+
+def test_tres_cartas_do_inicio_aparecem_logo(app):
+    app.open(NOVO)
+    app.ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('inicio')")
+    assert app.ev("document.querySelectorAll('#fan .card').length") == 3
+
+
+def test_cartas_por_desbloquear_so_mostram_o_trabalho(app):
+    app.open(NOVO)
+    i = app.ev("D.findIndex((c,i)=>!cnt[i]&&!c.kind)")
+    nm, role = app.ev(f"[D[{i}].nm,D[{i}].role]")
+    h = app.ev(f"front(D[{i}])+back(D[{i}])")
+    assert nm not in h and "???" in h and role in h
+    assert app.ev(f"D[{i}].bio") not in h
+    app.ev(f"cnt[{i}]=1")
+    assert nm in app.ev(f"front(D[{i}])")
+    # na pesquisa, as cartas que não tens só aparecem pelo trabalho
+    app.ev(f"delete cnt[{i}];AQ=nq9(D[{i}].nm)")
+    assert i not in app.ev("scopeList().map(c=>c.i)")

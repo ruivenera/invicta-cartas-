@@ -13065,6 +13065,14 @@ body.fr-t1 .card::after {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+/* cartas por desbloquear: só se vê o trabalho */
+.card.hid .cnp strong {
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+.back.hidb p {
+  font-style: italic;
+}
 
 </style>
 </head>
@@ -13407,7 +13415,7 @@ body.fr-t1 .card::after {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "14.7";
+  const APPV = "14.8";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -20985,15 +20993,24 @@ body.fr-t1 .card::after {
   function pic(c) {
     return PH.has(c.i) ? `<img src="${PH.get(c.i)}" alt="">` : c.lk.img ? `<img src="${c.lk.img}" alt="" loading="lazy">` : art(c);
   }
-  function front(c, cls = "") {
+  function front(c, cls = "", rev) {
     if (c.kind === "sec" && !cnt[c.i]) return mystery(c);
     if (c.cap && !capOn(c.cap) && !cnt[c.i]) return capMyst(c);
     const f = F[c.f],
-      n = cnt[c.i] || 0;
-    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
+      n = cnt[c.i] || 0,
+      hid = !n && !rev;
+    return `<button class="card r-${c.r} ${cls}${SH[c.i] && n ? " shiny" : ""}${c.holo ? " holo" : ""}${c.ed ? " ed" : ""}${n ? "" : " lock"}${hid ? " hid" : ""}" data-i="${c.i}" style="--fc:${f.k}" aria-label="${hid ? `Carta por descobrir: ${esc(c.role)}` : esc(c.nm)}, ${esc(c.r)}"><span class="cin"><span class="ctop"><span>${f.e} ${esc(f.n)}</span>${lvl(c) > 1 ? `<i class="lvb">Nv ${lvl(c)}</i>` : ""}<b>${c.no}</b></span><span class="cart">${pic(c)}</span><span class="cnp"><strong>${hid ? "???" : esc(c.nm)}</strong><small>${esc(c.role)}</small></span></span><span class="rb">${c.holo ? "Holográfica" : esc(c.r)}${c.r === "Mítica" ? " ✨" : ""}</span>${c.ed ? `<span class="edb" title="Edição de Natal">🎄</span>` : ""}${!c.kind && !hid ? eqBadge(c) + spBadge(c) : ""}${SH[c.i] && n ? `<span class="shb" title="Brilhante">✨</span>` : ""}${n ? `<span class="own">${n > 1 ? "×" + n : "✓"}</span>` : ""}</button>`;
+  }
+  /* nome de uma carta: só se vê depois de a teres */
+  function cNm(c) {
+    return cnt[c.i] ? c.nm : "??? (" + c.role + ")";
   }
   function back(c) {
     const f = F[c.f];
+    if (!cnt[c.i])
+      return `<div class="card r-${c.r}" style="--fc:${f.k}"><div class="back hidb"><h3>???</h3><div class="nick">${esc(c.role)}</div><p>🔒 Ainda não tens esta carta. Por agora só se sabe o trabalho. O nome, a história e os números aparecem quando a ganhares.</p><div class="tags"><span>${c.kind ? "🏷️ " + esc(c.role) : "👤 " + esc(c.role)}</span></div>${(c.kind ? STL[c.kind] : STN)
+        .map((s) => `<div class="st"><span>${s}</span><i><b style="width:0%"></b></i><span>?</span></div>`)
+        .join("")}<div class="bk-foot"><span>${f.e} ${esc(f.n)}</span><span>${c.no}/${N} · ${c.holo ? "Holográfica" : esc(c.r)}</span></div></div></div>`;
     return `<div class="card r-${c.r}" style="--fc:${f.k}"><div class="back"><h3>${esc(c.nm)}</h3><div class="nick">“${esc(c.nk)}” · ${esc(c.role)}</div><p>${esc(c.bio)}</p><div class="tags">${
       c.kind === "event"
         ? `<span>🎯 ${esc(c.br)}</span>`
@@ -21623,9 +21640,10 @@ body.fr-t1 .card::after {
     }
     cur = i;
     favBtn(i);
+    $("favB").hidden = $("phB").hidden = !cnt[i];
     $("phX").hidden = !PH.has(i);
-    $("upg").innerHTML = upgUI(c);
-    $("eqp").innerHTML = znCardLine(c) + eqUI(c) + cardX(c);
+    $("upg").innerHTML = cnt[i] ? upgUI(c) : "";
+    $("eqp").innerHTML = znCardLine(c) + (cnt[i] ? eqUI(c) + cardX(c) : "");
     $("fi").className = "fi";
     $("fi").innerHTML = `<div>${front(c)}</div><div>${back(c)}</div>`;
     if (!$("dView").open) $("dView").showModal();
@@ -24596,7 +24614,7 @@ body.fr-t1 .card::after {
       .map((c, j) => {
         const sold = MN.b.includes(j),
           p = MNP[c.r];
-        return `<div class="mo ${sold ? "sold" : ""}"><div class="mcard">${front(c)}</div><div class="mi2"><strong>${esc(c.nm)}</strong><small>${esc(c.r)} · ${cnt[c.i] ? "já tens " + cnt[c.i] : "🆕 não tens"}</small><button class="bb buy" data-mn="${j}" ${sold || !canPay(p) ? "disabled" : ""}>${sold ? "✅ Comprada" : "💵 " + eur(p)}</button></div></div>`;
+        return `<div class="mo ${sold ? "sold" : ""}"><div class="mcard">${front(c)}</div><div class="mi2"><strong>${esc(cnt[c.i] ? c.nm : "???")}</strong><small>${esc(c.role)}</small><small>${esc(c.r)} · ${cnt[c.i] ? "já tens " + cnt[c.i] : "🆕 não tens"}</small><button class="bb buy" data-mn="${j}" ${sold || !canPay(p) ? "disabled" : ""}>${sold ? "✅ Comprada" : "💵 " + eur(p)}</button></div></div>`;
       })
       .join("");
     document.querySelectorAll("[data-pk]").forEach((b) => {
@@ -27902,7 +27920,7 @@ body.fr-t1 .card::after {
   }
   function scopeList() {
     const q = nq9(AQ.trim());
-    return D.filter((c) => inCat(c) && afOk(c) && (!q || nq9(c.nm + " " + c.nk + " " + c.role).includes(q)));
+    return D.filter((c) => inCat(c) && afOk(c) && (!q || nq9(cnt[c.i] ? c.nm + " " + c.nk + " " + c.role : c.role).includes(q)));
   }
   function ownOk(c) {
     return OWN === "have" ? !!cnt[c.i] : OWN === "miss" ? !cnt[c.i] : OWN === "shiny" ? !!(SH[c.i] && cnt[c.i]) : true;
@@ -27988,8 +28006,13 @@ body.fr-t1 .card::after {
         : null;
     return albumIO.o;
   }
+  function fanUI() {
+    const el = $("fan");
+    if (el) el.innerHTML = [5, 20, CORSA].map((i) => front(D[i], "", true)).join("");
+  }
   function album() {
     ownUI();
+    fanUI();
     if (!albumVis()) {
       album.dirty = true;
       return;
@@ -28026,7 +28049,6 @@ body.fr-t1 .card::after {
         })
         .join("") || `<p class="aempty">${afCount() ? `Nenhuma carta com estes filtros. <button class="afclr" data-afclr>✕ Limpar filtros</button>` : em[OWN]}</p>`;
     if (io) $("album").querySelectorAll(".card.ph").forEach((el) => io.observe(el));
-    $("fan").innerHTML = [5, 20, CORSA].map((i) => front(D[i])).join("");
     csSumUI();
     if ($("csd") && $("csd").open) csUI();
   }
@@ -32280,7 +32302,7 @@ body.fr-t1 .card::after {
       }</div></div>${AU.log.length ? `<ul class="obl">${AU.log.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
     } else {
       const n = auNext(),
-        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${D[AU.lot].nm}.` : "") : "";
+        last = AU.wk ? (AU.res === "win" ? `Último leilão: ganhaste ${D[AU.lot].nm}.` : AU.res === "lose" ? `Último leilão: ${auRv()[1]} levou ${cNm(D[AU.lot])}.` : "") : "";
       el.innerHTML = `<div class="auc off"><div class="auh"><em>🔨</em><div><b>Leilão de domingo à noite</b><small>Todos os domingos das 19h à meia-noite há uma carta rara a leilão, contra os Corvos ou os Alfacinhas. Paga-se em sujo. Abre daqui a ${obLeft(n.getTime())}.${last ? " " + esc(last) : ""}</small></div></div></div>`;
     }
   }

@@ -17,7 +17,7 @@
   }
   function scopeList() {
     const q = nq9(AQ.trim());
-    return D.filter((c) => inCat(c) && afOk(c) && (!q || nq9(c.nm + " " + c.nk + " " + c.role).includes(q)));
+    return D.filter((c) => inCat(c) && afOk(c) && (!q || nq9(cnt[c.i] ? c.nm + " " + c.nk + " " + c.role : c.role).includes(q)));
   }
   function ownOk(c) {
     return OWN === "have" ? !!cnt[c.i] : OWN === "miss" ? !cnt[c.i] : OWN === "shiny" ? !!(SH[c.i] && cnt[c.i]) : true;
@@ -103,8 +103,13 @@
         : null;
     return albumIO.o;
   }
+  function fanUI() {
+    const el = $("fan");
+    if (el) el.innerHTML = [5, 20, CORSA].map((i) => front(D[i], "", true)).join("");
+  }
   function album() {
     ownUI();
+    fanUI();
     if (!albumVis()) {
       album.dirty = true;
       return;
@@ -141,7 +146,6 @@
         })
         .join("") || `<p class="aempty">${afCount() ? `Nenhuma carta com estes filtros. <button class="afclr" data-afclr>✕ Limpar filtros</button>` : em[OWN]}</p>`;
     if (io) $("album").querySelectorAll(".card.ph").forEach((el) => io.observe(el));
-    $("fan").innerHTML = [5, 20, CORSA].map((i) => front(D[i])).join("");
     csSumUI();
     if ($("csd") && $("csd").open) csUI();
   }
