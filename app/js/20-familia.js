@@ -284,7 +284,7 @@
     return j.mu.filter((e) => e.p !== v.pid && e.id > (v.mus || 0)).length;
   }
   function muIcon(k) {
-    return { txt: "💬", carta: "🎴", nivel: "🏆", golpe: "🎯", troca: "🔄", duelo: "⚔️", entrou: "👋", tesouro: "👑", vg: "🌈", brilho: "✨" }[k] || "📰";
+    return { bairro: "🗺️", txt: "💬", carta: "🎴", nivel: "🏆", golpe: "🎯", troca: "🔄", duelo: "⚔️", entrou: "👋", tesouro: "👑", vg: "🌈", brilho: "✨" }[k] || "📰";
   }
   function muHTML() {
     const v = famLoad(),

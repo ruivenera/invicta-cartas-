@@ -361,6 +361,7 @@
     CMSUB = ulSub("cm", s) ? s || "album" : "album";
     document.querySelectorAll("[data-cm]").forEach((el) => el.classList.toggle("subhide", el.dataset.cm !== CMSUB));
     document.querySelectorAll("[data-cms]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cms === CMSUB ? "true" : "false"));
+    if (CMSUB === "bairros") znUI();
     if (CMSUB === "com") {
       if (!FP.ok.com) {
         FP.ok.com = 1;

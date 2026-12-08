@@ -64,7 +64,8 @@
   function afZones() {
     const m = {};
     D.forEach((c) => {
-      if (c.pl) m[c.pl] = (m[c.pl] || 0) + 1;
+      const z = znOf(c);
+      if (z) m[z] = (m[z] || 0) + 1;
     });
     return Object.entries(m).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt"));
   }
@@ -72,7 +73,7 @@
     const A = afGet();
     if (A.r.length && !A.r.includes(c.r)) return false;
     if (A.k.length && !A.k.includes(afKind(c))) return false;
-    if (A.z && c.pl !== A.z) return false;
+    if (A.z && znOf(c) !== A.z) return false;
     if (A.x.length) {
       const X = afXs();
       for (const k of A.x) {

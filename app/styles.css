@@ -12823,3 +12823,174 @@ body.fr-t1 .card::after {
   display: block;
   margin: 8px auto 0;
 }
+/* ================= Invicta 14.5: bairros ================= */
+.pin circle.zt {
+  fill: none;
+  stroke-width: 3;
+}
+.pin circle.zt.t1 {
+  stroke: #cd7f32;
+}
+.pin circle.zt.t2 {
+  stroke: #c0c7d4;
+}
+.pin circle.zt.t3 {
+  stroke: #ffd200;
+  stroke-width: 4;
+}
+.znl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.znh {
+  border-radius: var(--rad, 18px);
+  padding: 16px;
+  margin: 14px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.znh h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+.znh p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.znrw {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mut);
+}
+.znsum {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.znsum span:last-child {
+  color: var(--mut);
+  font-weight: 600;
+}
+.znday {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(212, 160, 23, 0.14);
+}
+.zng {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 30px;
+}
+.znt {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+.znt em {
+  font-style: normal;
+  font-size: 24px;
+}
+.znt b {
+  font-size: 14px;
+}
+.znt small {
+  color: var(--mut);
+  font-size: 12px;
+}
+.znt i,
+.znpan i {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.znt s,
+.znpan s {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  background: linear-gradient(90deg, #cd7f32, #ffd200);
+}
+.znt.t1 {
+  border-color: #cd7f32;
+}
+.znt.t2 {
+  border-color: #c0c7d4;
+}
+.znt.t3 {
+  border-color: #ffd200;
+  background: linear-gradient(160deg, rgba(255, 210, 0, 0.18), var(--panel));
+}
+.znpan {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13.5px;
+}
+.znpan small {
+  color: var(--mut);
+}
+.znd .znb,
+.znd .znn {
+  display: block;
+  font-size: 13px;
+  color: #c9cde0;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+.znd .ftra .hgo {
+  flex: 1;
+  font-size: 14px;
+}
+.znmap {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #eef0f7;
+  font: inherit;
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+.znc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.znc .card {
+  width: 100%;
+}

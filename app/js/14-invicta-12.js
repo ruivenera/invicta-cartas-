@@ -46,7 +46,7 @@
     return c ? (est(c)[0] >= 8 ? 3 : 2) : 0;
   }
   function x12B(g, t) {
-    const v = [mhB(g), plcB(g), disfB(t), jtB(), setB(), catB()],
+    const v = [mhB(g), plcB(g), disfB(t), jtB(), setB(), catB(), znB(g), locB(g, t)],
       pos = v.filter((x) => x > 0).reduce((a, x) => a + x, 0),
       neg = v.filter((x) => x < 0).reduce((a, x) => a + x, 0);
     return Math.min(12, pos) + neg + insB();

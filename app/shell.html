@@ -92,6 +92,7 @@
   <ol class="how">
     <li><em>🏆</em><div><strong>Temporada 1: O Tesouro da Invicta</strong><span>De 7 de dezembro de 2026 a 6 de junho de 2027. Tudo o que fazes dá XP: Rotina, ciclo do dia, golpes, pacotes e investimentos no tesouro. O passe tem 60 níveis e os prémios entram sozinhos, com seis cartas que só existem no passe. A 7 de cada mês sai um capítulo com 4 cartas novas e no último mês abre o Grande Golpe, para quem chegar ao nível 40.</span></div></li>
     <li><em>👨‍👩‍👧</em><div><strong>Jogar em família</strong><span>Cada pessoa instala a Invicta no seu telemóvel e entra na mesma família em Início → Família, com o código. Trocam cartas repetidas, dão prendas, cumprem juntos a meta da semana e há um ranking da temporada.</span></div></li>
+    <li><em>🗺️</em><div><strong>Bairros</strong><span>Cada carta é de um bairro do Porto. Em Coleção → Bairros vês quantas tens de cada um e ganhas medalhas: bronze com 1/4, prata com metade e ouro com todas. As medalhas dão pacotes e bónus nos golpes e nos negócios do bairro. Todos os dias há uma ronda grátis num bairro à escolha, e podes comprar pacotes só de um bairro.</span></div></li>
     <li><em>⚔️</em><div><strong>Duelos da família</strong><span>A partir de 14 de dezembro, há uma jornada por semana: desafias cada pessoa da família uma vez. Equipa de 5 pessoas com 14 pontos de orçamento, 5 rounds e três trunfos (Espiar, Adrenalina e Golpe de mestre). Quem acabar a semana em 1.º ganha um Pacote Dourado.</span></div></li>
     <li><em>📰</em><div><strong>Mural da família</strong><span>As cartas raras, os níveis da temporada, as trocas e os duelos aparecem sozinhos no mural. Podes escrever e reagir com 👏 😂 😮 🔥 ❤️.</span></div></li>
     <li><em>🔔</em><div><strong>Avisos no telemóvel</strong><span>Com a Invicta no ecrã principal (iOS 16.4 ou mais recente), liga os avisos em ⚙️ Definições. Ficas a saber das trocas da família, dos negócios cheios, do golpe novo, do leilão de domingo, da Rotina e da temporada. Nunca entre as 23h e as 9h.</span></div></li>
@@ -123,10 +124,11 @@
     <li><em>🔍</em><div><strong>Procura segredos</strong><span>Há doze segredos escondidos no mapa, no telemóvel e na própria app. Os contactos do 📱 Telemóvel dão pistas.</span></div></li>
   </ol>
 </div></details></div></section>
-<nav class="gsub csub" data-view="colecao" aria-label="Coleção"><div class="wrap gsw g2"><button data-cms="album" aria-pressed="true"><span>🎴</span>Álbum</button><button data-cms="com" aria-pressed="false"><span>💬</span>Comunidade<i class="rvdot" id="comDot" hidden></i></button></div></nav>
+<nav class="gsub csub" data-view="colecao" aria-label="Coleção"><div class="wrap gsw g3"><button data-cms="album" aria-pressed="true"><span>🎴</span>Álbum</button><button data-cms="bairros" aria-pressed="false"><span>🗺️</span>Bairros</button><button data-cms="com" aria-pressed="false"><span>💬</span>Comunidade<i class="rvdot" id="comDot" hidden></i></button></div></nav>
 <nav class="bar" aria-label="Filtrar" data-view="colecao" data-cm="album"><div class="wrap ownf" id="own" role="group" aria-label="Mostrar cartas"></div><div class="wrap" id="chips"></div><div class="wrap atools" id="atools" hidden><input id="aq" type="search" placeholder="🔎 Procurar carta" aria-label="Procurar carta"><select id="as" aria-label="Ordenar"><option value="n">Ordem do álbum</option><option value="r">Raridade</option><option value="lv">Nível</option><option value="dup">Mais repetidas</option><option value="new">Mais recentes</option><option value="nm">Nome (A a Z)</option><option value="st">Mais fortes</option></select><div id="afBox" class="afbox"></div></div><div class="wrap afon" id="afOn" hidden></div></nav>
 <section class="cstat" data-view="colecao" data-cm="album"><div class="wrap"><details class="csd" id="csd"><summary><span>📊 Estatísticas e coleções com bónus</span><b id="csSum"></b></summary><div id="csBox"></div></details></div></section>
 <main class="wrap" style="padding-bottom:40px" id="album" data-view="colecao" data-cm="album"></main>
+<section class="znsec" data-view="colecao" data-cm="bairros"><div class="wrap" id="znBox"></div></section>
 <section class="comsec" data-view="colecao" data-cm="com"><div class="wrap"><h2>💬 Comunidade</h2><p class="lede">O bairro ganha vida à medida que juntas pessoas. Os inocentes comentam os boatos dos golpes, a polícia desconfia e os ladrões gabam-se do que valem para entrar na equipa Venera.</p><div id="comBox"></div></div></section>
 
 
@@ -300,6 +302,7 @@
 <dialog id="dJg" class="heist" aria-label="Tribunal e prisão"><div class="hv"><div class="hbox" id="jgBox"></div></div></dialog>
 <dialog id="dFam" class="heist" aria-label="Trocas na família"><div class="hv"><div class="hbox" id="famDlg"></div></div></dialog>
 <dialog id="dDuel" class="heist dueldlg" aria-label="Duelos"><div class="hv"><div class="hbox" id="dlBox"></div></div></dialog>
+<dialog id="dZn" class="heist" aria-label="Bairro"><div class="hv"><div class="hbox" id="znDlg"></div></div></dialog>
 <dialog id="dTemp" class="heist" aria-label="Temporada 1"><div class="hv"><div class="hbox" id="t1Dlg"></div></div></dialog>
 <dialog id="dMg" class="heist mgdlg" aria-label="Escola da Velha Guarda"><div class="hv"><div class="hbox" id="mgDlg"></div></div></dialog>
 <dialog id="dBiz" class="heist"><div class="hv"><div class="hbox" id="bzBox"></div></div></dialog>

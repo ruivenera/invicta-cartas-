@@ -109,6 +109,7 @@
   });
   if (/workers\.dev$/.test(location.hostname)) bkEnsure();
   const save = () => {
+    znInv();
     try {
       localStorage.setItem(
         "invictaCartas",
@@ -199,7 +200,7 @@
     favBtn(i);
     $("phX").hidden = !PH.has(i);
     $("upg").innerHTML = upgUI(c);
-    $("eqp").innerHTML = eqUI(c) + cardX(c);
+    $("eqp").innerHTML = znCardLine(c) + eqUI(c) + cardX(c);
     $("fi").className = "fi";
     $("fi").innerHTML = `<div>${front(c)}</div><div>${back(c)}</div>`;
     if (!$("dView").open) $("dView").showModal();
@@ -208,7 +209,7 @@
     WG = { Comum: 0, Rara: 30, Épica: 16, Lendária: 8, Mítica: 6, Secreta: 0 };
   function draw(gold) {
     const w = gold && gold !== true ? gold : gold ? WG : W,
-      wf = (c) => (c.hx || c.ed || !relOk(c) ? 0 : w[c.r]),
+      wf = (c) => (c.hx || c.ed || !relOk(c) || (DRAWZ && znOf(c) !== DRAWZ) ? 0 : w[c.r]),
       tot = D.reduce((a, c) => a + wf(c), 0);
     let x = Math.random() * tot;
     for (const c of D) {
@@ -623,7 +624,7 @@
           ty = 24;
           an = "middle";
         }
-        return `<g class="pin ${on ? "on" : ""}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}"><circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
+        return `<g class="pin ${on ? "on" : ""}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
       }).join("");
     if (layers.g)
       s += GO.map((g, gk) => {
@@ -643,7 +644,7 @@
         bs = BIZ.filter((c) => c.pl === z[0]),
         gs = GO.map((g, k) => [g, k]).filter(([g]) => g.pl === z[0]);
       const zp = POLF[ZPOL[z[0]] || "psi"];
-      h = `<div class="pk">Zona</div><h3>${z[4]} ${esc(z[0])}</h3><p class="zd">${esc(z[5])}</p><p class="zpol" style="--pc:${zp.col}">${zp.e} Policiamento: ${zp.full}</p>`;
+      h = `<div class="pk">Zona</div><h3>${z[4]} ${esc(z[0])}</h3><p class="zd">${esc(z[5])}</p><p class="zpol" style="--pc:${zp.col}">${zp.e} Policiamento: ${zp.full}</p>${znPanelHTML(z[0])}`;
       if (bs.length) h += `<h4>🏪 Negócios</h4>${bs.map(bRow).join("")}`;
       if (gs.length)
         h += `<h4>🎯 Golpes</h4>${gs.map(([g, k]) => `<button class="glink" data-gsel="${k}">${g.e} ${esc(g.n)} <span>${done[g.id] ? "✅" : unlocked(k) ? "Disponível" : "🔒"}</span></button>`).join("")}`;
@@ -1540,6 +1541,9 @@
     if ($("dView").open && cur > -1) $("upg").innerHTML = upgUI(D[cur]);
   }
   function ach() {
+    try {
+      znCheck();
+    } catch (e) {}
     const has = (k) => D.filter((c) => c.kind === k).every((c) => cnt[c.i]);
     const A = [
       ["🎴", "Primeiro pacote", "Abre o teu primeiro pacote.", packs > 0],
@@ -1632,6 +1636,7 @@
       ["🕳️", "Cave à prova de rusga", "Põe duas melhorias na mesma cave.", BIZ.some((c) => cvList(c).length >= 2)],
       ...obAch(),
       ["📚", "Álbum completo", "Junta todas as cartas (as de Natal e as da Temporada 1 não contam).", D.every((c) => cnt[c.i] || c.ed || c.t1)],
+      ["🗺️", "Senhor dos bairros", "Chega ao ouro em 5 bairros.", Object.values(znStats()).filter((s) => znTierOf(s) >= 3).length >= 5],
       ["🏆", "Temporada 1 completa", "Junta as 24 cartas dos capítulos da Temporada 1.", D.filter((c) => c.t1 && c.cap).every((c) => cnt[c.i])],
       ["🌈", "Holográfica", "Ganha a primeira carta da Velha Guarda.", D.some((c) => c.f === "VG" && cnt[c.i])],
       ["👑", "A Velha Guarda", "Junta os seis mestres da Velha Guarda.", D.filter((c) => c.f === "VG").every((c) => cnt[c.i])],

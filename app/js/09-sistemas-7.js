@@ -211,12 +211,14 @@
    <div class="psum"><div class="pbig"><small>Probabilidade com este plano</small><b>${ok ? tot + "%" : "—"}</b></div><ul class="prow"><li><span>Equipa, laços e polícia</span><b>${ok ? base - dogB() - x12B(g, t) + "%" : "—"}</b></li>${dogG() ? `<li><span>🐕 ${esc(dogG().nm)} na fuga</span><b class="pos">+${dogB()}%</b></li>` : ""}${[
      ["🐈 Espionagem do gato", catB()],
      ["🏛️ Cenário", plcB(g)],
+     [`🗺️ Medalha do bairro (${esc(g.pl)})`, znB(g)],
+     ["🏘️ Gente do bairro", locB(g, t)],
      [`🎭 Disfarces (${disfN(t)})`, disfB(t)],
      ["🍽️ Jantar de equipa", jtB()],
      ["🧩 Coleções", setB()],
      [`📰 ${mhToday().t}`, mhB(g)],
      ["🕵️ Inspetor Brás", insB()],
-     ["⚖️ Limite dos extras (+12%)", Math.min(0, 12 - [mhB(g), plcB(g), disfB(t), jtB(), setB(), catB()].filter((x) => x > 0).reduce((a, x) => a + x, 0))],
+     ["⚖️ Limite dos extras (+12%)", Math.min(0, 12 - [mhB(g), plcB(g), disfB(t), jtB(), setB(), catB(), znB(g), locB(g, t)].filter((x) => x > 0).reduce((a, x) => a + x, 0))],
    ]
      .filter((x) => x[1])
      .map((x) => `<li><span>${esc(x[0])}</span><b class="${x[1] > 0 ? "pos" : "neg"}">${x[1] > 0 ? "+" : ""}${x[1]}%</b></li>`)
