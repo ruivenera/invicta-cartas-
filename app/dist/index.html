@@ -13355,7 +13355,7 @@ body.fr-t1 .card::after {
 <script>
 {
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "14.5";
+  const APPV = "14.6";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -20320,6 +20320,131 @@ body.fr-t1 .card::after {
     const i = D.length;
     D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "brand", kind: "brand", r: x[2], role: "Negócio · " + x[3], bio: x[11], st: x[10], pl: x[3], br: x[4] + " " + x[1], lk: { em: x[4], col: x[5] }, bz: { bi: 51 + k, x: x[6], y: x[7], price: x[8], inc: x[9], req: null } });
   });
+  /* ================= Invicta 14.6: gente do Grande Porto ================= */
+  {
+    const ks = Object.keys(F),
+      at = ks.indexOf("R") + 1,
+      tail = ks.slice(at),
+      keep = {};
+    tail.forEach((k) => {
+      keep[k] = F[k];
+      delete F[k];
+    });
+    F.BR = {
+      n: "Gente do Grande Porto",
+      e: "🏘️",
+      d: "De Espinho a Leça do Balio: peixeiras, feirantes, estudantes, senhorios e vizinhos. A gente que faz a Invicta mexer.",
+      c: ["#2f6f5f", "#e6f4ef", "#0d2a22"],
+      k: "#2bb673",
+    };
+    tail.forEach((k) => (F[k] = keep[k]));
+  }
+  {
+    const G = (nm, nk, r, role, bio, st, pl, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "BR", r, role, bio, st, pl, br: "", lk });
+      if (fem) FEM12.push(nm);
+    };
+    // Espinho: o mar, a lota, o casino, o voleibol e a feira de segunda-feira
+    G("Ti Zé da Xávega", "O Mestre da Arte", "Épica", "Mestre da arte xávega", "Há cinquenta anos que puxa as redes da arte xávega na praia de Espinho. Lê o mar como quem lê o jornal e sabe a que horas entra cada barco.", [8, 8, 6, 7], "Espinho", { s: 1, h: "short", hc: "#d6d6d6", b: "full", o: "#1f4e79", m: "smile", t: "beanie", tc: "#c8102e", sp: "fuga" });
+    G("Rosa Varina", "A Voz da Lota", "Rara", "Peixeira de Espinho", "Grita «Ó freguesa, olhe a sardinha!» e ouve-se em Silvalde. Sabe quem comprou o quê, a que preço e com que dinheiro.", [7, 6, 4, 9], "Espinho", { s: 1, h: "bun", hc: "#3a2a20", o: "#2f6fde", m: "bigsmile", t: "wrap", tc: "#c8102e", a: ["hoops"], sp: "disfarce" }, 1);
+    G("Manel do Trator", "Puxa-Redes", "Comum", "Tratorista da arte xávega", "Antigamente eram os bois que puxavam as redes para a areia. Agora é o trator do Manel, e na areia ninguém conduz melhor do que ele.", [4, 7, 8, 4], "Espinho", { s: 2, h: "buzz", hc: "#2a2a2a", b: "stub", o: "#2bb673", m: "grin", t: "cap", tc: "#f2c14e", sp: "fuga" });
+    G("Lurdes da Banca", "Peixe Fresco ao Quilo", "Comum", "Peixeira do mercado de Espinho", "Escama um carapau em três segundos e faz as contas de cabeça mais depressa do que a máquina registadora.", [7, 5, 3, 7], "Espinho", { s: 1, h: "pony", hc: "#5a3b22", o: "#e46f8f", m: "smile", t: "wrap", tc: "#1f8a4c", a: ["pearl"], sp: "cerebro" }, 1);
+    G("Capitão Silvério", "O Lobo da Barra", "Rara", "Pescador de alto mar", "Tem mais tempestades no corpo do que anos. O barco dele entra e sai sem luzes quando é preciso, e nunca se perdeu no nevoeiro.", [6, 8, 9, 4], "Espinho", { s: 2, h: "short", hc: "#9a9a9a", b: "boxed", o: "#2b2d42", m: "flat", t: "capt", tc: "#1f4e79", sp: "fuga" });
+    G("Tiago Rede", "Surfista da Baía", "Comum", "Surfista e nadador-salvador", "Nadador-salvador na praia da Baía no verão e surfista o resto do ano. Nada até ao paredão em dois minutos, mesmo de noite.", [5, 7, 7, 6], "Espinho", { sk: "#d29b76", h: "long", hc: "#c98a2b", o: "#e63946", m: "grin", tank: 1, sp: "fuga" });
+    G("Croupier Valdemar", "Façam as Vossas Apostas", "Rara", "Croupier do Casino Espinhal", "Há vinte anos que dá cartas no Casino Espinhal. Sabe quem perde, quem deve e quem conta cartas.", [9, 3, 4, 8], "Espinho", { s: 0, h: "slick", hc: "#1a1a1a", o: "#141414", suit: 1, m: "smirk", sp: "cerebro" });
+    G("Dona Celeste das Bolas", "Olha a Bolinha!", "Comum", "Vendedora de bolas de Berlim", "Percorre a praia com a caixa das bolas de Berlim ao ombro. Com creme ou sem creme, entra em todo o lado sem ninguém lhe perguntar nada.", [5, 6, 4, 8], "Espinho", { s: 1, h: "short", hc: "#3a2a20", o: "#f4f4f2", m: "bigsmile", t: "cap", tc: "#f4f4f2", sp: "disfarce" }, 1);
+    G("Rúben Remate", "O Smash", "Rara", "Jogador de voleibol de Espinho", "Espinho é a terra do voleibol e o Rúben é o melhor do bairro. Salta mais alto do que o muro de qualquer quinta.", [5, 9, 6, 6], "Espinho", { s: 3, h: "crop", hc: "#1a1a1a", o: "#2f6fde", m: "grin", tank: 1, sp: "musculo" });
+    G("Carteiro Mendes", "Rua 8, Rua 19, Rua 33", "Comum", "Carteiro de Espinho", "Em Espinho as ruas têm números em vez de nomes, e o Mendes sabe-os todos de cor, com as portas, os cães e os horários de cada casa.", [7, 4, 6, 6], "Espinho", { s: 1, h: "short", hc: "#5a3b22", b: "must", o: "#f1c40f", m: "smile", t: "cap", tc: "#c8102e", sp: "vigia" });
+    G("Tio Faustino", "O Patriarca da Feira", "Épica", "Patriarca de uma família cigana · feirante", "Na feira de segunda-feira em Espinho, toda a gente o cumprimenta. Quando há uma zanga entre famílias é a ele que chamam, e a palavra dele vale mais do que um contrato.", [8, 5, 5, 10], "Espinho", { sk: "#b07a52", h: "slick", hc: "#d6d6d6", b: "must", o: "#2b2d42", suit: 1, m: "smirk", t: "flat", tc: "#1a1a1a", sp: "cerebro" });
+    G("Rosarinho da Feira", "Vende Tudo", "Rara", "Feirante cigana · roupa e calçado", "Monta a banca antes de o sol nascer e às oito já vendeu metade. Fala com cada cliente como se fosse da família e nunca se esquece de uma cara.", [8, 4, 6, 9], "Espinho", { sk: "#c48d62", h: "long", hc: "#1a1a1a", o: "#8e1b3a", p: 1, m: "bigsmile", a: ["hoops"], sp: "disfarce" }, 1);
+    G("Dinis da Guitarra", "A Voz dos Casamentos", "Rara", "Músico cigano de casamentos", "Toca guitarra e canta em casamentos que duram três dias. Quando ele começa a cantar, a festa inteira para para ouvir.", [6, 5, 5, 9], "Espinho", { sk: "#b07a52", h: "curly", hc: "#1a1a1a", b: "trim", o: "#7b2cbf", shirt: "open", m: "grin", sp: "vigia" });
+    // Leça do Balio: o mosteiro dos cavaleiros e as quintas
+    G("Frei Bartolomeu", "O Guardião do Mosteiro", "Épica", "Guia do mosteiro de Leça do Balio", "Conhece cada pedra do mosteiro e cada história dos cavaleiros que lá viveram. Diz que há passagens antigas por baixo do claustro, mas só as mostra a quem merece.", [9, 4, 3, 9], "Leça do Balio", { s: 0, h: "bald", hc: "#9a9a9a", b: "full", o: "#5a4632", m: "soft", a: ["glasses"], sp: "cerebro" });
+    G("Dona Amélia da Quinta", "Senhora das Camélias", "Rara", "Dona de uma quinta antiga", "Herdou uma quinta enorme em Leça do Balio, com portões de ferro e cães de guarda. As festas dela juntam metade dos ricos do Porto.", [8, 3, 5, 9], "Leça do Balio", { s: 0, h: "bun", hc: "#e6e6e6", o: "#2f6f5f", m: "smile", a: ["pearl", "glasses"], sp: "cerebro" }, 1);
+    G("Joaquim Jardineiro", "Mãos Verdes", "Comum", "Jardineiro das quintas", "Trata dos jardins de três quintas de Leça do Balio. Sabe onde estão as câmaras, os cães e as chaves escondidas debaixo dos vasos.", [6, 7, 4, 5], "Leça do Balio", { s: 2, h: "short", hc: "#3a2a20", b: "stub", o: "#2bb673", m: "flat", t: "cap", tc: "#2f6f5f", sp: "vigia" });
+    G("Neusa do Café Central", "A Bica Mais Rápida", "Comum", "Dona de café em Leça do Balio", "O café da Neusa abre às seis da manhã para os operários e fecha às onze da noite com os mesmos clientes. Ouve tudo e não repete nada. Quase nada.", [7, 4, 3, 8], "Leça do Balio", { s: 1, h: "liso", hc: "#2a2a2a", o: "#c8102e", m: "smirk", a: ["hoops"], sp: "vigia" }, 1);
+    G("Cavaleiro Afonso", "O Último Hospitalário", "Lendária", "Colecionador de armaduras", "Diz que descende dos cavaleiros que fundaram o mosteiro. Guarda espadas e armaduras numa cave em Leça do Balio, e um cofre que ninguém sabe abrir.", [9, 9, 6, 9], "Leça do Balio", { s: 0, h: "slick", hc: "#bdbdbd", b: "trim", o: "#8e1b3a", a: ["cape"], cp: "#141414", m: "smirk", sp: "cofre" });
+    G("Tia Glorinha dos Doces", "Doces de Convento", "Comum", "Doceira de Leça do Balio", "Faz doces de convento pelas receitas antigas das freiras. Quem prova o toucinho do céu dela conta-lhe tudo.", [6, 3, 3, 9], "Leça do Balio", { s: 1, h: "bun", hc: "#d6d6d6", o: "#e46f8f", m: "bigsmile", a: ["glasses"], sp: "disfarce" }, 1);
+    // São Mamede de Infesta: fábricas, cafés de bairro e vizinhos atentos
+    G("Engenheiro Zé Faísca", "O Homem dos Transformadores", "Rara", "Engenheiro eletrotécnico reformado", "Passou quarenta anos a fazer transformadores numa fábrica de São Mamede. Corta a luz de um quarteirão inteiro com uma chave de fendas.", [9, 5, 4, 5], "São Mamede de Infesta", { s: 0, h: "bald", hc: "#bdbdbd", b: "must", o: "#1f4e79", m: "flat", a: ["glasses"], sp: "hacker" });
+    G("Sandra da Pastelaria", "Bolo de Arroz Quentinho", "Comum", "Pasteleira em São Mamede de Infesta", "Às sete da manhã já há fila para os bolos de arroz da Sandra. Pelo pão que cada um leva, sabe o horário de toda a gente do bairro.", [6, 4, 3, 8], "São Mamede de Infesta", { s: 1, h: "pony", hc: "#7a3b12", o: "#f4f4f2", m: "smile", t: "chef", tc: "#f4f4f2", sp: "vigia" }, 1);
+    G("Mister Fonseca", "O Treinador do Bairro", "Rara", "Treinador de futebol distrital", "Treina os juniores do clube de São Mamede há trinta anos. Grita mais do que o árbitro e conhece os pais de todos os jogadores do concelho.", [7, 6, 5, 8], "São Mamede de Infesta", { s: 1, h: "short", hc: "#5a5a5a", b: "stub", o: "#c8102e", m: "grin", t: "cap", tc: "#1a1a1a", sp: "musculo" });
+    G("Dona Esmeralda do Rancho", "Viras e Malhões", "Comum", "Dançarina do rancho folclórico", "Dança no rancho desde os doze anos. Nas festas de verão, de traje e lenço, passa por todo o lado sem ninguém dar por ela.", [5, 5, 4, 8], "São Mamede de Infesta", { s: 1, h: "bun", hc: "#3a2a20", o: "#c8102e", p: 1, m: "bigsmile", t: "wrap", tc: "#f1c40f", a: ["hoops"], sp: "disfarce" }, 1);
+    G("Ivo Mecânico", "Chave Doze", "Comum", "Mecânico de bairro", "A oficina do Ivo arranja tudo o que tenha motor e não faz perguntas sobre de onde vêm as peças.", [6, 7, 8, 3], "São Mamede de Infesta", { s: 2, h: "buzz", hc: "#1a1a1a", b: "stub", o: "#2b2d42", m: "flat", sp: "fuga" });
+    G("Avó Lurdinhas da Janela", "A Câmara de Vigilância", "Rara", "Vizinha que vê tudo", "Passa o dia à janela com uma almofada no parapeito. Nenhum carro entra na rua sem ela saber a matrícula, a cor e quem ia lá dentro.", [9, 1, 1, 7], "São Mamede de Infesta", { s: 0, h: "bun", hc: "#e6e6e6", o: "#5a3b22", m: "flat", a: ["glasses"], sp: "vigia" }, 1);
+    // estudantes, senhorios e o mercado das casas
+    G("Senhorio Albuquerque", "Dono de Meio Cedofeita", "Lendária", "Senhorio rico", "Tem trinta e oito apartamentos, todos T0 e todos «com muito potencial». Aumenta a renda todos os anos e nunca arranja um esquentador.", [10, 5, 6, 10], "Foz", { s: 0, h: "slick", hc: "#e6e6e6", b: "trim", o: "#2b2d42", suit: 1, m: "smirk", a: ["rolex", "glasses"], sp: "cerebro" });
+    G("Dona Albertina Senhoria", "Paga Até Dia 8", "Épica", "Senhoria da Rua de Cedofeita", "Aluga quartos a estudantes há quarenta anos. Tem as regras coladas na porta do frigorífico e uma cópia de todas as chaves.", [9, 3, 3, 9], "Baixa", { s: 0, h: "bun", hc: "#d6d6d6", o: "#6a2c4a", m: "flat", a: ["pearl", "glasses"], sp: "cerebro" }, 1);
+    G("Rodrigo Caloiro", "Deslocado de Bragança", "Comum", "Estudante de Engenharia", "Chegou de Bragança com uma mala e um presunto da avó. Partilha um T3 com mais cinco e paga 450 euros por um quarto sem janela.", [6, 5, 4, 5], "Paranhos", { s: 1, h: "fluffy", hc: "#5a3b22", o: "#1f4e79", m: "grin", sp: "hacker" });
+    G("Matilde de Medicina", "A Melhor Nota", "Rara", "Estudante de Medicina", "Estuda dezoito horas por dia e ainda organiza o jantar de curso. Sabe dar pontos, ler um raio-X e acalmar qualquer segurança.", [9, 3, 4, 8], "Paranhos", { s: 1, h: "long", hc: "#3a2a20", o: "#f4f4f2", m: "soft", a: ["steth"], sp: "cerebro" }, 1);
+    G("Klaus de Erasmus", "Ja, Francesinha!", "Comum", "Estudante de Erasmus", "Veio da Alemanha por um semestre e já vai no terceiro ano. Ninguém sabe se estuda, mas conhece todos os bares das Galerias.", [5, 6, 5, 7], "Baixa", { s: 0, h: "short", hc: "#e3c07a", b: "trim", o: "#2bb673", m: "bigsmile", sp: "disfarce" });
+    G("Bea de Erasmus", "Hola, Tripeiros!", "Comum", "Estudante de Erasmus de Madrid", "Diz que o Porto é mais bonito do que Madrid e convence qualquer porteiro a deixá-la entrar. Com o sotaque, convence ainda melhor.", [6, 4, 5, 8], "Baixa", { s: 1, h: "curly", hc: "#1a1a1a", o: "#e63946", m: "bigsmile", a: ["hoops"], sp: "disfarce" }, 1);
+    G("Tiago Tuno", "O Pandeireta", "Rara", "Tuno da universidade", "Toca pandeireta na tuna e canta serenatas à janela das residências. Com a capa e o traje, é invisível em qualquer cortejo.", [6, 5, 4, 9], "Paranhos", { s: 1, h: "short", hc: "#1a1a1a", o: "#141414", a: ["cape"], cp: "#141414", m: "grin", sp: "vigia" });
+    G("Duarte Dux", "O Dux Veteranorum", "Épica", "Veterano da praxe", "Está no curso há nove anos e manda na praxe toda. Os caloiros fazem tudo o que ele diz, e ele diz muita coisa.", [8, 5, 4, 9], "Paranhos", { s: 0, h: "slick", hc: "#1a1a1a", b: "full", o: "#141414", suit: 1, a: ["cape"], cp: "#141414", m: "smirk", sp: "cerebro" });
+    G("Joana do Alojamento Local", "Check-in às 15h", "Rara", "Gestora de alojamento local", "Gere vinte apartamentos para turistas no centro. Tem as chaves de todos numa caixa com código e sabe quando cada casa fica vazia.", [8, 4, 6, 8], "Ribeira", { s: 1, h: "pony", hc: "#c98a2b", o: "#ff3cac", m: "smile", a: ["shades"], sp: "vigia" }, 1);
+    G("Nélson da Imobiliária", "Oportunidade Única!", "Épica", "Agente imobiliário de luxo", "Chama «moradia com charme» a uma casa sem telhado. Tem as chaves de metade das casas vazias da Foz e o contacto de todos os compradores que pagam em dinheiro vivo.", [8, 3, 6, 10], "Boavista", { s: 1, h: "slickfade", hc: "#1a1a1a", o: "#1f4e79", suit: 1, m: "bigsmile", a: ["rolex"], sp: "disfarce" });
+    G("Senhor Armando, o Fiador", "Assina por Todos", "Comum", "Pai e fiador de estudantes", "Vem de Mirandela todos os meses com a mala do carro cheia de comida e assina como fiador de metade dos amigos do filho.", [5, 6, 7, 6], "Paranhos", { s: 1, h: "short", hc: "#9a9a9a", b: "must", o: "#5b6b80", m: "smile", t: "flat", tc: "#3a2a20", sp: "fuga" });
+    G("Leandro das Mudanças", "A Carrinha Branca", "Comum", "Faz mudanças de estudantes", "Em setembro faz quarenta mudanças de estudantes por semana. Com uma carrinha branca e dois amigos, esvazia uma casa inteira em vinte minutos.", [5, 8, 8, 4], "Paranhos", { s: 2, h: "buzz", hc: "#2a2a2a", b: "stub", o: "#f4f4f2", tank: 1, m: "grin", sp: "musculo" });
+    G("Gonçalo «Depois Pago»", "Depois Pago", "Comum", "Colega de casa", "Vive num T4 em Paranhos e nunca pagou uma conta da luz. Tem sempre uma desculpa nova e um carregador emprestado.", [7, 3, 4, 8], "Paranhos", { s: 0, h: "fluffy", hc: "#7a3b12", o: "#7b2cbf", m: "smirk", sp: "disfarce" });
+    // a cidade inteira: ruas, mercado, São João, padarias e oficinas
+    G("Arrumador Tó Cerejo", "Eu Tomo Conta, Chefe!", "Comum", "Arrumador de carros no Bolhão", "«Eu tomo conta, chefe!» Sabe onde está estacionado cada carro da Baixa e quanto tempo o dono vai demorar.", [7, 4, 6, 7], "Bolhão", { s: 2, h: "short", hc: "#3a2a20", b: "full", o: "#5a4632", m: "grin", t: "beanie", tc: "#1f4e79", sp: "vigia" });
+    G("Engraxador Belmiro", "Brilho de Espelho", "Comum", "Engraxador dos Aliados", "Engraxa sapatos nos Aliados há cinquenta anos. Pelos sapatos sabe quem é advogado, quem é polícia e quem anda a fugir.", [8, 3, 2, 7], "Baixa", { s: 1, h: "bald", hc: "#bdbdbd", b: "must", o: "#2b2d42", m: "smile", t: "flat", tc: "#3a2a20", sp: "vigia" });
+    G("Florista Graça", "Rosas e Recados", "Comum", "Florista do Bolhão", "Vende flores no mercado e entrega ramos por toda a cidade. Ninguém estranha uma florista a tocar à campainha.", [6, 4, 5, 8], "Bolhão", { s: 1, h: "bun", hc: "#3a2a20", o: "#2bb673", m: "bigsmile", a: ["flor"], sp: "disfarce" }, 1);
+    G("Taxista Armindo", "Conheço Um Atalho", "Rara", "Taxista tripeiro", "Trinta anos de táxi no Porto. Conhece todos os atalhos e todas as ruas sem câmaras, e tem opinião sobre tudo, sobretudo sobre o FC Dragoeiro.", [6, 5, 9, 7], "Campanhã", { s: 1, h: "short", hc: "#5a5a5a", b: "must", o: "#2b2d42", m: "grin", t: "flat", tc: "#1a1a1a", sp: "fuga" });
+    G("Gabriel do 500", "Sempre pela Marginal", "Comum", "Motorista do autocarro 500", "Conduz o 500 entre a Praça da Liberdade e Matosinhos, sempre pela marginal. Sabe a que horas cada turista distraído sai na Foz.", [5, 5, 8, 6], "Foz", { s: 3, h: "crop", hc: "#1a1a1a", b: "trim", o: "#1f4e79", m: "smile", t: "cap", tc: "#1f4e79", sp: "fuga" });
+    G("Dona Rosa dos Manjericos", "Quadras de São João", "Comum", "Vendedora de manjericos", "Em junho vende manjericos com quadras e martelinhos perto da Sé. Durante o São João, metade do Porto passa pela banca dela.", [6, 4, 3, 8], "Ribeira", { s: 1, h: "bun", hc: "#e6e6e6", o: "#2f6f5f", m: "bigsmile", t: "wrap", tc: "#c8102e", sp: "disfarce" }, 1);
+    G("Fadista Ernesto", "Fado Vadio", "Rara", "Fadista da Ribeira", "Canta fado vadio nas tascas da Ribeira até às três da manhã. Quando ele canta, nem os empregados se mexem.", [6, 4, 3, 10], "Ribeira", { s: 1, h: "slick", hc: "#1a1a1a", b: "must", o: "#141414", suit: 1, m: "soft", sp: "vigia" });
+    G("Dona Isaura da Broa", "Broa de Avintes", "Rara", "Padeira de Avintes", "Coze broa no forno a lenha como a avó lhe ensinou. A broa dela chega a todos os restaurantes do Porto, e a carrinha dela também.", [7, 6, 7, 6], "Avintes", { s: 1, h: "bun", hc: "#5a3b22", o: "#c98a2b", m: "smile", t: "wrap", tc: "#f4f4f2", sp: "fuga" }, 1);
+    G("Dona Fernanda dos Biscoitos", "Biscoito e Regueifa", "Comum", "Biscoiteira de Valongo", "Faz biscoitos de Valongo desde menina. Tem uma fábrica pequena com um forno grande e um alçapão que só ela conhece.", [6, 5, 4, 7], "Valongo", { s: 1, h: "bun", hc: "#9a9a9a", o: "#e3b04b", m: "smile", t: "chef", tc: "#f4f4f2", a: ["glasses"], sp: "cerebro" }, 1);
+    G("Ourives Gaspar", "Filigrana Fina", "Épica", "Ourives de Gondomar", "Faz corações de filigrana com uma lupa e uma pinça. Sabe fundir qualquer peça de ouro em menos de uma hora.", [9, 4, 4, 7], "Gondomar", { s: 0, h: "short", hc: "#bdbdbd", b: "trim", o: "#2b2d42", m: "flat", a: ["glasses"], sp: "cofre" });
+    G("Barbeiro Tozé", "Corte e Conversa", "Comum", "Barbeiro de Rio Tinto", "Na cadeira do Tozé os homens contam tudo: dívidas, namoros e onde guardam o dinheiro. Ele corta o cabelo e guarda as histórias.", [7, 4, 3, 8], "Rio Tinto", { s: 2, h: "slickfade", hc: "#1a1a1a", b: "boxed", o: "#f4f4f2", m: "grin", sp: "vigia" });
+    G("Bombeiro Hélder", "Sirene Ligada", "Rara", "Bombeiro voluntário de Ermesinde", "Conduz o autotanque, sobe a qualquer varanda e abre qualquer porta trancada em trinta segundos. Para salvar gatos, claro.", [6, 9, 8, 5], "Ermesinde", { s: 1, h: "buzz", hc: "#3a2a20", b: "stub", o: "#c8102e", m: "smile", t: "cap", tc: "#c8102e", sp: "musculo" });
+    G("Tia Albina da Afurada", "Roupa a Secar", "Comum", "Lavadeira da Afurada", "Lava roupa no lavadouro público da Afurada e estende-a ao sol. Do estendal vê o rio inteiro e quem o atravessa de barco.", [7, 6, 3, 7], "Afurada", { s: 1, h: "bun", hc: "#5a5a5a", o: "#2f8fb0", m: "smile", t: "wrap", tc: "#1f4e79", sp: "vigia" }, 1);
+    G("Kika Nadadora", "Bandeira Vermelha", "Rara", "Nadadora-salvadora da Madalena", "Nada mais depressa do que qualquer barco a remos. Na praia da Madalena, quando ela apita, até os polícias saem da água.", [6, 8, 7, 6], "Praia da Madalena", { sk: "#d29b76", h: "pony", hc: "#c98a2b", o: "#e63946", tank: 1, m: "grin", sp: "fuga" }, 1);
+    G("Mestre Arlindo", "As Gaivotas Seguem-no", "Comum", "Pescador do molhe de Leça", "Pesca de cana no molhe de Leça da Palmeira desde que se lembra. Pelo barulho das gruas, sabe cada contentor que entra em Leixões.", [7, 5, 4, 5], "Leça da Palmeira", { s: 2, h: "short", hc: "#bdbdbd", b: "full", o: "#2f6f5f", m: "flat", t: "beanie", tc: "#1a1a1a", sp: "vigia" });
+    G("Cláudia do Metro", "Validou?", "Comum", "Fiscal do metro", "Fiscaliza bilhetes entre a Senhora da Hora e a Trindade. Reconhece toda a gente que passa sem validar, e toda a gente que passa sem querer ser vista.", [7, 5, 4, 6], "Senhora da Hora", { s: 1, h: "liso", hc: "#1a1a1a", o: "#2b2d42", m: "flat", t: "cap", tc: "#e63946", a: ["badge"], sp: "vigia" }, 1);
+    G("Tio Abílio Poveiro", "Siglas Poveiras", "Rara", "Pescador da Póvoa", "Marca as coisas dele com as siglas poveiras dos pescadores antigos. Quem souber ler aquelas marcas descobre onde ele esconde o melhor peixe.", [8, 6, 7, 5], "Póvoa de Varzim", { s: 1, h: "short", hc: "#9a9a9a", b: "full", o: "#1f4e79", m: "smile", t: "capt", tc: "#141414", sp: "cofre" });
+    G("Dedé MC", "Rimas do Bairro", "Rara", "Rapper de Campanhã", "Grava rap sobre o bairro no quarto, com batidas feitas no telemóvel. Os vídeos dão a volta à cidade e as letras contam tudo o que se passa, com os nomes trocados.", [7, 5, 5, 9], "Campanhã", { s: 4, h: "crop", hc: "#1a1a1a", b: "trim", o: "#141414", m: "smirk", a: ["chain"], sp: "disfarce" });
+    G("Dona Clara das Rendas", "Renda de Bilros", "Comum", "Rendilheira de Vila do Conde", "Faz renda de bilros com uma paciência infinita. Com os mesmos dedos desfaz qualquer nó e qualquer fechadura antiga.", [8, 3, 3, 7], "Vila do Conde", { s: 0, h: "bun", hc: "#e6e6e6", o: "#2f6fde", m: "soft", t: "wrap", tc: "#f4f4f2", a: ["glasses"], sp: "cofre" }, 1);
+  }
+  [
+    [["Ti Zé da Xávega", "Manel do Trator", "Rosa Varina"], "A arte xávega", 5, "Rosa: “Puxa, Manel!” Manel: “O trator puxa, Rosa. O mar é que não quer largar.”"],
+    [["Tio Faustino", "Rosarinho da Feira", "Dinis da Guitarra"], "A família da feira", 6, "Faustino: “Primeiro a família, depois o negócio.” Rosarinho: “E no fim a música, tio.” Dinis: “A música é sempre no fim.”"],
+    [["Rodrigo Caloiro", "Gonçalo «Depois Pago»", "Matilde de Medicina"], "O T3 de Paranhos", 5, "Matilde: “Quem deixou a loiça na pia?” Gonçalo: “Depois lavo. E depois pago.”"],
+    [["Senhorio Albuquerque", "Nélson da Imobiliária"], "Negócio imobiliário", 4, "Nélson: “Este T0 tem muito potencial.” Albuquerque: “Então sobe a renda. O potencial também se paga.”"],
+    [["Tiago Tuno", "Duarte Dux"], "Traje académico", 4, "Duarte: “Caloiro, canta.” Tiago: “Sou tuno, Dux. Eu canto sempre.”"],
+    [["Frei Bartolomeu", "Cavaleiro Afonso"], "Os segredos do mosteiro", 5, "Frei Bartolomeu: “Há uma passagem por baixo do claustro.” Afonso: “Eu sei. Fui eu que a tapei.”"],
+  ].forEach(([ns, t, v, l]) => {
+    const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
+    if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
+  });
+  /* ---------- Invicta 14.6: feiras de Espinho e de São Mamede, e o Flame Kebab ---------- */
+  [
+    ["Feira de Espinho", "Todas as segundas, desde sempre.", "Épica", "Espinho", "🛍️", "#e67e22", 178, 1276, 13000, 560, [8, 7, 5, 8], "Uma das maiores feiras do país, todas as segundas-feiras. Roupa, sapatos, louça, fruta e animais, e milhares de pessoas entre as bancas. Quem tem uma banca aqui ouve falar de tudo."],
+    ["Feira Medieval de São Mamede", "Cavaleiros, tabernas e archotes.", "Rara", "São Mamede de Infesta", "🏰", "#8e5a2b", 486, 270, 7500, 320, [6, 8, 5, 9], "Uma vez por ano, São Mamede volta à Idade Média: torneios a cavalo, tabernas, bobos e archotes. Entre tanta gente mascarada, ninguém repara em mais um capuz."],
+    ["Flame Kebab", "Kebab no ponto, a qualquer hora.", "Comum", "São Mamede de Infesta", "🥙", "#e63946", 420, 226, 3600, 170, [6, 6, 5, 7], "O kebab de São Mamede, aberto até tarde e sempre cheio. A equipa vem da Índia, trabalha depressa e lembra-se do pedido de cada cliente."],
+  ].forEach((x, k) => {
+    const i = D.length;
+    D.push({ i, no: String(i + 1).padStart(2, "0"), nm: x[0], nk: x[1], f: "brand", kind: "brand", r: x[2], role: "Negócio · " + x[3], bio: x[11], st: x[10], pl: x[3], br: x[4] + " " + x[1], lk: { em: x[4], col: x[5] }, bz: { bi: 67 + k, x: x[6], y: x[7], price: x[8], inc: x[9], req: null } });
+  });
+  {
+    const G = (nm, nk, r, role, bio, st, pl, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "BR", r, role, bio, st, pl, br: "", lk });
+      if (fem) FEM12.push(nm);
+    };
+    G("Rajesh do Flame", "O Mestre do Espeto", "Rara", "Dono do Flame Kebab", "Chegou da Índia há dez anos com uma mala e as receitas da mãe. Hoje o Flame Kebab está cheio todas as noites e o Rajesh lembra-se do pedido de cada cliente, mesmo dos que só vieram uma vez.", [8, 5, 5, 8], "São Mamede de Infesta", { s: 3, h: "short", hc: "#1a1a1a", b: "full", o: "#e63946", m: "smile", sp: "cerebro" });
+    G("Priya do Balcão", "Fala Cinco Línguas", "Rara", "Empregada do Flame Kebab", "Fala hindi, punjabi, inglês, português e um bocadinho de tripeiro. Atende vinte pessoas ao mesmo tempo sem trocar um único pedido.", [8, 4, 4, 9], "São Mamede de Infesta", { s: 3, h: "braids", hc: "#1a1a1a", o: "#ff8c42", m: "bigsmile", a: ["stud"], sp: "disfarce" }, 1);
+    G("Arjun Estafeta", "Entrega em 15 Minutos", "Comum", "Estafeta do Flame Kebab", "Faz entregas de mota por São Mamede, Matosinhos e Maia. Conhece cada atalho, cada portão de condomínio e cada código de entrada.", [6, 5, 8, 5], "São Mamede de Infesta", { s: 3, h: "crop", hc: "#1a1a1a", b: "trim", o: "#2b2d42", m: "grin", t: "cap", tc: "#e63946", sp: "fuga" });
+    G("Bobo Teodoro", "O Bobo da Feira", "Comum", "Bobo da Feira Medieval", "Faz malabarismo com archotes na feira medieval de São Mamede. Enquanto toda a gente olha para o fogo, ninguém olha para mais nada.", [6, 5, 5, 8], "São Mamede de Infesta", { s: 1, h: "curly", hc: "#c46a2b", o: "#7b2cbf", p: 1, m: "bigsmile", a: ["frek"], sp: "disfarce" });
+  }
+  [
+    [["Rajesh do Flame", "Priya do Balcão", "Arjun Estafeta"], "A equipa do Flame Kebab", 5, "Priya: “Três kebabs para a mesa quatro!” Rajesh: “Já saíram.” Arjun: “E dois para entregar na Maia. Vou!”"],
+  ].forEach(([ns, t, v, l]) => {
+    const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
+    if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
+  });
   const N = D.length;
   {
     const ru = D.find((c) => c.nm === "Rui Venera"),
@@ -22562,6 +22687,8 @@ body.fr-t1 .card::after {
     ["Avintes", 830, 770, "r", "🍞", "Broa de Avintes, quintas e o Parque Biológico ali ao lado."],
     ["Leça do Balio", 520, 170, "r", "⛪", "O mosteiro antigo e as quintas a caminho da Maia."],
   );
+  /* ---------- Invicta 14.6: São Mamede de Infesta ---------- */
+  Z.push(["São Mamede de Infesta", 452, 246, "b", "🏭", "Fábricas antigas, cafés de bairro e vizinhos que sabem tudo, entre Leça do Balio e o Porto."]);
   Object.assign(ZPOL, { Ermesinde: "psi", "Senhora da Hora": "psi", Avintes: "gni", "Leça do Balio": "gni" });
   /* Invicta 11: golpes mais difíceis, com equipas maiores */
   const GOADD = {};
@@ -35604,7 +35731,7 @@ body.fr-t1 .card::after {
      Só funções e var aqui: a coleção e o mapa são desenhados antes de este módulo correr. */
   var DRAWZ = null;
   function znNames() {
-    return ["Santa Maria da Feira", "Praia da Madalena", "Palácio de Cristal", "Parque da Cidade", "Estádio do Dragoeiro", "Serra de Valongo", "Leça da Palmeira", "Leça do Balio", "Senhora da Hora", "Póvoa de Varzim", "Vila do Conde", "A1 · Carvalhos", "NorteChopping", "Rio Tinto", "Matosinhos", "Campanhã", "Boavista", "Paranhos", "Gondomar", "Ermesinde", "Afurada", "Aeroporto", "Espinho", "Leixões", "Ribeira", "Valongo", "Avintes", "Bolhão", "Baltar", "Baixa", "Gaia", "Maia", "Foz"];
+    return ["São Mamede de Infesta", "Santa Maria da Feira", "Praia da Madalena", "Palácio de Cristal", "Parque da Cidade", "Estádio do Dragoeiro", "Serra de Valongo", "Leça da Palmeira", "Leça do Balio", "Senhora da Hora", "Póvoa de Varzim", "Vila do Conde", "A1 · Carvalhos", "NorteChopping", "Rio Tinto", "Matosinhos", "Campanhã", "Boavista", "Paranhos", "Gondomar", "Ermesinde", "Afurada", "Aeroporto", "Espinho", "Leixões", "Ribeira", "Valongo", "Avintes", "Bolhão", "Baltar", "Baixa", "Gaia", "Maia", "Foz"];
   }
   function znKeys() {
     return [

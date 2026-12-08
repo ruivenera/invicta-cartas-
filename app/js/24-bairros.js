@@ -5,7 +5,7 @@
      Só funções e var aqui: a coleção e o mapa são desenhados antes de este módulo correr. */
   var DRAWZ = null;
   function znNames() {
-    return ["Santa Maria da Feira", "Praia da Madalena", "Palácio de Cristal", "Parque da Cidade", "Estádio do Dragoeiro", "Serra de Valongo", "Leça da Palmeira", "Leça do Balio", "Senhora da Hora", "Póvoa de Varzim", "Vila do Conde", "A1 · Carvalhos", "NorteChopping", "Rio Tinto", "Matosinhos", "Campanhã", "Boavista", "Paranhos", "Gondomar", "Ermesinde", "Afurada", "Aeroporto", "Espinho", "Leixões", "Ribeira", "Valongo", "Avintes", "Bolhão", "Baltar", "Baixa", "Gaia", "Maia", "Foz"];
+    return ["São Mamede de Infesta", "Santa Maria da Feira", "Praia da Madalena", "Palácio de Cristal", "Parque da Cidade", "Estádio do Dragoeiro", "Serra de Valongo", "Leça da Palmeira", "Leça do Balio", "Senhora da Hora", "Póvoa de Varzim", "Vila do Conde", "A1 · Carvalhos", "NorteChopping", "Rio Tinto", "Matosinhos", "Campanhã", "Boavista", "Paranhos", "Gondomar", "Ermesinde", "Afurada", "Aeroporto", "Espinho", "Leixões", "Ribeira", "Valongo", "Avintes", "Bolhão", "Baltar", "Baixa", "Gaia", "Maia", "Foz"];
   }
   function znKeys() {
     return [

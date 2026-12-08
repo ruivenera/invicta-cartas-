@@ -1314,6 +1314,8 @@
     ["Avintes", 830, 770, "r", "🍞", "Broa de Avintes, quintas e o Parque Biológico ali ao lado."],
     ["Leça do Balio", 520, 170, "r", "⛪", "O mosteiro antigo e as quintas a caminho da Maia."],
   );
+  /* ---------- Invicta 14.6: São Mamede de Infesta ---------- */
+  Z.push(["São Mamede de Infesta", 452, 246, "b", "🏭", "Fábricas antigas, cafés de bairro e vizinhos que sabem tudo, entre Leça do Balio e o Porto."]);
   Object.assign(ZPOL, { Ermesinde: "psi", "Senhora da Hora": "psi", Avintes: "gni", "Leça do Balio": "gni" });
   /* Invicta 11: golpes mais difíceis, com equipas maiores */
   const GOADD = {};

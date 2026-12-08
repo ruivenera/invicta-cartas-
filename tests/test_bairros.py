@@ -44,3 +44,14 @@ def test_bonus_nos_golpes_e_no_ecra(app):
     app.ev("view(D.find(c=>znOf(c)==='Ribeira').i)")
     assert "Ribeira" in app.page.inner_text(".znl")
     assert app.errors == []
+
+
+def test_gente_do_grande_porto_e_feiras(app):
+    app.open(NOVO)
+    assert app.ev("D.filter(c=>c.f==='BR').length") >= 55
+    for z in ["Espinho", "Leça do Balio", "São Mamede de Infesta"]:
+        assert app.ev(f"D.filter(c=>c.f==='BR'&&c.pl==='{z}').length") >= 6
+    assert app.ev("['Feira de Espinho','Feira Medieval de São Mamede','Flame Kebab'].every(n=>BIZ.some(c=>c.nm===n))")
+    assert app.ev("BIZ.find(c=>c.nm==='Flame Kebab').pl") == "São Mamede de Infesta"
+    # os índices das cartas antigas não mudaram (trocas e gravações dependem disso)
+    assert app.ev("D.every((c,i)=>c.i===i)")
