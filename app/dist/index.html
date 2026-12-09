@@ -14172,7 +14172,7 @@ dialog.ngdlg::backdrop {
   flex-direction: column;
   gap: 8px;
 }
-.ngr {
+.ngdlg .ngr {
   display: grid;
   grid-template-columns: 40px 1fr auto auto;
   gap: 8px;
@@ -14182,10 +14182,10 @@ dialog.ngdlg::backdrop {
   background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
   border: 1px solid rgba(201, 138, 43, 0.35);
 }
-.ngr.off {
+.ngdlg .ngr.off {
   opacity: 0.55;
 }
-.ngr.ha {
+.ngdlg .ngr.ha {
   border-color: rgba(220, 80, 60, 0.4);
 }
 .ngri {
@@ -14238,7 +14238,7 @@ dialog.ngdlg::backdrop {
 .ngsell:disabled {
   opacity: 0.4;
 }
-.ngr .ngsell {
+.ngdlg .ngr .ngsell {
   grid-column: auto;
 }
 .ngcf {
@@ -14685,7 +14685,7 @@ dialog.qgdlg {
   cursor: pointer;
 }
 /* ================= Invicta 15.5: pessoal, pontos de controlo e nível dos golpes ================= */
-.stl {
+.stfl {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -14834,6 +14834,388 @@ select,
 }
 .hbox.wbox .hti {
   color: #fff;
+}
+/* ================= Invicta 15.6: mapa arrumado ================= */
+/* ruas só para os negócios, sempre visíveis; nada de quadrículas por cima da cidade */
+.map .strt {
+  display: inline;
+}
+.map rect[fill="url(#ub)"],
+.map rect[fill="url(#ub2)"],
+.map g[fill="url(#ub2)"],
+.map path[fill="url(#ol)"] {
+  display: none;
+}
+/* de longe só se vêem as zonas, os golpes e os teus negócios; o resto aparece ao aproximar */
+.map:not(.z2) .bm:not(.s-own),
+.map:not(.z2) .ngm,
+.map:not(.z2) .pcm,
+.map:not(.z2) .qgm,
+.map:not(.z2) .poi,
+.map:not(.z2) .pat,
+.map:not(.z2) .gqv {
+  display: none;
+}
+/* etiquetas que se tapariam umas às outras ficam escondidas até se aproximar */
+.map .pin.nl .zl {
+  display: none;
+}
+.map:not(.z2) .gm.lock {
+  display: none;
+}
+/* ================= Invicta 15.6: base nova ================= */
+.bs2 {
+  margin: 4px 0 14px;
+  padding: 12px;
+  border-radius: 20px;
+  background: radial-gradient(120% 60% at 50% 0%, #3a2414 0%, #1d120a 60%, #120b06 100%);
+  color: #f6ead6;
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+}
+.bs2top {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.bs2crest {
+  width: 44px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: #121212;
+  border: 2px solid #c9a15a;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+}
+.bs2top b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.bs2top small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.bs2st {
+  padding: 5px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #c98a2b;
+  background: rgba(0, 0, 0, 0.35);
+  font-weight: 800;
+  font-size: 13px;
+  color: #ffcc4d;
+}
+.bs2mn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.bs2mn span {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 204, 77, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+}
+.bs2sc {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px rgba(201, 138, 43, 0.5);
+}
+.bs2dog {
+  width: 70px;
+  height: 84px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #c9a15a;
+}
+.bs2dog svg,
+.bs2dog img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bs2rooms {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 92px;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 2px 6px;
+  scrollbar-width: none;
+}
+.bs2rooms::-webkit-scrollbar {
+  display: none;
+}
+.bs2r {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(201, 138, 43, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+}
+.bs2r.on {
+  border: 2px solid #ffcc4d;
+  background: rgba(255, 204, 77, 0.14);
+  box-shadow: 0 0 14px rgba(255, 204, 77, 0.35);
+}
+.bs2r em {
+  font-style: normal;
+  font-size: 24px;
+}
+.bs2r b {
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+}
+.bs2r small {
+  color: #ffcc4d;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.bs2dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f0a020;
+  box-shadow: 0 0 6px #f0a020;
+}
+.bs2d {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1.5px solid rgba(201, 138, 43, 0.4);
+  scroll-margin-top: 80px;
+}
+.bs2dh {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.bs2dh em {
+  font-style: normal;
+  font-size: 30px;
+  text-align: center;
+}
+.bs2dh b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 19px;
+}
+.bs2dh small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.bs2lv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.bs2lv b {
+  font-size: 17px;
+}
+.bs2lv span {
+  color: #ffcc4d;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+.bs2fx {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.bs2fx li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  padding: 3px 0;
+}
+.bs2fx em {
+  font-style: normal;
+}
+.bs2fx.nx li {
+  color: #7be08a;
+}
+.bs2nx,
+.bs2rq {
+  margin: 12px 0 6px;
+  font-size: 14px;
+  color: #ffcc4d;
+}
+.bs2req {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bs2req > div {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.bs2req > div.no {
+  opacity: 0.75;
+}
+.bs2req em {
+  font-style: normal;
+  font-size: 22px;
+  text-align: center;
+}
+.bs2req span small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+}
+.bs2req i {
+  font-style: normal;
+  font-weight: 800;
+}
+.bs2c {
+  width: 34px;
+  aspect-ratio: 5/6;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.bs2c svg,
+.bs2c img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bs2up {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(#ffd24d, #f0a020);
+  color: #2a1700;
+  font: 900 17px Inter, sans-serif;
+  box-shadow: 0 3px 0 #a86506;
+}
+.bs2up:disabled {
+  background: #4a3a28;
+  color: #a8957a;
+  box-shadow: none;
+}
+.bs2max {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: #7be08a;
+}
+.bs2bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.bs2b {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  align-items: center;
+  text-align: left;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(201, 138, 43, 0.45);
+  background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  color: inherit;
+  font: inherit;
+}
+.bs2b em {
+  grid-row: span 2;
+  font-style: normal;
+  font-size: 26px;
+}
+.bs2b b {
+  font-size: 14px;
+}
+.bs2b small {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.bs2b.dog {
+  grid-column: 1 / -1;
+  grid-template-columns: 52px 1fr;
+}
+.bs2b.dog > span:last-child b,
+.bs2b.dog > span:last-child small {
+  display: block;
+}
+.bs2bi {
+  width: 52px;
+  aspect-ratio: 5/6;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  grid-row: span 2;
+}
+.bs2bi svg,
+.bs2bi img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bs2def {
+  scroll-margin-top: 80px;
+}
+/* ===== 15.6: acertos visuais ===== */
+.vflow {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  justify-content: space-between;
+}
+.vflow::-webkit-scrollbar {
+  display: none;
+}
+.vflow span {
+  min-width: 44px;
+  flex: none;
+}
+.pkc.x {
+  background:
+    linear-gradient(rgba(60, 0, 10, 0.35), rgba(0, 30, 10, 0.35)),
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35) 1px, transparent 1.8px) 0 0 / 22px 22px,
+    linear-gradient(135deg, #8e0e22, #c8102e 45%, #1f8a4c);
+}
+.pkc.x p,
+.pkc.x strong {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
 </style>
@@ -15053,7 +15435,7 @@ select,
       <text class="mi" x="1060" y="150" text-anchor="middle" style="fill:#3f5a2a;stroke:#d9ecc8">Serra de Valongo</text>
       <text class="mi" x="900" y="1120" text-anchor="middle" style="fill:#3f5a2a;stroke:#d9ecc8">Parque Biológico</text>
       <text class="mi" x="560" y="-300" text-anchor="middle">Lavoura da Maia</text>
-      <g fill="none" stroke="#5b5f6e" stroke-width="2.4"><path d="M286 636Q302 610 318 636"/><path d="M563 618Q578 594 593 618"/></g>
+      <g fill="none" stroke-linecap="round"><path d="M302 618V668M578 596V646" stroke="#8a8f9c" stroke-width="7"/><path d="M302 618V668M578 596V646" stroke="#efe9dc" stroke-width="3.6"/></g>
       <g><rect x="532" y="506" width="7" height="22" fill="#7a6a58"/><path d="M531 506l4.5-10 4.5 10Z" fill="#7a6a58"/></g>
       <path d="M392 458l14-6 10 12-8 12-16-4Z" fill="#f4f1ea" stroke="#9b958a"/>
       <ellipse cx="780" cy="412" rx="20" ry="14" fill="#fff" stroke="#1f4e9c" stroke-width="3"/>
@@ -15078,7 +15460,7 @@ select,
   <div class="rtbox" id="rtBox"></div>
   
 </div></section>
-<section class="basesec" data-view="mapa" data-mp="base"><div class="wrap"><h2>🏠 Base de planeamento</h2><p class="lede">O esconderijo da Família Venera, debaixo de um armazém em Campanhã. Cada sala melhorada ajuda nos golpes, no ginásio, no cofre e na lavagem.</p><div id="baseBox"></div></div></section>
+<section class="basesec" data-view="mapa" data-mp="base"><div class="wrap"><div id="baseBox"></div></div></section>
 <nav class="gsub nsub" data-view="negocios" aria-label="Negócios"><div class="wrap gsw"><button data-nss="meus" aria-pressed="true"><span>💼</span>Os meus</button><button data-nss="caves" aria-pressed="false"><span>🕳️</span>Caves</button><button data-nss="vendas" aria-pressed="false"><span>🚐</span>Vendas</button><button data-nss="venda" aria-pressed="false"><span>🛒</span>À venda</button></div></nav>
 <section class="negsec" data-view="negocios" data-ns="meus"><div class="wrap"><h2>💼 Os teus negócios</h2><p class="lede">Todos rendem dinheiro limpo por hora, até 12 horas acumuladas, e uns rendem muito mais do que outros. Os que têm cave podem montar um negócio obscuro que rende dinheiro sujo.</p><div id="negBox"></div></div></section>
 <section class="negsec" data-view="negocios" data-ns="caves"><div class="wrap"><h2>🕳️ Caves e negócios obscuros</h2><p class="lede">Mais de 30 operações, de francesinhas sem licença a notas falsas, e algumas só existem em certas zonas do Porto. Cada uma precisa da carta de operação. Na sala da cave escolhes a operação, o chefe e o ritmo. Rendem dinheiro sujo e fazem subir a investigação da PJI. As cartas de caves ajudam a esconder tudo.</p><div id="caveBox"></div></div></section>
@@ -24146,6 +24528,7 @@ select,
           col = G && !mine ? G.col : c.lk.col;
         return `<g class="bm s-${st} ${G && !mine ? "gq" : ""} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(mine || cnt[c.i] ? c.nm : G ? "Negócio de " + G.n : "Negócio")}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${col}"/><text y="5.5" text-anchor="middle" font-size="14">${ic}</text>${mine && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
       }).join("");
+    const LB = mpLabels(+k);
     if (layers.z)
       s += Z.map(([n, x, y, sd]) => {
         const on = sel.t === "z" && sel.v === n;
@@ -24164,7 +24547,7 @@ select,
           ty = 24;
           an = "middle";
         }
-        return `<g class="pin ${on ? "on" : ""}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
+        return `<g class="pin ${on ? "on" : ""} ${LB.has(n) || on ? "" : "nl"}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
       }).join("");
     if (layers.g)
       s += GO.map((g, gk) => {
@@ -30290,7 +30673,7 @@ select,
       rt = IN.d === d,
       won = rt && IN.w === d;
     pbDay();
-    el.innerHTML = `<strong>🎴 Como ganhas cartas</strong><ul><li>${fr ? "✅" : "⬜"} Pacote grátis do dia (3 cartas)</li><li>${PB.day.n ? "✅" : "⬜"} Rotina: ${PB.day.n} de ${DAY_MAX} pacotes hoje</li><li>${rt ? (won ? "✅" : "❌") : "⬜"} Roleta da entrada: uma tentativa por dia, três iguais dão um pacote</li></ul><small>Cada carta de um pacote tem 5% de hipótese de sair ✨ brilhante, com +1 em todas as estatísticas.</small>`;
+    el.innerHTML = `<strong>🎴 Como ganhas cartas</strong><ul><li>${fr ? "✅" : "⬜"} Prémio diário: dinheiro todos os dias e um pacote grátis de 3 em 3 dias${dyPackOk() ? " (hoje há pacote)" : ` (próximo daqui a ${dyPackLeft()} d)`}</li><li>${PB.day.n ? "✅" : "⬜"} Rotina: ${PB.day.n} de ${DAY_MAX} pacotes hoje</li><li>${rt ? (won ? "✅" : "❌") : "⬜"} Roleta da entrada: uma tentativa por dia, três iguais dão um pacote</li></ul><small>Cada carta de um pacote tem 5% de hipótese de sair ✨ brilhante, com +1 em todas as estatísticas.</small>`;
   }
   document.addEventListener("click", (e) => {
     const t = e.target;
@@ -31851,21 +32234,7 @@ select,
   function baseUI() {
     const el = $("baseBox");
     if (!el) return;
-    const L = BS.lv || {},
-      tot = Object.values(L).reduce((a, v) => a + v, 0);
-    el.innerHTML = `${dfCard()}${baseSVG()}<p class="hbase">🛡️ Os Corvos atacam a base de vez em quando: cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro.</p><p class="hbase">⭐ ${tot} de ${Object.keys(BROOM).length * 3} melhorias · O nível 1 só custa dinheiro. Os níveis 2 e 3 precisam da carta da sala.</p><div class="bsrl">${Object.entries(
-      BROOM,
-    )
-      .map(([k, r]) => {
-        const v = L[k] || 0,
-          nx = v < 3 ? v + 1 : 0,
-          need = nx >= 2 ? D.find((c) => c.kind === "base" && c.lk.room === k && c.lk.lv === nx) : null,
-          has = !need || cnt[need.i],
-          cost = nx ? BCOST[v] : 0,
-          ok = nx && has && euros >= cost;
-        return `<div class="bsr lv${v}"><div class="bsrh"><em>${r[0]}</em><div><strong>${r[1]}</strong><small>${"★".repeat(v)}${"☆".repeat(3 - v)} · ${esc(r[2])}</small></div></div>${nx ? `<p class="bsrn">Nível ${nx}: ${eur(cost)} limpos${need ? ` + carta ${has ? "✅" : "🔒"} <b>${esc(need.nm)}</b>` : ""}</p><button class="bb ${ok ? "buy" : ""}" data-bup="${k}" ${ok ? "" : "disabled"}>⬆️ Melhorar para nível ${nx}</button>` : `<p class="bsrn">✅ Nível máximo.</p>`}</div>`;
-      })
-      .join("")}</div>` + `<div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
+    el.innerHTML = `${dfCard()}${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
   }
   function baseUp(k) {
     const v = (BS.lv || {})[k] || 0;
@@ -40198,31 +40567,93 @@ select,
     for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     return h;
   }
-  /* afasta os negócios: ficam a pelo menos 46 unidades uns dos outros e 40 das zonas, golpes e negociantes */
+  /* rios: pontos ao longo do Douro, do Leça e do Ave, com meia largura e margem */
+  function mpRivers() {
+    if (mpRivers.c) return mpRivers.c;
+    const bez = (P, hw) => {
+      const out = [];
+      for (let k = 0; k + 3 < P.length; k += 3) {
+        const [a, b, c, d] = [P[k], P[k + 1], P[k + 2], P[k + 3]];
+        for (let t = 0; t <= 1; t += 0.1) {
+          const u = 1 - t;
+          out.push([u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1], hw]);
+        }
+      }
+      return out;
+    };
+    const douro = bez(
+      [
+        [1150, 600], [1090, 590], [1040, 548], [980, 548], [940, 548], [920, 556], [900, 560], [840, 575], [800, 548], [760, 560], [720, 572], [690, 600], [640, 610], [600, 618], [570, 620], [540, 626], [500, 634], [470, 648], [430, 650], [380, 652], [340, 640], [300, 645], [250, 650], [210, 660], [170, 656], [140, 652], [115, 650], [80, 650],
+      ],
+      30,
+    );
+    const leca = bez([[330, 200], [280, 214], [220, 232], [150, 246]], 12),
+      ave = bez([[194, -652], [240, -642], [300, -664], [360, -654], [420, -644], [480, -664], [560, -656], [640, -650], [700, -672], [780, -662]], 13);
+    return (mpRivers.c = douro.concat(leca, ave));
+  }
+  /* empurra um ponto para fora da água (rio e mar), para o lado de onde veio */
+  function mpDry(A, R) {
+    for (const [px, py, hw] of mpRivers()) {
+      let dx = A.x - px,
+        dy = A.y - py,
+        d = Math.hypot(dx, dy),
+        need = hw + R;
+      if (d >= need) continue;
+      if (d < 0.5) {
+        dx = 0;
+        dy = A.oy >= py ? 1 : -1;
+        d = 1;
+      }
+      A.x = px + (dx / d) * need;
+      A.y = py + (dy / d) * need;
+    }
+    const cx = mpCoast(A.y) + 18;
+    if (A.x < cx) A.x = cx;
+    if (A.x > 1130) A.x = 1130;
+  }
+  /* arruma tudo o que se põe no mapa: negócios, negociantes, pontos de controlo e QG.
+     Ninguém fica em cima de ninguém, nem dos centros das zonas, dos golpes e dos sítios, nem dentro de água. */
   function mpLayout() {
-    const key = BIZ.length + ":" + Z.length;
+    const key = BIZ.length + ":" + Z.length + ":3";
     if (mpLayout.k === key) return;
     mpLayout.k = key;
-    const M = BIZ.map((c) => {
-        if (c.bz.ox == null) {
-          c.bz.ox = c.bz.x;
-          c.bz.oy = c.bz.y;
-        }
-        return { c, x: c.bz.ox, y: c.bz.oy, ox: c.bz.ox, oy: c.bz.oy };
-      }),
-      F = Z.map((z) => [z[1], z[2]])
-        .concat(Object.values(GPOS))
-        .concat(ngL().map((n) => [n.x, n.y])),
-      DM = 54,
-      DF = 42;
-    for (let it = 0; it < 180; it++) {
+    const M = [],
+      add = (o) => M.push(Object.assign(o, { x: o.ox, y: o.oy }));
+    BIZ.forEach((c) => {
+      if (c.bz.ox == null) {
+        c.bz.ox = c.bz.x;
+        c.bz.oy = c.bz.y;
+      }
+      add({ t: "b", c, ox: c.bz.ox, oy: c.bz.oy, r: 30 });
+    });
+    ngL().forEach((N) => {
+      if (N.ox == null) {
+        N.ox = N.x;
+        N.oy = N.y;
+      }
+      add({ t: "n", N, ox: N.ox, oy: N.oy, r: 24 });
+    });
+    pcL().forEach((p, n) => {
+      const z = Z.find((x) => x[0] === p.z);
+      if (z) add({ t: "p", k: p.k, ox: z[1] + 30 + (n % 3) * 8, oy: z[2] - 34 - (n % 2) * 10, r: 26 });
+    });
+    Object.entries(qgL()).forEach(([g, Q]) => {
+      const z = Z.find((x) => x[0] === Q.z);
+      if (z) add({ t: "q", k: g, ox: z[1] - 40, oy: z[2] - 34, r: 26 });
+    });
+    const F = Z.map((z) => [z[1], z[2], 34])
+      .concat(Object.values(GPOS).map((p) => [p[0], p[1], 30]))
+      .concat(POI.map((p) => [p[2], p[3], 24]));
+    for (let it = 0; it < 220; it++) {
       for (let a = 0; a < M.length; a++) {
         const A = M[a];
         for (let b = a + 1; b < M.length; b++) {
-          const B = M[b];
+          const B = M[b],
+            DM = A.r + B.r;
           let dx = B.x - A.x,
-            dy = B.y - A.y,
-            d = Math.hypot(dx, dy);
+            dy = B.y - A.y;
+          if (Math.abs(dx) >= DM || Math.abs(dy) >= DM) continue;
+          let d = Math.hypot(dx, dy);
           if (d >= DM) continue;
           if (d < 0.01) {
             dx = Math.cos(a * 7 + b);
@@ -40235,10 +40666,12 @@ select,
           B.x += dx * p;
           B.y += dy * p;
         }
-        for (const [fx, fy] of F) {
+        for (const [fx, fy, fr] of F) {
+          const DF = fr + A.r * 0.6;
           let dx = A.x - fx,
-            dy = A.y - fy,
-            d = Math.hypot(dx, dy);
+            dy = A.y - fy;
+          if (Math.abs(dx) >= DF || Math.abs(dy) >= DF) continue;
+          let d = Math.hypot(dx, dy);
           if (d >= DF) continue;
           if (d < 0.01) {
             dx = 1;
@@ -40249,17 +40682,49 @@ select,
           A.x += dx * p * 0.6;
           A.y += dy * p * 0.6;
         }
-        A.x += (A.ox - A.x) * 0.012;
-        A.y += (A.oy - A.y) * 0.012;
-        const cx = mpCoast(A.y) + 18;
-        if (A.x < cx) A.x = cx;
-        if (A.x > 1130) A.x = 1130;
+        A.x += (A.ox - A.x) * 0.015;
+        A.y += (A.oy - A.y) * 0.015;
+        mpDry(A, A.r * 0.55);
       }
     }
+    mpLayout.pc = {};
+    mpLayout.qg = {};
     M.forEach((m) => {
-      m.c.bz.x = Math.round(m.x);
-      m.c.bz.y = Math.round(m.y);
+      const x = Math.round(m.x),
+        y = Math.round(m.y);
+      if (m.t === "b") {
+        m.c.bz.x = x;
+        m.c.bz.y = y;
+      } else if (m.t === "n") {
+        m.N.x = x;
+        m.N.y = y;
+      } else if (m.t === "p") mpLayout.pc[m.k] = [x, y];
+      else mpLayout.qg[m.k] = [x, y];
     });
+  }
+  /* etiquetas das zonas que cabem sem se tapar umas às outras, para o tamanho atual dos ícones */
+  function mpLabels(k) {
+    const imp = (n) => D.filter((c) => c.pl === n).length + BIZ.filter((c) => c.pl === n).length * 3 + (["Baixa", "Gaia", "Matosinhos", "Espinho", "Maia", "Póvoa de Varzim"].includes(n) ? 100 : 0),
+      L = Z.map(([n, x, y, sd]) => {
+        const w = (n.length * 7.6 + 18) * k,
+          h = 16 * k;
+        let x0 = x + 10 * k,
+          y0 = y - h / 2;
+        if (sd === "l") x0 = x - 10 * k - w;
+        else if (sd === "t" || sd === "b") {
+          x0 = x - w / 2;
+          y0 = sd === "t" ? y - 22 * k : y + 12 * k;
+        }
+        return { n, x0, y0, w, h, p: imp(n) };
+      }).sort((a, b) => b.p - a.p),
+      put = [],
+      show = new Set();
+    L.forEach((l) => {
+      if (put.some((o) => l.x0 < o.x0 + o.w && o.x0 < l.x0 + l.w && l.y0 < o.y0 + o.h && o.y0 < l.y0 + l.h)) return;
+      put.push(l);
+      show.add(l.n);
+    });
+    return show;
   }
   /* estradas entre todas as zonas: cada uma liga às mais próximas e nenhuma fica isolada */
   function mpEdges() {
@@ -40343,72 +40808,37 @@ select,
     });
     return `<path d="${cas}" stroke="#a99a78" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="${top}" stroke="#fffaf0" stroke-width="4.4" fill="none" stroke-linecap="round"/>${lab}`;
   }
-  /* ruas: cada cidade tem avenidas que saem do centro (as que vão para as outras zonas continuam nas estradas)
-     e circulares que as cruzam, como uma teia. Nada de quadrados: as ruas ligam-se umas às outras e às estradas. */
-  function mpCity(n) {
-    const big = ["Baixa", "Bolhão", "Ribeira", "Boavista", "Paranhos", "Campanhã", "Gaia"],
-      town = ["Matosinhos", "Foz", "Espinho", "Póvoa de Varzim", "Vila do Conde", "Maia", "Gondomar", "Valongo", "Ermesinde", "Rio Tinto", "Senhora da Hora", "Santa Maria da Feira", "Esmoriz", "Leça da Palmeira", "São Mamede de Infesta", "Avintes", "Afurada", "Leça do Balio", "Baltar", "Praia da Madalena", "NorteChopping", "Estádio do Dragoeiro", "Leixões"];
-    return big.includes(n) ? 74 : town.includes(n) ? 50 : 0;
-  }
+  /* ruas: só as que levam a cada negócio. Em cada zona, o centro e os negócios ficam ligados pela rede mais curta
+     (os negócios por descobrir também, para se ver por onde se chega lá). */
   function mpStreetsSVG() {
-    const { P, E } = mpEdges(),
-      nb = P.map(() => []);
-    E.forEach(([i, j]) => {
-      nb[i].push(j);
-      nb[j].push(i);
-    });
     let d = "";
-    const pt = (x, y) => `${x.toFixed(0)} ${y.toFixed(0)}`;
-    P.forEach((p, i) => {
-      const R = mpCity(p.n);
-      if (!R) return;
-      const h = mpHash(p.n),
-        step = (Math.PI * 2) / (R > 60 ? 9 : 6);
-      let A = nb[i].map((j) => Math.atan2(P[j].y - p.y, P[j].x - p.x));
-      for (let q = 0; q < (R > 60 ? 9 : 6); q++) {
-        const a = q * step + ((h % 30) / 30) * step;
-        if (A.every((b) => Math.abs(((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI) > 0.3)) A.push(a);
-      }
-      A = A.map((a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)).sort((x, y) => x - y);
-      const rings = R > 60 ? [0.32, 0.62, 0.95] : [0.45, 0.92];
-      /* avenidas */
-      A.forEach((a, q) => {
-        const L = R * (0.92 + ((h >> q) % 3) * 0.04),
-          w = (((h >> (q + 2)) % 7) - 3) * 0.02;
-        d += `M${pt(p.x, p.y)}Q${pt(p.x + Math.cos(a + w) * L * 0.5, p.y + Math.sin(a + w) * L * 0.5)} ${pt(p.x + Math.cos(a) * L, p.y + Math.sin(a) * L)}`;
-      });
-      /* circulares que cruzam as avenidas */
-      rings.forEach((f, rq) => {
-        const pts = A.map((a, q) => {
-          const r = R * f * (1 + ((((h >> (q + rq)) % 5) - 2) * 0.03));
-          return [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r];
+    const pt = (x, y) => `${Math.round(x)} ${Math.round(y)}`;
+    Z.forEach(([n, x, y]) => {
+      const N = [{ x, y }].concat(BIZ.filter((c) => c.pl === n).map((c) => ({ x: c.bz.x, y: c.bz.y })));
+      if (N.length < 2) return;
+      /* árvore mais curta (Prim) */
+      const inT = [true].concat(N.slice(1).map(() => false));
+      for (let s2 = 1; s2 < N.length; s2++) {
+        let best = null;
+        N.forEach((a, i) => {
+          if (!inT[i]) return;
+          N.forEach((b, j) => {
+            if (inT[j]) return;
+            const dd = Math.hypot(a.x - b.x, a.y - b.y);
+            if (!best || dd < best[2]) best = [i, j, dd];
+          });
         });
-        d += `M${pt(pts[0][0], pts[0][1])}` + pts.slice(1).map((x) => `L${pt(x[0], x[1])}`).join("") + "Z";
-      });
-      /* ruelas entre a primeira e a segunda circular */
-      A.forEach((a, q) => {
-        const b = q + 1 < A.length ? A[q + 1] : A[0] + Math.PI * 2,
-          m = (a + b) / 2,
-          r1 = R * rings[0],
-          r2 = R * rings[1];
-        if (b - a > 0.5) d += `M${pt(p.x + Math.cos(m) * r1, p.y + Math.sin(m) * r1)}L${pt(p.x + Math.cos(m) * r2, p.y + Math.sin(m) * r2)}`;
-      });
+        if (!best) break;
+        inT[best[1]] = true;
+        const a = N[best[0]],
+          b = N[best[1]],
+          /* uma curva leve, sem atravessar o rio */
+          mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.08,
+          my = (a.y + b.y) / 2 - (b.x - a.x) * 0.08;
+        d += `M${pt(a.x, a.y)}Q${pt(mx, my)} ${pt(b.x, b.y)}`;
+      }
     });
-    const AV = [
-      ["Av. da Boavista", "M404 444C330 450 230 446 140 440"],
-      ["Rua de Cedofeita", "M540 492C520 470 494 452 462 440"],
-      ["Av. dos Aliados", "M562 456L568 522"],
-      ["Rua de Santa Catarina", "M598 450C602 480 604 510 600 540"],
-      ["Rua das Flores", "M558 530C566 550 572 566 576 584"],
-      ["Av. Fernão de Magalhães", "M612 468C650 440 700 420 742 408"],
-      ["Rua de Costa Cabral", "M622 452C640 410 650 370 660 330"],
-      ["Av. da República", "M590 652C592 700 596 760 600 822"],
-      ["Av. Brasil", "M120 430C114 480 108 530 102 576"],
-      ["Marginal do Douro", "M600 612C650 616 720 612 800 622"],
-      ["Av. da Liberdade", "M152 1420C162 1456 182 1474 214 1462"],
-      ["Rua 19", "M168 1196C178 1220 190 1240 200 1270"],
-    ];
-    return `<path d="${d}" stroke="#d9ccad" stroke-width="4"/><path d="${d}" stroke="#fffdf6" stroke-width="2.4"/><g class="mpav">${AV.map(([n, dd], k) => `<path id="mpav${k}" d="${dd}" stroke="#d6c9ab" stroke-width="5.4"/><path d="${dd}" stroke="#fff" stroke-width="3.6"/>`).join("")}</g><g class="stl">${AV.map(([n], k) => `<text dy="-4"><textPath href="#mpav${k}" startOffset="50%" text-anchor="middle">${esc(n)}</textPath></text>`).join("")}</g>`;
+    return `<path d="${d}" stroke="#cdbf9c" stroke-width="5.6"/><path d="${d}" stroke="#fffdf6" stroke-width="3.2"/>`;
   }
   /* patrulhas: cada carro diz quem vai lá dentro; o piquete de serviço é sempre o primeiro a chegar aos golpes */
   function mpPatCrew(q) {
@@ -40432,8 +40862,8 @@ select,
     const st = $("mpSt"),
       rd = $("mpRd"),
       key = Z.length;
-    if (!st || !rd || mpInit.k === key + ":2") return;
-    mpInit.k = key + ":2";
+    if (!st || !rd || mpInit.k === key + ":3") return;
+    mpInit.k = key + ":3";
     st.innerHTML = mpStreetsSVG();
     rd.innerHTML = mpRoadsSVG();
   }
@@ -40524,7 +40954,8 @@ select,
     const pp = document.querySelector(".poster .pp"),
       nm = document.querySelector(".poster .nm");
     if (!pp) return;
-    const L = (ST.lt || [])
+    const lt = ST.lt && ST.lt.length ? ST.lt : (ST.win || 0) > 0 ? Object.entries(US).filter(([i, u]) => D[i] && !D[i].kind && u.g).sort((a, b) => b[1].g - a[1].g).map(([i]) => +i) : [],
+      L = lt
         .map((i) => D[i])
         .filter((c) => c && cnt[c.i])
         .slice(0, 4),
@@ -41283,7 +41714,8 @@ select,
         const z = Z.find((x) => x[0] === Q.z),
           G = gqOf(g);
         if (!z) return "";
-        return `<g class="qgm" data-qg="${g}" transform="translate(${z[1] - 40} ${z[2] - 34}) scale(${k})" role="button" tabindex="0" aria-label="QG ${esc(rvDe(G.n))}"><path d="M-14 10V-6l14-10 14 10v16Z" fill="${G.col}" stroke="#ffcc4d" stroke-width="2"/><text y="6" text-anchor="middle" font-size="12">🏴</text></g>`;
+        const P = (mpLayout.qg && mpLayout.qg[g]) || [z[1] - 40, z[2] - 34];
+        return `<g class="qgm" data-qg="${g}" transform="translate(${P[0]} ${P[1]}) scale(${k})" role="button" tabindex="0" aria-label="QG ${esc(rvDe(G.n))}"><path d="M-14 10V-6l14-10 14 10v16Z" fill="${G.col}" stroke="#ffcc4d" stroke-width="2"/><text y="6" text-anchor="middle" font-size="12">🏴</text></g>`;
       })
       .join("");
   }
@@ -41366,7 +41798,7 @@ select,
     const L = bzStaff(c);
     if (!L.length) return "";
     const n = L.filter((x) => cnt[x.i]).length;
-    return `<div class="bzs bzst"><strong>👥 Pessoal do negócio</strong><p>Cada carta do pessoal que tens dá +5% ao rendimento (até +20%). Agora: <b>+${Math.round((bzStaffMult(c) - 1) * 100)}%</b> (${n} de ${L.length}).</p><div class="stl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div></div>`;
+    return `<div class="bzs bzst"><strong>👥 Pessoal do negócio</strong><p>Cada carta do pessoal que tens dá +5% ao rendimento (até +20%). Agora: <b>+${Math.round((bzStaffMult(c) - 1) * 100)}%</b> (${n} de ${L.length}).</p><div class="stfl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div></div>`;
   }
   function bzStaffMini(c) {
     const L = bzStaff(c);
@@ -41406,10 +41838,10 @@ select,
       .map((p) => {
         const z = Z.find((x) => x[0] === p.z);
         if (!z || !pcStaff(p).length) return "";
-        const n = pcL().filter((q) => q.z === p.z).indexOf(p),
+        const P = (mpLayout.pc && mpLayout.pc[p.k]) || [z[1] + 36, z[2] - 30],
           own = pcOwn(p),
           on = sel.t === "pc" && sel.v === p.k;
-        return `<g class="pcm ${own ? "own" : ""} ${on ? "on" : ""}" data-pc="${p.k}" transform="translate(${z[1] + 36 + n * 26} ${z[2] - 30}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.n)}"><path d="M-12-12h24v18l-12 9-12-9Z" fill="${own ? "#2b9348" : "#1d2540"}" stroke="${own ? "#b8f5c4" : "#9aa6c8"}" stroke-width="1.6"/><text y="3.5" text-anchor="middle" font-size="12">${p.e}</text></g>`;
+        return `<g class="pcm ${own ? "own" : ""} ${on ? "on" : ""}" data-pc="${p.k}" transform="translate(${P[0]} ${P[1]}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.n)}"><path d="M-12-12h24v18l-12 9-12-9Z" fill="${own ? "#2b9348" : "#1d2540"}" stroke="${own ? "#b8f5c4" : "#9aa6c8"}" stroke-width="1.6"/><text y="3.5" text-anchor="middle" font-size="12">${p.e}</text></g>`;
       })
       .join("");
   }
@@ -41419,7 +41851,7 @@ select,
     const L = pcStaff(p),
       h = pcHave(p),
       need = pcNeed(p);
-    return `<div class="pk">Ponto de controlo · ${esc(p.z)}</div><h3>${p.e} ${esc(p.n)}</h3><p class="zd">${esc(p.d)}</p><ul class="bfacts"><li><span>🎯 Bónus</span><b>${esc(pcBonusTxt(p))}</b></li><li><span>👥 Pessoas</span><b>${h} de ${L.length} · precisas de ${need}</b></li><li><span>🏴 Estado</span><b>${pcOwn(p) ? "✅ Controlado pela Família" : "Por controlar"}</b></li></ul><div class="stl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div><p class="hbase">Junta as cartas de metade das pessoas que trabalham aqui para ficares com o controlo.</p>`;
+    return `<div class="pk">Ponto de controlo · ${esc(p.z)}</div><h3>${p.e} ${esc(p.n)}</h3><p class="zd">${esc(p.d)}</p><ul class="bfacts"><li><span>🎯 Bónus</span><b>${esc(pcBonusTxt(p))}</b></li><li><span>👥 Pessoas</span><b>${h} de ${L.length} · precisas de ${need}</b></li><li><span>🏴 Estado</span><b>${pcOwn(p) ? "✅ Controlado pela Família" : "Por controlar"}</b></li></ul><div class="stfl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div><p class="hbase">Junta as cartas de metade das pessoas que trabalham aqui para ficares com o controlo.</p>`;
   }
   /* golpes que crescem contigo: a cada 6 golpes concluídos, pagam mais, ficam mais difíceis e pedem mais gente */
   function goTier() {
@@ -41522,6 +41954,139 @@ select,
     },
     true,
   );
+  /* ================= Invicta 15.6: a base nova ================= */
+  /* A base da Família Venera como um centro de planeamento: a sala desenhada, as salas para escolher,
+     o que cada uma dá agora e no próximo nível, o que é preciso para melhorar e atalhos em baixo. Só funções e var aqui. */
+  var BSEL = "cmd";
+  /* o que cada sala dá num nível */
+  function bsFx(k, v) {
+    if (!v) return [["⏳", "Ainda sem efeito: melhora para ativar."]];
+    const d = Math.min(2, v);
+    return {
+      cmd: [["🎯", `+${v}% em todos os golpes`], ["🛡️", `+${d} de Astúcia aos defensores da base`]],
+      ars: [["🔫", `+${2 * v}% nos golpes com arma na equipa`], ["🛡️", `+${d} de Músculo aos defensores`]],
+      gar: [["🚗", `+${2 * v}% nos golpes com veículo`], ["🚐", `+${v} ${v === 1 ? "carrinha" : "carrinhas"} de vendas`], ["🛡️", `+${d} de Condução aos defensores`]],
+      gym: [["🏋️", `Treinos ${15 * v}% mais rápidos`]],
+      cof: [["🔒", `Protege ${25 * v}% do dinheiro sujo nas rusgas e nos ataques`]],
+      rad: [["📡", `−${5 * v} de alerta no início de cada golpe`], ["🛡️", `+${d} de Lábia aos defensores`]],
+      lab: [["🖨️", `−${2 * v}% na taxa de lavagem de todos os negócios`]],
+    }[k];
+  }
+  function bsScene() {
+    const k = BSEL,
+      R = BROOM[k],
+      dg = dogBase(),
+      L = BS.lv || {};
+    return `<svg class="bs2sc" viewBox="0 0 360 210" role="img" aria-label="Sala de planeamento da base">
+<defs><linearGradient id="bswl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c1a"/><stop offset="1" stop-color="#26160c"/></linearGradient><linearGradient id="bswn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1440"/><stop offset="1" stop-color="#3a2a6a"/></linearGradient><radialGradient id="bslp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="210" fill="url(#bswl)"/>
+<g stroke="#1c0f07" stroke-width="1" opacity=".35">${Array.from({ length: 9 }, (_, r) => `<path d="M0 ${r * 18 + 9}h360"/>${Array.from({ length: 10 }, (_, c) => `<path d="M${c * 40 + (r % 2) * 20} ${r * 18 + 9}v18"/>`).join("")}`).join("")}</g>
+<path d="M238 26q42-30 84 0v96h-84Z" fill="url(#bswn)" stroke="#1c0f07" stroke-width="5"/><path d="M280 4v118M238 62h84" stroke="#1c0f07" stroke-width="3"/>
+<path d="M240 112q40-34 80 0" stroke="#c9a15a" stroke-width="3" fill="none"/><path d="M240 104h80" stroke="#c9a15a" stroke-width="2"/>${[256, 268, 292, 304].map((x) => `<path d="M${x} ${x < 280 ? 104 : 104}v${x === 268 || x === 292 ? -14 : -8}" stroke="#c9a15a" stroke-width="1.2"/>`).join("")}
+${[248, 262, 300, 312].map((x, n) => `<rect x="${x}" y="${84 + (n % 2) * 6}" width="6" height="${14 - (n % 2) * 6}" fill="#f6c453" opacity=".8"/>`).join("")}<path d="M296 74l4-10 4 10Z" fill="#c9a15a"/>
+<g transform="translate(150 18)"><path d="M0 0h60v74l-30 16-30-16Z" fill="#121212" stroke="#c9a15a" stroke-width="2"/><text x="30" y="34" text-anchor="middle" font-size="20">🐺</text><text x="30" y="56" text-anchor="middle" font-family="Righteous,Inter,sans-serif" font-size="8.5" fill="#e9c46a">FAMÍLIA</text><text x="30" y="66" text-anchor="middle" font-family="Righteous,Inter,sans-serif" font-size="8.5" fill="#e9c46a">VENERA</text></g>
+<g transform="translate(22 30)"><rect width="104" height="74" rx="4" fill="#c8a27a" stroke="#6b4a2a" stroke-width="3"/><path d="M10 14q20 10 34-2t50 8M14 40q30-12 50 4t30-6M20 60q24-8 40 2" stroke="#8a6a4a" stroke-width="1.4" fill="none"/>${[
+      [26, 20, "#e63946"],
+      [58, 34, "#e63946"],
+      [80, 22, "#2a9d8f"],
+      [40, 52, "#f4a261"],
+      [86, 56, "#e63946"],
+    ]
+      .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`)
+      .join("")}<rect x="6" y="6" width="22" height="16" fill="#f1faee" transform="rotate(-6 17 14)"/><rect x="74" y="44" width="24" height="18" fill="#f1faee" transform="rotate(5 86 53)"/></g>
+<rect x="0" y="150" width="360" height="60" fill="#1a0e06"/><path d="M60 140h200l12 26H48Z" fill="#6b3a1e" stroke="#2a160a" stroke-width="2"/><path d="M70 166h180v34H70Z" fill="#4a2814"/>
+<g transform="translate(92 118)"><path d="M0 22l8-20h14l-6 20Z" fill="#2a2a2a"/><ellipse cx="15" cy="2" rx="14" ry="6" fill="#3a3a3a"/><ellipse cx="15" cy="30" rx="26" ry="14" fill="url(#bslp)"/></g>
+<g transform="translate(176 120)"><rect width="46" height="28" rx="3" fill="#1b1f2a" stroke="#555" stroke-width="1.5"/><rect x="3" y="3" width="40" height="22" fill="#1f6f8b"/><path d="M-6 28h58l-4 6H-2Z" fill="#2a2e3a"/></g>
+<rect x="280" y="150" width="56" height="34" rx="4" fill="#3d4a2a" stroke="#1c240f" stroke-width="2"/><path d="M280 162h56" stroke="#1c240f" stroke-width="2"/>
+${dg ? `<g transform="translate(18 120)"><foreignObject width="70" height="84"><div xmlns="http://www.w3.org/1999/xhtml" class="bs2dog">${pic(dg)}</div></foreignObject></g>` : `<text x="44" y="182" text-anchor="middle" font-size="40">🐕</text>`}
+<g transform="translate(316 38)"><circle r="22" fill="rgba(0,0,0,.55)" stroke="#ffcc4d" stroke-width="2.5"/><text y="8" text-anchor="middle" font-size="22">${R[0]}</text></g>
+<text x="316" y="76" text-anchor="middle" font-size="9" font-family="Inter" font-weight="800" fill="#ffcc4d">${"★".repeat(L[k] || 0)}${"☆".repeat(3 - (L[k] || 0))}</text>
+</svg>`;
+  }
+  function base2HTML() {
+    const L = BS.lv || {},
+      tot = Object.values(L).reduce((a, v) => a + v, 0),
+      ks = Object.keys(BROOM);
+    if (!BROOM[BSEL]) BSEL = ks[0];
+    const k = BSEL,
+      R = BROOM[k],
+      v = L[k] || 0,
+      nx = v < 3 ? v + 1 : 0,
+      need = nx >= 2 ? D.find((c) => c.kind === "base" && c.lk.room === k && c.lk.lv === nx) : null,
+      has = !need || cnt[need.i],
+      cost = nx ? BCOST[v] : 0,
+      ok = nx && has && euros >= cost,
+      dg = dogBase(),
+      list = (F, cls) => `<ul class="bs2fx ${cls || ""}">${F.map(([e, t]) => `<li><em>${e}</em>${esc(t)}</li>`).join("")}</ul>`;
+    return `<div class="bs2">
+<div class="bs2top"><span class="bs2crest">🐺</span><div><b>Base da Família Venera</b><small>Centro de planeamento · Campanhã, Porto</small></div><span class="bs2st">⭐ ${tot}/${ks.length * 3}</span></div>
+<div class="bs2mn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(Math.floor(sujo))}</span><span>🛡️ Defesa +${dfBaseLv()}</span></div>
+${bsScene()}
+<div class="bs2rooms" role="tablist" aria-label="Salas da base">${ks
+      .map((r) => {
+        const lv = L[r] || 0,
+          nx2 = lv < 3 ? lv + 1 : 0,
+          nd = nx2 >= 2 ? D.find((c) => c.kind === "base" && c.lk.room === r && c.lk.lv === nx2) : null,
+          can = nx2 && (!nd || cnt[nd.i]) && euros >= BCOST[lv];
+        return `<button class="bs2r ${r === k ? "on" : ""}" data-bsroom="${r}" role="tab" aria-selected="${r === k}"><em>${BROOM[r][0]}</em><b>${esc(BROOM[r][1])}</b><small>${"★".repeat(lv)}${"☆".repeat(3 - lv)}</small>${can ? `<i class="bs2dot" aria-label="Pode melhorar"></i>` : ""}</button>`;
+      })
+      .join("")}</div>
+<div class="bs2d">
+<div class="bs2dh"><em>${R[0]}</em><div><b>${esc(R[1])}</b><small>${esc(R[2])}</small></div></div>
+<div class="bs2lv"><b>Nível ${v} / 3</b><span>${"★".repeat(v)}${"☆".repeat(3 - v)}</span></div>
+${list(bsFx(k, v))}
+${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")}<h4 class="bs2rq">Requisitos de melhoria:</h4><div class="bs2req"><div class="${euros >= cost ? "ok" : "no"}"><em>💶</em><span>${eur(cost)} limpos</span><i>${euros >= cost ? "✅" : "❌"}</i></div>${
+          need
+            ? `<div class="${has ? "ok" : "no"}"><span class="bs2c">${has ? pic(need) : "🔒"}</span><span>${has ? esc(need.nm) : `Carta da sala (nível ${nx})`}<small>${has ? "" : "Sai nos pacotes"}</small></span><i>${has ? "1/1 ✅" : "0/1"}</i></div>`
+            : ""
+        }</div><button class="bs2up" data-bup="${k}" ${ok ? "" : "disabled"}>⬆️ Melhorar para nível ${nx}</button>` : `<p class="bs2max">✅ Esta sala está no nível máximo.</p>`}
+</div>
+<div class="bs2bar">
+<button class="bs2b dog" data-bsgo="dog">${dg ? `<span class="bs2bi">${pic(dg)}</span><span><b>${esc(dg.nm)}</b><small>Cão de guarda · nível ${lvl(dg)}</small></span>` : `<span class="bs2bi e">🐕</span><span><b>Sem cão</b><small>Escolhe um cão de guarda</small></span>`}</button>
+<button class="bs2b" data-bsgo="plan"><em>🗺️</em><b>Planeamento</b><small>Organiza os golpes</small></button>
+<button class="bs2b" data-bsgo="def"><em>🛡️</em><b>Defesa da base</b><small>${dfBaseOn() ? "⚠️ Estão a atacar!" : "Reforça a segurança"}</small></button>
+<button class="bs2b" data-bsgo="inv"><em>📦</em><b>Inventário</b><small>Cartas da base</small></button>
+<button class="bs2b" data-bsgo="up"><em>📈</em><b>Melhorias</b><small>Evolui a base</small></button>
+</div></div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t.closest) return;
+    const s = t.closest("[data-bsroom]");
+    if (s) {
+      BSEL = s.dataset.bsroom;
+      sfx("click");
+      baseUI();
+      const d = document.querySelector(".bs2d");
+      if (d && d.getBoundingClientRect().top > innerHeight - 120) d.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    const g = t.closest("[data-bsgo]");
+    if (!g) return;
+    const w = g.dataset.bsgo;
+    if (w === "dog") {
+      const el = document.querySelector("#baseBox .dogbox");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (w === "plan") {
+      go("golpes");
+      setTimeout(() => gsSet("plan"), 60);
+    } else if (w === "def") {
+      if (dfBaseOn()) dfStart("base");
+      else {
+        const el = document.querySelector("#baseBox .bs2def");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else if (w === "inv") {
+      go("colecao");
+    } else if (w === "up") {
+      const L = BS.lv || {},
+        nxt = Object.keys(BROOM).find((r) => (L[r] || 0) < 3 && euros >= BCOST[L[r] || 0]) || Object.keys(BROOM).find((r) => (L[r] || 0) < 3);
+      if (nxt) BSEL = nxt;
+      baseUI();
+      const d = document.querySelector(".bs2d");
+      if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
     if (PH.size) {

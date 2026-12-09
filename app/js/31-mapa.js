@@ -35,31 +35,93 @@
     for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     return h;
   }
-  /* afasta os negócios: ficam a pelo menos 46 unidades uns dos outros e 40 das zonas, golpes e negociantes */
+  /* rios: pontos ao longo do Douro, do Leça e do Ave, com meia largura e margem */
+  function mpRivers() {
+    if (mpRivers.c) return mpRivers.c;
+    const bez = (P, hw) => {
+      const out = [];
+      for (let k = 0; k + 3 < P.length; k += 3) {
+        const [a, b, c, d] = [P[k], P[k + 1], P[k + 2], P[k + 3]];
+        for (let t = 0; t <= 1; t += 0.1) {
+          const u = 1 - t;
+          out.push([u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1], hw]);
+        }
+      }
+      return out;
+    };
+    const douro = bez(
+      [
+        [1150, 600], [1090, 590], [1040, 548], [980, 548], [940, 548], [920, 556], [900, 560], [840, 575], [800, 548], [760, 560], [720, 572], [690, 600], [640, 610], [600, 618], [570, 620], [540, 626], [500, 634], [470, 648], [430, 650], [380, 652], [340, 640], [300, 645], [250, 650], [210, 660], [170, 656], [140, 652], [115, 650], [80, 650],
+      ],
+      30,
+    );
+    const leca = bez([[330, 200], [280, 214], [220, 232], [150, 246]], 12),
+      ave = bez([[194, -652], [240, -642], [300, -664], [360, -654], [420, -644], [480, -664], [560, -656], [640, -650], [700, -672], [780, -662]], 13);
+    return (mpRivers.c = douro.concat(leca, ave));
+  }
+  /* empurra um ponto para fora da água (rio e mar), para o lado de onde veio */
+  function mpDry(A, R) {
+    for (const [px, py, hw] of mpRivers()) {
+      let dx = A.x - px,
+        dy = A.y - py,
+        d = Math.hypot(dx, dy),
+        need = hw + R;
+      if (d >= need) continue;
+      if (d < 0.5) {
+        dx = 0;
+        dy = A.oy >= py ? 1 : -1;
+        d = 1;
+      }
+      A.x = px + (dx / d) * need;
+      A.y = py + (dy / d) * need;
+    }
+    const cx = mpCoast(A.y) + 18;
+    if (A.x < cx) A.x = cx;
+    if (A.x > 1130) A.x = 1130;
+  }
+  /* arruma tudo o que se põe no mapa: negócios, negociantes, pontos de controlo e QG.
+     Ninguém fica em cima de ninguém, nem dos centros das zonas, dos golpes e dos sítios, nem dentro de água. */
   function mpLayout() {
-    const key = BIZ.length + ":" + Z.length;
+    const key = BIZ.length + ":" + Z.length + ":3";
     if (mpLayout.k === key) return;
     mpLayout.k = key;
-    const M = BIZ.map((c) => {
-        if (c.bz.ox == null) {
-          c.bz.ox = c.bz.x;
-          c.bz.oy = c.bz.y;
-        }
-        return { c, x: c.bz.ox, y: c.bz.oy, ox: c.bz.ox, oy: c.bz.oy };
-      }),
-      F = Z.map((z) => [z[1], z[2]])
-        .concat(Object.values(GPOS))
-        .concat(ngL().map((n) => [n.x, n.y])),
-      DM = 54,
-      DF = 42;
-    for (let it = 0; it < 180; it++) {
+    const M = [],
+      add = (o) => M.push(Object.assign(o, { x: o.ox, y: o.oy }));
+    BIZ.forEach((c) => {
+      if (c.bz.ox == null) {
+        c.bz.ox = c.bz.x;
+        c.bz.oy = c.bz.y;
+      }
+      add({ t: "b", c, ox: c.bz.ox, oy: c.bz.oy, r: 30 });
+    });
+    ngL().forEach((N) => {
+      if (N.ox == null) {
+        N.ox = N.x;
+        N.oy = N.y;
+      }
+      add({ t: "n", N, ox: N.ox, oy: N.oy, r: 24 });
+    });
+    pcL().forEach((p, n) => {
+      const z = Z.find((x) => x[0] === p.z);
+      if (z) add({ t: "p", k: p.k, ox: z[1] + 30 + (n % 3) * 8, oy: z[2] - 34 - (n % 2) * 10, r: 26 });
+    });
+    Object.entries(qgL()).forEach(([g, Q]) => {
+      const z = Z.find((x) => x[0] === Q.z);
+      if (z) add({ t: "q", k: g, ox: z[1] - 40, oy: z[2] - 34, r: 26 });
+    });
+    const F = Z.map((z) => [z[1], z[2], 34])
+      .concat(Object.values(GPOS).map((p) => [p[0], p[1], 30]))
+      .concat(POI.map((p) => [p[2], p[3], 24]));
+    for (let it = 0; it < 220; it++) {
       for (let a = 0; a < M.length; a++) {
         const A = M[a];
         for (let b = a + 1; b < M.length; b++) {
-          const B = M[b];
+          const B = M[b],
+            DM = A.r + B.r;
           let dx = B.x - A.x,
-            dy = B.y - A.y,
-            d = Math.hypot(dx, dy);
+            dy = B.y - A.y;
+          if (Math.abs(dx) >= DM || Math.abs(dy) >= DM) continue;
+          let d = Math.hypot(dx, dy);
           if (d >= DM) continue;
           if (d < 0.01) {
             dx = Math.cos(a * 7 + b);
@@ -72,10 +134,12 @@
           B.x += dx * p;
           B.y += dy * p;
         }
-        for (const [fx, fy] of F) {
+        for (const [fx, fy, fr] of F) {
+          const DF = fr + A.r * 0.6;
           let dx = A.x - fx,
-            dy = A.y - fy,
-            d = Math.hypot(dx, dy);
+            dy = A.y - fy;
+          if (Math.abs(dx) >= DF || Math.abs(dy) >= DF) continue;
+          let d = Math.hypot(dx, dy);
           if (d >= DF) continue;
           if (d < 0.01) {
             dx = 1;
@@ -86,17 +150,49 @@
           A.x += dx * p * 0.6;
           A.y += dy * p * 0.6;
         }
-        A.x += (A.ox - A.x) * 0.012;
-        A.y += (A.oy - A.y) * 0.012;
-        const cx = mpCoast(A.y) + 18;
-        if (A.x < cx) A.x = cx;
-        if (A.x > 1130) A.x = 1130;
+        A.x += (A.ox - A.x) * 0.015;
+        A.y += (A.oy - A.y) * 0.015;
+        mpDry(A, A.r * 0.55);
       }
     }
+    mpLayout.pc = {};
+    mpLayout.qg = {};
     M.forEach((m) => {
-      m.c.bz.x = Math.round(m.x);
-      m.c.bz.y = Math.round(m.y);
+      const x = Math.round(m.x),
+        y = Math.round(m.y);
+      if (m.t === "b") {
+        m.c.bz.x = x;
+        m.c.bz.y = y;
+      } else if (m.t === "n") {
+        m.N.x = x;
+        m.N.y = y;
+      } else if (m.t === "p") mpLayout.pc[m.k] = [x, y];
+      else mpLayout.qg[m.k] = [x, y];
     });
+  }
+  /* etiquetas das zonas que cabem sem se tapar umas às outras, para o tamanho atual dos ícones */
+  function mpLabels(k) {
+    const imp = (n) => D.filter((c) => c.pl === n).length + BIZ.filter((c) => c.pl === n).length * 3 + (["Baixa", "Gaia", "Matosinhos", "Espinho", "Maia", "Póvoa de Varzim"].includes(n) ? 100 : 0),
+      L = Z.map(([n, x, y, sd]) => {
+        const w = (n.length * 7.6 + 18) * k,
+          h = 16 * k;
+        let x0 = x + 10 * k,
+          y0 = y - h / 2;
+        if (sd === "l") x0 = x - 10 * k - w;
+        else if (sd === "t" || sd === "b") {
+          x0 = x - w / 2;
+          y0 = sd === "t" ? y - 22 * k : y + 12 * k;
+        }
+        return { n, x0, y0, w, h, p: imp(n) };
+      }).sort((a, b) => b.p - a.p),
+      put = [],
+      show = new Set();
+    L.forEach((l) => {
+      if (put.some((o) => l.x0 < o.x0 + o.w && o.x0 < l.x0 + l.w && l.y0 < o.y0 + o.h && o.y0 < l.y0 + l.h)) return;
+      put.push(l);
+      show.add(l.n);
+    });
+    return show;
   }
   /* estradas entre todas as zonas: cada uma liga às mais próximas e nenhuma fica isolada */
   function mpEdges() {
@@ -180,72 +276,37 @@
     });
     return `<path d="${cas}" stroke="#a99a78" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="${top}" stroke="#fffaf0" stroke-width="4.4" fill="none" stroke-linecap="round"/>${lab}`;
   }
-  /* ruas: cada cidade tem avenidas que saem do centro (as que vão para as outras zonas continuam nas estradas)
-     e circulares que as cruzam, como uma teia. Nada de quadrados: as ruas ligam-se umas às outras e às estradas. */
-  function mpCity(n) {
-    const big = ["Baixa", "Bolhão", "Ribeira", "Boavista", "Paranhos", "Campanhã", "Gaia"],
-      town = ["Matosinhos", "Foz", "Espinho", "Póvoa de Varzim", "Vila do Conde", "Maia", "Gondomar", "Valongo", "Ermesinde", "Rio Tinto", "Senhora da Hora", "Santa Maria da Feira", "Esmoriz", "Leça da Palmeira", "São Mamede de Infesta", "Avintes", "Afurada", "Leça do Balio", "Baltar", "Praia da Madalena", "NorteChopping", "Estádio do Dragoeiro", "Leixões"];
-    return big.includes(n) ? 74 : town.includes(n) ? 50 : 0;
-  }
+  /* ruas: só as que levam a cada negócio. Em cada zona, o centro e os negócios ficam ligados pela rede mais curta
+     (os negócios por descobrir também, para se ver por onde se chega lá). */
   function mpStreetsSVG() {
-    const { P, E } = mpEdges(),
-      nb = P.map(() => []);
-    E.forEach(([i, j]) => {
-      nb[i].push(j);
-      nb[j].push(i);
-    });
     let d = "";
-    const pt = (x, y) => `${x.toFixed(0)} ${y.toFixed(0)}`;
-    P.forEach((p, i) => {
-      const R = mpCity(p.n);
-      if (!R) return;
-      const h = mpHash(p.n),
-        step = (Math.PI * 2) / (R > 60 ? 9 : 6);
-      let A = nb[i].map((j) => Math.atan2(P[j].y - p.y, P[j].x - p.x));
-      for (let q = 0; q < (R > 60 ? 9 : 6); q++) {
-        const a = q * step + ((h % 30) / 30) * step;
-        if (A.every((b) => Math.abs(((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI) > 0.3)) A.push(a);
-      }
-      A = A.map((a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)).sort((x, y) => x - y);
-      const rings = R > 60 ? [0.32, 0.62, 0.95] : [0.45, 0.92];
-      /* avenidas */
-      A.forEach((a, q) => {
-        const L = R * (0.92 + ((h >> q) % 3) * 0.04),
-          w = (((h >> (q + 2)) % 7) - 3) * 0.02;
-        d += `M${pt(p.x, p.y)}Q${pt(p.x + Math.cos(a + w) * L * 0.5, p.y + Math.sin(a + w) * L * 0.5)} ${pt(p.x + Math.cos(a) * L, p.y + Math.sin(a) * L)}`;
-      });
-      /* circulares que cruzam as avenidas */
-      rings.forEach((f, rq) => {
-        const pts = A.map((a, q) => {
-          const r = R * f * (1 + ((((h >> (q + rq)) % 5) - 2) * 0.03));
-          return [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r];
+    const pt = (x, y) => `${Math.round(x)} ${Math.round(y)}`;
+    Z.forEach(([n, x, y]) => {
+      const N = [{ x, y }].concat(BIZ.filter((c) => c.pl === n).map((c) => ({ x: c.bz.x, y: c.bz.y })));
+      if (N.length < 2) return;
+      /* árvore mais curta (Prim) */
+      const inT = [true].concat(N.slice(1).map(() => false));
+      for (let s2 = 1; s2 < N.length; s2++) {
+        let best = null;
+        N.forEach((a, i) => {
+          if (!inT[i]) return;
+          N.forEach((b, j) => {
+            if (inT[j]) return;
+            const dd = Math.hypot(a.x - b.x, a.y - b.y);
+            if (!best || dd < best[2]) best = [i, j, dd];
+          });
         });
-        d += `M${pt(pts[0][0], pts[0][1])}` + pts.slice(1).map((x) => `L${pt(x[0], x[1])}`).join("") + "Z";
-      });
-      /* ruelas entre a primeira e a segunda circular */
-      A.forEach((a, q) => {
-        const b = q + 1 < A.length ? A[q + 1] : A[0] + Math.PI * 2,
-          m = (a + b) / 2,
-          r1 = R * rings[0],
-          r2 = R * rings[1];
-        if (b - a > 0.5) d += `M${pt(p.x + Math.cos(m) * r1, p.y + Math.sin(m) * r1)}L${pt(p.x + Math.cos(m) * r2, p.y + Math.sin(m) * r2)}`;
-      });
+        if (!best) break;
+        inT[best[1]] = true;
+        const a = N[best[0]],
+          b = N[best[1]],
+          /* uma curva leve, sem atravessar o rio */
+          mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.08,
+          my = (a.y + b.y) / 2 - (b.x - a.x) * 0.08;
+        d += `M${pt(a.x, a.y)}Q${pt(mx, my)} ${pt(b.x, b.y)}`;
+      }
     });
-    const AV = [
-      ["Av. da Boavista", "M404 444C330 450 230 446 140 440"],
-      ["Rua de Cedofeita", "M540 492C520 470 494 452 462 440"],
-      ["Av. dos Aliados", "M562 456L568 522"],
-      ["Rua de Santa Catarina", "M598 450C602 480 604 510 600 540"],
-      ["Rua das Flores", "M558 530C566 550 572 566 576 584"],
-      ["Av. Fernão de Magalhães", "M612 468C650 440 700 420 742 408"],
-      ["Rua de Costa Cabral", "M622 452C640 410 650 370 660 330"],
-      ["Av. da República", "M590 652C592 700 596 760 600 822"],
-      ["Av. Brasil", "M120 430C114 480 108 530 102 576"],
-      ["Marginal do Douro", "M600 612C650 616 720 612 800 622"],
-      ["Av. da Liberdade", "M152 1420C162 1456 182 1474 214 1462"],
-      ["Rua 19", "M168 1196C178 1220 190 1240 200 1270"],
-    ];
-    return `<path d="${d}" stroke="#d9ccad" stroke-width="4"/><path d="${d}" stroke="#fffdf6" stroke-width="2.4"/><g class="mpav">${AV.map(([n, dd], k) => `<path id="mpav${k}" d="${dd}" stroke="#d6c9ab" stroke-width="5.4"/><path d="${dd}" stroke="#fff" stroke-width="3.6"/>`).join("")}</g><g class="stl">${AV.map(([n], k) => `<text dy="-4"><textPath href="#mpav${k}" startOffset="50%" text-anchor="middle">${esc(n)}</textPath></text>`).join("")}</g>`;
+    return `<path d="${d}" stroke="#cdbf9c" stroke-width="5.6"/><path d="${d}" stroke="#fffdf6" stroke-width="3.2"/>`;
   }
   /* patrulhas: cada carro diz quem vai lá dentro; o piquete de serviço é sempre o primeiro a chegar aos golpes */
   function mpPatCrew(q) {
@@ -269,8 +330,8 @@
     const st = $("mpSt"),
       rd = $("mpRd"),
       key = Z.length;
-    if (!st || !rd || mpInit.k === key + ":2") return;
-    mpInit.k = key + ":2";
+    if (!st || !rd || mpInit.k === key + ":3") return;
+    mpInit.k = key + ":3";
     st.innerHTML = mpStreetsSVG();
     rd.innerHTML = mpRoadsSVG();
   }

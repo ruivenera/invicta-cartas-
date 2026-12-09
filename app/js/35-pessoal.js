@@ -59,7 +59,7 @@
     const L = bzStaff(c);
     if (!L.length) return "";
     const n = L.filter((x) => cnt[x.i]).length;
-    return `<div class="bzs bzst"><strong>👥 Pessoal do negócio</strong><p>Cada carta do pessoal que tens dá +5% ao rendimento (até +20%). Agora: <b>+${Math.round((bzStaffMult(c) - 1) * 100)}%</b> (${n} de ${L.length}).</p><div class="stl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div></div>`;
+    return `<div class="bzs bzst"><strong>👥 Pessoal do negócio</strong><p>Cada carta do pessoal que tens dá +5% ao rendimento (até +20%). Agora: <b>+${Math.round((bzStaffMult(c) - 1) * 100)}%</b> (${n} de ${L.length}).</p><div class="stfl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div></div>`;
   }
   function bzStaffMini(c) {
     const L = bzStaff(c);
@@ -99,10 +99,10 @@
       .map((p) => {
         const z = Z.find((x) => x[0] === p.z);
         if (!z || !pcStaff(p).length) return "";
-        const n = pcL().filter((q) => q.z === p.z).indexOf(p),
+        const P = (mpLayout.pc && mpLayout.pc[p.k]) || [z[1] + 36, z[2] - 30],
           own = pcOwn(p),
           on = sel.t === "pc" && sel.v === p.k;
-        return `<g class="pcm ${own ? "own" : ""} ${on ? "on" : ""}" data-pc="${p.k}" transform="translate(${z[1] + 36 + n * 26} ${z[2] - 30}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.n)}"><path d="M-12-12h24v18l-12 9-12-9Z" fill="${own ? "#2b9348" : "#1d2540"}" stroke="${own ? "#b8f5c4" : "#9aa6c8"}" stroke-width="1.6"/><text y="3.5" text-anchor="middle" font-size="12">${p.e}</text></g>`;
+        return `<g class="pcm ${own ? "own" : ""} ${on ? "on" : ""}" data-pc="${p.k}" transform="translate(${P[0]} ${P[1]}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.n)}"><path d="M-12-12h24v18l-12 9-12-9Z" fill="${own ? "#2b9348" : "#1d2540"}" stroke="${own ? "#b8f5c4" : "#9aa6c8"}" stroke-width="1.6"/><text y="3.5" text-anchor="middle" font-size="12">${p.e}</text></g>`;
       })
       .join("");
   }
@@ -112,7 +112,7 @@
     const L = pcStaff(p),
       h = pcHave(p),
       need = pcNeed(p);
-    return `<div class="pk">Ponto de controlo · ${esc(p.z)}</div><h3>${p.e} ${esc(p.n)}</h3><p class="zd">${esc(p.d)}</p><ul class="bfacts"><li><span>🎯 Bónus</span><b>${esc(pcBonusTxt(p))}</b></li><li><span>👥 Pessoas</span><b>${h} de ${L.length} · precisas de ${need}</b></li><li><span>🏴 Estado</span><b>${pcOwn(p) ? "✅ Controlado pela Família" : "Por controlar"}</b></li></ul><div class="stl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div><p class="hbase">Junta as cartas de metade das pessoas que trabalham aqui para ficares com o controlo.</p>`;
+    return `<div class="pk">Ponto de controlo · ${esc(p.z)}</div><h3>${p.e} ${esc(p.n)}</h3><p class="zd">${esc(p.d)}</p><ul class="bfacts"><li><span>🎯 Bónus</span><b>${esc(pcBonusTxt(p))}</b></li><li><span>👥 Pessoas</span><b>${h} de ${L.length} · precisas de ${need}</b></li><li><span>🏴 Estado</span><b>${pcOwn(p) ? "✅ Controlado pela Família" : "Por controlar"}</b></li></ul><div class="stfl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div><p class="hbase">Junta as cartas de metade das pessoas que trabalham aqui para ficares com o controlo.</p>`;
   }
   /* golpes que crescem contigo: a cada 6 golpes concluídos, pagam mais, ficam mais difíceis e pedem mais gente */
   function goTier() {

@@ -266,7 +266,8 @@
         const z = Z.find((x) => x[0] === Q.z),
           G = gqOf(g);
         if (!z) return "";
-        return `<g class="qgm" data-qg="${g}" transform="translate(${z[1] - 40} ${z[2] - 34}) scale(${k})" role="button" tabindex="0" aria-label="QG ${esc(rvDe(G.n))}"><path d="M-14 10V-6l14-10 14 10v16Z" fill="${G.col}" stroke="#ffcc4d" stroke-width="2"/><text y="6" text-anchor="middle" font-size="12">🏴</text></g>`;
+        const P = (mpLayout.qg && mpLayout.qg[g]) || [z[1] - 40, z[2] - 34];
+        return `<g class="qgm" data-qg="${g}" transform="translate(${P[0]} ${P[1]}) scale(${k})" role="button" tabindex="0" aria-label="QG ${esc(rvDe(G.n))}"><path d="M-14 10V-6l14-10 14 10v16Z" fill="${G.col}" stroke="#ffcc4d" stroke-width="2"/><text y="6" text-anchor="middle" font-size="12">🏴</text></g>`;
       })
       .join("");
   }

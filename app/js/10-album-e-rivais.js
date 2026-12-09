@@ -203,7 +203,7 @@
       rt = IN.d === d,
       won = rt && IN.w === d;
     pbDay();
-    el.innerHTML = `<strong>🎴 Como ganhas cartas</strong><ul><li>${fr ? "✅" : "⬜"} Pacote grátis do dia (3 cartas)</li><li>${PB.day.n ? "✅" : "⬜"} Rotina: ${PB.day.n} de ${DAY_MAX} pacotes hoje</li><li>${rt ? (won ? "✅" : "❌") : "⬜"} Roleta da entrada: uma tentativa por dia, três iguais dão um pacote</li></ul><small>Cada carta de um pacote tem 5% de hipótese de sair ✨ brilhante, com +1 em todas as estatísticas.</small>`;
+    el.innerHTML = `<strong>🎴 Como ganhas cartas</strong><ul><li>${fr ? "✅" : "⬜"} Prémio diário: dinheiro todos os dias e um pacote grátis de 3 em 3 dias${dyPackOk() ? " (hoje há pacote)" : ` (próximo daqui a ${dyPackLeft()} d)`}</li><li>${PB.day.n ? "✅" : "⬜"} Rotina: ${PB.day.n} de ${DAY_MAX} pacotes hoje</li><li>${rt ? (won ? "✅" : "❌") : "⬜"} Roleta da entrada: uma tentativa por dia, três iguais dão um pacote</li></ul><small>Cada carta de um pacote tem 5% de hipótese de sair ✨ brilhante, com +1 em todas as estatísticas.</small>`;
   }
   document.addEventListener("click", (e) => {
     const t = e.target;

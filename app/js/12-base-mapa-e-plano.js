@@ -207,21 +207,7 @@
   function baseUI() {
     const el = $("baseBox");
     if (!el) return;
-    const L = BS.lv || {},
-      tot = Object.values(L).reduce((a, v) => a + v, 0);
-    el.innerHTML = `${dfCard()}${baseSVG()}<p class="hbase">🛡️ Os Corvos atacam a base de vez em quando: cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro.</p><p class="hbase">⭐ ${tot} de ${Object.keys(BROOM).length * 3} melhorias · O nível 1 só custa dinheiro. Os níveis 2 e 3 precisam da carta da sala.</p><div class="bsrl">${Object.entries(
-      BROOM,
-    )
-      .map(([k, r]) => {
-        const v = L[k] || 0,
-          nx = v < 3 ? v + 1 : 0,
-          need = nx >= 2 ? D.find((c) => c.kind === "base" && c.lk.room === k && c.lk.lv === nx) : null,
-          has = !need || cnt[need.i],
-          cost = nx ? BCOST[v] : 0,
-          ok = nx && has && euros >= cost;
-        return `<div class="bsr lv${v}"><div class="bsrh"><em>${r[0]}</em><div><strong>${r[1]}</strong><small>${"★".repeat(v)}${"☆".repeat(3 - v)} · ${esc(r[2])}</small></div></div>${nx ? `<p class="bsrn">Nível ${nx}: ${eur(cost)} limpos${need ? ` + carta ${has ? "✅" : "🔒"} <b>${esc(need.nm)}</b>` : ""}</p><button class="bb ${ok ? "buy" : ""}" data-bup="${k}" ${ok ? "" : "disabled"}>⬆️ Melhorar para nível ${nx}</button>` : `<p class="bsrn">✅ Nível máximo.</p>`}</div>`;
-      })
-      .join("")}</div>` + `<div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
+    el.innerHTML = `${dfCard()}${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
   }
   function baseUp(k) {
     const v = (BS.lv || {})[k] || 0;

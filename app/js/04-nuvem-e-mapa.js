@@ -617,6 +617,7 @@
           col = G && !mine ? G.col : c.lk.col;
         return `<g class="bm s-${st} ${G && !mine ? "gq" : ""} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(mine || cnt[c.i] ? c.nm : G ? "Negócio de " + G.n : "Negócio")}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${col}"/><text y="5.5" text-anchor="middle" font-size="14">${ic}</text>${mine && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
       }).join("");
+    const LB = mpLabels(+k);
     if (layers.z)
       s += Z.map(([n, x, y, sd]) => {
         const on = sel.t === "z" && sel.v === n;
@@ -635,7 +636,7 @@
           ty = 24;
           an = "middle";
         }
-        return `<g class="pin ${on ? "on" : ""}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
+        return `<g class="pin ${on ? "on" : ""} ${LB.has(n) || on ? "" : "nl"}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
       }).join("");
     if (layers.g)
       s += GO.map((g, gk) => {

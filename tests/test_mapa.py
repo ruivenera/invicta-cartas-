@@ -32,15 +32,24 @@ def test_estradas_ligam_todas_as_zonas_e_ha_ruas(app):
     )
     assert r[1] == 1 and r[2] >= r[0] - 1
     assert app.ev("document.querySelectorAll('#mpRd path').length") >= 2
-    # ruas desenhadas à mão, sem quadrículas brancas por cima
+    # 15.6: as ruas são só as que levam aos negócios: cada negócio fica ligado ao centro da sua zona
     assert app.ev("document.querySelectorAll('#mpSt clipPath').length") == 0
-    assert app.ev("document.querySelectorAll('#mpSt path').length") >= 20
-    assert "Av. da Boavista" in app.ev("$('mpSt').textContent")
-    # as ruas só aparecem quando se aproxima o mapa
+    segs = app.ev("($('mpSt').querySelector('path').getAttribute('d').match(/M/g)||[]).length")
+    zonas = app.ev("Z.filter(z=>BIZ.some(c=>c.pl===z[0])).length")
+    assert segs == app.ev("BIZ.filter(c=>Z.some(z=>z[0]===c.pl)).length")
+    assert zonas > 20
+    # nada de quadrículas por cima da cidade e as ruas vêem-se sempre
+    assert app.ev("getComputedStyle(document.querySelector('#msvg rect[fill=\"url(#ub)\"]')).display") == "none"
     app.ev("setZoom(1)")
-    assert app.ev("getComputedStyle($('mpSt')).display") == "none"
+    assert app.ev("getComputedStyle($('mpSt')).display") != "none"
+    # de longe, os negócios que não são teus escondem-se e as etiquetas não se tapam
+    app.ev("markers()")
+    assert app.ev("[...document.querySelectorAll('#mk .bm:not(.s-own)')].every(e=>getComputedStyle(e).display==='none')")
+    assert app.ev("document.querySelectorAll('#mk .pin.nl').length") > 0
     app.ev("setZoom(3.5)")
     assert app.ev("getComputedStyle($('mpSt')).display") != "none"
+    # nenhum negócio fica dentro do Douro
+    assert app.ev("BIZ.every(c=>mpRivers().every(([x,y,hw])=>Math.hypot(c.bz.x-x,c.bz.y-y)>=hw))")
 
 
 def test_esmoriz(app):

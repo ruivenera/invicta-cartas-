@@ -130,3 +130,20 @@ def test_pacote_rasga_com_o_dedo_e_boas_vindas_legiveis(app):
     app.page.wait_for_timeout(700)
     assert app.ev("document.querySelectorAll('#pack .f3').length") == 3
     assert app.errors == []
+
+
+def test_base_nova(app):
+    app.open(VET)
+    app.ev("euros=50000;ST.win=5;BS.lv={cmd:1};save();ulScan()")
+    app.page.evaluate("()=>{location.hash='mapa'}")
+    app.page.wait_for_timeout(300)
+    app.ev("msSet('base')")
+    app.page.wait_for_timeout(300)
+    txt = app.page.inner_text("#baseBox")
+    assert "Base da Família Venera" in txt and "Próximo nível" in txt and "Requisitos de melhoria" in txt
+    assert app.ev("document.querySelectorAll('.bs2r').length") == 7
+    app.page.click("[data-bsroom='ars']")
+    assert "Arsenal" in app.page.inner_text(".bs2d")
+    app.page.click(".bs2up")
+    assert app.ev("BS.lv.ars") == 1
+    assert app.errors == []

@@ -66,7 +66,8 @@
     const pp = document.querySelector(".poster .pp"),
       nm = document.querySelector(".poster .nm");
     if (!pp) return;
-    const L = (ST.lt || [])
+    const lt = ST.lt && ST.lt.length ? ST.lt : (ST.win || 0) > 0 ? Object.entries(US).filter(([i, u]) => D[i] && !D[i].kind && u.g).sort((a, b) => b[1].g - a[1].g).map(([i]) => +i) : [],
+      L = lt
         .map((i) => D[i])
         .filter((c) => c && cnt[c.i])
         .slice(0, 4),
