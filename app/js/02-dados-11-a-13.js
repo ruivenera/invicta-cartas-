@@ -705,6 +705,46 @@
       c.st = fit(w, T);
     });
   }
+  /* ================= Invicta 15.5: os Alfacinhas passam a ser dez ================= */
+  {
+    const X = (nm, nk, r, role, bio, st, pl, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "lx", r, role, bio, st, pl, br: "🚋 Os Alfacinhas", lk });
+      if (fem) FEM12.push(nm);
+    };
+    X("Zé Tuk-Tuk", "Sete Colinas", "Comum", "Motorista de tuk-tuk de Alfama", "Trouxe o tuk-tuk de Lisboa no comboio. Faz visitas guiadas à Ribeira e, entre duas fotografias, leva encomendas da quadrilha.", [5, 5, 9, 4], "Ribeira", { s: 1, h: "short", hc: "#2a1a10", o: "#2b9348", m: "grin", t: "cap", tc: "#2b9348", sp: "fuga" });
+    X("Dona Amélia dos Pastéis", "Massa Folhada", "Rara", "Pasteleira de Belém", "Abriu uma pastelaria na Baixa com pastéis «iguais aos de Belém». Nas caixas de seis às vezes vão sete coisas, e só seis são pastéis.", [8, 4, 5, 9], "Baixa", { s: 0, h: "bun", hc: "#bdbdbd", o: "#f4f1ea", m: "smile", a: ["pearl"], sp: "disfarce" }, 1);
+    X("Marquês de Cascais", "O Banqueiro", "Épica", "Banqueiro da quadrilha de Lisboa", "Lava o dinheiro do Alfacinha em iates de Cascais e em jantares na Boavista. Nunca perdeu uma conta, nem a paciência.", [9, 5, 6, 9], "Boavista", { s: 0, h: "slick", hc: "#d9d9d9", o: "#1c2541", suit: 1, m: "smirk", a: ["chain"], sp: "cerebro" });
+    X("Sara do Fado Vadio", "Voz de Alfama", "Rara", "Fadista de Alfama", "Canta fado numa tasca da Ribeira e, entre dois versos, passa recados da quadrilha a quem souber ouvir.", [7, 4, 6, 9], "Ribeira", { s: 1, h: "long", hc: "#141414", o: "#141414", m: "soft", a: ["hoops"], sp: "disfarce" }, 1);
+    X("Tony da Mouraria", "Calçada", "Rara", "Músculo da quadrilha de Lisboa", "Aprendeu a levantar pedras de calçada na Mouraria. No Porto levanta portas de garagem, com o dono lá dentro.", [4, 10, 6, 6], "Campanhã", { s: 2, h: "buzz", hc: "#141414", o: "#3d3d3d", m: "flat", b: "full", sp: "musculo" });
+    X("Carla Ginjinha", "Com Elas", "Comum", "Dona da tasca de ginjinha", "Abriu uma tasca de ginjinha ao pé dos Aliados. Quem pede o copo «com elas» fica a saber as novidades do Alfacinha.", [7, 4, 4, 8], "Baixa", { s: 1, h: "pony", hc: "#5a3b22", o: "#8e1b3a", m: "smile", sp: "vigia" }, 1);
+    X("Pixel do Técnico", "Wi-Fi", "Comum", "Hacker da quadrilha de Lisboa", "Diz que veio fazer Erasmus no Porto. Na verdade entra nas câmaras da cidade a partir de uma esplanada da Boavista.", [8, 3, 5, 7], "Boavista", { s: 0, h: "curly", hc: "#3a2a20", o: "#4361ee", m: "smirk", a: ["glasses"], sp: "hacker" });
+    [
+      [["Duarte Pimenta", "Marquês de Cascais"], "Dinheiro de Lisboa", 4, "Marquês: “O Porto não tem iates.” Duarte: “Ainda.”"],
+      [["Inês Sá", "Zé Tuk-Tuk"], "Elétrico e tuk-tuk", 3, "Zé: “Subo a Rua das Flores sem travões.” Inês: “Eu subo de marcha-atrás.”"],
+      [["Sara do Fado Vadio", "Carla Ginjinha"], "Fado e ginjinha", 3, "Carla: “Mais um copo?” Sara: “Só depois do recado.”"],
+    ].forEach(([ns, t, v, l]) => {
+      const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
+      if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
+    });
+    /* retratos desenhados à mão para algumas cartas (ficheiros em img/) */
+    Object.entries({
+      "Comendador Amável Pipa": "cp-amavel",
+      "Mestre Teotónio do Rabelo": "cp-teotonio",
+      "Bruto do Cais": "ll-bruto",
+      Pipas: "r-pipas",
+      "Vítor Corvo": "r-vitor",
+      "Sandra Navalha": "r-sandra",
+      "Coronel Brito": "l-brito",
+      "Brás Cardoso": "l-bras",
+      "Sargento Cardoso": "l-cardoso",
+      "Vítor Teles": "l-teles",
+      "Hugo Byte": "l-byte",
+    }).forEach(([n, f]) => {
+      const c = D.find((x) => x.nm === n && !x.kind);
+      if (c) c.lk.img = "img/" + f + ".webp";
+    });
+  }
   /* ================= Invicta 15.4: gangues no seu próprio grupo e números certos ================= */
   {
     const keep = {};

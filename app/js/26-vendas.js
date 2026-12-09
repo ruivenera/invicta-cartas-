@@ -131,10 +131,10 @@
   }
   function ngMult(N, cat) {
     const f = cat === N.lo ? 1.45 : cat === N.li ? 1.2 : cat === N.ha ? 0.7 : 1;
-    return N.b * f * (1 + 0.02 * ngTrust(N));
+    return N.b * f * (1 + 0.02 * ngTrust(N)) * (1 + ngTr(N, cat)) * (ngUp(N).ex ? 1.1 : 1);
   }
   function ngCap(N) {
-    return Math.max(0, 3000 + 1500 * ngTrust(N) - (ngS().s[N.k] || 0));
+    return Math.max(0, 3000 + 1500 * ngTrust(N) + (ngUp(N).wh ? 2000 : 0) - (ngS().s[N.k] || 0));
   }
   function ngPay(N, parts) {
     let raw = 0,
@@ -355,7 +355,7 @@
       tun = parts.length > 1 || tnHas(a),
       pq = pqNow().z === N.z ? 0.08 : 0,
       dur = Math.max(5, Math.round((8 + km * 2.2) * V.sp * (moto ? 0.6 : 1))) * 6e4,
-      risk = Math.max(0.03, Math.min(0.6, (0.04 + km * 0.005 + wanted * 0.04 + (POL.gni || 0) / 400 + pq - V.ds - (tun ? 0.03 : 0) - (moto ? 0.03 : 0) + (mhToday().rt || 0)) * (boat && river ? 0.5 : 1)));
+      risk = Math.max(0.03, Math.min(0.6, (0.04 + km * 0.005 + wanted * 0.04 + (POL.gni || 0) / 400 + pq - V.ds - (tun ? 0.03 : 0) - (moto ? 0.03 : 0) - (ngUp(N).pt ? 0.05 : 0) + (mhToday().rt || 0)) * (boat && river ? 0.5 : 1)));
     return { N, km, dur, risk, V, P, parts, tun, pq, boat, river, moto, bad: boat && !river ? "🌊 Os barcos só levam mercadoria entre zonas à beira-água." : "" };
   }
   function vnSend() {
@@ -416,6 +416,7 @@
       obLog("🚐", msg);
       nwAdd("🚐", `Movimento estranho de carrinhas em ${N.z}. Os vizinhos dizem que é tudo legal.`);
       toast("🚐 " + msg, "ok");
+      ngArrFx(N, r.cg);
       sxAdd(15, "venda");
     } else {
       POL.gni = Math.min(100, (POL.gni || 0) + 15);
@@ -492,7 +493,7 @@
       const k = ngKnown(N),
         t = ngTrust(N);
       return k
-        ? `<button class="ngi2" data-ngsel="${N.k}"><span class="nge">${N.e}</span><span><b>${esc(N.n)}</b><small>📍 ${esc(N.z)} · ❤️ ${gc[N.lo][0]} 👍 ${gc[N.li][0]} 🚫 ${gc[N.ha][0]}</small><small class="ngt">${"★".repeat(Math.round(t / 2))}${"☆".repeat(5 - Math.round(t / 2))} · compra ${eur(ngCap(N))} hoje</small></span></button>`
+        ? `<button class="ngi2" data-ngopen="${N.k}"><span class="nge">${N.e}</span><span><b>${esc(N.n)}</b><small>📍 ${esc(N.z)} · ❤️ ${gc[N.lo][0]} 👍 ${gc[N.li][0]} 🚫 ${gc[N.ha][0]}</small><small class="ngt">${"★".repeat(Math.round(t / 2))}${"☆".repeat(5 - Math.round(t / 2))} · compra ${eur(ngCap(N))} hoje</small></span></button>`
         : `<div class="ngi2 lk"><span class="nge">❔</span><span><b>Negociante de ${esc(N.z)}</b><small>Por conhecer</small></span></div>`;
     }).join("")}</div>`;
     const lg = OB.log.filter((x) => x.e === "🚐" || x.e === "🚓" || x.e === "⛏️").slice(0, 5);
@@ -516,7 +517,7 @@
     if (!N) return "";
     if (!ngKnown(N)) return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>❔ Por conhecer</h3><p class="zd">Compra um negócio em ${esc(N.z)} ou junta 3 cartas desta zona para o conheceres.</p>`;
     const cav = stkCaves().filter((c) => stkOf(c) > 0);
-    return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>${N.e} ${esc(N.n)}</h3><p class="zd">“${esc(N.d)}”</p><ul class="bfacts"><li><span>❤️ Adora</span><b>${gc[N.lo][0]} ${esc(gc[N.lo][1])} · +45%</b></li><li><span>👍 Gosta</span><b>${gc[N.li][0]} ${esc(gc[N.li][1])} · +20%</b></li><li><span>🚫 Não quer</span><b>${gc[N.ha][0]} ${esc(gc[N.ha][1])} · −30%</b></li><li><span>🤝 Confiança</span><b>${ngTrust(N)}/10</b></li><li><span>💵 Compra hoje</span><b>até ${eur(ngCap(N))}</b></li></ul><button class="bb buy" data-ngsel="${N.k}" ${cav.length ? "" : "disabled"}>🚐 ${cav.length ? "Mandar uma carrinha para aqui" : "Sem mercadoria nas caves"}</button>`;
+    return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>${N.e} ${esc(N.n)}</h3><p class="zd">“${esc(N.d)}”</p><ul class="bfacts"><li><span>❤️ Adora</span><b>${gc[N.lo][0]} ${esc(gc[N.lo][1])} · +45%</b></li><li><span>👍 Gosta</span><b>${gc[N.li][0]} ${esc(gc[N.li][1])} · +20%</b></li><li><span>🚫 Não quer</span><b>${gc[N.ha][0]} ${esc(gc[N.ha][1])} · −30%</b></li><li><span>🤝 Confiança</span><b>${ngTrust(N)}/10</b></li><li><span>💵 Compra hoje</span><b>até ${eur(ngCap(N))}</b></li></ul><button class="bb buy" data-ngopen="${N.k}">🏪 Entrar na loja</button><button class="bb" data-ngsel="${N.k}" ${cav.length ? "" : "disabled"}>🚐 ${cav.length ? "Mandar uma carrinha para aqui" : "Sem mercadoria nas caves"}</button>`;
   }
   function vdOpen(a, n) {
     if (a != null) VDW.a = a;

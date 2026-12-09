@@ -1,6 +1,6 @@
   /* ================= Invicta 14.4: duelos da família ================= */
   /* Jornada semanal (de segunda a domingo) a partir de 14 de dezembro de 2026: desafias cada pessoa da família uma vez.
-     Equipa de 5 pessoas com orçamento de 14 pontos; 5 rounds; nos rounds ímpares escolhes tu a estatística,
+     Equipa de 5 pessoas com orçamento de 14 pontos; 5 rounds; nos rounds ímpares atacas tu (Truque, Força ou Conversa),
      nos pares escolhe a equipa do outro (que joga sozinha, com a ordem e a tática que o dono deixou).
      Três trunfos por duelo: Espiar, Adrenalina e Golpe de mestre (minijogo). Só funções e var aqui. */
   var DLM = null;
@@ -86,7 +86,7 @@
     const ids = dlTeam();
     if (ids.length < 5) return null;
     const bd = dlBonds(ids);
-    return { c: ids.map((i) => ({ i, nm: D[i].nm, r: D[i].r, st: est(D[i]).map((v) => v + (bd.has(i) ? 1 : 0)), lc: bd.has(i) ? 1 : 0 })), tac: dlS().tac };
+    return { c: ids.map((i) => ({ i, nm: D[i].nm, r: D[i].r, st: est(D[i]).map((v) => v + (bd.has(i) ? 1 : 0)), lc: bd.has(i) ? 1 : 0, eq: dlEqSnap(i) })), tac: dlS().tac };
   }
   /* equipa de treino: a Velha Guarda em versão de aquecimento */
   function dlBot() {
@@ -265,11 +265,11 @@
   }
   function dlGhostStat() {
     const c = DLM.op[DLM.r],
-      o = [0, 1, 2, 3].sort((a, b) => c.st[b] - c.st[a]);
+      o = [0, 1, 3].sort((a, b) => c.st[b] - c.st[a]);
     return Math.random() < 0.75 ? o[0] : o[1];
   }
   function dlNewRound() {
-    DLM.cur = { mine: null, stat: dlChooser() === "op" ? dlGhostStat() : null, spy: false, adr: 0, gm: 0, ex: 0, done: false };
+    DLM.cur = { mine: null, stat: dlChooser() === "op" ? dlGhostStat() : null, resp: null, spy: false, adr: 0, gm: 0, ex: 0, done: false };
     DLM.ph = "pick";
   }
   function dlRender() {
@@ -284,7 +284,7 @@
       me = famLoad(),
       head = `<div class="dlsb"><div class="dlpl"><span class="famav">${esc(me.av || "🦊")}</span><b>Tu</b><em>${M.sc[0]}</em></div><div class="dlrd">${dots}</div><div class="dlpl op"><em>${M.sc[1]}</em><b>${esc(M.o.nm)}</b><span class="famav">${esc(M.o.av || "🙂")}</span></div></div>`;
     if (M.ph === "intro") {
-      box.innerHTML = `<div class="dld">${head}<h2 class="hti dlti">${M.ti ? esc(M.ti) : `⚔️ Duelo da Invicta${M.treino ? " · treino" : ` · Jornada ${dlJor()}`}`}</h2>${M.sub ? `<p class="dlsub">${M.sub}</p>` : ""}<div class="dlfan me">${M.my.map((x) => dlCard(x, "sm")).join("")}</div><div class="dlvsb">VS</div><div class="dlfan op">${M.op.map(() => dlBack()).join("")}</div><ul class="dlrules">${M.rules ? M.rules.map((x) => `<li>${x}</li>`).join("") : ""}${M.rules ? "" : `<li>5 rounds, cada carta joga uma vez.</li>`}${M.rules ? "" : `<li>Nos rounds 1, 3 e 5 escolhes tu a estatística. Nos rounds 2 e 4 escolhe ${esc(M.o.nm)} e tu respondes com a carta certa.</li><li>Trunfos, um de cada: 🕵️ Espiar, 💪 Adrenalina (+2) e 🎯 Golpe de mestre (até +3).</li>${M.treino ? "<li>No treino não há prémios nem pontos.</li>" : "<li>Se fechares a meio, os rounds que faltam contam como perdidos.</li>"}`}</ul><div class="ftra"><button class="hgo" data-dlgo>⚔️ Começar</button><button class="sec" data-close>Agora não</button></div></div>`;
+      box.innerHTML = `<div class="dld">${head}<h2 class="hti dlti">${M.ti ? esc(M.ti) : `⚔️ Duelo da Invicta${M.treino ? " · treino" : ` · Jornada ${dlJor()}`}`}</h2>${M.sub ? `<p class="dlsub">${M.sub}</p>` : ""}<div class="dlfan me">${M.my.map((x) => dlCard(x, "sm")).join("")}</div><div class="dlvsb">VS</div><div class="dlfan op">${M.op.map(() => dlBack()).join("")}</div><ul class="dlrules">${M.rules ? M.rules.map((x) => `<li>${x}</li>`).join("") : ""}${M.rules ? "" : `<li>5 rounds, cada carta joga uma vez.</li>`}${M.rules ? "" : `<li>${dlRuleTxt(5, esc(M.o.nm))}</li><li>O equipamento entra em jogo: arma na Força, ferramenta no Truque, carro na esquiva, comida e luxo onde dão pontos.</li><li>Trunfos, um de cada: 🕵️ Espiar, 💪 Adrenalina (+2) e 🎯 Golpe de mestre (até +3).</li>${M.treino ? "<li>No treino não há prémios nem pontos.</li>" : "<li>Se fechares a meio, os rounds que faltam contam como perdidos.</li>"}`}</ul><div class="ftra"><button class="hgo" data-dlgo>⚔️ Começar</button><button class="sec" data-close>Agora não</button></div></div>`;
       return;
     }
     if (M.ph === "end") {
@@ -301,33 +301,43 @@
       mine = C.mine != null ? M.my[C.mine] : null,
       showOp = C.done || C.spy,
       stat = C.stat,
-      chooseMe = dlChooser() === "me";
+      iAtk = dlChooser() === "me",
+      AT = dlAtk();
     let msg = "",
       ctl = "";
     if (C.done) {
       msg = C.res;
       ctl = `<button class="hgo" data-dlnx>${M.r >= NR - 1 ? "🏁 Ver o resultado" : `➡️ Round ${M.r + 2}`}</button>`;
     } else if (C.mine == null) {
-      msg = chooseMe ? `Round ${M.r + 1}: escolhe a carta. Depois escolhes a estatística.` : `Round ${M.r + 1}: ${esc(M.o.nm)} joga em <b>${STN[stat]}</b>. Responde com a tua melhor carta nisso.`;
-    } else if (chooseMe && stat == null) {
-      msg = `Escolhe a estatística de ${esc(mine.nm)}.`;
-      ctl = `<div class="dlstats">${STN.map((s, k) => `<button class="dlsbtn" data-dls="${k}"><small>${s}</small><b>${mine.st[k]}</b></button>`).join("")}</div>`;
+      msg = iAtk ? `Round ${M.r + 1}: <b>és tu a atacar</b>. Escolhe a carta, depois o tipo de ataque.` : `Round ${M.r + 1}: ${esc(M.o.nm)} ataca com <b>${AT[stat][0]} ${AT[stat][1]}</b>. Escolhe quem responde: defende em ${STN[stat]} ou esquiva-se em ${STN[2]}.`;
+    } else if (iAtk && stat == null) {
+      msg = `Como ataca ${esc(mine.nm)}?`;
+      ctl = `<div class="dlstats dlatk">${[0, 1, 3]
+        .map((k) => `<button class="dlsbtn" data-dls="${k}"><em>${AT[k][0]}</em><small>${AT[k][1]}</small><b>${mine.st[k]}</b>${dlEqTag(mine, k, true)}</button>`)
+        .join("")}</div>`;
+    } else if (!iAtk && C.resp == null) {
+      msg = `Como responde ${esc(mine.nm)} ao ${AT[stat][1].toLowerCase()}?`;
+      ctl = `<div class="dlstats dlatk"><button class="dlsbtn" data-dlr="def"><em>🛡️</em><small>Defender · ${STN[stat]}</small><b>${mine.st[stat]}</b>${dlEqTag(mine, stat, true)}</button><button class="dlsbtn" data-dlr="dodge"><em>💨</em><small>Esquivar · ${STN[2]}</small><b>${mine.st[2]}</b>${dlEqTag(mine, 2, true)}</button></div>`;
     } else {
-      const bo = C.adr + C.gm + (C.ex || 0);
-      msg = `${esc(mine.nm)} em <b>${STN[stat]}</b>: ${mine.st[stat] + bo}${bo ? ` (com +${bo})` : ""}. Usa um trunfo ou revela.`;
-      ctl = `<button class="hgo dlrev" data-dlrev>⚔️ Revelar</button>`;
+      const bo = C.adr + C.gm + (C.ex || 0),
+        k = iAtk ? stat : C.resp === "dodge" ? 2 : stat,
+        what = iAtk ? `${AT[stat][0]} ataca` : C.resp === "dodge" ? "💨 esquiva-se" : "🛡️ defende";
+      msg = `${esc(mine.nm)} ${what} com ${mine.st[k] + bo}${bo ? ` (com +${bo})` : ""}. Usa um trunfo ou ${iAtk ? "ataca" : "revela"}.`;
+      ctl = `<button class="hgo dlrev" data-dlrev>${iAtk ? "👊 Atacar" : "⚔️ Revelar"}</button>`;
     }
     const canSpy = M.tr.spy && !C.spy && !C.done && C.mine == null,
-      canBoost = !C.done && C.mine != null && stat != null;
-    box.innerHTML = `<div class="dld">${head}<div class="dlar"><div class="dlslot me ${C.done ? (C.w === "w" ? "win" : C.w === "l" ? "lose" : "") : ""}">${mine ? dlCard(mine, "", stat) : `<div class="dlc ph">?</div>`}${C.done ? `<span class="dlval">${C.mv}</span>` : ""}</div><div class="dlvs">VS</div><div class="dlslot op ${C.done ? (C.w === "l" ? "win" : C.w === "w" ? "lose" : "") : ""}">${showOp ? dlCard(oc, C.done && !C.spyShown ? "flip" : "", stat) : dlBack()}${C.done ? `<span class="dlval">${C.ov}</span>` : ""}</div></div><p class="dlmsg ${C.done ? "ban " + C.w : ""}">${msg}</p>${ctl}${
+      canBoost = !C.done && C.mine != null && stat != null && (iAtk || C.resp != null),
+      showK = C.done ? C.k : iAtk ? stat : C.resp === "dodge" ? 2 : stat;
+    box.innerHTML = `<div class="dld">${head}<div class="dlrole ${iAtk ? "atk" : "def"}">${iAtk ? "👊 Atacas tu" : `🛡️ ${esc(M.o.nm)} ataca`}</div><div class="dlar"><div class="dlslot me ${C.done ? (C.w === "w" ? "win" : C.w === "l" ? "lose" : "") : ""}">${mine ? dlCard(mine, "", showK) : `<div class="dlc ph">?</div>`}${C.done ? `<span class="dlval">${C.mv}</span>` : ""}</div><div class="dlvs">${C.done ? (iAtk ? "👊" : C.resp === "dodge" ? "💨" : "🛡️") : "VS"}</div><div class="dlslot op ${C.done ? (C.w === "l" ? "win" : C.w === "w" ? "lose" : "") : ""}">${showOp ? dlCard(oc, C.done && !C.spyShown ? "flip" : "", C.done ? C.ok2 : stat) : dlBack()}${C.done ? `<span class="dlval">${C.ov}</span>` : ""}</div>${C.done && C.fx && !C.fxShown ? dlFxHTML(C.fx) : ""}</div><p class="dlmsg ${C.done ? "ban " + C.w : ""}">${msg}</p>${ctl}${
       C.done
         ? ""
         : `<div class="dltr"><button data-dlt="spy" ${canSpy ? "" : "disabled"} class="${M.tr.spy ? "" : "used"}">🕵️ Espiar</button><button data-dlt="adr" ${canBoost && M.tr.adr ? "" : "disabled"} class="${M.tr.adr ? "" : "used"}">💪 Adrenalina</button><button data-dlt="gm" ${canBoost && M.tr.gm ? "" : "disabled"} class="${M.tr.gm ? "" : "used"}">🎯 Golpe de mestre</button>${Object.entries(M.ex || {})
             .map(([k, x]) => `<button data-dlt="${k}" ${canBoost && M.tr[k] ? "" : "disabled"} class="${M.tr[k] ? "" : "used"}">${x[0]}</button>`)
             .join("")}</div>`
     }<div class="dlhand">${M.hand
-      .map((k) => `<button class="dlh ${C.mine === k ? "sel" : ""}" data-dlc="${k}" ${C.mine != null || C.done ? "disabled" : ""}>${dlCard(M.my[k], "sm", stat)}</button>`)
+      .map((k) => `<button class="dlh ${C.mine === k ? "sel" : ""}" data-dlc="${k}" ${C.mine != null || C.done ? "disabled" : ""}>${dlCard(M.my[k], "sm", iAtk ? null : stat)}${dlEqTag(M.my[k], iAtk ? null : stat)}</button>`)
       .join("")}</div><div id="dlMg"></div></div>`;
+    if (C.done && C.fx) C.fxShown = 1;
     if (C.done && !C.anim) {
       C.anim = 1;
       box.querySelectorAll(".dlval").forEach((el) => {
@@ -348,33 +358,100 @@
       C = M.cur,
       a = M.my[C.mine],
       b = M.op[M.r],
-      k = C.stat,
-      mv = a.st[k] + C.adr + C.gm + (C.ex || 0),
-      ov = b.st[k] + dlTacB(M.otac, M.r);
-    let w = mv > ov ? "w" : mv < ov ? "l" : "e";
-    let why = "";
-    if (w === "e") {
-      const sa = a.st.reduce((x, y) => x + y, 0),
-        sb = b.st.reduce((x, y) => x + y, 0);
-      if (sa !== sb) {
-        w = sa > sb ? "w" : "l";
-        why = " Desempate pela força total.";
-      }
+      s0 = C.stat,
+      iAtk = dlChooser() === "me",
+      AT = dlAtk(),
+      tb = dlTacB(M.otac, M.r),
+      bo = C.adr + C.gm + (C.ex || 0);
+    let mv, ov, w, k, ok2, txt;
+    if (iAtk) {
+      /* tu atacas: o adversário defende ou esquiva-se, como lhe der mais jeito (quase sempre) */
+      const dv = b.st[s0] + tb,
+        dd = b.st[2] + tb,
+        best = dd > dv ? "dodge" : "def",
+        resp = Math.random() < 0.8 ? best : best === "def" ? "dodge" : "def";
+      mv = a.st[s0] + bo;
+      ov = resp === "dodge" ? dd : dv;
+      k = s0;
+      ok2 = resp === "dodge" ? 2 : s0;
+      w = mv > ov ? "w" : "l";
+      C.oresp = resp;
+      txt = w === "w" ? `✅ Acertaste! ${esc(a.nm)} atacou com ${AT[s0][0]} ${mv} e ${esc(b.nm)} ${resp === "dodge" ? `não conseguiu esquivar-se (${ov})` : `não aguentou a defesa (${ov})`}.` : `❌ ${esc(b.nm)} ${resp === "dodge" ? `esquivou-se (${ov})` : `defendeu (${ov})`} o ataque de ${esc(a.nm)} (${mv}).`;
+    } else {
+      /* atacam-te: defendes no mesmo atributo ou esquivas-te em Condução; em empate ganha quem defende */
+      k = C.resp === "dodge" ? 2 : s0;
+      ok2 = s0;
+      ov = b.st[s0] + tb;
+      mv = a.st[k] + bo;
+      w = mv >= ov ? "w" : "l";
+      txt = w === "w" ? `✅ ${esc(a.nm)} ${C.resp === "dodge" ? `esquivou-se (${mv})` : `aguentou o ataque (${mv})`}: ${esc(b.nm)} falhou com ${AT[s0][0]} ${ov}.` : `❌ ${esc(b.nm)} acertou com ${AT[s0][0]} ${ov}. ${esc(a.nm)} ${C.resp === "dodge" ? "não se esquivou" : "não aguentou"} (${mv}).`;
     }
     C.done = true;
     C.w = w;
     C.mv = mv;
     C.ov = ov;
+    C.k = k;
+    C.ok2 = ok2;
     C.spyShown = C.spy;
+    C.fx = dlFx(a, k, iAtk ? "atk" : C.resp, true).concat(dlFx(b, ok2, iAtk ? C.oresp : "atk", false));
     if (w === "w") M.sc[0]++;
     if (w === "l") M.sc[1]++;
-    const tb = dlTacB(M.otac, M.r);
-    C.res = `${w === "w" ? "✅ Ganhaste o round!" : w === "l" ? "❌ Perdeste o round." : "🤝 Empate."} ${esc(a.nm)} ${mv} contra ${esc(b.nm)} ${ov} em ${STN[k]}.${tb ? ` (tática de ${esc(M.o.nm)}: +${tb})` : ""}${why}`;
-    M.log.push({ w, t: `${a.nm} ${mv} × ${ov} ${b.nm} (${STN[k]})` });
+    C.res = txt + (tb ? ` (tática de ${esc(M.o.nm)}: +${tb})` : "");
+    M.log.push({ w, t: iAtk ? `${a.nm} ${AT[s0][0]} ${mv} × ${ov} ${C.oresp === "dodge" ? "💨" : "🛡️"} ${b.nm}` : `${a.nm} ${C.resp === "dodge" ? "💨" : "🛡️"} ${mv} × ${ov} ${AT[s0][0]} ${b.nm}` });
     M.hand = M.hand.filter((x) => x !== C.mine);
-    sfx(w === "w" ? "coin" : w === "l" ? "bad" : "click");
+    sfx(w === "w" ? "coin" : "bad");
     if (navigator.vibrate) navigator.vibrate(w === "w" ? 30 : [20, 40, 20]);
     dlRender();
+  }
+  function dlRuleTxt(n, foe) {
+    return `Nos rounds 1, 3${n > 3 ? " e 5" : ""} atacas tu: escolhes a carta e o ataque (🧠 Truque, 👊 Força ou 🗣️ Conversa) e ${foe} defende ou esquiva-se. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} ataca ${foe} e tu respondes: 🛡️ defender no mesmo atributo ou 💨 esquivar em Condução, onde o carro ajuda. Em empate ganha quem defende.`;
+  }
+  /* tipos de ataque */
+  function dlAtk() {
+    return { 0: ["🧠", "Truque"], 1: ["👊", "Força"], 3: ["🗣️", "Conversa"] };
+  }
+  /* o equipamento de cada carta: o teu vem do jogo, o dos outros vem na fotografia da equipa */
+  function dlEqSnap(i) {
+    const e = EQ[i],
+      o = {};
+    if (!e) return undefined;
+    ["gun", "car", "gear", "food", "lux"].forEach((s) => {
+      if (e[s] != null && cnt[e[s]]) o[s] = e[s];
+    });
+    return Object.keys(o).length ? o : undefined;
+  }
+  function dlEqOf(x, mine) {
+    if (mine && D[x.i] && D[x.i].nm === x.nm && cnt[x.i]) return dlEqSnap(x.i) || {};
+    return x.eq || {};
+  }
+  /* que equipamento entra em jogo numa estatística: arma no Músculo, carro na Condução, ferramenta na Astúcia, comida e luxo onde derem pontos */
+  function dlEqItems(x, k, mine) {
+    const e = dlEqOf(x, mine),
+      out = [],
+      slot = { 0: "gear", 1: "gun", 2: "car" }[k];
+    if (slot && e[slot] != null && D[e[slot]]) out.push(D[e[slot]]);
+    ["food", "lux"].forEach((s) => {
+      const it = e[s] != null ? D[e[s]] : null;
+      if (it && it.lk && it.lk.sb === k) out.push(it);
+    });
+    return out;
+  }
+  function dlEqTag(x, k, mine) {
+    if (k == null) return "";
+    const L = dlEqItems(x, k, mine !== false);
+    return L.length ? `<span class="dleq">${L.map((it) => `${{ gun: "🎯", car: "🚗", gear: "🧰", food: "🍽️", lux: "⌚" }[it.kind] || "✨"}+${eqPts(it)}`).join(" ")}</span>` : "";
+  }
+  function dlFx(x, k, how, mine) {
+    return dlEqItems(x, k, mine).map((it) => ({ c: it, me: mine, how: it.kind === "food" ? "food" : how || "atk", t: `+${eqPts(it)} ${STN[k]}` }));
+  }
+  function dlFxHTML(L) {
+    if (!L.length) return "";
+    const ic = { atk: "💥", def: "🛡️", dodge: "💨", food: "🍽️" };
+    const cnt2 = { me: 0, op: 0 };
+    return `<div class="dlfx">${L.map(
+      (f, n) =>
+        `<div class="dlfxi ${f.me ? "me" : "op"} fx-${f.how}" style="animation-delay:${n * 0.3}s;top:${2 + cnt2[f.me ? "me" : "op"]++ * 34}%"><span class="dlfxc">${pic(f.c)}</span><b>${ic[f.how] || "✨"} ${esc(f.c.nm)}</b><small>${f.t}</small><em class="dlfxb">${ic[f.how] || "✨"}</em></div>`,
+    ).join("")}</div>`;
   }
   function dlNext() {
     const M = DLM;
@@ -509,6 +586,13 @@
     const s = t.closest("[data-dls]");
     if (s && DLM.cur && DLM.cur.stat == null) {
       DLM.cur.stat = +s.dataset.dls;
+      sfx("click");
+      return dlRender();
+    }
+    const rs = t.closest("[data-dlr]");
+    if (rs && DLM.cur && DLM.cur.mine != null && DLM.cur.resp == null && !DLM.cur.done) {
+      DLM.cur.resp = rs.dataset.dlr;
+      sfx("click");
       return dlRender();
     }
     const tr = t.closest("[data-dlt]");
@@ -527,7 +611,7 @@
         return dlRender();
       }
       if (k === "gm") return dlGolpe();
-      if (DLM.ex && DLM.ex[k] && DLM.tr[k] && DLM.cur && DLM.cur.mine != null && DLM.cur.stat != null && !DLM.cur.done) {
+      if (DLM.ex && DLM.ex[k] && DLM.tr[k] && DLM.cur && DLM.cur.mine != null && DLM.cur.stat != null && (dlChooser() === "me" || DLM.cur.resp) && !DLM.cur.done) {
         DLM.tr[k] = 0;
         DLM.cur.ex = (DLM.cur.ex || 0) + DLM.ex[k][1];
         sfx("lock");

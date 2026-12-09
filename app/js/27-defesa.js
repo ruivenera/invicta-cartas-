@@ -88,7 +88,7 @@
       sub: T[1],
       rules: [
         `${n} rounds: cada carta tua joga uma vez contra uma carta ${rvDe(GN)}.`,
-        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} atacam eles e tu respondes com a carta certa.`,
+        dlRuleTxt(n, rvLow(GN)),
         `Trunfos: 🕵️ Espiar${spy > 1 ? " (2 vezes, graças aos informadores)" : ""}, 💪 Adrenalina (+2), 🎯 Golpe de mestre (até +3)${Object.values(ex).length ? ", " + Object.values(ex).map((x) => x[0]).join(", ") : ""}.`,
         kind === "ctr" ? "Para tomar o esconderijo tens de ganhar mais rounds do que eles." : "Em caso de empate, ganha quem defende.",
         `Força média: a tua equipa ${dfAvg(mine)} · ${rvLow(GN)} ${dfAvg(op)}.`,

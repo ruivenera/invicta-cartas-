@@ -212,7 +212,7 @@
       sub,
       rules: [
         `${n} rounds: cada carta tua joga uma vez contra uma carta d${G.k === "CP" ? "a" : "os"} ${esc(G.n.replace(/^(Os|A) /, ""))}.`,
-        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} escolhem eles e tu respondes com a carta certa.`,
+        dlRuleTxt(n, "a gangue"),
         `Trunfos: 🕵️ Espiar${spy > 1 ? " (2 vezes, graças aos informadores)" : ""}, 💪 Adrenalina (+2), 🎯 Golpe de mestre (até +3)${Object.values(ex).length ? ", " + Object.values(ex).map((x) => x[0]).join(", ") : ""}.`,
         kind === "gr" ? "Em caso de empate, ganha quem defende." : "Para ganhar tens de vencer mais rounds do que eles.",
         `Força média: a tua equipa ${dfAvg(mine)} · ${esc(G.n)} ${dfAvg(op)} (nível ${gqLv(G.k)}).`,
@@ -428,6 +428,7 @@
       gc = gdCats();
     let h = gqCard() + `<div class="gqt">${L.map((g) => `<button class="gqtb ${g.k === G.k ? "on" : ""}" data-gqsel="${g.k}" style="--gc:${g.col}"><em>${g.e}</em><b>${esc(g.n.replace(/^(Os|A) /, ""))}</b><small>${"★".repeat(gqLv(g.k))}${"☆".repeat(5 - gqLv(g.k))}</small></button>`).join("")}</div>`;
     h += `<div class="gqh" style="--gc:${G.col}"><em>${G.e}</em><div><b>${esc(G.n)}</b><p>${esc(G.d)}</p><small>📍 ${G.z.map(esc).join(", ")}</small><small>⚔️ Ataques hoje: ${4 - gqLeft()} de 4 · 💪 Nível ${lv} · 🔥 Fúria ${S.h[G.k] || 0}/3 · 🕵️ ${gqIntel(G.k)} de ${mem.length} informadores · ⚔️ ${S.w[G.k] || 0} vitórias, ${S.l[G.k] || 0} derrotas</small></div></div>`;
+    h += qgCard(G);
     h += `<h3 class="hq">🚐 Na rua agora</h3>${
       vans.length
         ? `<div class="rtl">${vans

@@ -14,6 +14,9 @@ def jogar(a):
         a.page.click(".dlh:not(:disabled)")
         if a.ev("DLM.cur.stat==null"):
             a.page.click("[data-dls='1']")
+        elif a.ev("DLM.cur.resp==null"):
+            # quando atacam, responde-se a defender (15.5)
+            a.page.click("[data-dlr='def']")
         a.page.click("[data-dlrev]")
         a.page.click("[data-dlnx]")
 

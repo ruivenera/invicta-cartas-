@@ -101,6 +101,68 @@
     }
     return s;
   }
+  /* Invicta 15.5: o Porto ao fundo das cartas de pessoas (ponte, Clérigos, Sé e casario), com três variações */
+  function skylineP(col, i) {
+    const v = i % 3;
+    if (v === 2) return skyline(col);
+    const g = `<g fill="${col}"><path d="M0 141h80v4H0Z"/><path d="M3 176V139h7v37ZM71 176V139h7v37Z"/><path d="M7 176Q40 112 74 176" stroke="${col}" stroke-width="4" fill="none"/><path d="M15 141v14M25 141v-0.5V132M35 141v-14M45 141v-14M55 141v-0.5V132M65 141v14" stroke="${col}" stroke-width="1.4"/><path d="M0 160h80v2.6H0Z"/><path d="M84 176v-22h10v-6l6-5 6 5v6h9v-12l7-6 7 6v12h6v22Z"/><path d="M133 176V122h4v-8h3v-14h3v-8l1.6-6 1.6 6v8h3v14h3v8h4v54Z"/><path d="M144.6 80v-7M142 76h5.2" stroke="${col}" stroke-width="1.2"/><path d="M160 176v-26h8v-6h6v6h4v-20h9v-4h4v4h9v46Z"/><path d="M178 124v-8l4-3 4 3v8ZM191 124v-8l4-3 4 3v8Z"/></g>`;
+    return v === 1 ? `<g transform="translate(200 0) scale(-1 1)">${g}</g>` : g;
+  }
+  /* detalhes de roupa por grupo: emblemas das gangues, crachás da polícia, costuras e tatuagens */
+  function artBody(c, L, u, o) {
+    const A = L.a || [],
+      f = c.f;
+    let s = "";
+    const crow = (x, y, k, col) =>
+      `<g transform="translate(${x} ${y}) scale(${k})" fill="${col}"><path d="M-7 1Q-2-4 4-3L8-5L6-2Q9 0 6 2Q2 5-4 4L-9 7Z"/><circle cx="5" cy="-3.2" r="1.8"/><path d="M6.6-3.4l3 .4-3 1.2Z"/></g>`;
+    if (!L.suit && !L.shirt && !L.tank && !L.scoop && !L.p) {
+      s += `<path d="M100 206V240" stroke="${shade(o, 0.55)}" stroke-width="1.6" opacity=".7"/><path d="M98 212h4M98 220h4M98 228h4M98 236h4" stroke="${shade(o, 1.45)}" stroke-width=".8" opacity=".6"/><path d="M42 194Q52 186 62 184M158 194Q148 186 138 184" stroke="${shade(o, 0.6)}" stroke-width="1.3" fill="none" opacity=".55"/><path d="M118 214h22l-1 6h-20Z" fill="${shade(o, 0.8)}" opacity=".7"/>`;
+    }
+    if (f === "R")
+      s += `<path d="M52 204h30v16q0 6-15 9q-15-3-15-9Z" fill="${shade(o, 0.7)}" stroke="#9aa0a8" stroke-width="1"/>${crow(67, 214, 1.15, "#c9cdd3")}<path d="M54 205.5h26" stroke="#9aa0a8" stroke-width=".7" opacity=".6"/>`;
+    else if (f === "LL")
+      s += `<path d="M52 202h30v16q0 7-15 11q-15-4-15-11Z" fill="#1d2b33" stroke="#e6dcc6" stroke-width="1"/><path d="M60 222l3-11 4 4 4-4 3 11q-7 4-14 0Z" fill="#e6dcc6"/><path d="M58 225q9 4 18 0" stroke="#7fb3c4" stroke-width="1.2" fill="none"/>`;
+    else if (f === "CP")
+      s += `<g transform="translate(72 206)"><path d="M0-6q5-4 9-1q-5 1-9 1Z" fill="#6a8f2b"/>${[
+        [0, 0],
+        [4.2, 0],
+        [-2.1, 3.6],
+        [2.1, 3.6],
+        [6.3, 3.6],
+        [0, 7.2],
+        [4.2, 7.2],
+        [2.1, 10.8],
+      ]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.3" fill="url(#${u}au)" stroke="#9c7514" stroke-width=".4"/>`)
+        .join("")}</g>`;
+    else if (f === "lx")
+      s += `<g transform="translate(58 204)"><rect width="22" height="12" rx="3" fill="#f2c230" stroke="#8a6a0a" stroke-width=".8"/><rect x="3" y="2.5" width="5" height="4" fill="#fff8d8"/><rect x="10" y="2.5" width="5" height="4" fill="#fff8d8"/><path d="M11-4v4M8-4h6" stroke="#333" stroke-width=".9"/><circle cx="6" cy="13" r="1.8" fill="#333"/><circle cx="16" cy="13" r="1.8" fill="#333"/></g>`;
+    else if (f === "L") {
+      const pol = L.pol || "";
+      if (pol === "pji" && !A.includes("badge"))
+        s += `<path d="M88 180Q100 206 112 180" stroke="url(#${u}au)" stroke-width="1.4" fill="none" stroke-dasharray="2 1.2"/><path d="M100 204l9 4v8q0 8-9 12q-9-4-9-12v-8Z" fill="url(#${u}au)" stroke="#8a6410" stroke-width=".9"/><text x="100" y="216" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.4" font-weight="800" fill="#3a2a06">PJI</text>`;
+      if (pol === "pji" || pol === "psi" || pol === "gni") {
+        const pc = { pji: ["#16161c", "#e7b93e"], psi: ["#1d3a6b", "#e9eef6"], gni: ["#2c4a2a", "#f1e6b8"] }[pol];
+        s += `<rect x="52" y="204" width="30" height="16" rx="2.5" fill="${pc[0]}" stroke="${pc[1]}" stroke-width=".9"/><text x="67" y="215" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="${pc[1]}" letter-spacing=".6">${pol.toUpperCase()}</text>`;
+        if (!A.includes("badge") && pol !== "pji") s += `<rect x="134" y="186" width="5" height="22" rx="2" fill="#1a1a1a"/><rect x="132" y="190" width="9" height="12" rx="2" fill="#2a2a2a"/>`;
+      }
+      if (pol === "army")
+        s += `<g transform="translate(118 204)">${["#c0392b", "#2e86c1", "#f1c40f", "#27ae60", "#8e44ad", "#e67e22"].map((col, k) => `<rect x="${(k % 3) * 7}" y="${Math.floor(k / 3) * 4}" width="6.4" height="3.4" fill="${col}"/>`).join("")}<circle cx="4" cy="16" r="3" fill="url(#${u}au)"/><circle cx="12" cy="16" r="3" fill="#c9ced6"/><path d="M4 9v4M12 9v4" stroke="#c0392b" stroke-width="2"/></g>`;
+    }
+    /* tatuagem no pescoço (gangues) */
+    if ((f === "R" || f === "LL") && c.i % 2 === 0)
+      s += f === "R" ? crow(110, 166, 0.7, "#2a2a2e") : `<g transform="translate(110 163)" stroke="#23303a" stroke-width="1.1" fill="none" opacity=".85"><path d="M0-5v10M-3-3h6M-4 2q4 5 8 0"/><circle cy="-6" r="1.3"/></g>`;
+    return s;
+  }
+  /* cicatrizes e argolas para quem anda na rua */
+  function artFace(c, L) {
+    const f = c.f;
+    if (!["R", "LL", "CP", "lx"].includes(f) && !L.bad) return "";
+    let s = "";
+    if (c.i % 3 !== 1 && !FEM.has(c.nm)) s += `<path d="M117 110l6 14" stroke="#b5473f" stroke-width="1.7" stroke-linecap="round" opacity=".75"/><path d="M117.5 115l4-1.5M119.5 120l4-1.5" stroke="#b5473f" stroke-width=".9" opacity=".6"/>`;
+    if (c.i % 4 === 0 && !(L.a || []).some((a) => ["hoops", "pearl", "pstud"].includes(a))) s += `<circle cx="137" cy="128" r="3.6" fill="none" stroke="#c9ced6" stroke-width="1.6"/>`;
+    return s;
+  }
   function skyline(col) {
     return `<g fill="${col}"><path d="M0 176V140h14v-12l9-8 9 8v12h12v-18l9-7 9 7v18h10V96h4V82h3v-6h2v6h3v14h4v80Z"/><path d="M104 176v-30h12v-14l9-8 9 8v14h12v-20l10-8 10 8v20h14v-10l10-8 10 8v40Z"/></g>`;
   }
@@ -218,6 +280,7 @@
     return g;
   }
   function art(c) {
+    if (c.lk && c.lk.img) return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${c.lk.img}" width="200" height="240" preserveAspectRatio="xMidYMid slice"/></svg>`;
     if (c.lk && c.lk.xm) return xmasArt(c, "a" + uid++);
     if (c.lk && c.lk.t1) return t1Art(c, "a" + uid++);
     if (c.kind) {
@@ -268,7 +331,7 @@
   <radialGradient id="${u}v" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
   <linearGradient id="${u}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset=".5" stop-color="#0d0f14"/><stop offset="1" stop-color="#262a33"/></linearGradient>
   <linearGradient id="${u}au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7514"/><stop offset=".5" stop-color="#ffe38a"/><stop offset="1" stop-color="#b98a1c"/></linearGradient>
-  </defs><rect width="200" height="240" fill="url(#${u}g)"/>${bokeh(u, f, c.i * 13 + 5)}${skyline(shade(f.c[2], 0.55))}<rect y="174" width="200" height="66" fill="${shade(f.c[2], 0.5)}" opacity=".6"/>`;
+  </defs><rect width="200" height="240" fill="url(#${u}g)"/>${bokeh(u, f, c.i * 13 + 5)}${skylineP(shade(f.c[2], 0.55), c.i)}<rect y="174" width="200" height="66" fill="${shade(f.c[2], 0.5)}" opacity=".6"/>`;
     if (A.includes("cape")) s += capeSVG(L);
     if (L.h === "long")
       s += `<path d="M56 100C50 58 76 46 100 46C124 46 150 58 144 100L154 192C130 202 70 202 46 192Z" fill="url(#${u}h)"/><path d="M60 120Q56 160 52 188M140 120Q144 160 148 188" stroke="${shade(hc, 1.5)}" stroke-width="1.5" fill="none" opacity=".4"/>`;
@@ -301,6 +364,7 @@
       s += `<path d="M86 177Q100 199 114 177" stroke="url(#${u}au)" stroke-width="1.3" fill="none"/><path d="M100 195l-4-4a2.4 2.4 0 0 1 4-3.2a2.4 2.4 0 0 1 4 3.2Z" fill="url(#${u}au)" stroke="#9c7514" stroke-width=".5"/>`;
     if (A.includes("silver"))
       s += `<path d="M86 177Q100 196 114 177" stroke="#aeb4bd" stroke-width="1.6" fill="none"/><path d="M86 177Q89 213 100 215Q111 213 114 177" stroke="#c3c8cf" stroke-width="1.3" fill="none"/><circle cx="100" cy="222" r="6" fill="#c9ced6" stroke="#80868f" stroke-width="1.2"/><circle cx="100" cy="222" r="3.6" fill="none" stroke="#80868f" stroke-width=".8"/><circle cx="98.4" cy="220.4" r="1.2" fill="#fff" opacity=".8"/>`;
+    s += artBody(c, L, u, o);
     // head
     if (L.tilt) s += `<g transform="rotate(${L.tilt} 100 152)">`;
     s += `<ellipse cx="64" cy="113" rx="7.5" ry="11" fill="${skD}"/><ellipse cx="136" cy="113" rx="7.5" ry="11" fill="${skD}"/><path d="M62 108q3-4 4 2q-1 6-3 2M138 108q-3-4-4 2q1 6 3 2" stroke="${skDD}" stroke-width="1.4" fill="none"/>`;
@@ -356,6 +420,7 @@
       s += `<path d="M95.5 97C90 95 86 93.8 81 94C77 94.2 73.5 96 71.2 98.2C75 97.2 78.5 97.1 82 97.5C86.5 98 91 99.4 95.2 101.8Z" fill="${brow}"/><path d="M104.5 97C110 95 114 93.8 119 94C123 94.2 126.5 96 128.8 98.2C125 97.2 121.5 97.1 118 97.5C113.5 98 109 99.4 104.8 101.8Z" fill="${brow}"/><path d="M90 96.4l-4-1.6M84 95.4l-4 .2M110 96.4l4-1.6M116 95.4l4 .2" stroke="${shade(brow, 2.4)}" stroke-width=".6" opacity=".35"/>`;
     else
       s += `<path d="M73 ${97 + raise}Q83 ${90 + raise} 95 ${95 + raise}" stroke="${brow}" stroke-width="${bw}" fill="none" stroke-linecap="round"/><path d="M105 95Q117 90 127 97" stroke="${brow}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+    s += artFace(c, L);
     // hair front
     const hs = `stroke="${shade(hc, 1.6)}" stroke-width="1.3" fill="none" opacity=".45"`;
     s +=

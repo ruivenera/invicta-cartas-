@@ -13980,6 +13980,861 @@ button.famm.fmb {
   background: var(--bg);
   color: var(--ink);
 }
+/* ================= Invicta 15.5: loja do negociante ================= */
+dialog.ngdlg {
+  width: 100vw;
+  max-width: 560px;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(120% 60% at 50% 0%, #4a2e18 0%, #24160c 55%, #140c06 100%);
+  color: #f6ead6;
+  overflow: hidden;
+}
+dialog.ngdlg::backdrop {
+  background: rgba(8, 5, 2, 0.8);
+}
+#ngBox {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ngtop {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 10px) 12px 8px;
+}
+.ngbk {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(#ffcc4d, #f0a020);
+  color: #3a2206;
+  font-size: 24px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #9a5c08;
+}
+.ngtt b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.ngtt small {
+  opacity: 0.75;
+  font-size: 12px;
+}
+.ngtr {
+  min-width: 96px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #c98a2b;
+  background: rgba(0, 0, 0, 0.35);
+}
+.ngtr small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.8;
+}
+.ngtr b {
+  color: #ffcc4d;
+  font-size: 14px;
+}
+.ngtr i {
+  display: block;
+  height: 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.ngtr s {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f0a020, #ffd36b);
+}
+.ngmn {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 8px;
+  flex-wrap: wrap;
+}
+.ngmn span {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 204, 77, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+}
+.ngsc {
+  position: relative;
+  height: 262px;
+  flex: none;
+  margin: 0 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(#2b1a0d, #3d2614);
+  box-shadow: inset 0 0 0 1.5px rgba(201, 138, 43, 0.45);
+}
+.ngpt {
+  position: absolute;
+  right: 12px;
+  bottom: 40px;
+  height: 220px;
+  aspect-ratio: 5/6;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  animation: ngIn 0.45s ease-out;
+}
+.ngpt svg,
+.ngpt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@keyframes ngIn {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+.ngct {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 74px;
+}
+.nggd {
+  position: absolute;
+  left: 18px;
+  bottom: 64px;
+  font-size: 26px;
+  display: flex;
+  gap: 2px;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5));
+}
+.ngnp {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(20, 12, 6, 0.88);
+  border: 1.5px solid #c98a2b;
+}
+.ngnp b {
+  display: block;
+  font-size: 15px;
+}
+.ngnp small {
+  color: #ffcc4d;
+  font-size: 11px;
+}
+.ngq {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  max-width: calc(100% - 220px);
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(20, 12, 6, 0.85);
+  border: 1px solid rgba(255, 204, 77, 0.4);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ngbd {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 12px 12px;
+}
+.ngh5 h3 {
+  margin: 0;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 20px;
+}
+.ngh5 p {
+  margin: 2px 0 10px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.ngrl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ngr {
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(201, 138, 43, 0.35);
+}
+.ngr.off {
+  opacity: 0.55;
+}
+.ngr.ha {
+  border-color: rgba(220, 80, 60, 0.4);
+}
+.ngri {
+  font-size: 26px;
+  text-align: center;
+}
+.ngrn b {
+  display: block;
+  font-size: 14px;
+}
+.ngrn small,
+.ngrp small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.ngrp {
+  text-align: right;
+}
+.ngrp b {
+  font-size: 15px;
+}
+.ngrp i {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+}
+.ngrp i.up {
+  color: #5ad16b;
+}
+.ngrp i.dn {
+  color: #ff7a66;
+}
+.ngst {
+  font-size: 20px;
+  color: #ffcc4d;
+  min-width: 20px;
+  text-align: center;
+}
+.ngsell {
+  grid-column: 4;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: linear-gradient(#ffcc4d, #f0a020);
+  color: #3a2206;
+  font-weight: 800;
+}
+.ngsell:disabled {
+  opacity: 0.4;
+}
+.ngr .ngsell {
+  grid-column: auto;
+}
+.ngcf {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 204, 77, 0.1);
+  border: 1px dashed #c98a2b;
+  font-size: 13px;
+}
+.ngcf p {
+  margin: 0 0 8px;
+}
+.ngnote {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 10px 2px 0;
+}
+.ngtabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
+  background: rgba(10, 6, 3, 0.8);
+  border-top: 1px solid rgba(201, 138, 43, 0.35);
+}
+.ngtabs button {
+  border: 1px solid rgba(201, 138, 43, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  border-radius: 12px;
+  padding: 6px 2px;
+  font: inherit;
+}
+.ngtabs button.on {
+  border: 2px solid #ffcc4d;
+  background: rgba(255, 204, 77, 0.14);
+  box-shadow: 0 0 14px rgba(255, 204, 77, 0.35);
+}
+.ngtabs em {
+  font-style: normal;
+  font-size: 20px;
+  display: block;
+}
+.ngtabs b {
+  display: block;
+  font-size: 12px;
+}
+.ngtabs small {
+  display: block;
+  font-size: 9px;
+  opacity: 0.7;
+}
+.ngfx {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 84px);
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px 8px 8px;
+  border-radius: 16px;
+  background: linear-gradient(#3d2614, #1a0f06);
+  border: 1.5px solid #c98a2b;
+  color: #f6ead6;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: ngFx 4.2s ease forwards;
+}
+.ngfxp {
+  width: 56px;
+  height: 66px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: none;
+}
+.ngfxp svg,
+.ngfxp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ngfx b,
+.ngfx small,
+.ngfx em {
+  display: block;
+}
+.ngfx small {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.ngfx em {
+  font-style: normal;
+  font-weight: 900;
+  color: #5ad16b;
+  font-size: 18px;
+}
+@keyframes ngFx {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+/* ================= Invicta 15.5: duelos com ataque, defesa e esquiva ================= */
+.dlstats.dlatk {
+  grid-template-columns: repeat(3, 1fr);
+}
+.dlstats.dlatk .dlsbtn:only-child,
+.dlstats.dlatk:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, 1fr);
+}
+.dlsbtn em {
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+}
+.dleq {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffe08a;
+  text-align: center;
+  margin-top: 2px;
+}
+.dlsbtn .dleq {
+  color: #5a3a00;
+}
+.dlrole {
+  text-align: center;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 8px auto 0;
+  padding: 4px 12px;
+  border-radius: 99px;
+  width: max-content;
+}
+.dlrole.atk {
+  background: rgba(230, 57, 70, 0.25);
+  color: #ffb3b8;
+}
+.dlrole.def {
+  background: rgba(31, 111, 139, 0.35);
+  color: #bfe8ff;
+}
+.dlar {
+  position: relative;
+}
+.dlvs {
+  font-size: 22px;
+}
+.dlfx {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  z-index: 5;
+}
+.dlfxi {
+  position: absolute;
+  top: 8%;
+  width: 42%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: rgba(12, 14, 30, 0.92);
+  border: 2px solid #ffd200;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  opacity: 0;
+  animation: dlfxIn 1.9s ease-out forwards;
+}
+.dlfxi.me {
+  left: 2%;
+}
+.dlfxi.op {
+  right: 2%;
+  border-color: #ff6b6b;
+}
+.dlfxc {
+  width: 52%;
+  aspect-ratio: 5/6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dlfxc svg,
+.dlfxc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dlfxi b {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+.dlfxi small {
+  color: #ffe08a;
+  font-weight: 900;
+}
+.dlfxb {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  font-style: normal;
+  font-size: 34px;
+  animation: dlfxPop 0.6s 0.35s backwards;
+}
+.dlfxi.fx-atk .dlfxc {
+  animation: dlfxHit 0.5s 0.4s;
+}
+.dlfxi.fx-dodge .dlfxc {
+  animation: dlfxDodge 0.7s 0.4s;
+}
+.dlfxi.fx-def .dlfxc {
+  animation: dlfxDef 0.6s 0.4s;
+}
+.dlfxi.fx-food .dlfxc {
+  animation: dlfxFood 0.8s 0.4s;
+}
+@keyframes dlfxIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.85);
+  }
+  14%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+@keyframes dlfxPop {
+  from {
+    transform: scale(0.2) rotate(-30deg);
+    opacity: 0;
+  }
+}
+@keyframes dlfxHit {
+  30% {
+    transform: translateX(10px) rotate(6deg) scale(1.08);
+  }
+  60% {
+    transform: translateX(-6px) rotate(-4deg);
+  }
+}
+@keyframes dlfxDodge {
+  40% {
+    transform: translateX(-26px) skewX(-12deg);
+    opacity: 0.4;
+  }
+}
+@keyframes dlfxDef {
+  40% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 6px rgba(191, 232, 255, 0.6);
+  }
+}
+@keyframes dlfxFood {
+  30% {
+    transform: scale(1.12) rotate(-4deg);
+  }
+  60% {
+    transform: scale(0.96) rotate(3deg);
+  }
+}
+/* ================= Invicta 15.5: QG das gangues ================= */
+dialog.qgdlg {
+  width: 100vw;
+  max-width: 560px;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: #0d0f1c;
+  color: #f2f2f6;
+  overflow: auto;
+}
+.qgd {
+  padding: calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 16px);
+}
+.qgtop {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.qgtop b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 19px;
+}
+.qgtop small {
+  opacity: 0.75;
+  font-size: 12px;
+}
+.qglv {
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1.5px solid var(--gc);
+  background: rgba(0, 0, 0, 0.4);
+  font-size: 11px;
+  font-weight: 800;
+}
+.qgart {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+  box-shadow: inset 0 0 0 2px var(--gc);
+}
+.qgdesc {
+  font-size: 13px;
+  opacity: 0.85;
+  margin: 8px 2px;
+}
+.qglock {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  font-size: 13px;
+}
+.qgl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qgi {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--gc);
+}
+.qgi.off {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.qgi em {
+  font-style: normal;
+  font-size: 24px;
+  text-align: center;
+}
+.qgi b {
+  display: block;
+  font-size: 14px;
+}
+.qgi small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.qgok {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #5ad16b;
+}
+.qgboss {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.qgboss .im {
+  width: 70px;
+  aspect-ratio: 5/6;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--gc);
+  font-size: 30px;
+}
+.qgboss .im svg,
+.qgboss .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qgboss small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.qgd > .hgo {
+  width: 100%;
+}
+.qgc {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--gc);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gc) 30%, transparent), transparent);
+  cursor: pointer;
+}
+.qgc em {
+  font-style: normal;
+  font-size: 24px;
+}
+.qgc b {
+  display: block;
+}
+.qgc small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.qgc i {
+  font-style: normal;
+  font-size: 22px;
+}
+#mk .qgm {
+  cursor: pointer;
+}
+/* ================= Invicta 15.5: pessoal, pontos de controlo e nível dos golpes ================= */
+.stl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.stp {
+  all: unset;
+  box-sizing: border-box;
+  width: 52px;
+  text-align: center;
+  cursor: pointer;
+}
+.stp .im {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  aspect-ratio: 5/6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--line);
+  font-size: 20px;
+}
+.stp .im svg,
+.stp .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stp small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stp.lk {
+  opacity: 0.55;
+  cursor: default;
+}
+#mk .pcm {
+  cursor: pointer;
+}
+#mk .pcm.on path {
+  stroke: #ffcc4d;
+  stroke-width: 2.6;
+}
+.gotier {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(240, 160, 32, 0.18), rgba(240, 160, 32, 0.04));
+  border: 1px solid rgba(240, 160, 32, 0.45);
+}
+.gotier b {
+  display: block;
+}
+.gotier small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+/* ================= Invicta 15.5: rasgar o pacote, sem menu de copiar ================= */
+.foil {
+  touch-action: none;
+}
+.ftear {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 15%;
+  height: 4px;
+  pointer-events: none;
+}
+.ftear i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 4px;
+  width: calc(var(--tp, 0) * 100%);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #fff, #ffe38a);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+}
+.ftear s {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  text-decoration: none;
+  font-size: 26px;
+  animation: ftHint 1.8s ease-in-out infinite;
+}
+.foil.tearing .ftear s,
+.foil[style*="--tp"] .ftear s {
+  display: none;
+}
+.foil.tearing {
+  animation: none;
+}
+.foil.tearing .ftop {
+  transform: rotate(calc(var(--tp, 0) * -6deg)) translateY(calc(var(--tp, 0) * -6px));
+  transform-origin: left bottom;
+}
+@keyframes ftHint {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(150px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(170px);
+    opacity: 0;
+  }
+}
+/* nada de menu de copiar ao carregar nas palavras (fica só nos campos de escrever) */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input,
+textarea,
+select,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+/* boas-vindas: o fundo cinzento do minijogo dos fios (também .wbox) apanhava este ecrã; volta o fundo escuro, legível */
+.hbox.wbox {
+  background: radial-gradient(120% 80% at 50% 0%, #2a3470 0%, #141a3a 60%, #0d1128 100%);
+  color: #eef0f7;
+  border: 1px solid rgba(255, 210, 0, 0.25);
+  border-radius: 22px;
+  padding: 22px 18px;
+  gap: 12px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.hbox.wbox .hp {
+  color: #dfe3f2;
+}
+.hbox.wbox .hti {
+  color: #fff;
+}
 
 </style>
 </head>
@@ -14047,9 +14902,16 @@ button.famm.fmb {
   </div>
   <ol class="how">
     <li><em>🆕</em><div><strong>Começar do zero</strong><span>Quem começa recebe só 3 pacotes de iniciante: sai sempre uma pessoa e um equipamento, o que chega para o primeiro golpe. Não há cartas oferecidas, nem cães, nem negócio. O primeiro negócio que te sair num pacote fica teu sem pagar e abre as 🕳️ caves. No dia seguinte ao começo recebes 1 Pacote Dourado.</span></div></li>
+    <li><em>🤝</em><div><strong>Loja do negociante</strong><span>Toca num negociante (no 🗺️ Mapa ou em 💼 Negócios › 🚐 Vendas) para entrares na loja dele: vês quem está atrás do balcão, quanto paga hoje por cada coisa (★ adora, ☆ gosta, 🚫 não quer), o teu stock, o mercado da cidade e as melhorias (jantar, armazém, porta das traseiras e exclusividade) que sobem a confiança e os lucros. Os preços mudam um pouco todos os dias.</span></div></li>
+    <li><em>👊</em><div><strong>Duelos: ataque, defesa e esquiva</strong><span>Em cada round uma carta ataca e a outra responde. Quem ataca escolhe 🧠 Truque, 👊 Força ou 🗣️ Conversa. Quem defende escolhe 🛡️ defender no mesmo atributo ou 💨 esquivar-se em Condução. Em empate ganha quem defende. O equipamento aparece no ecrã quando entra em jogo: a arma na Força, a ferramenta no Truque, o carro na esquiva e a comida ou o luxo onde dão pontos.</span></div></li>
+    <li><em>🏴</em><div><strong>QG das gangues</strong><span>Os Corvos (Armazém de Campanhã), a Confraria das Pipas (Caves da Confraria, em Gaia) e os Lobos da Lota (Frigorífico de Leixões) têm um QG com quatro defesas. Descobres onde fica com 3 vitórias contra a gangue. Antes de entrar podes sabotar defesas com dinheiro sujo (ou com um informador, se tiveres 3 cartas da gangue). O assalto tem 5 rounds com o chefe lá dentro: se ganhares, levas o cofre, a escritura de um negócio deles e às vezes alguém muda de lado.</span></div></li>
+    <li><em>👥</em><div><strong>Pessoal e pontos de controlo</strong><span>Cada pessoa da cidade trabalha num negócio da sua zona: cada carta do pessoal que tens dá +5% ao rendimento desse negócio (até +20%). Onde não há negócio há pontos de controlo, como a torre do aeroporto, o terminal de Leixões, as estações, a esquadra ou a sede da Judiciária. Com metade das pessoas de um ponto, controla-lo e ganhas bónus nos golpes dessa zona ou contra essa polícia.</span></div></li>
+    <li><em>📈</em><div><strong>Golpes que crescem contigo</strong><span>A cada 6 golpes concluídos, os golpes sobem de nível: pagam mais 10%, ficam um pouco mais difíceis e, a partir do nível 2, pedem mais pessoas e equipamento.</span></div></li>
+    <li><em>🚋</em><div><strong>Os Alfacinhas</strong><span>A quadrilha de Lisboa tem agora 10 cartas: o Alfacinha, a Inês, o Kiko, o Zé Tuk-Tuk, a Dona Amélia dos Pastéis, o Marquês de Cascais, a Sara do Fado Vadio, o Tony da Mouraria, a Carla Ginjinha e o Pixel do Técnico.</span></div></li>
+    <li><em>✋</em><div><strong>Rasgar o pacote</strong><span>Para abrir um pacote, desliza o dedo ao longo do topo da saqueta. Tocar também abre.</span></div></li>
     <li><em>🎁</em><div><strong>Prémio diário</strong><span>Todos os dias recolhes dinheiro em 📅 Hoje (mais dias seguidos, mais dinheiro). O pacote grátis vem de 3 em 3 dias. Na ⚡ Rotina, cada atividade (ler, estudar, treinar…) dá 1 pacote por dia.</span></div></li>
     <li><em>🛒</em><div><strong>Mercado negro</strong><span>Todos os dias há 4 cartas à venda: uma Comum, uma Rara, uma Épica e uma Lendária. Nunca aparecem a Família Venera, as Míticas, as holográficas nem as cartas de edição limitada.</span></div></li>
-    <li><em>🧑‍🤝‍🧑</em><div><strong>Perfil de cada pessoa</strong><span>Em Início → Família, toca numa pessoa para veres o perfil: cartas (por exemplo 120/651), nível, reputação, estrelas, duelos e as cartas que mais usa. Dali mandas uma mensagem ou propões uma troca.</span></div></li>
+    <li><em>🧑‍🤝‍🧑</em><div><strong>Perfil de cada pessoa</strong><span>Em Início → Família, toca numa pessoa para veres o perfil: cartas (por exemplo 120/658), nível, reputação, estrelas, duelos e as cartas que mais usa. Dali mandas uma mensagem ou propões uma troca.</span></div></li>
     <li><em>❓</em><div><strong>O que ainda não descobriste</strong><span>No mapa e nas listas, os negócios e os golpes que ainda não tens aparecem com ❓ (os negócios das gangues mostram o emblema da gangue). As cartas que te faltam aparecem desfocadas até as encontrares. As zonas de cada gangue têm um círculo fixo da cor dela.</span></div></li>
     <li><em>🏅</em><div><strong>Níveis de reputação</strong><span>São 11: Carteirista, Batedor, Assaltante, Profissional, Mestre do Cofre, Lenda da Invicta, Padrinho da Ribeira, Barão do Douro, Dono da Invicta, Mito do Norte e Imortal da Invicta. A Velha Guarda só aceita quem já é Assaltante.</span></div></li>
     <li><em>⭐</em><div><strong>Equipas guardadas</strong><span>Cada equipa guardada leva até 8 pessoas, para os assaltos maiores: dá para levar um especialista de cada área.</span></div></li>
@@ -14264,7 +15126,7 @@ button.famm.fmb {
 <dialog id="dPack"><div class="dv"><div class="dbox"><h2 class="ptitle" id="pT">O teu pacote</h2><div class="pack" id="pack"></div><div class="dact"><button class="pri" id="revAll" hidden>✨ Revelar todas</button><button class="pri" id="again" hidden>🎴 Abrir outro</button><button class="sec" id="packClose" data-close hidden>Ver álbum</button></div></div></div></dialog>
 <dialog id="dWelcome" class="heist"><div class="hv"><div class="hbox wbox">
   <div id="wSlides">
-    <div><div class="wbig">🌉</div><h2 class="hti">Bem-vindo à Invicta</h2><p class="hp">Um Porto de paródia, a Família Venera, 651 cartas para colecionar, 30 golpes, três gangues e 12 segredos escondidos. As abas em baixo levam-te à coleção, aos golpes, aos negócios, ao mapa e à loja.</p></div>
+    <div><div class="wbig">🌉</div><h2 class="hti">Bem-vindo à Invicta</h2><p class="hp">Um Porto de paródia, a Família Venera, 658 cartas para colecionar, 30 golpes, três gangues com QG e 12 segredos escondidos. As abas em baixo levam-te à coleção, aos golpes, aos negócios, ao mapa e à loja.</p></div>
     <div><div class="wbig">🎴</div><h2 class="hti">3 pacotes para começar</h2><p class="hp">Começas só com 3 pacotes de iniciante: sai sempre uma pessoa e um equipamento, o suficiente para o primeiro golpe. Amanhã há um Pacote Dourado. Depois, dinheiro todos os dias, um pacote grátis de 3 em 3 dias e 1 pacote por cada atividade da ⚡ Rotina.</p></div>
     <div><div class="wbig">🎯</div><h2 class="hti">Golpes por semana</h2><p class="hp">Um golpe novo por semana: depois, a polícia fica atrás de vocês 7 dias. Os golpes já feitos repetem-se até 3 vezes por semana. Usa o tempo para treinar, equipar e montar a equipa.</p></div>
     <div><div class="wbig">🏪</div><h2 class="hti">Negócios e cidade</h2><p class="hp">O primeiro negócio que te sair nas cartas é teu de graça e abre as caves. Os negócios rendem por hora. Melhora a base no 🗺️ Mapa, defende-te das três gangues e, com 3 cartas de polícia, abre o Modo Lei.</p></div>
@@ -21592,6 +22454,46 @@ button.famm.fmb {
       c.st = fit(w, T);
     });
   }
+  /* ================= Invicta 15.5: os Alfacinhas passam a ser dez ================= */
+  {
+    const X = (nm, nk, r, role, bio, st, pl, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "lx", r, role, bio, st, pl, br: "🚋 Os Alfacinhas", lk });
+      if (fem) FEM12.push(nm);
+    };
+    X("Zé Tuk-Tuk", "Sete Colinas", "Comum", "Motorista de tuk-tuk de Alfama", "Trouxe o tuk-tuk de Lisboa no comboio. Faz visitas guiadas à Ribeira e, entre duas fotografias, leva encomendas da quadrilha.", [5, 5, 9, 4], "Ribeira", { s: 1, h: "short", hc: "#2a1a10", o: "#2b9348", m: "grin", t: "cap", tc: "#2b9348", sp: "fuga" });
+    X("Dona Amélia dos Pastéis", "Massa Folhada", "Rara", "Pasteleira de Belém", "Abriu uma pastelaria na Baixa com pastéis «iguais aos de Belém». Nas caixas de seis às vezes vão sete coisas, e só seis são pastéis.", [8, 4, 5, 9], "Baixa", { s: 0, h: "bun", hc: "#bdbdbd", o: "#f4f1ea", m: "smile", a: ["pearl"], sp: "disfarce" }, 1);
+    X("Marquês de Cascais", "O Banqueiro", "Épica", "Banqueiro da quadrilha de Lisboa", "Lava o dinheiro do Alfacinha em iates de Cascais e em jantares na Boavista. Nunca perdeu uma conta, nem a paciência.", [9, 5, 6, 9], "Boavista", { s: 0, h: "slick", hc: "#d9d9d9", o: "#1c2541", suit: 1, m: "smirk", a: ["chain"], sp: "cerebro" });
+    X("Sara do Fado Vadio", "Voz de Alfama", "Rara", "Fadista de Alfama", "Canta fado numa tasca da Ribeira e, entre dois versos, passa recados da quadrilha a quem souber ouvir.", [7, 4, 6, 9], "Ribeira", { s: 1, h: "long", hc: "#141414", o: "#141414", m: "soft", a: ["hoops"], sp: "disfarce" }, 1);
+    X("Tony da Mouraria", "Calçada", "Rara", "Músculo da quadrilha de Lisboa", "Aprendeu a levantar pedras de calçada na Mouraria. No Porto levanta portas de garagem, com o dono lá dentro.", [4, 10, 6, 6], "Campanhã", { s: 2, h: "buzz", hc: "#141414", o: "#3d3d3d", m: "flat", b: "full", sp: "musculo" });
+    X("Carla Ginjinha", "Com Elas", "Comum", "Dona da tasca de ginjinha", "Abriu uma tasca de ginjinha ao pé dos Aliados. Quem pede o copo «com elas» fica a saber as novidades do Alfacinha.", [7, 4, 4, 8], "Baixa", { s: 1, h: "pony", hc: "#5a3b22", o: "#8e1b3a", m: "smile", sp: "vigia" }, 1);
+    X("Pixel do Técnico", "Wi-Fi", "Comum", "Hacker da quadrilha de Lisboa", "Diz que veio fazer Erasmus no Porto. Na verdade entra nas câmaras da cidade a partir de uma esplanada da Boavista.", [8, 3, 5, 7], "Boavista", { s: 0, h: "curly", hc: "#3a2a20", o: "#4361ee", m: "smirk", a: ["glasses"], sp: "hacker" });
+    [
+      [["Duarte Pimenta", "Marquês de Cascais"], "Dinheiro de Lisboa", 4, "Marquês: “O Porto não tem iates.” Duarte: “Ainda.”"],
+      [["Inês Sá", "Zé Tuk-Tuk"], "Elétrico e tuk-tuk", 3, "Zé: “Subo a Rua das Flores sem travões.” Inês: “Eu subo de marcha-atrás.”"],
+      [["Sara do Fado Vadio", "Carla Ginjinha"], "Fado e ginjinha", 3, "Carla: “Mais um copo?” Sara: “Só depois do recado.”"],
+    ].forEach(([ns, t, v, l]) => {
+      const ids = ns.map((n) => D.findIndex((c) => c.nm === n));
+      if (ids.every((i) => i >= 0)) LIDX.push({ ids, t, v, l });
+    });
+    /* retratos desenhados à mão para algumas cartas (ficheiros em img/) */
+    Object.entries({
+      "Comendador Amável Pipa": "cp-amavel",
+      "Mestre Teotónio do Rabelo": "cp-teotonio",
+      "Bruto do Cais": "ll-bruto",
+      Pipas: "r-pipas",
+      "Vítor Corvo": "r-vitor",
+      "Sandra Navalha": "r-sandra",
+      "Coronel Brito": "l-brito",
+      "Brás Cardoso": "l-bras",
+      "Sargento Cardoso": "l-cardoso",
+      "Vítor Teles": "l-teles",
+      "Hugo Byte": "l-byte",
+    }).forEach(([n, f]) => {
+      const c = D.find((x) => x.nm === n && !x.kind);
+      if (c) c.lk.img = "img/" + f + ".webp";
+    });
+  }
   /* ================= Invicta 15.4: gangues no seu próprio grupo e números certos ================= */
   {
     const keep = {};
@@ -21706,6 +22608,68 @@ button.famm.fmb {
         r = (6 + rnd(seed + k * 7) * 16).toFixed(0);
       s += `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}b)" opacity="${(0.25 + rnd(seed + k * 11) * 0.5).toFixed(2)}"/>`;
     }
+    return s;
+  }
+  /* Invicta 15.5: o Porto ao fundo das cartas de pessoas (ponte, Clérigos, Sé e casario), com três variações */
+  function skylineP(col, i) {
+    const v = i % 3;
+    if (v === 2) return skyline(col);
+    const g = `<g fill="${col}"><path d="M0 141h80v4H0Z"/><path d="M3 176V139h7v37ZM71 176V139h7v37Z"/><path d="M7 176Q40 112 74 176" stroke="${col}" stroke-width="4" fill="none"/><path d="M15 141v14M25 141v-0.5V132M35 141v-14M45 141v-14M55 141v-0.5V132M65 141v14" stroke="${col}" stroke-width="1.4"/><path d="M0 160h80v2.6H0Z"/><path d="M84 176v-22h10v-6l6-5 6 5v6h9v-12l7-6 7 6v12h6v22Z"/><path d="M133 176V122h4v-8h3v-14h3v-8l1.6-6 1.6 6v8h3v14h3v8h4v54Z"/><path d="M144.6 80v-7M142 76h5.2" stroke="${col}" stroke-width="1.2"/><path d="M160 176v-26h8v-6h6v6h4v-20h9v-4h4v4h9v46Z"/><path d="M178 124v-8l4-3 4 3v8ZM191 124v-8l4-3 4 3v8Z"/></g>`;
+    return v === 1 ? `<g transform="translate(200 0) scale(-1 1)">${g}</g>` : g;
+  }
+  /* detalhes de roupa por grupo: emblemas das gangues, crachás da polícia, costuras e tatuagens */
+  function artBody(c, L, u, o) {
+    const A = L.a || [],
+      f = c.f;
+    let s = "";
+    const crow = (x, y, k, col) =>
+      `<g transform="translate(${x} ${y}) scale(${k})" fill="${col}"><path d="M-7 1Q-2-4 4-3L8-5L6-2Q9 0 6 2Q2 5-4 4L-9 7Z"/><circle cx="5" cy="-3.2" r="1.8"/><path d="M6.6-3.4l3 .4-3 1.2Z"/></g>`;
+    if (!L.suit && !L.shirt && !L.tank && !L.scoop && !L.p) {
+      s += `<path d="M100 206V240" stroke="${shade(o, 0.55)}" stroke-width="1.6" opacity=".7"/><path d="M98 212h4M98 220h4M98 228h4M98 236h4" stroke="${shade(o, 1.45)}" stroke-width=".8" opacity=".6"/><path d="M42 194Q52 186 62 184M158 194Q148 186 138 184" stroke="${shade(o, 0.6)}" stroke-width="1.3" fill="none" opacity=".55"/><path d="M118 214h22l-1 6h-20Z" fill="${shade(o, 0.8)}" opacity=".7"/>`;
+    }
+    if (f === "R")
+      s += `<path d="M52 204h30v16q0 6-15 9q-15-3-15-9Z" fill="${shade(o, 0.7)}" stroke="#9aa0a8" stroke-width="1"/>${crow(67, 214, 1.15, "#c9cdd3")}<path d="M54 205.5h26" stroke="#9aa0a8" stroke-width=".7" opacity=".6"/>`;
+    else if (f === "LL")
+      s += `<path d="M52 202h30v16q0 7-15 11q-15-4-15-11Z" fill="#1d2b33" stroke="#e6dcc6" stroke-width="1"/><path d="M60 222l3-11 4 4 4-4 3 11q-7 4-14 0Z" fill="#e6dcc6"/><path d="M58 225q9 4 18 0" stroke="#7fb3c4" stroke-width="1.2" fill="none"/>`;
+    else if (f === "CP")
+      s += `<g transform="translate(72 206)"><path d="M0-6q5-4 9-1q-5 1-9 1Z" fill="#6a8f2b"/>${[
+        [0, 0],
+        [4.2, 0],
+        [-2.1, 3.6],
+        [2.1, 3.6],
+        [6.3, 3.6],
+        [0, 7.2],
+        [4.2, 7.2],
+        [2.1, 10.8],
+      ]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.3" fill="url(#${u}au)" stroke="#9c7514" stroke-width=".4"/>`)
+        .join("")}</g>`;
+    else if (f === "lx")
+      s += `<g transform="translate(58 204)"><rect width="22" height="12" rx="3" fill="#f2c230" stroke="#8a6a0a" stroke-width=".8"/><rect x="3" y="2.5" width="5" height="4" fill="#fff8d8"/><rect x="10" y="2.5" width="5" height="4" fill="#fff8d8"/><path d="M11-4v4M8-4h6" stroke="#333" stroke-width=".9"/><circle cx="6" cy="13" r="1.8" fill="#333"/><circle cx="16" cy="13" r="1.8" fill="#333"/></g>`;
+    else if (f === "L") {
+      const pol = L.pol || "";
+      if (pol === "pji" && !A.includes("badge"))
+        s += `<path d="M88 180Q100 206 112 180" stroke="url(#${u}au)" stroke-width="1.4" fill="none" stroke-dasharray="2 1.2"/><path d="M100 204l9 4v8q0 8-9 12q-9-4-9-12v-8Z" fill="url(#${u}au)" stroke="#8a6410" stroke-width=".9"/><text x="100" y="216" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.4" font-weight="800" fill="#3a2a06">PJI</text>`;
+      if (pol === "pji" || pol === "psi" || pol === "gni") {
+        const pc = { pji: ["#16161c", "#e7b93e"], psi: ["#1d3a6b", "#e9eef6"], gni: ["#2c4a2a", "#f1e6b8"] }[pol];
+        s += `<rect x="52" y="204" width="30" height="16" rx="2.5" fill="${pc[0]}" stroke="${pc[1]}" stroke-width=".9"/><text x="67" y="215" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="${pc[1]}" letter-spacing=".6">${pol.toUpperCase()}</text>`;
+        if (!A.includes("badge") && pol !== "pji") s += `<rect x="134" y="186" width="5" height="22" rx="2" fill="#1a1a1a"/><rect x="132" y="190" width="9" height="12" rx="2" fill="#2a2a2a"/>`;
+      }
+      if (pol === "army")
+        s += `<g transform="translate(118 204)">${["#c0392b", "#2e86c1", "#f1c40f", "#27ae60", "#8e44ad", "#e67e22"].map((col, k) => `<rect x="${(k % 3) * 7}" y="${Math.floor(k / 3) * 4}" width="6.4" height="3.4" fill="${col}"/>`).join("")}<circle cx="4" cy="16" r="3" fill="url(#${u}au)"/><circle cx="12" cy="16" r="3" fill="#c9ced6"/><path d="M4 9v4M12 9v4" stroke="#c0392b" stroke-width="2"/></g>`;
+    }
+    /* tatuagem no pescoço (gangues) */
+    if ((f === "R" || f === "LL") && c.i % 2 === 0)
+      s += f === "R" ? crow(110, 166, 0.7, "#2a2a2e") : `<g transform="translate(110 163)" stroke="#23303a" stroke-width="1.1" fill="none" opacity=".85"><path d="M0-5v10M-3-3h6M-4 2q4 5 8 0"/><circle cy="-6" r="1.3"/></g>`;
+    return s;
+  }
+  /* cicatrizes e argolas para quem anda na rua */
+  function artFace(c, L) {
+    const f = c.f;
+    if (!["R", "LL", "CP", "lx"].includes(f) && !L.bad) return "";
+    let s = "";
+    if (c.i % 3 !== 1 && !FEM.has(c.nm)) s += `<path d="M117 110l6 14" stroke="#b5473f" stroke-width="1.7" stroke-linecap="round" opacity=".75"/><path d="M117.5 115l4-1.5M119.5 120l4-1.5" stroke="#b5473f" stroke-width=".9" opacity=".6"/>`;
+    if (c.i % 4 === 0 && !(L.a || []).some((a) => ["hoops", "pearl", "pstud"].includes(a))) s += `<circle cx="137" cy="128" r="3.6" fill="none" stroke="#c9ced6" stroke-width="1.6"/>`;
     return s;
   }
   function skyline(col) {
@@ -21825,6 +22789,7 @@ button.famm.fmb {
     return g;
   }
   function art(c) {
+    if (c.lk && c.lk.img) return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${c.lk.img}" width="200" height="240" preserveAspectRatio="xMidYMid slice"/></svg>`;
     if (c.lk && c.lk.xm) return xmasArt(c, "a" + uid++);
     if (c.lk && c.lk.t1) return t1Art(c, "a" + uid++);
     if (c.kind) {
@@ -21875,7 +22840,7 @@ button.famm.fmb {
   <radialGradient id="${u}v" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
   <linearGradient id="${u}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset=".5" stop-color="#0d0f14"/><stop offset="1" stop-color="#262a33"/></linearGradient>
   <linearGradient id="${u}au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7514"/><stop offset=".5" stop-color="#ffe38a"/><stop offset="1" stop-color="#b98a1c"/></linearGradient>
-  </defs><rect width="200" height="240" fill="url(#${u}g)"/>${bokeh(u, f, c.i * 13 + 5)}${skyline(shade(f.c[2], 0.55))}<rect y="174" width="200" height="66" fill="${shade(f.c[2], 0.5)}" opacity=".6"/>`;
+  </defs><rect width="200" height="240" fill="url(#${u}g)"/>${bokeh(u, f, c.i * 13 + 5)}${skylineP(shade(f.c[2], 0.55), c.i)}<rect y="174" width="200" height="66" fill="${shade(f.c[2], 0.5)}" opacity=".6"/>`;
     if (A.includes("cape")) s += capeSVG(L);
     if (L.h === "long")
       s += `<path d="M56 100C50 58 76 46 100 46C124 46 150 58 144 100L154 192C130 202 70 202 46 192Z" fill="url(#${u}h)"/><path d="M60 120Q56 160 52 188M140 120Q144 160 148 188" stroke="${shade(hc, 1.5)}" stroke-width="1.5" fill="none" opacity=".4"/>`;
@@ -21908,6 +22873,7 @@ button.famm.fmb {
       s += `<path d="M86 177Q100 199 114 177" stroke="url(#${u}au)" stroke-width="1.3" fill="none"/><path d="M100 195l-4-4a2.4 2.4 0 0 1 4-3.2a2.4 2.4 0 0 1 4 3.2Z" fill="url(#${u}au)" stroke="#9c7514" stroke-width=".5"/>`;
     if (A.includes("silver"))
       s += `<path d="M86 177Q100 196 114 177" stroke="#aeb4bd" stroke-width="1.6" fill="none"/><path d="M86 177Q89 213 100 215Q111 213 114 177" stroke="#c3c8cf" stroke-width="1.3" fill="none"/><circle cx="100" cy="222" r="6" fill="#c9ced6" stroke="#80868f" stroke-width="1.2"/><circle cx="100" cy="222" r="3.6" fill="none" stroke="#80868f" stroke-width=".8"/><circle cx="98.4" cy="220.4" r="1.2" fill="#fff" opacity=".8"/>`;
+    s += artBody(c, L, u, o);
     // head
     if (L.tilt) s += `<g transform="rotate(${L.tilt} 100 152)">`;
     s += `<ellipse cx="64" cy="113" rx="7.5" ry="11" fill="${skD}"/><ellipse cx="136" cy="113" rx="7.5" ry="11" fill="${skD}"/><path d="M62 108q3-4 4 2q-1 6-3 2M138 108q-3-4-4 2q1 6 3 2" stroke="${skDD}" stroke-width="1.4" fill="none"/>`;
@@ -21963,6 +22929,7 @@ button.famm.fmb {
       s += `<path d="M95.5 97C90 95 86 93.8 81 94C77 94.2 73.5 96 71.2 98.2C75 97.2 78.5 97.1 82 97.5C86.5 98 91 99.4 95.2 101.8Z" fill="${brow}"/><path d="M104.5 97C110 95 114 93.8 119 94C123 94.2 126.5 96 128.8 98.2C125 97.2 121.5 97.1 118 97.5C113.5 98 109 99.4 104.8 101.8Z" fill="${brow}"/><path d="M90 96.4l-4-1.6M84 95.4l-4 .2M110 96.4l4-1.6M116 95.4l4 .2" stroke="${shade(brow, 2.4)}" stroke-width=".6" opacity=".35"/>`;
     else
       s += `<path d="M73 ${97 + raise}Q83 ${90 + raise} 95 ${95 + raise}" stroke="${brow}" stroke-width="${bw}" fill="none" stroke-linecap="round"/><path d="M105 95Q117 90 127 97" stroke="${brow}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+    s += artFace(c, L);
     // hair front
     const hs = `stroke="${shade(hc, 1.6)}" stroke-width="1.3" fill="none" opacity=".45"`;
     s +=
@@ -23207,7 +24174,7 @@ button.famm.fmb {
           on = sel.t === "g" && sel.v === gk;
         return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${lk ? "Golpe por desbloquear" : esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "❓" : dn ? "✓" : "🎯"}</text></g>`;
       }).join("");
-    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + patrolSVG(k);
+    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k);
   }
   function panel() {
     let h = "";
@@ -23221,6 +24188,10 @@ button.famm.fmb {
     }
     if (sel.t === "pt") {
       $("mpanel").innerHTML = mpPatPanel(sel.v);
+      return;
+    }
+    if (sel.t === "pc") {
+      $("mpanel").innerHTML = pcPanel(sel.v);
       return;
     }
     if (sel.t === "z") {
@@ -23238,6 +24209,7 @@ button.famm.fmb {
       const c = D[sel.v];
       const kn = cnt[c.i] || biz[c.i];
       h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${kn ? esc(c.nm) : "❓ Negócio por descobrir"}</h3><p class="zd">${kn ? `“${esc(c.nk)}”` : "Ainda não encontraste a carta deste negócio."}</p><p>${kn ? esc(c.bio) : ""}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}${gqBizPanel(c)}</div></div>`;
+      h += bzStaffMini(c);
     } else {
       h = `<div class="pk">Golpe · ${esc(GO[sel.v].pl)}</div>` + gCard(sel.v);
     }
@@ -24006,6 +24978,7 @@ button.famm.fmb {
     return out;
   }
   function chance(g, t) {
+    goScale();
     if (t.some((x) => !x.c)) return 0;
     const sc = t.reduce((a, x) => a + score(x.c), 0) / t.length;
     return Math.round(
@@ -24025,6 +24998,7 @@ button.famm.fmb {
             baseB(g, t) +
             luxB(t) +
             dogB() +
+            pcB(g) +
             x12B(g, t) -
             repPen(g) -
             dfSab(),
@@ -24058,7 +25032,8 @@ button.famm.fmb {
     score.m = new Map();
     score.b = null;
     try {
-      gl.innerHTML = prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+      goScale();
+      gl.innerHTML = goBanner() + prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
     } finally {
       score.m = null;
       score.b = null;
@@ -24521,13 +25496,15 @@ button.famm.fmb {
     PK = { got, gold, rev: [false, false, false] };
     $("pT").textContent = gold ? "🏆 Pacote Dourado" : "🎴 Pacote Invicta";
     $("pack").innerHTML =
-      `<button class="foil ${gold ? "gold" : ""}" id="foil" aria-label="Abrir pacote"><span class="ftop"></span><span class="fbody">${LOGO}<b>INVICTA</b><small>3 cartas · Série 1</small><em>Toca para rasgar</em></span></button>`;
+      `<button class="foil ${gold ? "gold" : ""}" id="foil" aria-label="Abrir pacote"><span class="ftop"></span><span class="ftear"><i></i><s>👆</s></span><span class="fbody">${LOGO}<b>INVICTA</b><small>3 cartas · Série 1</small><em>Desliza o dedo no topo para rasgar</em></span></button>`;
     $("again").hidden = true;
     $("revAll").hidden = true;
     $("packClose").hidden = true;
     $("foil").addEventListener("click", tear, { once: true });
   }
   function tear() {
+    if (!$("foil") || PK.torn) return;
+    PK.torn = 1;
     sfx("tear");
     $("foil").classList.add("torn");
     setTimeout(
@@ -25619,7 +26596,7 @@ button.famm.fmb {
     if (!k || !cnt[c.i] || euros < k.eur) return false;
     return po ? POUP[c.r] > 0 && PO >= poCost(c) : (cnt[c.i] || 0) - 1 >= k.dup;
   };
-  const bInc = (c) => Math.round(c.bz.inc * ECO_INC * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * znInc(c));
+  const bInc = (c) => Math.round(c.bz.inc * ECO_INC * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * znInc(c) * bzStaffMult(c));
   function upgUI(c) {
     const l = lvl(c),
       k = upCost(c);
@@ -27634,7 +28611,7 @@ button.famm.fmb {
    <div class="bzs"><strong>🧺 Lavagem</strong><p>Lava <b>${eur(lavCap(c))}/h</b> com taxa de <b>${lavFee(c)}%</b>. Disponível agora: <b>${eur(la)}</b>.</p><button class="bb lavb" data-lav="${i}" ${la < 1 || sujo < 1 ? "disabled" : ""}>Lavar ${eur(Math.min(la, Math.floor(sujo)))} sujos</button></div>
    <div class="bzs"><strong>👔 Gerente</strong>${m ? `<div class="bzm"><span class="im">${pic(m)}</span><p><b>${esc(m.nm)}</b><br>+${Math.round((mgrMult(c) - 1) * 100)}% rendimento · −${Math.round(mgrS(c, 3) / 2)}% taxa</p></div>` : `<p>Ninguém a gerir. Um bom gerente sobe o rendimento e baixa a taxa de lavagem.</p>`}<button class="bb" data-bzmode="mgr">${m ? "Trocar gerente" : "Escolher gerente"}</button></div>
    <div class="bzs ${op ? "ilg" : ""}"><strong>☠️ Operação na cave</strong>${op ? `<p>${op.n}: <b>${eur(opInc(c))} sujos/h</b> · investigação +${opHeat(c).toLocaleString("pt-PT")}/h${off ? `<br>🚨 Fechada pela PJI até às ${new Date(b.off).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}` : ""}</p><button class="bb" data-bzop="">Desmontar</button>` : hasCave(c) ? `<p>A cave está vazia. Podes montar contrafação, contrabando, jogo ilegal, tráfico ou um negócio obscuro desta zona.</p><button class="bb buy" data-bzmode="op">Montar operação</button>` : `<p>Este negócio não tem cave. Rende só dinheiro limpo.</p>`}</div>
-  ${bzMore(i)}</div><p class="hbase">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo: <b>${eur(Math.floor(sujo))}</b> · 💶 Limpo: <b>${eur(euros)}</b></p><button class="hx" data-bzclose>Fechar</button>`;
+  ${bzMore(i)}${bzStaffHTML(c)}</div><p class="hbase">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo: <b>${eur(Math.floor(sujo))}</b> · 💶 Limpo: <b>${eur(euros)}</b></p><button class="hx" data-bzclose>Fechar</button>`;
     $("bzBox").innerHTML = h;
     if (!$("dBiz").open) {
       try {
@@ -36634,7 +37611,7 @@ button.famm.fmb {
   afUI();
   /* ================= Invicta 14.4: duelos da família ================= */
   /* Jornada semanal (de segunda a domingo) a partir de 14 de dezembro de 2026: desafias cada pessoa da família uma vez.
-     Equipa de 5 pessoas com orçamento de 14 pontos; 5 rounds; nos rounds ímpares escolhes tu a estatística,
+     Equipa de 5 pessoas com orçamento de 14 pontos; 5 rounds; nos rounds ímpares atacas tu (Truque, Força ou Conversa),
      nos pares escolhe a equipa do outro (que joga sozinha, com a ordem e a tática que o dono deixou).
      Três trunfos por duelo: Espiar, Adrenalina e Golpe de mestre (minijogo). Só funções e var aqui. */
   var DLM = null;
@@ -36720,7 +37697,7 @@ button.famm.fmb {
     const ids = dlTeam();
     if (ids.length < 5) return null;
     const bd = dlBonds(ids);
-    return { c: ids.map((i) => ({ i, nm: D[i].nm, r: D[i].r, st: est(D[i]).map((v) => v + (bd.has(i) ? 1 : 0)), lc: bd.has(i) ? 1 : 0 })), tac: dlS().tac };
+    return { c: ids.map((i) => ({ i, nm: D[i].nm, r: D[i].r, st: est(D[i]).map((v) => v + (bd.has(i) ? 1 : 0)), lc: bd.has(i) ? 1 : 0, eq: dlEqSnap(i) })), tac: dlS().tac };
   }
   /* equipa de treino: a Velha Guarda em versão de aquecimento */
   function dlBot() {
@@ -36899,11 +37876,11 @@ button.famm.fmb {
   }
   function dlGhostStat() {
     const c = DLM.op[DLM.r],
-      o = [0, 1, 2, 3].sort((a, b) => c.st[b] - c.st[a]);
+      o = [0, 1, 3].sort((a, b) => c.st[b] - c.st[a]);
     return Math.random() < 0.75 ? o[0] : o[1];
   }
   function dlNewRound() {
-    DLM.cur = { mine: null, stat: dlChooser() === "op" ? dlGhostStat() : null, spy: false, adr: 0, gm: 0, ex: 0, done: false };
+    DLM.cur = { mine: null, stat: dlChooser() === "op" ? dlGhostStat() : null, resp: null, spy: false, adr: 0, gm: 0, ex: 0, done: false };
     DLM.ph = "pick";
   }
   function dlRender() {
@@ -36918,7 +37895,7 @@ button.famm.fmb {
       me = famLoad(),
       head = `<div class="dlsb"><div class="dlpl"><span class="famav">${esc(me.av || "🦊")}</span><b>Tu</b><em>${M.sc[0]}</em></div><div class="dlrd">${dots}</div><div class="dlpl op"><em>${M.sc[1]}</em><b>${esc(M.o.nm)}</b><span class="famav">${esc(M.o.av || "🙂")}</span></div></div>`;
     if (M.ph === "intro") {
-      box.innerHTML = `<div class="dld">${head}<h2 class="hti dlti">${M.ti ? esc(M.ti) : `⚔️ Duelo da Invicta${M.treino ? " · treino" : ` · Jornada ${dlJor()}`}`}</h2>${M.sub ? `<p class="dlsub">${M.sub}</p>` : ""}<div class="dlfan me">${M.my.map((x) => dlCard(x, "sm")).join("")}</div><div class="dlvsb">VS</div><div class="dlfan op">${M.op.map(() => dlBack()).join("")}</div><ul class="dlrules">${M.rules ? M.rules.map((x) => `<li>${x}</li>`).join("") : ""}${M.rules ? "" : `<li>5 rounds, cada carta joga uma vez.</li>`}${M.rules ? "" : `<li>Nos rounds 1, 3 e 5 escolhes tu a estatística. Nos rounds 2 e 4 escolhe ${esc(M.o.nm)} e tu respondes com a carta certa.</li><li>Trunfos, um de cada: 🕵️ Espiar, 💪 Adrenalina (+2) e 🎯 Golpe de mestre (até +3).</li>${M.treino ? "<li>No treino não há prémios nem pontos.</li>" : "<li>Se fechares a meio, os rounds que faltam contam como perdidos.</li>"}`}</ul><div class="ftra"><button class="hgo" data-dlgo>⚔️ Começar</button><button class="sec" data-close>Agora não</button></div></div>`;
+      box.innerHTML = `<div class="dld">${head}<h2 class="hti dlti">${M.ti ? esc(M.ti) : `⚔️ Duelo da Invicta${M.treino ? " · treino" : ` · Jornada ${dlJor()}`}`}</h2>${M.sub ? `<p class="dlsub">${M.sub}</p>` : ""}<div class="dlfan me">${M.my.map((x) => dlCard(x, "sm")).join("")}</div><div class="dlvsb">VS</div><div class="dlfan op">${M.op.map(() => dlBack()).join("")}</div><ul class="dlrules">${M.rules ? M.rules.map((x) => `<li>${x}</li>`).join("") : ""}${M.rules ? "" : `<li>5 rounds, cada carta joga uma vez.</li>`}${M.rules ? "" : `<li>${dlRuleTxt(5, esc(M.o.nm))}</li><li>O equipamento entra em jogo: arma na Força, ferramenta no Truque, carro na esquiva, comida e luxo onde dão pontos.</li><li>Trunfos, um de cada: 🕵️ Espiar, 💪 Adrenalina (+2) e 🎯 Golpe de mestre (até +3).</li>${M.treino ? "<li>No treino não há prémios nem pontos.</li>" : "<li>Se fechares a meio, os rounds que faltam contam como perdidos.</li>"}`}</ul><div class="ftra"><button class="hgo" data-dlgo>⚔️ Começar</button><button class="sec" data-close>Agora não</button></div></div>`;
       return;
     }
     if (M.ph === "end") {
@@ -36935,33 +37912,43 @@ button.famm.fmb {
       mine = C.mine != null ? M.my[C.mine] : null,
       showOp = C.done || C.spy,
       stat = C.stat,
-      chooseMe = dlChooser() === "me";
+      iAtk = dlChooser() === "me",
+      AT = dlAtk();
     let msg = "",
       ctl = "";
     if (C.done) {
       msg = C.res;
       ctl = `<button class="hgo" data-dlnx>${M.r >= NR - 1 ? "🏁 Ver o resultado" : `➡️ Round ${M.r + 2}`}</button>`;
     } else if (C.mine == null) {
-      msg = chooseMe ? `Round ${M.r + 1}: escolhe a carta. Depois escolhes a estatística.` : `Round ${M.r + 1}: ${esc(M.o.nm)} joga em <b>${STN[stat]}</b>. Responde com a tua melhor carta nisso.`;
-    } else if (chooseMe && stat == null) {
-      msg = `Escolhe a estatística de ${esc(mine.nm)}.`;
-      ctl = `<div class="dlstats">${STN.map((s, k) => `<button class="dlsbtn" data-dls="${k}"><small>${s}</small><b>${mine.st[k]}</b></button>`).join("")}</div>`;
+      msg = iAtk ? `Round ${M.r + 1}: <b>és tu a atacar</b>. Escolhe a carta, depois o tipo de ataque.` : `Round ${M.r + 1}: ${esc(M.o.nm)} ataca com <b>${AT[stat][0]} ${AT[stat][1]}</b>. Escolhe quem responde: defende em ${STN[stat]} ou esquiva-se em ${STN[2]}.`;
+    } else if (iAtk && stat == null) {
+      msg = `Como ataca ${esc(mine.nm)}?`;
+      ctl = `<div class="dlstats dlatk">${[0, 1, 3]
+        .map((k) => `<button class="dlsbtn" data-dls="${k}"><em>${AT[k][0]}</em><small>${AT[k][1]}</small><b>${mine.st[k]}</b>${dlEqTag(mine, k, true)}</button>`)
+        .join("")}</div>`;
+    } else if (!iAtk && C.resp == null) {
+      msg = `Como responde ${esc(mine.nm)} ao ${AT[stat][1].toLowerCase()}?`;
+      ctl = `<div class="dlstats dlatk"><button class="dlsbtn" data-dlr="def"><em>🛡️</em><small>Defender · ${STN[stat]}</small><b>${mine.st[stat]}</b>${dlEqTag(mine, stat, true)}</button><button class="dlsbtn" data-dlr="dodge"><em>💨</em><small>Esquivar · ${STN[2]}</small><b>${mine.st[2]}</b>${dlEqTag(mine, 2, true)}</button></div>`;
     } else {
-      const bo = C.adr + C.gm + (C.ex || 0);
-      msg = `${esc(mine.nm)} em <b>${STN[stat]}</b>: ${mine.st[stat] + bo}${bo ? ` (com +${bo})` : ""}. Usa um trunfo ou revela.`;
-      ctl = `<button class="hgo dlrev" data-dlrev>⚔️ Revelar</button>`;
+      const bo = C.adr + C.gm + (C.ex || 0),
+        k = iAtk ? stat : C.resp === "dodge" ? 2 : stat,
+        what = iAtk ? `${AT[stat][0]} ataca` : C.resp === "dodge" ? "💨 esquiva-se" : "🛡️ defende";
+      msg = `${esc(mine.nm)} ${what} com ${mine.st[k] + bo}${bo ? ` (com +${bo})` : ""}. Usa um trunfo ou ${iAtk ? "ataca" : "revela"}.`;
+      ctl = `<button class="hgo dlrev" data-dlrev>${iAtk ? "👊 Atacar" : "⚔️ Revelar"}</button>`;
     }
     const canSpy = M.tr.spy && !C.spy && !C.done && C.mine == null,
-      canBoost = !C.done && C.mine != null && stat != null;
-    box.innerHTML = `<div class="dld">${head}<div class="dlar"><div class="dlslot me ${C.done ? (C.w === "w" ? "win" : C.w === "l" ? "lose" : "") : ""}">${mine ? dlCard(mine, "", stat) : `<div class="dlc ph">?</div>`}${C.done ? `<span class="dlval">${C.mv}</span>` : ""}</div><div class="dlvs">VS</div><div class="dlslot op ${C.done ? (C.w === "l" ? "win" : C.w === "w" ? "lose" : "") : ""}">${showOp ? dlCard(oc, C.done && !C.spyShown ? "flip" : "", stat) : dlBack()}${C.done ? `<span class="dlval">${C.ov}</span>` : ""}</div></div><p class="dlmsg ${C.done ? "ban " + C.w : ""}">${msg}</p>${ctl}${
+      canBoost = !C.done && C.mine != null && stat != null && (iAtk || C.resp != null),
+      showK = C.done ? C.k : iAtk ? stat : C.resp === "dodge" ? 2 : stat;
+    box.innerHTML = `<div class="dld">${head}<div class="dlrole ${iAtk ? "atk" : "def"}">${iAtk ? "👊 Atacas tu" : `🛡️ ${esc(M.o.nm)} ataca`}</div><div class="dlar"><div class="dlslot me ${C.done ? (C.w === "w" ? "win" : C.w === "l" ? "lose" : "") : ""}">${mine ? dlCard(mine, "", showK) : `<div class="dlc ph">?</div>`}${C.done ? `<span class="dlval">${C.mv}</span>` : ""}</div><div class="dlvs">${C.done ? (iAtk ? "👊" : C.resp === "dodge" ? "💨" : "🛡️") : "VS"}</div><div class="dlslot op ${C.done ? (C.w === "l" ? "win" : C.w === "w" ? "lose" : "") : ""}">${showOp ? dlCard(oc, C.done && !C.spyShown ? "flip" : "", C.done ? C.ok2 : stat) : dlBack()}${C.done ? `<span class="dlval">${C.ov}</span>` : ""}</div>${C.done && C.fx && !C.fxShown ? dlFxHTML(C.fx) : ""}</div><p class="dlmsg ${C.done ? "ban " + C.w : ""}">${msg}</p>${ctl}${
       C.done
         ? ""
         : `<div class="dltr"><button data-dlt="spy" ${canSpy ? "" : "disabled"} class="${M.tr.spy ? "" : "used"}">🕵️ Espiar</button><button data-dlt="adr" ${canBoost && M.tr.adr ? "" : "disabled"} class="${M.tr.adr ? "" : "used"}">💪 Adrenalina</button><button data-dlt="gm" ${canBoost && M.tr.gm ? "" : "disabled"} class="${M.tr.gm ? "" : "used"}">🎯 Golpe de mestre</button>${Object.entries(M.ex || {})
             .map(([k, x]) => `<button data-dlt="${k}" ${canBoost && M.tr[k] ? "" : "disabled"} class="${M.tr[k] ? "" : "used"}">${x[0]}</button>`)
             .join("")}</div>`
     }<div class="dlhand">${M.hand
-      .map((k) => `<button class="dlh ${C.mine === k ? "sel" : ""}" data-dlc="${k}" ${C.mine != null || C.done ? "disabled" : ""}>${dlCard(M.my[k], "sm", stat)}</button>`)
+      .map((k) => `<button class="dlh ${C.mine === k ? "sel" : ""}" data-dlc="${k}" ${C.mine != null || C.done ? "disabled" : ""}>${dlCard(M.my[k], "sm", iAtk ? null : stat)}${dlEqTag(M.my[k], iAtk ? null : stat)}</button>`)
       .join("")}</div><div id="dlMg"></div></div>`;
+    if (C.done && C.fx) C.fxShown = 1;
     if (C.done && !C.anim) {
       C.anim = 1;
       box.querySelectorAll(".dlval").forEach((el) => {
@@ -36982,33 +37969,100 @@ button.famm.fmb {
       C = M.cur,
       a = M.my[C.mine],
       b = M.op[M.r],
-      k = C.stat,
-      mv = a.st[k] + C.adr + C.gm + (C.ex || 0),
-      ov = b.st[k] + dlTacB(M.otac, M.r);
-    let w = mv > ov ? "w" : mv < ov ? "l" : "e";
-    let why = "";
-    if (w === "e") {
-      const sa = a.st.reduce((x, y) => x + y, 0),
-        sb = b.st.reduce((x, y) => x + y, 0);
-      if (sa !== sb) {
-        w = sa > sb ? "w" : "l";
-        why = " Desempate pela força total.";
-      }
+      s0 = C.stat,
+      iAtk = dlChooser() === "me",
+      AT = dlAtk(),
+      tb = dlTacB(M.otac, M.r),
+      bo = C.adr + C.gm + (C.ex || 0);
+    let mv, ov, w, k, ok2, txt;
+    if (iAtk) {
+      /* tu atacas: o adversário defende ou esquiva-se, como lhe der mais jeito (quase sempre) */
+      const dv = b.st[s0] + tb,
+        dd = b.st[2] + tb,
+        best = dd > dv ? "dodge" : "def",
+        resp = Math.random() < 0.8 ? best : best === "def" ? "dodge" : "def";
+      mv = a.st[s0] + bo;
+      ov = resp === "dodge" ? dd : dv;
+      k = s0;
+      ok2 = resp === "dodge" ? 2 : s0;
+      w = mv > ov ? "w" : "l";
+      C.oresp = resp;
+      txt = w === "w" ? `✅ Acertaste! ${esc(a.nm)} atacou com ${AT[s0][0]} ${mv} e ${esc(b.nm)} ${resp === "dodge" ? `não conseguiu esquivar-se (${ov})` : `não aguentou a defesa (${ov})`}.` : `❌ ${esc(b.nm)} ${resp === "dodge" ? `esquivou-se (${ov})` : `defendeu (${ov})`} o ataque de ${esc(a.nm)} (${mv}).`;
+    } else {
+      /* atacam-te: defendes no mesmo atributo ou esquivas-te em Condução; em empate ganha quem defende */
+      k = C.resp === "dodge" ? 2 : s0;
+      ok2 = s0;
+      ov = b.st[s0] + tb;
+      mv = a.st[k] + bo;
+      w = mv >= ov ? "w" : "l";
+      txt = w === "w" ? `✅ ${esc(a.nm)} ${C.resp === "dodge" ? `esquivou-se (${mv})` : `aguentou o ataque (${mv})`}: ${esc(b.nm)} falhou com ${AT[s0][0]} ${ov}.` : `❌ ${esc(b.nm)} acertou com ${AT[s0][0]} ${ov}. ${esc(a.nm)} ${C.resp === "dodge" ? "não se esquivou" : "não aguentou"} (${mv}).`;
     }
     C.done = true;
     C.w = w;
     C.mv = mv;
     C.ov = ov;
+    C.k = k;
+    C.ok2 = ok2;
     C.spyShown = C.spy;
+    C.fx = dlFx(a, k, iAtk ? "atk" : C.resp, true).concat(dlFx(b, ok2, iAtk ? C.oresp : "atk", false));
     if (w === "w") M.sc[0]++;
     if (w === "l") M.sc[1]++;
-    const tb = dlTacB(M.otac, M.r);
-    C.res = `${w === "w" ? "✅ Ganhaste o round!" : w === "l" ? "❌ Perdeste o round." : "🤝 Empate."} ${esc(a.nm)} ${mv} contra ${esc(b.nm)} ${ov} em ${STN[k]}.${tb ? ` (tática de ${esc(M.o.nm)}: +${tb})` : ""}${why}`;
-    M.log.push({ w, t: `${a.nm} ${mv} × ${ov} ${b.nm} (${STN[k]})` });
+    C.res = txt + (tb ? ` (tática de ${esc(M.o.nm)}: +${tb})` : "");
+    M.log.push({ w, t: iAtk ? `${a.nm} ${AT[s0][0]} ${mv} × ${ov} ${C.oresp === "dodge" ? "💨" : "🛡️"} ${b.nm}` : `${a.nm} ${C.resp === "dodge" ? "💨" : "🛡️"} ${mv} × ${ov} ${AT[s0][0]} ${b.nm}` });
     M.hand = M.hand.filter((x) => x !== C.mine);
-    sfx(w === "w" ? "coin" : w === "l" ? "bad" : "click");
+    sfx(w === "w" ? "coin" : "bad");
     if (navigator.vibrate) navigator.vibrate(w === "w" ? 30 : [20, 40, 20]);
     dlRender();
+  }
+  function dlRuleTxt(n, foe) {
+    return `Nos rounds 1, 3${n > 3 ? " e 5" : ""} atacas tu: escolhes a carta e o ataque (🧠 Truque, 👊 Força ou 🗣️ Conversa) e ${foe} defende ou esquiva-se. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} ataca ${foe} e tu respondes: 🛡️ defender no mesmo atributo ou 💨 esquivar em Condução, onde o carro ajuda. Em empate ganha quem defende.`;
+  }
+  /* tipos de ataque */
+  function dlAtk() {
+    return { 0: ["🧠", "Truque"], 1: ["👊", "Força"], 3: ["🗣️", "Conversa"] };
+  }
+  /* o equipamento de cada carta: o teu vem do jogo, o dos outros vem na fotografia da equipa */
+  function dlEqSnap(i) {
+    const e = EQ[i],
+      o = {};
+    if (!e) return undefined;
+    ["gun", "car", "gear", "food", "lux"].forEach((s) => {
+      if (e[s] != null && cnt[e[s]]) o[s] = e[s];
+    });
+    return Object.keys(o).length ? o : undefined;
+  }
+  function dlEqOf(x, mine) {
+    if (mine && D[x.i] && D[x.i].nm === x.nm && cnt[x.i]) return dlEqSnap(x.i) || {};
+    return x.eq || {};
+  }
+  /* que equipamento entra em jogo numa estatística: arma no Músculo, carro na Condução, ferramenta na Astúcia, comida e luxo onde derem pontos */
+  function dlEqItems(x, k, mine) {
+    const e = dlEqOf(x, mine),
+      out = [],
+      slot = { 0: "gear", 1: "gun", 2: "car" }[k];
+    if (slot && e[slot] != null && D[e[slot]]) out.push(D[e[slot]]);
+    ["food", "lux"].forEach((s) => {
+      const it = e[s] != null ? D[e[s]] : null;
+      if (it && it.lk && it.lk.sb === k) out.push(it);
+    });
+    return out;
+  }
+  function dlEqTag(x, k, mine) {
+    if (k == null) return "";
+    const L = dlEqItems(x, k, mine !== false);
+    return L.length ? `<span class="dleq">${L.map((it) => `${{ gun: "🎯", car: "🚗", gear: "🧰", food: "🍽️", lux: "⌚" }[it.kind] || "✨"}+${eqPts(it)}`).join(" ")}</span>` : "";
+  }
+  function dlFx(x, k, how, mine) {
+    return dlEqItems(x, k, mine).map((it) => ({ c: it, me: mine, how: it.kind === "food" ? "food" : how || "atk", t: `+${eqPts(it)} ${STN[k]}` }));
+  }
+  function dlFxHTML(L) {
+    if (!L.length) return "";
+    const ic = { atk: "💥", def: "🛡️", dodge: "💨", food: "🍽️" };
+    const cnt2 = { me: 0, op: 0 };
+    return `<div class="dlfx">${L.map(
+      (f, n) =>
+        `<div class="dlfxi ${f.me ? "me" : "op"} fx-${f.how}" style="animation-delay:${n * 0.3}s;top:${2 + cnt2[f.me ? "me" : "op"]++ * 34}%"><span class="dlfxc">${pic(f.c)}</span><b>${ic[f.how] || "✨"} ${esc(f.c.nm)}</b><small>${f.t}</small><em class="dlfxb">${ic[f.how] || "✨"}</em></div>`,
+    ).join("")}</div>`;
   }
   function dlNext() {
     const M = DLM;
@@ -37143,6 +38197,13 @@ button.famm.fmb {
     const s = t.closest("[data-dls]");
     if (s && DLM.cur && DLM.cur.stat == null) {
       DLM.cur.stat = +s.dataset.dls;
+      sfx("click");
+      return dlRender();
+    }
+    const rs = t.closest("[data-dlr]");
+    if (rs && DLM.cur && DLM.cur.mine != null && DLM.cur.resp == null && !DLM.cur.done) {
+      DLM.cur.resp = rs.dataset.dlr;
+      sfx("click");
       return dlRender();
     }
     const tr = t.closest("[data-dlt]");
@@ -37161,7 +38222,7 @@ button.famm.fmb {
         return dlRender();
       }
       if (k === "gm") return dlGolpe();
-      if (DLM.ex && DLM.ex[k] && DLM.tr[k] && DLM.cur && DLM.cur.mine != null && DLM.cur.stat != null && !DLM.cur.done) {
+      if (DLM.ex && DLM.ex[k] && DLM.tr[k] && DLM.cur && DLM.cur.mine != null && DLM.cur.stat != null && (dlChooser() === "me" || DLM.cur.resp) && !DLM.cur.done) {
         DLM.tr[k] = 0;
         DLM.cur.ex = (DLM.cur.ex || 0) + DLM.ex[k][1];
         sfx("lock");
@@ -37690,10 +38751,10 @@ button.famm.fmb {
   }
   function ngMult(N, cat) {
     const f = cat === N.lo ? 1.45 : cat === N.li ? 1.2 : cat === N.ha ? 0.7 : 1;
-    return N.b * f * (1 + 0.02 * ngTrust(N));
+    return N.b * f * (1 + 0.02 * ngTrust(N)) * (1 + ngTr(N, cat)) * (ngUp(N).ex ? 1.1 : 1);
   }
   function ngCap(N) {
-    return Math.max(0, 3000 + 1500 * ngTrust(N) - (ngS().s[N.k] || 0));
+    return Math.max(0, 3000 + 1500 * ngTrust(N) + (ngUp(N).wh ? 2000 : 0) - (ngS().s[N.k] || 0));
   }
   function ngPay(N, parts) {
     let raw = 0,
@@ -37914,7 +38975,7 @@ button.famm.fmb {
       tun = parts.length > 1 || tnHas(a),
       pq = pqNow().z === N.z ? 0.08 : 0,
       dur = Math.max(5, Math.round((8 + km * 2.2) * V.sp * (moto ? 0.6 : 1))) * 6e4,
-      risk = Math.max(0.03, Math.min(0.6, (0.04 + km * 0.005 + wanted * 0.04 + (POL.gni || 0) / 400 + pq - V.ds - (tun ? 0.03 : 0) - (moto ? 0.03 : 0) + (mhToday().rt || 0)) * (boat && river ? 0.5 : 1)));
+      risk = Math.max(0.03, Math.min(0.6, (0.04 + km * 0.005 + wanted * 0.04 + (POL.gni || 0) / 400 + pq - V.ds - (tun ? 0.03 : 0) - (moto ? 0.03 : 0) - (ngUp(N).pt ? 0.05 : 0) + (mhToday().rt || 0)) * (boat && river ? 0.5 : 1)));
     return { N, km, dur, risk, V, P, parts, tun, pq, boat, river, moto, bad: boat && !river ? "🌊 Os barcos só levam mercadoria entre zonas à beira-água." : "" };
   }
   function vnSend() {
@@ -37975,6 +39036,7 @@ button.famm.fmb {
       obLog("🚐", msg);
       nwAdd("🚐", `Movimento estranho de carrinhas em ${N.z}. Os vizinhos dizem que é tudo legal.`);
       toast("🚐 " + msg, "ok");
+      ngArrFx(N, r.cg);
       sxAdd(15, "venda");
     } else {
       POL.gni = Math.min(100, (POL.gni || 0) + 15);
@@ -38051,7 +39113,7 @@ button.famm.fmb {
       const k = ngKnown(N),
         t = ngTrust(N);
       return k
-        ? `<button class="ngi2" data-ngsel="${N.k}"><span class="nge">${N.e}</span><span><b>${esc(N.n)}</b><small>📍 ${esc(N.z)} · ❤️ ${gc[N.lo][0]} 👍 ${gc[N.li][0]} 🚫 ${gc[N.ha][0]}</small><small class="ngt">${"★".repeat(Math.round(t / 2))}${"☆".repeat(5 - Math.round(t / 2))} · compra ${eur(ngCap(N))} hoje</small></span></button>`
+        ? `<button class="ngi2" data-ngopen="${N.k}"><span class="nge">${N.e}</span><span><b>${esc(N.n)}</b><small>📍 ${esc(N.z)} · ❤️ ${gc[N.lo][0]} 👍 ${gc[N.li][0]} 🚫 ${gc[N.ha][0]}</small><small class="ngt">${"★".repeat(Math.round(t / 2))}${"☆".repeat(5 - Math.round(t / 2))} · compra ${eur(ngCap(N))} hoje</small></span></button>`
         : `<div class="ngi2 lk"><span class="nge">❔</span><span><b>Negociante de ${esc(N.z)}</b><small>Por conhecer</small></span></div>`;
     }).join("")}</div>`;
     const lg = OB.log.filter((x) => x.e === "🚐" || x.e === "🚓" || x.e === "⛏️").slice(0, 5);
@@ -38075,7 +39137,7 @@ button.famm.fmb {
     if (!N) return "";
     if (!ngKnown(N)) return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>❔ Por conhecer</h3><p class="zd">Compra um negócio em ${esc(N.z)} ou junta 3 cartas desta zona para o conheceres.</p>`;
     const cav = stkCaves().filter((c) => stkOf(c) > 0);
-    return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>${N.e} ${esc(N.n)}</h3><p class="zd">“${esc(N.d)}”</p><ul class="bfacts"><li><span>❤️ Adora</span><b>${gc[N.lo][0]} ${esc(gc[N.lo][1])} · +45%</b></li><li><span>👍 Gosta</span><b>${gc[N.li][0]} ${esc(gc[N.li][1])} · +20%</b></li><li><span>🚫 Não quer</span><b>${gc[N.ha][0]} ${esc(gc[N.ha][1])} · −30%</b></li><li><span>🤝 Confiança</span><b>${ngTrust(N)}/10</b></li><li><span>💵 Compra hoje</span><b>até ${eur(ngCap(N))}</b></li></ul><button class="bb buy" data-ngsel="${N.k}" ${cav.length ? "" : "disabled"}>🚐 ${cav.length ? "Mandar uma carrinha para aqui" : "Sem mercadoria nas caves"}</button>`;
+    return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>${N.e} ${esc(N.n)}</h3><p class="zd">“${esc(N.d)}”</p><ul class="bfacts"><li><span>❤️ Adora</span><b>${gc[N.lo][0]} ${esc(gc[N.lo][1])} · +45%</b></li><li><span>👍 Gosta</span><b>${gc[N.li][0]} ${esc(gc[N.li][1])} · +20%</b></li><li><span>🚫 Não quer</span><b>${gc[N.ha][0]} ${esc(gc[N.ha][1])} · −30%</b></li><li><span>🤝 Confiança</span><b>${ngTrust(N)}/10</b></li><li><span>💵 Compra hoje</span><b>até ${eur(ngCap(N))}</b></li></ul><button class="bb buy" data-ngopen="${N.k}">🏪 Entrar na loja</button><button class="bb" data-ngsel="${N.k}" ${cav.length ? "" : "disabled"}>🚐 ${cav.length ? "Mandar uma carrinha para aqui" : "Sem mercadoria nas caves"}</button>`;
   }
   function vdOpen(a, n) {
     if (a != null) VDW.a = a;
@@ -38218,7 +39280,7 @@ button.famm.fmb {
       sub: T[1],
       rules: [
         `${n} rounds: cada carta tua joga uma vez contra uma carta ${rvDe(GN)}.`,
-        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} atacam eles e tu respondes com a carta certa.`,
+        dlRuleTxt(n, rvLow(GN)),
         `Trunfos: 🕵️ Espiar${spy > 1 ? " (2 vezes, graças aos informadores)" : ""}, 💪 Adrenalina (+2), 🎯 Golpe de mestre (até +3)${Object.values(ex).length ? ", " + Object.values(ex).map((x) => x[0]).join(", ") : ""}.`,
         kind === "ctr" ? "Para tomar o esconderijo tens de ganhar mais rounds do que eles." : "Em caso de empate, ganha quem defende.",
         `Força média: a tua equipa ${dfAvg(mine)} · ${rvLow(GN)} ${dfAvg(op)}.`,
@@ -38832,7 +39894,7 @@ button.famm.fmb {
       sub,
       rules: [
         `${n} rounds: cada carta tua joga uma vez contra uma carta d${G.k === "CP" ? "a" : "os"} ${esc(G.n.replace(/^(Os|A) /, ""))}.`,
-        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} escolhem eles e tu respondes com a carta certa.`,
+        dlRuleTxt(n, "a gangue"),
         `Trunfos: 🕵️ Espiar${spy > 1 ? " (2 vezes, graças aos informadores)" : ""}, 💪 Adrenalina (+2), 🎯 Golpe de mestre (até +3)${Object.values(ex).length ? ", " + Object.values(ex).map((x) => x[0]).join(", ") : ""}.`,
         kind === "gr" ? "Em caso de empate, ganha quem defende." : "Para ganhar tens de vencer mais rounds do que eles.",
         `Força média: a tua equipa ${dfAvg(mine)} · ${esc(G.n)} ${dfAvg(op)} (nível ${gqLv(G.k)}).`,
@@ -39048,6 +40110,7 @@ button.famm.fmb {
       gc = gdCats();
     let h = gqCard() + `<div class="gqt">${L.map((g) => `<button class="gqtb ${g.k === G.k ? "on" : ""}" data-gqsel="${g.k}" style="--gc:${g.col}"><em>${g.e}</em><b>${esc(g.n.replace(/^(Os|A) /, ""))}</b><small>${"★".repeat(gqLv(g.k))}${"☆".repeat(5 - gqLv(g.k))}</small></button>`).join("")}</div>`;
     h += `<div class="gqh" style="--gc:${G.col}"><em>${G.e}</em><div><b>${esc(G.n)}</b><p>${esc(G.d)}</p><small>📍 ${G.z.map(esc).join(", ")}</small><small>⚔️ Ataques hoje: ${4 - gqLeft()} de 4 · 💪 Nível ${lv} · 🔥 Fúria ${S.h[G.k] || 0}/3 · 🕵️ ${gqIntel(G.k)} de ${mem.length} informadores · ⚔️ ${S.w[G.k] || 0} vitórias, ${S.l[G.k] || 0} derrotas</small></div></div>`;
+    h += qgCard(G);
     h += `<h3 class="hq">🚐 Na rua agora</h3>${
       vans.length
         ? `<div class="rtl">${vans
@@ -39710,6 +40773,755 @@ button.famm.fmb {
     true,
   );
   chatMore();
+  /* ================= Invicta 15.5: a loja de cada negociante ================= */
+  /* Tocar num negociante abre a loja dele: a pessoa atrás do balcão, o que paga por cada coisa hoje,
+     o teu stock, o mercado da cidade e as melhorias para ganhar confiança. Só funções e var aqui. */
+  var NGP = { k: null, tab: "v", cf: null };
+  /* retratos: dois feitos à mão, os outros desenhados como as cartas */
+  function ngImg(N) {
+    return { "Joaquim do Rabelo": "img/ng-joaquim.webp", "Dona Ermelinda da Lota": "img/ng-ermelinda.webp" }[N.n] || "";
+  }
+  function ngCard(N) {
+    ngCard.c = ngCard.c || {};
+    if (ngCard.c[N.k]) return ngCard.c[N.k];
+    let h = 0;
+    for (const ch of N.n) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const fem = /^(Dona|Tia|Ti |Madame|Avó)/.test(N.n),
+      pick = (a, s) => a[(h >>> s) % a.length],
+      lk = {
+        s: h % 4,
+        h: fem ? pick(["bun", "long", "pony", "curly", "liso"], 3) : pick(["short", "slick", "buzz", "bald", "curly", "crop"], 3),
+        hc: pick(["#2a1a10", "#141414", "#5a3b22", "#bdbdbd", "#8a5a2b", "#d9d9d9"], 6),
+        o: pick(["#3d2b1f", "#1c2541", "#5c1a2b", "#2c4a2a", "#3a3a48", "#6b4226", "#0f4c5c"], 9),
+        m: pick(["smile", "smirk", "flat", "grin"], 12),
+        a: [],
+      };
+    if (!fem && (h >> 4) % 2) lk.b = pick(["full", "must", "trim", "stub"], 14);
+    if ((h >> 7) % 3 === 0) {
+      lk.t = pick(["flat", "cap", "beanie", "band"], 17);
+      lk.tc = pick(["#222", "#3a2a20", "#1c2541", "#5c1a2b"], 19);
+    }
+    if (fem) lk.a.push(pick(["hoops", "pearl", "pstud"], 21));
+    else if ((h >> 9) % 3 === 0) lk.a.push("chain");
+    if ((h >> 11) % 5 === 0) lk.a.push("glasses");
+    const c = { i: 5000 + N.k, nm: N.n, nk: "", f: "BR", r: "Rara", role: "Negociante", bio: N.d, st: [5, 5, 5, 5], pl: N.z, lk };
+    if (fem) FEM.add(N.n);
+    const img = ngImg(N);
+    if (img) c.lk.img = img;
+    return (ngCard.c[N.k] = c);
+  }
+  /* melhorias compradas a cada negociante */
+  function ngUp(N) {
+    const S = ngS();
+    S.u = S.u || {};
+    return (S.u[N.k] = S.u[N.k] || {});
+  }
+  /* o preço de cada coisa muda um pouco todos os dias (−12% a +12%) */
+  function ngTr(N, cat) {
+    const r = seedRand(today() + "ng" + N.k + cat)();
+    return Math.round((r * 0.24 - 0.12) * 100) / 100;
+  }
+  function ngQuotes() {
+    return [
+      "Traz o que eu preciso, que eu trato do resto. Tudo limpinho.",
+      "Aqui, tudo tem valor. Desde que seja bom negócio, filho.",
+      "Não pergunto de onde vem. Só pergunto quanto pesa.",
+      "Se a polícia perguntar, isto é tudo para a festa da aldeia.",
+      "Paga-se a pronto e esquece-se depressa.",
+    ];
+  }
+  function ngQuote(N) {
+    return N.k % 3 === 0 ? N.d : ngQuotes()[N.k % ngQuotes().length];
+  }
+  /* quanto tens de cada coisa nas caves */
+  function ngStock() {
+    const o = {};
+    stkCaves().forEach((c) => {
+      const cat = gdCat(BX[c.i].op);
+      o[cat] = (o[cat] || 0) + stkOf(c);
+    });
+    return o;
+  }
+  function ngBestCave(cat) {
+    return stkCaves()
+      .filter((c) => gdCat(BX[c.i].op) === cat && stkOf(c) >= 1)
+      .sort((a, b) => stkOf(b) - stkOf(a))[0];
+  }
+  function ngOpen(k) {
+    const N = ngL()[k];
+    if (!N) return;
+    if (!ngKnown(N)) return toast(`❔ Ainda não conheces o negociante de ${N.z}. Compra um negócio lá ou junta 3 cartas desta zona.`);
+    NGP = { k, tab: "v", cf: null };
+    let d = $("dNeg");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.id = "dNeg";
+      d.className = "ngdlg";
+      d.innerHTML = `<div id="ngBox"></div>`;
+      document.body.appendChild(d);
+      d.addEventListener("close", () => (NGP.k = null));
+    }
+    ngUI();
+    if (!d.open) d.showModal();
+    sfx("click");
+  }
+  function ngScene(N) {
+    const c = ngCard(N),
+      gc = gdCats(),
+      goods = [N.lo, N.li].map((q) => gc[q][0]).join("");
+    return `<div class="ngsc"><div class="ngpt">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</div><svg class="ngct" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".18" stop-color="#5e3a1e"/><stop offset="1" stop-color="#2e1b0c"/></linearGradient></defs><path d="M0 18h400v72H0Z" fill="url(#ngw)"/><path d="M0 18h400v6H0Z" fill="#a8743f"/><path d="M0 40h400M0 62h400" stroke="#24140a" stroke-width="1.2" opacity=".45"/><path d="M40 24v66M140 24v66M260 24v66M360 24v66" stroke="#24140a" stroke-width="1" opacity=".35"/></svg><div class="nggd">${goods}<span>📦</span></div><div class="ngnp"><b>${N.e} ${esc(N.n)}</b><small>Negociante · ${esc(N.z)}</small></div><div class="ngq">“${esc(ngQuote(N))}”</div></div>`;
+  }
+  function ngUI() {
+    const box = $("ngBox"),
+      N = NGP.k != null ? ngL()[NGP.k] : null;
+    if (!box || !N) return;
+    const t = ngTrust(N),
+      gc = gdCats(),
+      U = ngUp(N),
+      tabs = [
+        ["v", "💰", "Vender", "Troca a mercadoria"],
+        ["s", "📦", "Stock", "As tuas caves"],
+        ["m", "📈", "Mercado", "Preços de hoje"],
+        ["u", "🤝", "Melhorias", "Confiança e lucros"],
+      ];
+    let body = "";
+    if (NGP.tab === "v") {
+      const S = ngStock(),
+        cats = Object.keys(gc).sort((a, b) => ngMult(N, b) - ngMult(N, a));
+      body = `<div class="ngh5"><h3>💰 Vender mercadoria</h3><p>Hoje ainda compra até <b>${eur(ngCap(N))}</b>. Paga em dinheiro sujo.</p></div><div class="ngrl">${cats
+        .map((cat) => {
+          const m = ngMult(N, cat),
+            pct = Math.round((m - 1) * 100),
+            have = Math.floor(S[cat] || 0),
+            tr = ngTr(N, cat),
+            star = cat === N.lo ? "★" : cat === N.li ? "☆" : cat === N.ha ? "🚫" : "";
+          return `<div class="ngr ${have ? "" : "off"} ${cat === N.ha ? "ha" : ""}"><span class="ngri">${gc[cat][0]}</span><span class="ngrn"><b>${esc(gc[cat][1])}</b><small>${have ? `Tens ${eur(have)}` : "Não tens nas caves"}</small></span><span class="ngrp"><b>${eur(Math.round(100 * m))}</b><small>por cada 100 €</small><i class="${pct >= 0 ? "up" : "dn"}">${pct >= 0 ? "▲ +" : "▼ "}${pct}%</i></span><span class="ngst ${cat === N.lo ? "on" : ""}" title="${ngWhy(N, cat)}">${star}</span>${have ? `<button class="ngsell" data-ngcf="${cat}">🚐</button>` : ""}</div>${NGP.cf === cat ? ngConfirm(N, cat) : ""}`;
+        })
+        .join("")}</div><p class="ngnote">★ adora (+45%) · ☆ gosta (+20%) · 🚫 não quer (−30%). Os preços mudam um pouco todos os dias${tr0(N)}.</p>`;
+    } else if (NGP.tab === "s") {
+      const cv = stkCaves();
+      body = `<div class="ngh5"><h3>📦 O teu stock</h3><p>O que as caves já produziram e quem paga mais por isso.</p></div>${
+        cv.length
+          ? `<div class="ngrl">${cv
+              .map((c) => {
+                const cat = gdCat(BX[c.i].op),
+                  best = ngL()
+                    .filter(ngKnown)
+                    .sort((a, b) => ngMult(b, cat) - ngMult(a, cat))[0];
+                return `<div class="ngr ${stkOf(c) ? "" : "off"}"><span class="ngri">${gc[cat][0]}</span><span class="ngrn"><b>${esc(c.nm)}</b><small>${esc(gdName(BX[c.i].op))} · ${opOn(c) ? "a produzir" : "parada"}</small></span><span class="ngrp"><b>${eur(stkOf(c))}</b><small>${best ? `melhor: ${esc(best.n)}` : ""}</small></span></div>`;
+              })
+              .join("")}</div>`
+          : `<p class="ngnote">Ainda não tens caves a produzir. Em 💼 Negócios › 🕳️ Caves montas uma operação num negócio teu.</p>`
+      }`;
+    } else if (NGP.tab === "m") {
+      const kn = ngL().filter(ngKnown);
+      body = `<div class="ngh5"><h3>📈 Mercado de hoje</h3><p>Quem paga mais por cada coisa, entre os ${kn.length} negociantes que conheces.</p></div><div class="ngrl">${Object.keys(gc)
+        .map((cat) => {
+          const L = kn.map((M) => [M, ngMult(M, cat)]).sort((a, b) => b[1] - a[1]),
+            b = L[0],
+            here = ngMult(N, cat);
+          return `<div class="ngr"><span class="ngri">${gc[cat][0]}</span><span class="ngrn"><b>${esc(gc[cat][1])}</b><small>${b ? `${b[0].e} ${esc(b[0].n)} · ${esc(b[0].z)}` : "—"}</small></span><span class="ngrp"><b>${b ? eur(Math.round(100 * b[1])) : "—"}</b><small>aqui: ${eur(Math.round(100 * here))}</small><i class="${ngTr(N, cat) >= 0 ? "up" : "dn"}">${ngTr(N, cat) >= 0 ? "▲" : "▼"} hoje ${ngTr(N, cat) >= 0 ? "+" : ""}${Math.round(ngTr(N, cat) * 100)}%</i></span></div>`;
+        })
+        .join("")}</div>`;
+    } else {
+      const ups = [
+        ["jd", "🍷", "Jantar no Majestic", "+1 de confiança. Um por dia.", 1500, 0, U.jd === today()],
+        ["wh", "🏚️", "Armazém dele", "Compra-te mais 2 000 € por dia.", 12000, 4, !!U.wh],
+        ["pt", "🚪", "Porta das traseiras", "As carrinhas para aqui têm menos 5% de risco.", 6000, 3, !!U.pt],
+        ["ex", "📜", "Exclusividade", "Paga-te mais 10% em tudo.", 20000, 6, !!U.ex],
+      ];
+      body = `<div class="ngh5"><h3>🤝 Melhorias</h3><p>Cada entrega dá +1 de confiança. Com mais confiança, paga mais (+2% por nível) e compra mais por dia.</p></div><div class="ngrl">${ups
+        .map(([k, e, n, d, p, need, done]) => `<div class="ngr ${done ? "dn2" : ""}"><span class="ngri">${e}</span><span class="ngrn"><b>${n}</b><small>${d}${need && t < need ? ` · precisa de confiança ${need}` : ""}</small></span><span class="ngrp"><b>${done ? "✅" : eur(p)}</b><small>${done ? (k === "jd" ? "volta amanhã" : "já tens") : "limpo"}</small></span>${done ? "" : `<button class="ngsell" data-ngup="${k}" ${t < need || euros < p ? "disabled" : ""}>Comprar</button>`}</div>`)
+        .join("")}</div>`;
+    }
+    box.innerHTML = `<div class="ngtop"><button class="ngbk" data-ngclose aria-label="Voltar">←</button><div class="ngtt"><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${S0(N)}</small></div><div class="ngtr"><small>🤝 Confiança</small><b>Nível ${t}</b><i><s style="width:${t * 10}%"></s></i></div></div><div class="ngmn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(sujo)}</span><span>🚐 ${vanMax() - vanRoad()}/${vanMax()} livres</span></div>${ngScene(N)}<div class="ngbd">${body}</div><nav class="ngtabs">${tabs
+      .map(([k, e, n, d]) => `<button class="${NGP.tab === k ? "on" : ""}" data-ngtab="${k}"><em>${e}</em><b>${n}</b><small>${d}</small></button>`)
+      .join("")}</nav>`;
+  }
+  function S0(N) {
+    const n = ngS().n[N.k] || 0;
+    return n ? `${n} ${n === 1 ? "entrega" : "entregas"}` : "ainda sem entregas";
+  }
+  function tr0() {
+    return "";
+  }
+  /* confirmar o envio de uma carrinha a partir da loja */
+  function ngConfirm(N, cat) {
+    const cv = ngBestCave(cat);
+    if (!cv) return "";
+    const P = vnPlan(cv.i, N.k, -1),
+      free = vanMax() - vanRoad();
+    return `<div class="ngcf"><p>🚐 A carrinha leva ${eur(P.P.raw)} do <b>${esc(cv.nm)}</b>${P.parts.length > 1 ? " e das caves ligadas por túnel" : ""}. ${esc(N.n)} paga <b>${eur(P.P.pay)}</b>${P.P.over ? ` (passa ${eur(P.P.over)} do que compra hoje, paga metade disso)` : ""}. Demora ${Math.round(P.dur / 6e4)} min, risco ${Math.round(P.risk * 100)}%.</p>${P.bad ? `<p class="ngnote">${esc(P.bad)}</p>` : `<button class="hgo" data-ngsend="${cv.i}" ${free < 1 ? "disabled" : ""}>${free < 1 ? "Sem carrinhas livres" : "🚐 Mandar carrinha"}</button>`}</div>`;
+  }
+  function ngSend(a) {
+    const N = ngL()[NGP.k];
+    if (!N) return;
+    VDW = { a, n: N.k, v: -1 };
+    vnSend();
+    NGP.cf = null;
+    ngUI();
+  }
+  function ngBuy(k) {
+    const N = ngL()[NGP.k],
+      U = ngUp(N),
+      S = ngS(),
+      t = ngTrust(N),
+      P = { jd: [1500, 0], wh: [12000, 4], pt: [6000, 3], ex: [20000, 6] }[k];
+    if (!P || t < P[1]) return;
+    if (euros < P[0]) return toast(`💶 Precisas de ${eur(P[0])} limpos.`);
+    if (k === "jd") {
+      if (U.jd === today()) return;
+      U.jd = today();
+      S.t[N.k] = Math.min(10, (S.t[N.k] || 0) + 1);
+    } else if (U[k]) return;
+    else U[k] = 1;
+    euros -= P[0];
+    save();
+    hud();
+    sfx("coin");
+    toast(k === "jd" ? `🍷 Jantaram no Majestic. ${N.n} confia mais em ti: nível ${ngTrust(N)}.` : `🤝 ${N.n}: melhoria comprada.`, "ok");
+    ngUI();
+  }
+  /* quando uma carrinha chega, o negociante aparece atrás do balcão a pagar */
+  function ngArrFx(N, v) {
+    if (document.hidden) return;
+    const c = ngCard(N),
+      el = document.createElement("div");
+    el.className = "ngfx";
+    el.innerHTML = `<span class="ngfxp">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</span><span><b>${N.e} ${esc(N.n)}</b><small>Recebeu a mercadoria e pagou</small><em>+${eur(v)}</em></span>`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4200);
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const o = t.closest("[data-ngopen]");
+    if (o) return ngOpen(+o.dataset.ngopen);
+    if (!$("dNeg") || !$("dNeg").open) return;
+    if (t.closest("[data-ngclose]")) return $("dNeg").close();
+    const tb = t.closest("[data-ngtab]");
+    if (tb) {
+      NGP.tab = tb.dataset.ngtab;
+      NGP.cf = null;
+      sfx("click");
+      return ngUI();
+    }
+    const cf = t.closest("[data-ngcf]");
+    if (cf) {
+      NGP.cf = NGP.cf === cf.dataset.ngcf ? null : cf.dataset.ngcf;
+      return ngUI();
+    }
+    const sd = t.closest("[data-ngsend]");
+    if (sd) return ngSend(+sd.dataset.ngsend);
+    const up = t.closest("[data-ngup]");
+    if (up) return ngBuy(up.dataset.ngup);
+  });
+  /* ================= Invicta 15.5: o QG de cada gangue ================= */
+  /* Cada gangue tem um quartel-general com quatro defesas. Depois de 3 vitórias contra a gangue descobres onde fica.
+     Podes sabotar defesas antes de entrar (com dinheiro sujo ou com um informador) e assaltar o QG em 5 rounds,
+     com o chefe lá dentro. Só funções e var aqui. */
+  var QGM = null;
+  function qgL() {
+    return {
+      R: {
+        n: "Armazém de Campanhã",
+        z: "Campanhã",
+        d: "Um armazém de fruta abandonado ao lado da linha do comboio. Lá dentro há carros desmontados, cofres e o escritório do Vítor Corvo.",
+        df: [
+          ["vig", "🦅", "Vigias no telhado", "Ninguém chega sem ser visto: sem 🕵️ Espiar.", { no: "spy" }],
+          ["dog", "🐕", "Rottweilers do Nando", "Os guardas têm mais Força.", { s: 1 }],
+          ["cam", "📹", "Câmaras da Rita Fusível", "Os guardas têm mais Truque.", { s: 0 }],
+          ["por", "🚪", "Portão de contentor", "+1 em tudo para os guardas.", { all: 1 }],
+        ],
+      },
+      CP: {
+        n: "Caves da Confraria",
+        z: "Gaia",
+        d: "Galerias de pipas debaixo das caves de Gaia, com um cais escondido no rio e uma sala de provas onde se decide tudo.",
+        df: [
+          ["pip", "🍷", "Pipas armadilhadas", "Os guardas têm mais Força.", { s: 1 }],
+          ["rab", "🛶", "Rabelo de fuga", "Os guardas esquivam-se melhor: mais Condução.", { s: 2 }],
+          ["sin", "🔔", "Sino da adega", "Toca ao mínimo barulho: sem 🕵️ Espiar.", { no: "spy" }],
+          ["som", "🎩", "O Sommelier à porta", "Os guardas têm mais Conversa.", { s: 3 }],
+        ],
+      },
+      LL: {
+        n: "Frigorífico de Leixões",
+        z: "Leixões",
+        d: "Um frigorífico de peixe no porto de Leixões, com uma grua à porta e uma lancha sempre pronta no cais.",
+        df: [
+          ["fri", "🧊", "Câmara frigorífica", "O frio corta a adrenalina: sem 💪 Adrenalina.", { no: "adr" }],
+          ["gru", "🏗️", "Grua do Valentim", "Os guardas têm mais Força.", { s: 1 }],
+          ["lan", "🚤", "Lancha sem luzes", "Os guardas esquivam-se melhor: mais Condução.", { s: 2 }],
+          ["mat", "🐺", "Matilha do cais", "+1 em tudo para os guardas.", { all: 1 }],
+        ],
+      },
+    };
+  }
+  function qgS(k) {
+    if (!ST.qg || typeof ST.qg !== "object") ST.qg = {};
+    return (ST.qg[k] = ST.qg[k] || { sab: {}, w: 0, t: 0 });
+  }
+  function qgLv(k) {
+    return Math.min(3, 1 + Math.floor((gqLv(k) - 1) / 2));
+  }
+  function qgKnown(k) {
+    return (gqS().w[k] || 0) >= 3 || (k === "R" && (RV.cw || 0) >= 2) || qgS(k).w > 0;
+  }
+  function qgCd(k) {
+    const t = qgS(k).t || 0;
+    return t + 3 * 864e5 > Date.now() ? t + 3 * 864e5 : 0;
+  }
+  function qgOn(k, key) {
+    return !qgS(k).sab[key];
+  }
+  function qgSabCost(k) {
+    return 2500 * qgLv(k);
+  }
+  function qgInf(k) {
+    return gqIntel(k) >= 3 && !qgS(k).inf;
+  }
+  function qgOpen(k) {
+    const G = gqOf(k);
+    if (!G) return;
+    QGM = k;
+    let d = $("dQG");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.id = "dQG";
+      d.className = "qgdlg";
+      d.innerHTML = `<div id="qgBox"></div>`;
+      document.body.appendChild(d);
+    }
+    qgUI();
+    if (!d.open) d.showModal();
+  }
+  function qgArt(k) {
+    const G = gqOf(k),
+      Q = qgL()[k],
+      c = G.col,
+      on = Q.df.map(([key]) => qgOn(k, key));
+    const ic = Q.df.map(([, e], n) => `<g transform="translate(${70 + n * 80} 46)" opacity="${on[n] ? 1 : 0.35}"><circle r="17" fill="rgba(0,0,0,.55)" stroke="${on[n] ? "#ffcc4d" : "#888"}" stroke-width="2"/><text y="6" text-anchor="middle" font-size="18">${e}</text>${on[n] ? "" : `<path d="M-12-12L12 12" stroke="#ff5a4f" stroke-width="3"/>`}</g>`).join("");
+    const bld =
+      k === "R"
+        ? `<path d="M30 170V92l70-30 70 30v78Z" fill="${shade(c, 0.9)}"/><path d="M190 170V100h150v70Z" fill="${shade(c, 0.75)}"/><path d="M200 112h130M200 126h130M200 140h130M200 154h130" stroke="#000" stroke-opacity=".25"/><path d="M0 172h400" stroke="#5a5a66" stroke-width="5"/><path d="M0 178h400" stroke="#2a2a30" stroke-width="3" stroke-dasharray="10 6"/>`
+        : k === "CP"
+          ? `<path d="M20 170V110q90-40 180 0v60Z" fill="${shade(c, 0.85)}"/><path d="M210 170V96l60-22 60 22v74Z" fill="${shade(c, 0.7)}"/>${[50, 90, 130, 170].map((x) => `<ellipse cx="${x}" cy="150" rx="16" ry="14" fill="#6b3a1e" stroke="#2a160a" stroke-width="2"/><path d="M${x - 16} 150h32" stroke="#2a160a" stroke-width="2"/>`).join("")}<path d="M0 172h400v28H0Z" fill="#1f3a52"/><path d="M300 176q20 10 60 0l-6 10h-48Z" fill="#6b3a1e"/>`
+          : `<path d="M20 170V96h200v74Z" fill="${shade(c, 0.85)}"/><path d="M40 110h160M40 124h160M40 138h160" stroke="#fff" stroke-opacity=".15"/><path d="M270 170V60h8v110ZM274 64l90 20M274 64l-30 18" stroke="#f2c230" stroke-width="5" fill="none"/><path d="M0 172h400v28H0Z" fill="#0f2c3a"/><path d="M300 178h70l-8 10h-56Z" fill="#cfd6dc"/>`;
+    return `<svg class="qgart" viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="qgsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="${shade(c, 0.6)}"/></linearGradient></defs><rect width="400" height="200" fill="url(#qgsk)"/>${[40, 120, 210, 330, 370].map((x, n) => `<circle cx="${x}" cy="${18 + (n % 3) * 9}" r="1.3" fill="#fff" opacity=".7"/>`).join("")}<circle cx="350" cy="34" r="16" fill="#f4ecd0" opacity=".85"/>${bld}<g transform="translate(100 120)"><rect x="-18" y="-26" width="36" height="24" fill="${c}" stroke="#000" stroke-opacity=".4"/><text y="-8" text-anchor="middle" font-size="16">${G.e}</text></g>${ic}</svg>`;
+  }
+  function qgUI() {
+    const box = $("qgBox"),
+      k = QGM,
+      G = k && gqOf(k),
+      Q = k && qgL()[k];
+    if (!box || !G) return;
+    const S = qgS(k),
+      lv = qgLv(k),
+      kn = qgKnown(k),
+      cd = qgCd(k),
+      boss = rvBoss(k),
+      on = Q.df.filter(([key]) => qgOn(k, key)).length,
+      w = gqS().w[k] || 0;
+    box.innerHTML = `<div class="qgd" style="--gc:${G.col}"><div class="qgtop"><button class="ngbk" data-qgclose aria-label="Voltar">←</button><div><b>🏴 QG ${rvDe(G.n)}</b><small>${esc(Q.n)} · ${esc(Q.z)}</small></div><span class="qglv">Defesas nível ${lv}</span></div>${qgArt(k)}<p class="qgdesc">${esc(Q.d)}</p>${
+      kn
+        ? ""
+        : `<div class="qglock">🔒 Ainda não sabes onde fica. Ganha 3 ataques contra ${rvLow(G.n)} (carrinhas, caixas ou caves) para o descobrires. Já tens ${Math.min(3, w)} de 3.</div>`
+    }<h3 class="hq">🛡️ Defesas <small>(${on} de 4 ativas)</small></h3><div class="qgl">${Q.df
+      .map(([key, e, n, d, fx]) => {
+        const a = qgOn(k, key);
+        return `<div class="qgi ${a ? "" : "off"}"><em>${e}</em><span><b>${n}</b><small>${d}${fx.s != null ? ` (+${lv})` : ""}</small></span>${
+          a
+            ? kn
+              ? `<button class="ngsell" data-qgsab="${key}" ${sujo < qgSabCost(k) && !qgInf(k) ? "disabled" : ""}>${qgInf(k) ? "🕵️ Informador" : `💣 ${eur(qgSabCost(k))}`}</button>`
+              : ""
+            : `<i class="qgok">Sabotada</i>`
+        }</div>`;
+      })
+      .join("")}</div><p class="hbase">Sabotar custa dinheiro sujo. Com 3 cartas ${rvDe(G.n)}, um informador sabota uma defesa de graça, uma vez. As defesas sabotadas voltam depois do assalto.</p><div class="qgboss"><span class="im">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">${G.e}</span>`}</span><div><small>Lá dentro está</small><b>${boss && cnt[boss.i] ? esc(boss.nm) : "o chefe"}</b><small>${S.w ? `Já tomaste este QG ${S.w} ${S.w === 1 ? "vez" : "vezes"}.` : "Ninguém tomou este QG até hoje."}</small></div></div>${
+      kn
+        ? cd
+          ? `<button class="hgo" disabled>⏳ Volta daqui a ${obLeft(cd)}</button>`
+          : `<button class="hgo" data-qggo>⚔️ Assaltar o QG · 5 rounds</button>`
+        : ""
+    }</div>`;
+  }
+  function qgSab(key) {
+    const k = QGM,
+      S = qgS(k);
+    if (!qgKnown(k) || !qgOn(k, key)) return;
+    if (qgInf(k)) S.inf = 1;
+    else {
+      const p = qgSabCost(k);
+      if (sujo < p) return toast(`💵 Precisas de ${eur(p)} sujos.`);
+      sujo -= p;
+    }
+    S.sab[key] = 1;
+    save();
+    hud();
+    sfx("lock");
+    toast("💣 Defesa sabotada. Fica assim até ao assalto.", "ok");
+    qgUI();
+  }
+  function qgStart() {
+    const k = QGM,
+      G = gqOf(k),
+      Q = qgL()[k];
+    if (!G || !qgKnown(k) || qgCd(k)) return;
+    const mine = dfMine(5, "qg", k);
+    if (mine.length < 5) return toast(`⚔️ Precisas de 5 cartas de pessoas fora ${rvDe(G.n)}.`);
+    const lv = qgLv(k),
+      act = Q.df.filter(([key]) => qgOn(k, key)),
+      op = dfFoes(5, 1, k, true),
+      tr = { spy: 1, adr: 1, gm: 1 },
+      ex = {};
+    act.forEach(([, , , , fx]) => {
+      op.forEach((c) => {
+        if (fx.s != null) c.st[fx.s] = Math.min(15, c.st[fx.s] + lv);
+        if (fx.all) c.st = c.st.map((v) => Math.min(15, v + 1));
+      });
+      if (fx.no) tr[fx.no] = 0;
+    });
+    if (gqIntel(k) >= 5) ex.inf = ["🕵️ Planta do QG (+2)", 2];
+    const dg = dogBase();
+    if (dg) ex.dog = [`🐕 ${dg.nm} (+2)`, 2];
+    Object.keys(ex).forEach((x) => (tr[x] = 1));
+    if ($("dQG").open) $("dQG").close();
+    DLM = {
+      mode: "qg",
+      qg: k,
+      def: false,
+      n: 5,
+      wk: "",
+      o: { nm: Q.n, av: G.e },
+      op,
+      otac: "none",
+      my: mine,
+      hand: [0, 1, 2, 3, 4],
+      r: 0,
+      sc: [0, 0],
+      tr,
+      ex,
+      cur: null,
+      log: [],
+      ph: "intro",
+      ok: true,
+      ti: `🏴 Assalto ao QG ${rvDe(G.n)}`,
+      sub: `${esc(Q.n)}, em ${esc(Q.z)}. O chefe está lá dentro. ${act.length ? `Defesas ativas: ${act.map((x) => x[1]).join(" ")}.` : "Todas as defesas foram sabotadas."}`,
+      rules: [
+        "5 rounds: cada carta tua joga uma vez contra um guarda do QG.",
+        dlRuleTxt(5, "o QG"),
+        `Trunfos: ${tr.spy ? "🕵️ Espiar, " : ""}${tr.adr ? "💪 Adrenalina (+2), " : ""}🎯 Golpe de mestre (até +3)${Object.values(ex).length ? ", " + Object.values(ex).map((x) => x[0]).join(", ") : ""}.`,
+        "Para tomar o QG tens de ganhar mais rounds do que eles.",
+        `Força média: a tua equipa ${dfAvg(mine)} · guardas ${dfAvg(op)}.`,
+        "Se fechares a meio, os rounds que faltam contam como perdidos.",
+      ],
+      onEnd: qgEnd,
+    };
+    dlRender();
+    if (!$("dDuel").open) $("dDuel").showModal();
+  }
+  function qgEnd(M, forfeit) {
+    const k = M.qg,
+      G = gqOf(k),
+      Q = qgL()[k],
+      S = qgS(k),
+      won = M.sc[0] > M.sc[1] && !forfeit,
+      lines = [];
+    S.t = Date.now();
+    S.sab = {};
+    if (won) {
+      const r = 6000 + 3000 * gqLv(k);
+      sujo += r;
+      S.w = (S.w || 0) + 1;
+      gqS().w[k] = 0;
+      gqS().h[k] = 0;
+      lines.push(`O QG é vosso (${Q.n}): +${eur(r)} sujos do cofre ${rvDe(G.n)}. A gangue volta ao nível mais baixo.`);
+      const nb = gqBiz(G).filter((c) => !cnt[c.i]);
+      if (nb.length) {
+        const c = nb[Math.floor(Math.random() * nb.length)];
+        cnt[c.i] = 1;
+        lines.push(`🎴 No escritório estava a escritura do ${c.nm}: a carta é tua e já o podes comprar.`);
+      }
+      const mb = gqMembers(k).filter((c) => !cnt[c.i]);
+      if (mb.length && Math.random() < 0.5) {
+        const c = mb[Math.floor(Math.random() * mb.length)];
+        cnt[c.i] = 1;
+        lines.push(`🎴 ${c.nm} mudou de lado e juntou-se à Família.`);
+      }
+      if (k === "R") {
+        RV.lv = 1;
+        RV.cw = 0;
+      }
+      M.endH = "QG tomado!";
+      nwAdd("🏴", `O ${Q.n} foi encontrado vazio esta manhã. ${G.n} andam desaparecidos.`);
+      sxAdd(150, "defesa");
+      fireworks();
+    } else {
+      const lost = Math.floor(sujo * 0.1);
+      sujo -= lost;
+      wanted = wUp(wanted + 2);
+      maxW = Math.max(maxW, wanted);
+      gqS().h[k] = Math.min(3, (gqS().h[k] || 0) + 2);
+      lines.push(`Estavam à espera. A equipa fugiu, perdeu ${eur(lost)} sujos e a polícia ouviu os tiros: +2 estrelas.`);
+      M.endH = "O QG aguentou";
+      nwAdd(G.e, `Tiroteio perto de ${Q.z}: ${rvLow(G.n)} ${rvVb(G.n, "dizem", "diz")} que foi fogo de artifício.`);
+      sxAdd(30, "defesa");
+    }
+    M.endTxt = lines.map(esc).join(" ");
+    save();
+    hud();
+    stats();
+    album();
+    ach();
+    gqRefresh();
+  }
+  /* no mapa: o QG de cada gangue, quando já sabes onde fica */
+  function qgSVG(k) {
+    return Object.entries(qgL())
+      .map(([g, Q]) => {
+        if (!qgKnown(g)) return "";
+        const z = Z.find((x) => x[0] === Q.z),
+          G = gqOf(g);
+        if (!z) return "";
+        return `<g class="qgm" data-qg="${g}" transform="translate(${z[1] - 40} ${z[2] - 34}) scale(${k})" role="button" tabindex="0" aria-label="QG ${esc(rvDe(G.n))}"><path d="M-14 10V-6l14-10 14 10v16Z" fill="${G.col}" stroke="#ffcc4d" stroke-width="2"/><text y="6" text-anchor="middle" font-size="12">🏴</text></g>`;
+      })
+      .join("");
+  }
+  function qgCard(G) {
+    const k = G.k,
+      Q = qgL()[k],
+      kn = qgKnown(k),
+      cd = qgCd(k);
+    return `<button class="qgc" data-qgopen="${k}" style="--gc:${G.col}"><em>🏴</em><span><b>QG: ${esc(Q.n)}</b><small>${kn ? (cd ? `⏳ Em alerta · volta daqui a ${obLeft(cd)}` : `📍 ${esc(Q.z)} · ${Q.df.filter(([x]) => qgOn(k, x)).length} defesas ativas`) : `🔒 Descobre-o com 3 vitórias (${Math.min(3, gqS().w[k] || 0)}/3)`}</small></span><i>›</i></button>`;
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t.closest) return;
+    const o = t.closest("[data-qgopen],#mk .qgm");
+    if (o) return qgOpen(o.dataset.qgopen || o.dataset.qg);
+    if (!$("dQG") || !$("dQG").open) return;
+    if (t.closest("[data-qgclose]")) return $("dQG").close();
+    const s = t.closest("[data-qgsab]");
+    if (s) return qgSab(s.dataset.qgsab);
+    if (t.closest("[data-qggo]")) return qgStart();
+  });
+  /* ================= Invicta 15.5: pessoas nos negócios, pontos de controlo e golpes que crescem contigo ================= */
+  /* Cada pessoa da cidade trabalha num negócio da sua zona. Onde não há negócio que faça sentido há um ponto de controlo
+     (a torre do aeroporto, a estação, a esquadra…). Ter as cartas do pessoal faz render o negócio; juntar metade das
+     pessoas de um ponto de controlo dá-te o controlo dele e um bónus nos golpes. Só funções e var aqui. */
+  function pcL() {
+    return [
+      { k: "torre", e: "🗼", n: "Torre de controlo do aeroporto", z: "Aeroporto", d: "Quem manda na torre sabe que aviões chegam, a que horas e com que carga.", b: 5 },
+      { k: "term", e: "🏗️", n: "Terminal de contentores", z: "Leixões", d: "Os contentores mudam de número entre o navio e o camião. Quem controla o terminal escolhe quais.", b: 5 },
+      { k: "riot", e: "🚉", n: "Estação de Rio Tinto", z: "Rio Tinto", d: "Os comboios para Campanhã passam aqui. Um aviso do chefe da estação vale ouro.", b: 4 },
+      { k: "mad", e: "🛟", n: "Posto de praia da Madalena", z: "Praia da Madalena", d: "Do posto do nadador-salvador vê-se toda a praia e o mar até Espinho.", b: 4 },
+      { k: "shora", e: "🚇", n: "Estação de metro da Senhora da Hora", z: "Senhora da Hora", d: "Todas as linhas do metro cruzam-se aqui. As câmaras também.", b: 4 },
+      { k: "erm", e: "🚉", n: "Nó ferroviário de Ermesinde", z: "Ermesinde", d: "Os comboios regionais trocam aqui de linha. As encomendas também.", b: 4 },
+      { k: "avt", e: "🏞️", n: "Parque Biológico de Avintes", z: "Avintes", d: "Trilhos no meio do mato, longe de tudo. Bom para esconder o que não se quer encontrado.", b: 4 },
+      { k: "leca", e: "⛪", n: "Mosteiro de Leça do Balio", z: "Leça do Balio", d: "Os monges guardam segredos há oito séculos. A cripta guarda o resto.", b: 4 },
+      { k: "cris", e: "🦚", n: "Jardins do Palácio de Cristal", z: "Palácio de Cristal", d: "Entre pavões e turistas, um banco de jardim é o melhor sítio para combinar um golpe.", b: 3 },
+      { k: "psi", e: "🚓", n: "Esquadra dos Aliados", z: "Baixa", d: "A PSI do Porto sai daqui. Com gente lá dentro, sabes antes deles por onde vão.", ag: "psi", b: 4 },
+      { k: "gni", e: "🪖", n: "Posto da GNI de Valongo", z: "Valongo", d: "A GNI das estradas e da serra. Com amigos no posto, as operações stop chegam tarde.", ag: "gni", b: 4 },
+      { k: "pji", e: "🕵️", n: "Sede da Judiciária", z: "Baixa", d: "Os quadros com as fotografias da Família estão aqui. Com um informador, sabes o que eles sabem.", ag: "pji", b: 4 },
+      { k: "cus", e: "⛓️", n: "Prisão de Custoias", z: "Matosinhos", d: "Os guardas certos fazem a diferença quando alguém da Família lá vai parar.", ag: "cus", b: 3 },
+      { k: "army", e: "🎖️", n: "Quartel do Exército", z: "Gaia", d: "Só saem quando a Invicta chega às seis estrelas. Mas saber quando é meio caminho.", ag: "army", b: 3 },
+    ];
+  }
+  /* quem trabalha onde: as pessoas de cada zona repartem-se pelos negócios e pontos de controlo dessa zona */
+  function staffMap() {
+    if (staffMap.c && staffMap.c.n === D.length) return staffMap.c;
+    const bz = {},
+      pc = {},
+      PC = pcL().filter((p) => Z.some((z) => z[0] === p.z));
+    const law = (c) => c.f === "L" || c.f === "cus";
+    D.forEach((c) => {
+      if (c.kind || ["V", "VG", "T1"].includes(c.f) || /^Velha Guarda/.test(c.role || "")) return;
+      if (law(c)) {
+        const pol = c.lk.pol || (/Custoias/.test(c.role) ? "cus" : /Judiciária|PJI/.test(c.role) ? "pji" : /GNI/.test(c.role) ? "gni" : /Exército/.test(c.role) ? "army" : "psi");
+        const p = PC.find((x) => x.ag === pol);
+        if (p) (pc[p.k] = pc[p.k] || []).push(c.i);
+        return;
+      }
+      const B = BIZ.filter((b) => b.pl === c.pl),
+        P = PC.filter((p) => !p.ag && p.z === c.pl),
+        spots = B.map((b) => ["b", b.i]).concat(P.map((p) => ["p", p.k]));
+      if (!spots.length) return;
+      const n = D.filter((x) => !x.kind && !law(x) && x.pl === c.pl && x.i < c.i && !["V", "VG", "T1"].includes(x.f)).length,
+        s = spots[n % spots.length];
+      if (s[0] === "b") (bz[s[1]] = bz[s[1]] || []).push(c.i);
+      else (pc[s[1]] = pc[s[1]] || []).push(c.i);
+    });
+    staffMap.c = { n: D.length, bz, pc };
+    return staffMap.c;
+  }
+  function bzStaff(c) {
+    return (staffMap().bz[c.i] || []).map((i) => D[i]);
+  }
+  /* cada carta do pessoal que tens dá +5% ao rendimento do negócio (até +20%) */
+  function bzStaffMult(c) {
+    const n = bzStaff(c).filter((x) => cnt[x.i]).length;
+    return 1 + Math.min(0.2, 0.05 * n);
+  }
+  function bzStaffHTML(c) {
+    const L = bzStaff(c);
+    if (!L.length) return "";
+    const n = L.filter((x) => cnt[x.i]).length;
+    return `<div class="bzs bzst"><strong>👥 Pessoal do negócio</strong><p>Cada carta do pessoal que tens dá +5% ao rendimento (até +20%). Agora: <b>+${Math.round((bzStaffMult(c) - 1) * 100)}%</b> (${n} de ${L.length}).</p><div class="stl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div></div>`;
+  }
+  function bzStaffMini(c) {
+    const L = bzStaff(c);
+    if (!L.length || !(cnt[c.i] || biz[c.i])) return "";
+    return `<p class="zd">👥 Pessoal: ${L.map((x) => (cnt[x.i] ? esc(x.nm) : "❔")).join(", ")} · +5% por cada carta que tens</p>`;
+  }
+  /* pontos de controlo */
+  function pcStaff(p) {
+    return (staffMap().pc[p.k] || []).map((i) => D[i]);
+  }
+  function pcNeed(p) {
+    return Math.max(1, Math.ceil(pcStaff(p).length / 2));
+  }
+  function pcHave(p) {
+    return pcStaff(p).filter((x) => cnt[x.i]).length;
+  }
+  function pcOwn(p) {
+    return pcStaff(p).length > 0 && pcHave(p) >= pcNeed(p);
+  }
+  function pcBonusTxt(p) {
+    return p.ag
+      ? { psi: `+${p.b}% nos golpes em que responde a PSI`, gni: `+${p.b}% nos golpes em que responde a GNI`, pji: `+${p.b}% nos golpes em que responde a PJI`, cus: "Em Custoias, a fuga fica mais fácil", army: "Sabes quando o Exército vai sair" }[p.ag]
+      : `+${p.b}% nos golpes em ${p.z}`;
+  }
+  /* bónus dos pontos de controlo nos golpes */
+  function pcB(g) {
+    let b = 0;
+    pcL().forEach((p) => {
+      if (!pcOwn(p)) return;
+      if (!p.ag && p.z === g.pl) b += p.b;
+      if (p.ag && p.ag === g.ag) b += p.b;
+    });
+    return b;
+  }
+  function pcSVG(k) {
+    return pcL()
+      .map((p) => {
+        const z = Z.find((x) => x[0] === p.z);
+        if (!z || !pcStaff(p).length) return "";
+        const n = pcL().filter((q) => q.z === p.z).indexOf(p),
+          own = pcOwn(p),
+          on = sel.t === "pc" && sel.v === p.k;
+        return `<g class="pcm ${own ? "own" : ""} ${on ? "on" : ""}" data-pc="${p.k}" transform="translate(${z[1] + 36 + n * 26} ${z[2] - 30}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.n)}"><path d="M-12-12h24v18l-12 9-12-9Z" fill="${own ? "#2b9348" : "#1d2540"}" stroke="${own ? "#b8f5c4" : "#9aa6c8"}" stroke-width="1.6"/><text y="3.5" text-anchor="middle" font-size="12">${p.e}</text></g>`;
+      })
+      .join("");
+  }
+  function pcPanel(k) {
+    const p = pcL().find((x) => x.k === k);
+    if (!p) return "";
+    const L = pcStaff(p),
+      h = pcHave(p),
+      need = pcNeed(p);
+    return `<div class="pk">Ponto de controlo · ${esc(p.z)}</div><h3>${p.e} ${esc(p.n)}</h3><p class="zd">${esc(p.d)}</p><ul class="bfacts"><li><span>🎯 Bónus</span><b>${esc(pcBonusTxt(p))}</b></li><li><span>👥 Pessoas</span><b>${h} de ${L.length} · precisas de ${need}</b></li><li><span>🏴 Estado</span><b>${pcOwn(p) ? "✅ Controlado pela Família" : "Por controlar"}</b></li></ul><div class="stl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div><p class="hbase">Junta as cartas de metade das pessoas que trabalham aqui para ficares com o controlo.</p>`;
+  }
+  /* golpes que crescem contigo: a cada 6 golpes concluídos, pagam mais, ficam mais difíceis e pedem mais gente */
+  function goTier() {
+    return Math.min(8, Math.floor((ST.win || 0) / 6));
+  }
+  function goScale() {
+    const t = goTier();
+    if (goScale.t === t) return;
+    goScale.t = t;
+    GO.forEach((g) => {
+      if (g.rw0 == null) {
+        g.rw0 = g.rw;
+        g.diff0 = g.diff;
+        g.slots0 = g.slots.slice();
+      }
+      g.rw = Math.round((g.rw0 * (1 + 0.1 * t)) / 100) * 100;
+      g.diff = g.diff0 + t;
+      const add = [];
+      if (g.slots0.length >= 3) {
+        if (t >= 2) add.push("p");
+        if (t >= 4) add.push("gear");
+        if (t >= 6) add.push("p");
+        if (t >= 8) add.push("gun");
+      }
+      g.slots = g.slots0.concat(add).slice(0, Math.max(10, g.slots0.length));
+    });
+  }
+  function goBanner() {
+    const t = goTier(),
+      nx = (t + 1) * 6 - (ST.win || 0);
+    return `<div class="gotier"><b>📈 Nível dos golpes: ${t}</b><small>${t ? `+${t * 10}% de recompensa, mais difíceis${t >= 2 ? " e com mais gente na equipa" : ""}. ` : "Os golpes crescem contigo. "}${t < 8 ? `Sobe de nível daqui a ${nx} ${nx === 1 ? "golpe concluído" : "golpes concluídos"}.` : "Nível máximo."}</small></div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t.closest) return;
+    const m = t.closest("#mk .pcm");
+    if (m) return select("pc", m.dataset.pc);
+  });
+  /* ================= Invicta 15.5: rasgar o pacote com o dedo ================= */
+  /* Desliza o dedo ao longo do topo da saqueta: a linha de rasgão acompanha o dedo e, a meio caminho, a saqueta abre.
+     Tocar continua a funcionar. Só funções e var aqui. */
+  var FT = null;
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      const f = e.target.closest && e.target.closest("#foil");
+      if (!f || f.classList.contains("torn")) return;
+      const r = f.getBoundingClientRect();
+      FT = { f, x0: e.clientX, w: r.width, l: r.left, moved: 0 };
+      f.classList.add("tearing");
+      try {
+        f.setPointerCapture(e.pointerId);
+      } catch (x) {}
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!FT) return;
+      const d = Math.abs(e.clientX - FT.x0),
+        p = Math.min(1, d / (FT.w * 0.7));
+      FT.moved = Math.max(FT.moved, d);
+      FT.f.style.setProperty("--tp", p.toFixed(3));
+      FT.f.style.setProperty("--tx", ((e.clientX - FT.l) / FT.w).toFixed(3));
+      if (p >= 1) {
+        const f = FT.f;
+        FT = null;
+        f.classList.remove("tearing");
+        if (navigator.vibrate) navigator.vibrate(25);
+        tear();
+      }
+    },
+    { passive: true },
+  );
+  function ftEnd() {
+    if (!FT) return;
+    const f = FT.f,
+      moved = FT.moved;
+    FT = null;
+    f.classList.remove("tearing");
+    if (moved > 12) {
+      /* soltou a meio: o rasgão volta ao início e o toque não conta */
+      f.style.setProperty("--tp", "0");
+      f.dataset.drag = "1";
+      setTimeout(() => delete f.dataset.drag, 60);
+    }
+  }
+  document.addEventListener("pointerup", ftEnd, { passive: true });
+  document.addEventListener("pointercancel", ftEnd, { passive: true });
+  /* um arrasto que não chegou ao fim não deve abrir o pacote como se fosse um toque */
+  document.addEventListener(
+    "click",
+    (e) => {
+      const f = e.target.closest && e.target.closest("#foil");
+      if (f && f.dataset.drag) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    },
+    true,
+  );
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
     if (PH.size) {

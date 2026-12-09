@@ -177,13 +177,15 @@
     PK = { got, gold, rev: [false, false, false] };
     $("pT").textContent = gold ? "🏆 Pacote Dourado" : "🎴 Pacote Invicta";
     $("pack").innerHTML =
-      `<button class="foil ${gold ? "gold" : ""}" id="foil" aria-label="Abrir pacote"><span class="ftop"></span><span class="fbody">${LOGO}<b>INVICTA</b><small>3 cartas · Série 1</small><em>Toca para rasgar</em></span></button>`;
+      `<button class="foil ${gold ? "gold" : ""}" id="foil" aria-label="Abrir pacote"><span class="ftop"></span><span class="ftear"><i></i><s>👆</s></span><span class="fbody">${LOGO}<b>INVICTA</b><small>3 cartas · Série 1</small><em>Desliza o dedo no topo para rasgar</em></span></button>`;
     $("again").hidden = true;
     $("revAll").hidden = true;
     $("packClose").hidden = true;
     $("foil").addEventListener("click", tear, { once: true });
   }
   function tear() {
+    if (!$("foil") || PK.torn) return;
+    PK.torn = 1;
     sfx("tear");
     $("foil").classList.add("torn");
     setTimeout(
@@ -1275,7 +1277,7 @@
     if (!k || !cnt[c.i] || euros < k.eur) return false;
     return po ? POUP[c.r] > 0 && PO >= poCost(c) : (cnt[c.i] || 0) - 1 >= k.dup;
   };
-  const bInc = (c) => Math.round(c.bz.inc * ECO_INC * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * znInc(c));
+  const bInc = (c) => Math.round(c.bz.inc * ECO_INC * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * znInc(c) * bzStaffMult(c));
   function upgUI(c) {
     const l = lvl(c),
       k = upCost(c);

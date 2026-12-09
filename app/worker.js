@@ -2,7 +2,7 @@
 // As constantes VERSION, HTML, SW, MANIFEST e ICONS são postas antes deste código por app/build.py.
 const BIN = {};
 function png(p) {
-  if (!BIN[p]) { const s = atob(ICONS[p]); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); BIN[p] = u; }
+  if (!BIN[p]) { const s = atob(ICONS[p] || IMGS[p]); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); BIN[p] = u; }
   return BIN[p];
 }
 const SEC = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-invicta-version": VERSION };
@@ -104,9 +104,19 @@ function cleanPub(p) {
   return p;
 }
 const MU_RE = ["👏", "😂", "😮", "🔥", "❤️"];
+/* equipamento de cada carta da equipa de duelo (arma, carro, ferramenta, comida, luxo) */
+function cleanEq(e) {
+  if (!e || typeof e !== "object") return {};
+  const o = {};
+  ["gun", "car", "gear", "food", "lux"].forEach((k) => {
+    const v = Math.floor(+e[k]);
+    if (v >= 0 && v < 100000) o[k] = v;
+  });
+  return Object.keys(o).length ? { eq: o } : {};
+}
 function cleanTeam(t) {
   if (!t || typeof t !== "object" || !Array.isArray(t.c) || t.c.length < 1 || t.c.length > 5) return null;
-  const c = t.c.map((x) => ({ i: Math.floor(+x.i) || 0, nm: s20(x.nm, 60), r: s20(x.r, 12), st: (Array.isArray(x.st) ? x.st : []).slice(0, 4).map((v) => Math.max(0, Math.min(20, Math.floor(+v) || 0))), lc: x.lc ? 1 : 0 }));
+  const c = t.c.map((x) => ({ i: Math.floor(+x.i) || 0, nm: s20(x.nm, 60), r: s20(x.r, 12), st: (Array.isArray(x.st) ? x.st : []).slice(0, 4).map((v) => Math.max(0, Math.min(20, Math.floor(+v) || 0))), lc: x.lc ? 1 : 0, ...cleanEq(x.eq) }));
   if (c.some((x) => x.st.length !== 4)) return null;
   return { c, tac: ["rap", "eq", "res"].includes(t.tac) ? t.tac : "eq", t: Date.now() };
 }
@@ -514,6 +524,7 @@ export default {
     if (p === "/sw.js") return res(SW, "text/javascript; charset=utf-8", "no-cache");
     if (p === "/manifest.webmanifest") return res(MANIFEST, "application/manifest+json; charset=utf-8", "no-cache");
     if (ICONS[p]) return res(png(p), "image/png", "public, max-age=86400");
+    if (IMGS[p]) return res(png(p), "image/webp", "public, max-age=604800");
     if (p === "/favicon.ico") return res(png("/icon-192.png"), "image/png", "public, max-age=86400");
     return Response.redirect(url.origin + "/", 302);
   },

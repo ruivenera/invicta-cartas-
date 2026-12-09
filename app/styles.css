@@ -13955,3 +13955,858 @@ button.famm.fmb {
   background: var(--bg);
   color: var(--ink);
 }
+/* ================= Invicta 15.5: loja do negociante ================= */
+dialog.ngdlg {
+  width: 100vw;
+  max-width: 560px;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(120% 60% at 50% 0%, #4a2e18 0%, #24160c 55%, #140c06 100%);
+  color: #f6ead6;
+  overflow: hidden;
+}
+dialog.ngdlg::backdrop {
+  background: rgba(8, 5, 2, 0.8);
+}
+#ngBox {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ngtop {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 10px) 12px 8px;
+}
+.ngbk {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(#ffcc4d, #f0a020);
+  color: #3a2206;
+  font-size: 24px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #9a5c08;
+}
+.ngtt b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.ngtt small {
+  opacity: 0.75;
+  font-size: 12px;
+}
+.ngtr {
+  min-width: 96px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #c98a2b;
+  background: rgba(0, 0, 0, 0.35);
+}
+.ngtr small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.8;
+}
+.ngtr b {
+  color: #ffcc4d;
+  font-size: 14px;
+}
+.ngtr i {
+  display: block;
+  height: 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.ngtr s {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f0a020, #ffd36b);
+}
+.ngmn {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 8px;
+  flex-wrap: wrap;
+}
+.ngmn span {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 204, 77, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+}
+.ngsc {
+  position: relative;
+  height: 262px;
+  flex: none;
+  margin: 0 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(#2b1a0d, #3d2614);
+  box-shadow: inset 0 0 0 1.5px rgba(201, 138, 43, 0.45);
+}
+.ngpt {
+  position: absolute;
+  right: 12px;
+  bottom: 40px;
+  height: 220px;
+  aspect-ratio: 5/6;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  animation: ngIn 0.45s ease-out;
+}
+.ngpt svg,
+.ngpt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@keyframes ngIn {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+.ngct {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 74px;
+}
+.nggd {
+  position: absolute;
+  left: 18px;
+  bottom: 64px;
+  font-size: 26px;
+  display: flex;
+  gap: 2px;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5));
+}
+.ngnp {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(20, 12, 6, 0.88);
+  border: 1.5px solid #c98a2b;
+}
+.ngnp b {
+  display: block;
+  font-size: 15px;
+}
+.ngnp small {
+  color: #ffcc4d;
+  font-size: 11px;
+}
+.ngq {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  max-width: calc(100% - 220px);
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(20, 12, 6, 0.85);
+  border: 1px solid rgba(255, 204, 77, 0.4);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ngbd {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 12px 12px;
+}
+.ngh5 h3 {
+  margin: 0;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 20px;
+}
+.ngh5 p {
+  margin: 2px 0 10px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.ngrl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ngr {
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(201, 138, 43, 0.35);
+}
+.ngr.off {
+  opacity: 0.55;
+}
+.ngr.ha {
+  border-color: rgba(220, 80, 60, 0.4);
+}
+.ngri {
+  font-size: 26px;
+  text-align: center;
+}
+.ngrn b {
+  display: block;
+  font-size: 14px;
+}
+.ngrn small,
+.ngrp small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.ngrp {
+  text-align: right;
+}
+.ngrp b {
+  font-size: 15px;
+}
+.ngrp i {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+}
+.ngrp i.up {
+  color: #5ad16b;
+}
+.ngrp i.dn {
+  color: #ff7a66;
+}
+.ngst {
+  font-size: 20px;
+  color: #ffcc4d;
+  min-width: 20px;
+  text-align: center;
+}
+.ngsell {
+  grid-column: 4;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: linear-gradient(#ffcc4d, #f0a020);
+  color: #3a2206;
+  font-weight: 800;
+}
+.ngsell:disabled {
+  opacity: 0.4;
+}
+.ngr .ngsell {
+  grid-column: auto;
+}
+.ngcf {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 204, 77, 0.1);
+  border: 1px dashed #c98a2b;
+  font-size: 13px;
+}
+.ngcf p {
+  margin: 0 0 8px;
+}
+.ngnote {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 10px 2px 0;
+}
+.ngtabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
+  background: rgba(10, 6, 3, 0.8);
+  border-top: 1px solid rgba(201, 138, 43, 0.35);
+}
+.ngtabs button {
+  border: 1px solid rgba(201, 138, 43, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  border-radius: 12px;
+  padding: 6px 2px;
+  font: inherit;
+}
+.ngtabs button.on {
+  border: 2px solid #ffcc4d;
+  background: rgba(255, 204, 77, 0.14);
+  box-shadow: 0 0 14px rgba(255, 204, 77, 0.35);
+}
+.ngtabs em {
+  font-style: normal;
+  font-size: 20px;
+  display: block;
+}
+.ngtabs b {
+  display: block;
+  font-size: 12px;
+}
+.ngtabs small {
+  display: block;
+  font-size: 9px;
+  opacity: 0.7;
+}
+.ngfx {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 84px);
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px 8px 8px;
+  border-radius: 16px;
+  background: linear-gradient(#3d2614, #1a0f06);
+  border: 1.5px solid #c98a2b;
+  color: #f6ead6;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: ngFx 4.2s ease forwards;
+}
+.ngfxp {
+  width: 56px;
+  height: 66px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: none;
+}
+.ngfxp svg,
+.ngfxp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ngfx b,
+.ngfx small,
+.ngfx em {
+  display: block;
+}
+.ngfx small {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.ngfx em {
+  font-style: normal;
+  font-weight: 900;
+  color: #5ad16b;
+  font-size: 18px;
+}
+@keyframes ngFx {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+/* ================= Invicta 15.5: duelos com ataque, defesa e esquiva ================= */
+.dlstats.dlatk {
+  grid-template-columns: repeat(3, 1fr);
+}
+.dlstats.dlatk .dlsbtn:only-child,
+.dlstats.dlatk:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, 1fr);
+}
+.dlsbtn em {
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+}
+.dleq {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffe08a;
+  text-align: center;
+  margin-top: 2px;
+}
+.dlsbtn .dleq {
+  color: #5a3a00;
+}
+.dlrole {
+  text-align: center;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 8px auto 0;
+  padding: 4px 12px;
+  border-radius: 99px;
+  width: max-content;
+}
+.dlrole.atk {
+  background: rgba(230, 57, 70, 0.25);
+  color: #ffb3b8;
+}
+.dlrole.def {
+  background: rgba(31, 111, 139, 0.35);
+  color: #bfe8ff;
+}
+.dlar {
+  position: relative;
+}
+.dlvs {
+  font-size: 22px;
+}
+.dlfx {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  z-index: 5;
+}
+.dlfxi {
+  position: absolute;
+  top: 8%;
+  width: 42%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: rgba(12, 14, 30, 0.92);
+  border: 2px solid #ffd200;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  opacity: 0;
+  animation: dlfxIn 1.9s ease-out forwards;
+}
+.dlfxi.me {
+  left: 2%;
+}
+.dlfxi.op {
+  right: 2%;
+  border-color: #ff6b6b;
+}
+.dlfxc {
+  width: 52%;
+  aspect-ratio: 5/6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dlfxc svg,
+.dlfxc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dlfxi b {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+.dlfxi small {
+  color: #ffe08a;
+  font-weight: 900;
+}
+.dlfxb {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  font-style: normal;
+  font-size: 34px;
+  animation: dlfxPop 0.6s 0.35s backwards;
+}
+.dlfxi.fx-atk .dlfxc {
+  animation: dlfxHit 0.5s 0.4s;
+}
+.dlfxi.fx-dodge .dlfxc {
+  animation: dlfxDodge 0.7s 0.4s;
+}
+.dlfxi.fx-def .dlfxc {
+  animation: dlfxDef 0.6s 0.4s;
+}
+.dlfxi.fx-food .dlfxc {
+  animation: dlfxFood 0.8s 0.4s;
+}
+@keyframes dlfxIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.85);
+  }
+  14%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+@keyframes dlfxPop {
+  from {
+    transform: scale(0.2) rotate(-30deg);
+    opacity: 0;
+  }
+}
+@keyframes dlfxHit {
+  30% {
+    transform: translateX(10px) rotate(6deg) scale(1.08);
+  }
+  60% {
+    transform: translateX(-6px) rotate(-4deg);
+  }
+}
+@keyframes dlfxDodge {
+  40% {
+    transform: translateX(-26px) skewX(-12deg);
+    opacity: 0.4;
+  }
+}
+@keyframes dlfxDef {
+  40% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 6px rgba(191, 232, 255, 0.6);
+  }
+}
+@keyframes dlfxFood {
+  30% {
+    transform: scale(1.12) rotate(-4deg);
+  }
+  60% {
+    transform: scale(0.96) rotate(3deg);
+  }
+}
+/* ================= Invicta 15.5: QG das gangues ================= */
+dialog.qgdlg {
+  width: 100vw;
+  max-width: 560px;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: #0d0f1c;
+  color: #f2f2f6;
+  overflow: auto;
+}
+.qgd {
+  padding: calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 16px);
+}
+.qgtop {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.qgtop b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 19px;
+}
+.qgtop small {
+  opacity: 0.75;
+  font-size: 12px;
+}
+.qglv {
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1.5px solid var(--gc);
+  background: rgba(0, 0, 0, 0.4);
+  font-size: 11px;
+  font-weight: 800;
+}
+.qgart {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+  box-shadow: inset 0 0 0 2px var(--gc);
+}
+.qgdesc {
+  font-size: 13px;
+  opacity: 0.85;
+  margin: 8px 2px;
+}
+.qglock {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  font-size: 13px;
+}
+.qgl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qgi {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--gc);
+}
+.qgi.off {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.qgi em {
+  font-style: normal;
+  font-size: 24px;
+  text-align: center;
+}
+.qgi b {
+  display: block;
+  font-size: 14px;
+}
+.qgi small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.qgok {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #5ad16b;
+}
+.qgboss {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.qgboss .im {
+  width: 70px;
+  aspect-ratio: 5/6;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--gc);
+  font-size: 30px;
+}
+.qgboss .im svg,
+.qgboss .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qgboss small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.qgd > .hgo {
+  width: 100%;
+}
+.qgc {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--gc);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gc) 30%, transparent), transparent);
+  cursor: pointer;
+}
+.qgc em {
+  font-style: normal;
+  font-size: 24px;
+}
+.qgc b {
+  display: block;
+}
+.qgc small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.qgc i {
+  font-style: normal;
+  font-size: 22px;
+}
+#mk .qgm {
+  cursor: pointer;
+}
+/* ================= Invicta 15.5: pessoal, pontos de controlo e nível dos golpes ================= */
+.stl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.stp {
+  all: unset;
+  box-sizing: border-box;
+  width: 52px;
+  text-align: center;
+  cursor: pointer;
+}
+.stp .im {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  aspect-ratio: 5/6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--line);
+  font-size: 20px;
+}
+.stp .im svg,
+.stp .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stp small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stp.lk {
+  opacity: 0.55;
+  cursor: default;
+}
+#mk .pcm {
+  cursor: pointer;
+}
+#mk .pcm.on path {
+  stroke: #ffcc4d;
+  stroke-width: 2.6;
+}
+.gotier {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(240, 160, 32, 0.18), rgba(240, 160, 32, 0.04));
+  border: 1px solid rgba(240, 160, 32, 0.45);
+}
+.gotier b {
+  display: block;
+}
+.gotier small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+/* ================= Invicta 15.5: rasgar o pacote, sem menu de copiar ================= */
+.foil {
+  touch-action: none;
+}
+.ftear {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 15%;
+  height: 4px;
+  pointer-events: none;
+}
+.ftear i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 4px;
+  width: calc(var(--tp, 0) * 100%);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #fff, #ffe38a);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+}
+.ftear s {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  text-decoration: none;
+  font-size: 26px;
+  animation: ftHint 1.8s ease-in-out infinite;
+}
+.foil.tearing .ftear s,
+.foil[style*="--tp"] .ftear s {
+  display: none;
+}
+.foil.tearing {
+  animation: none;
+}
+.foil.tearing .ftop {
+  transform: rotate(calc(var(--tp, 0) * -6deg)) translateY(calc(var(--tp, 0) * -6px));
+  transform-origin: left bottom;
+}
+@keyframes ftHint {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(150px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(170px);
+    opacity: 0;
+  }
+}
+/* nada de menu de copiar ao carregar nas palavras (fica só nos campos de escrever) */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input,
+textarea,
+select,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+/* boas-vindas: o fundo cinzento do minijogo dos fios (também .wbox) apanhava este ecrã; volta o fundo escuro, legível */
+.hbox.wbox {
+  background: radial-gradient(120% 80% at 50% 0%, #2a3470 0%, #141a3a 60%, #0d1128 100%);
+  color: #eef0f7;
+  border: 1px solid rgba(255, 210, 0, 0.25);
+  border-radius: 22px;
+  padding: 22px 18px;
+  gap: 12px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.hbox.wbox .hp {
+  color: #dfe3f2;
+}
+.hbox.wbox .hti {
+  color: #fff;
+}

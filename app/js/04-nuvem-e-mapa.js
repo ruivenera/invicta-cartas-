@@ -645,7 +645,7 @@
           on = sel.t === "g" && sel.v === gk;
         return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${lk ? "Golpe por desbloquear" : esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "❓" : dn ? "✓" : "🎯"}</text></g>`;
       }).join("");
-    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + patrolSVG(k);
+    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k);
   }
   function panel() {
     let h = "";
@@ -659,6 +659,10 @@
     }
     if (sel.t === "pt") {
       $("mpanel").innerHTML = mpPatPanel(sel.v);
+      return;
+    }
+    if (sel.t === "pc") {
+      $("mpanel").innerHTML = pcPanel(sel.v);
       return;
     }
     if (sel.t === "z") {
@@ -676,6 +680,7 @@
       const c = D[sel.v];
       const kn = cnt[c.i] || biz[c.i];
       h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${kn ? esc(c.nm) : "❓ Negócio por descobrir"}</h3><p class="zd">${kn ? `“${esc(c.nk)}”` : "Ainda não encontraste a carta deste negócio."}</p><p>${kn ? esc(c.bio) : ""}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}${gqBizPanel(c)}</div></div>`;
+      h += bzStaffMini(c);
     } else {
       h = `<div class="pk">Golpe · ${esc(GO[sel.v].pl)}</div>` + gCard(sel.v);
     }
@@ -1444,6 +1449,7 @@
     return out;
   }
   function chance(g, t) {
+    goScale();
     if (t.some((x) => !x.c)) return 0;
     const sc = t.reduce((a, x) => a + score(x.c), 0) / t.length;
     return Math.round(
@@ -1463,6 +1469,7 @@
             baseB(g, t) +
             luxB(t) +
             dogB() +
+            pcB(g) +
             x12B(g, t) -
             repPen(g) -
             dfSab(),
@@ -1496,7 +1503,8 @@
     score.m = new Map();
     score.b = null;
     try {
-      gl.innerHTML = prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+      goScale();
+      gl.innerHTML = goBanner() + prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
     } finally {
       score.m = null;
       score.b = null;

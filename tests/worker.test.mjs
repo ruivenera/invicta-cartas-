@@ -213,3 +213,13 @@ test("família: mensagens privadas entre duas pessoas", async () => {
   assert.equal((await call(env, `/api/fam/${code}/msg`, { ...RUI, to: RUI.pid, tx: "eu" })).status, 400);
   assert.equal((await call(env, `/api/fam/${code}/msg`, { ...RUI, to: BRU.pid, tx: "  " })).status, 400);
 });
+
+test("duelos: a equipa guardada leva o equipamento de cada carta", async () => {
+  const { env } = envAv();
+  const code = (await call(env, "/api/fam/criar", RUI)).json.code;
+  const c = [1, 2, 3, 4, 5].map((i) => ({ i, nm: "C" + i, r: "Comum", st: [5, 5, 5, 5], eq: i === 1 ? { gun: 77, car: "x", bad: 3 } : undefined }));
+  const s = await call(env, `/api/fam/${code}/sync`, { ...RUI, dt: { c, tac: "eq" } });
+  const me = s.json.ms.find((m) => m.pid === RUI.pid);
+  assert.deepEqual(me.dt.c[0].eq, { gun: 77 });
+  assert.equal(me.dt.c[1].eq, undefined);
+});

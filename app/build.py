@@ -29,6 +29,13 @@ assert "/*@@STYLES@@*/" in shell and "/*@@SCRIPT@@*/" in shell
 html = shell.replace("/*@@STYLES@@*/", css).replace("/*@@SCRIPT@@*/", js)
 os.makedirs(D + "/dist", exist_ok=True)
 open(D + "/dist/index.html", "w", encoding="utf-8").write(html)
+# retratos das cartas (app/img/*.webp): vão para dist/img e para dentro do Worker
+imgs = {}
+os.makedirs(D + "/dist/img", exist_ok=True)
+for f in sorted(glob.glob(os.path.join(D, "img", "*.webp"))):
+    b = open(f, "rb").read()
+    open(os.path.join(D, "dist", "img", os.path.basename(f)), "wb").write(b)
+    imgs["/img/" + os.path.basename(f)] = base64.b64encode(b).decode()
 
 h = html
 def rep(a, b):
@@ -45,7 +52,7 @@ assert i > 0
 h = h[:i] + '<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>\n' + h[i:]
 
 icons = {p: base64.b64encode(open(D + "/icons/" + n, "rb").read()).decode() for p, n in [("/icon-192.png", "icon-192.png"), ("/icon-512.png", "icon-512.png"), ("/apple-touch-icon.png", "apple-touch-icon.png")]}
-ver = hashlib.sha1((h + "".join(icons.values())).encode()).hexdigest()[:10]
+ver = hashlib.sha1((h + "".join(icons.values()) + "".join(imgs.values())).encode()).hexdigest()[:10]
 manifest = json.dumps({"name": "Invicta Cartas", "short_name": "Invicta", "description": "Coleção de cartas da Invicta: A Dupla Venera, golpes, mapa do Porto e negócios.", "id": "/", "start_url": "/", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#121521", "theme_color": "#10142c", "lang": "pt-PT", "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False)
 sw = rd("sw.js").replace("__VERSAO__", ver)
 
@@ -56,7 +63,8 @@ const HTML = {json.dumps(h, ensure_ascii=False)};
 const SW = {json.dumps(sw)};
 const MANIFEST = {json.dumps(manifest, ensure_ascii=False)};
 const ICONS = {json.dumps(icons)};
+const IMGS = {json.dumps(imgs)};
 """ + rd("worker.js").split("\n", 2)[2]
 os.makedirs(ROOT + "/src", exist_ok=True)
 open(ROOT + "/src/index.js", "w", encoding="utf-8").write(worker)
-print("versão", ver, "· index.html", len(html), "· worker", len(worker), "·", len(mods), "módulos")
+print("retratos", len(imgs), "·", "versão", ver, "· index.html", len(html), "· worker", len(worker), "·", len(mods), "módulos")
