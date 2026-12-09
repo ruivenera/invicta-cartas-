@@ -15,6 +15,12 @@ test("a página e o service worker respondem", async () => {
   assert.match(await r.text(), /Invicta/);
   const sw = await worker.fetch(new Request("https://x.test/sw.js"), env);
   assert.equal(sw.status, 200);
+  // os retratos das cartas vêm do Worker
+  const im = await worker.fetch(new Request("https://x.test/img/r-vitor.webp"), env);
+  assert.equal(im.status, 200);
+  assert.equal(im.headers.get("content-type"), "image/webp");
+  const b = new Uint8Array(await im.arrayBuffer());
+  assert.equal(String.fromCharCode(...b.slice(8, 12)), "WEBP");
 });
 
 test("cópia de segurança: guardar e repor", async () => {

@@ -102,14 +102,14 @@
     return s;
   }
   /* Invicta 15.5: o Porto ao fundo das cartas de pessoas (ponte, Clérigos, Sé e casario), com três variações */
-  function skylineP(col, i) {
+  function skylineP_(col, i) {
     const v = i % 3;
     if (v === 2) return skyline(col);
     const g = `<g fill="${col}"><path d="M0 141h80v4H0Z"/><path d="M3 176V139h7v37ZM71 176V139h7v37Z"/><path d="M7 176Q40 112 74 176" stroke="${col}" stroke-width="4" fill="none"/><path d="M15 141v14M25 141v-0.5V132M35 141v-14M45 141v-14M55 141v-0.5V132M65 141v14" stroke="${col}" stroke-width="1.4"/><path d="M0 160h80v2.6H0Z"/><path d="M84 176v-22h10v-6l6-5 6 5v6h9v-12l7-6 7 6v12h6v22Z"/><path d="M133 176V122h4v-8h3v-14h3v-8l1.6-6 1.6 6v8h3v14h3v8h4v54Z"/><path d="M144.6 80v-7M142 76h5.2" stroke="${col}" stroke-width="1.2"/><path d="M160 176v-26h8v-6h6v6h4v-20h9v-4h4v4h9v46Z"/><path d="M178 124v-8l4-3 4 3v8ZM191 124v-8l4-3 4 3v8Z"/></g>`;
     return v === 1 ? `<g transform="translate(200 0) scale(-1 1)">${g}</g>` : g;
   }
   /* detalhes de roupa por grupo: emblemas das gangues, crachás da polícia, costuras e tatuagens */
-  function artBody(c, L, u, o) {
+  function artBody_(c, L, u, o) {
     const A = L.a || [],
       f = c.f;
     let s = "";
@@ -155,7 +155,7 @@
     return s;
   }
   /* cicatrizes e argolas para quem anda na rua */
-  function artFace(c, L) {
+  function artFace_(c, L) {
     const f = c.f;
     if (!["R", "LL", "CP", "lx"].includes(f) && !L.bad) return "";
     let s = "";

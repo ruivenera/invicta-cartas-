@@ -96,7 +96,7 @@
       goods = [N.lo, N.li].map((q) => gc[q][0]).join("");
     return `<div class="ngsc"><div class="ngpt">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</div><svg class="ngct" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".18" stop-color="#5e3a1e"/><stop offset="1" stop-color="#2e1b0c"/></linearGradient></defs><path d="M0 18h400v72H0Z" fill="url(#ngw)"/><path d="M0 18h400v6H0Z" fill="#a8743f"/><path d="M0 40h400M0 62h400" stroke="#24140a" stroke-width="1.2" opacity=".45"/><path d="M40 24v66M140 24v66M260 24v66M360 24v66" stroke="#24140a" stroke-width="1" opacity=".35"/></svg><div class="nggd">${goods}<span>📦</span></div><div class="ngnp"><b>${N.e} ${esc(N.n)}</b><small>Negociante · ${esc(N.z)}</small></div><div class="ngq">“${esc(ngQuote(N))}”</div></div>`;
   }
-  function ngUI() {
+  function ngUI_() {
     const box = $("ngBox"),
       N = NGP.k != null ? ngL()[NGP.k] : null;
     if (!box || !N) return;

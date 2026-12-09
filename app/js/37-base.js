@@ -47,7 +47,7 @@ ${dg ? `<g transform="translate(18 120)"><foreignObject width="70" height="84"><
 <text x="316" y="76" text-anchor="middle" font-size="9" font-family="Inter" font-weight="800" fill="#ffcc4d">${"★".repeat(L[k] || 0)}${"☆".repeat(3 - (L[k] || 0))}</text>
 </svg>`;
   }
-  function base2HTML() {
+  function base2HTML_() {
     const L = BS.lv || {},
       tot = Object.values(L).reduce((a, v) => a + v, 0),
       ks = Object.keys(BROOM);

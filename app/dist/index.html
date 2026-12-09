@@ -15584,7 +15584,7 @@ select,
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "15.3";
+  const APPV = "15.7";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -22993,14 +22993,14 @@ select,
     return s;
   }
   /* Invicta 15.5: o Porto ao fundo das cartas de pessoas (ponte, Clérigos, Sé e casario), com três variações */
-  function skylineP(col, i) {
+  function skylineP_(col, i) {
     const v = i % 3;
     if (v === 2) return skyline(col);
     const g = `<g fill="${col}"><path d="M0 141h80v4H0Z"/><path d="M3 176V139h7v37ZM71 176V139h7v37Z"/><path d="M7 176Q40 112 74 176" stroke="${col}" stroke-width="4" fill="none"/><path d="M15 141v14M25 141v-0.5V132M35 141v-14M45 141v-14M55 141v-0.5V132M65 141v14" stroke="${col}" stroke-width="1.4"/><path d="M0 160h80v2.6H0Z"/><path d="M84 176v-22h10v-6l6-5 6 5v6h9v-12l7-6 7 6v12h6v22Z"/><path d="M133 176V122h4v-8h3v-14h3v-8l1.6-6 1.6 6v8h3v14h3v8h4v54Z"/><path d="M144.6 80v-7M142 76h5.2" stroke="${col}" stroke-width="1.2"/><path d="M160 176v-26h8v-6h6v6h4v-20h9v-4h4v4h9v46Z"/><path d="M178 124v-8l4-3 4 3v8ZM191 124v-8l4-3 4 3v8Z"/></g>`;
     return v === 1 ? `<g transform="translate(200 0) scale(-1 1)">${g}</g>` : g;
   }
   /* detalhes de roupa por grupo: emblemas das gangues, crachás da polícia, costuras e tatuagens */
-  function artBody(c, L, u, o) {
+  function artBody_(c, L, u, o) {
     const A = L.a || [],
       f = c.f;
     let s = "";
@@ -23046,7 +23046,7 @@ select,
     return s;
   }
   /* cicatrizes e argolas para quem anda na rua */
-  function artFace(c, L) {
+  function artFace_(c, L) {
     const f = c.f;
     if (!["R", "LL", "CP", "lx"].includes(f) && !L.bad) return "";
     let s = "";
@@ -38416,12 +38416,12 @@ select,
     });
     return out;
   }
-  function dlEqTag(x, k, mine) {
+  function dlEqTag_(x, k, mine) {
     if (k == null) return "";
     const L = dlEqItems(x, k, mine !== false);
     return L.length ? `<span class="dleq">${L.map((it) => `${{ gun: "🎯", car: "🚗", gear: "🧰", food: "🍽️", lux: "⌚" }[it.kind] || "✨"}+${eqPts(it)}`).join(" ")}</span>` : "";
   }
-  function dlFx(x, k, how, mine) {
+  function dlFx_(x, k, how, mine) {
     return dlEqItems(x, k, mine).map((it) => ({ c: it, me: mine, how: it.kind === "food" ? "food" : how || "atk", t: `+${eqPts(it)} ${STN[k]}` }));
   }
   function dlFxHTML(L) {
@@ -40594,10 +40594,11 @@ select,
   /* empurra um ponto para fora da água (rio e mar), para o lado de onde veio */
   function mpDry(A, R) {
     for (const [px, py, hw] of mpRivers()) {
+      const need = hw + R;
       let dx = A.x - px,
-        dy = A.y - py,
-        d = Math.hypot(dx, dy),
-        need = hw + R;
+        dy = A.y - py;
+      if (dx >= need || dx <= -need || dy >= need || dy <= -need) continue;
+      let d = Math.hypot(dx, dy);
       if (d >= need) continue;
       if (d < 0.5) {
         dx = 0;
@@ -40613,10 +40614,47 @@ select,
   }
   /* arruma tudo o que se põe no mapa: negócios, negociantes, pontos de controlo e QG.
      Ninguém fica em cima de ninguém, nem dos centros das zonas, dos golpes e dos sítios, nem dentro de água. */
-  function mpLayout() {
+  function mpLayout_() {
     const key = BIZ.length + ":" + Z.length + ":3";
     if (mpLayout.k === key) return;
+    /* a arrumação é sempre igual para a mesma versão: guarda-se no telemóvel para não se refazer ao abrir */
+    const ck = "invictaMpL",
+      ver = (typeof APPV !== "undefined" ? APPV : "") + ":" + key + ":" + ngL().length + ":" + pcL().length;
+    try {
+      const S = JSON.parse(localStorage.getItem(ck) || "null");
+      if (S && S.v === ver) {
+        BIZ.forEach((c) => {
+          if (c.bz.ox == null) {
+            c.bz.ox = c.bz.x;
+            c.bz.oy = c.bz.y;
+          }
+          const p = S.b[c.i];
+          if (p) {
+            c.bz.x = p[0];
+            c.bz.y = p[1];
+          }
+        });
+        ngL().forEach((N) => {
+          if (N.ox == null) {
+            N.ox = N.x;
+            N.oy = N.y;
+          }
+          const p = S.n[N.k];
+          if (p) {
+            N.x = p[0];
+            N.y = p[1];
+          }
+        });
+        mpLayout.pc = S.pc || {};
+        mpLayout.qg = S.qg || {};
+        mpLayout.k = key;
+        return;
+      }
+    } catch (e) {}
+    /* sem nada guardado: só se arruma quando se abre o mapa, para não atrasar a abertura da app */
+    if (document.body.dataset.v !== "mapa" && (location.hash || "").replace("#", "") !== "mapa") return;
     mpLayout.k = key;
+    mpInit.k = null;
     const M = [],
       add = (o) => M.push(Object.assign(o, { x: o.ox, y: o.oy }));
     BIZ.forEach((c) => {
@@ -40644,7 +40682,8 @@ select,
     const F = Z.map((z) => [z[1], z[2], 34])
       .concat(Object.values(GPOS).map((p) => [p[0], p[1], 30]))
       .concat(POI.map((p) => [p[2], p[3], 24]));
-    for (let it = 0; it < 220; it++) {
+    for (let it = 0; it < 150; it++) {
+      const dry = it % 5 === 4 || it === 149;
       for (let a = 0; a < M.length; a++) {
         const A = M[a];
         for (let b = a + 1; b < M.length; b++) {
@@ -40684,7 +40723,7 @@ select,
         }
         A.x += (A.ox - A.x) * 0.015;
         A.y += (A.oy - A.y) * 0.015;
-        mpDry(A, A.r * 0.55);
+        if (dry) mpDry(A, A.r * 0.55);
       }
     }
     mpLayout.pc = {};
@@ -40701,9 +40740,15 @@ select,
       } else if (m.t === "p") mpLayout.pc[m.k] = [x, y];
       else mpLayout.qg[m.k] = [x, y];
     });
+    try {
+      const S = { v: ver, b: {}, n: {}, pc: mpLayout.pc, qg: mpLayout.qg };
+      BIZ.forEach((c) => (S.b[c.i] = [c.bz.x, c.bz.y]));
+      ngL().forEach((N) => (S.n[N.k] = [N.x, N.y]));
+      localStorage.setItem(ck, JSON.stringify(S));
+    } catch (e) {}
   }
   /* etiquetas das zonas que cabem sem se tapar umas às outras, para o tamanho atual dos ícones */
-  function mpLabels(k) {
+  function mpLabels_(k) {
     const imp = (n) => D.filter((c) => c.pl === n).length + BIZ.filter((c) => c.pl === n).length * 3 + (["Baixa", "Gaia", "Matosinhos", "Espinho", "Maia", "Póvoa de Varzim"].includes(n) ? 100 : 0),
       L = Z.map(([n, x, y, sd]) => {
         const w = (n.length * 7.6 + 18) * k,
@@ -40919,18 +40964,18 @@ select,
     };
     return Math.round((p(b) - p(a)) / 864e5);
   }
-  function dyPackOk() {
+  function dyPackOk_() {
     return !DY.p || dyDays(DY.p, today()) >= 3;
   }
-  function dyPackLeft() {
+  function dyPackLeft_() {
     return DY.p ? Math.max(0, 3 - dyDays(DY.p, today())) : 0;
   }
   /* no dia em que se começa não há prémio: o primeiro é o Pacote Dourado do dia seguinte */
-  function dyFirst() {
+  function dyFirst_() {
     return !!(ST.ini && !ST.g1 && dkey(new Date(ST.ini)) === today());
   }
   /* ---------- o primeiro negócio que sair fica teu sem pagar ---------- */
-  function fbCheck() {
+  function fbCheck_() {
     if (ST.fb) return;
     if (BIZ.some((c) => biz[c.i])) {
       ST.fb = 1;
@@ -40950,7 +40995,7 @@ select,
     }, 400);
   }
   /* ---------- ficha criminal: o cartaz mostra quem fez o último golpe ---------- */
-  function fichaPoster() {
+  function fichaPoster_() {
     const pp = document.querySelector(".poster .pp"),
       nm = document.querySelector(".poster .nm");
     if (!pp) return;
@@ -41090,10 +41135,10 @@ select,
     if (!fpMember(pid)) return;
     TRD = null;
     FPRF = pid;
-    fpUI();
+    fprUI();
     if (!$("dFam").open) $("dFam").showModal();
   }
-  function fpUI() {
+  function fprUI_() {
     const box = $("famDlg"),
       v = famLoad(),
       j = v.st,
@@ -41148,12 +41193,12 @@ select,
     if (r.j && r.j.ok) {
       if ($("fpTx")) $("fpTx").value = "";
       famView(r.j);
-      fpUI();
+      fprUI();
       sfx("click");
     } else toast("💬 " + ((r.j && r.j.err) || "Não deu para enviar."));
   }
   /* depois de cada sincronização: avisa de mensagens novas e atualiza o perfil aberto */
-  function fpAfter(j) {
+  function fpAfter_(j) {
     const v = famLoad(),
       L = ((j && j.dm) || []).filter((x) => x.para === v.pid),
       top = L.reduce((a, x) => Math.max(a, x.id), 0);
@@ -41163,7 +41208,7 @@ select,
       v.dms = top;
       if (x && !(FPRF === x.de && $("dFam") && $("dFam").open)) toast(`💬 ${famName(x.de)}: ${x.tx.slice(0, 80)}`);
     }
-    if ($("dFam") && $("dFam").open && FPRF && !TRD) fpUI();
+    if ($("dFam") && $("dFam").open && FPRF && !TRD) fprUI();
   }
   document.addEventListener("click", (e) => {
     const t = e.target;
@@ -41203,7 +41248,6 @@ select,
     },
     true,
   );
-  chatMore();
   /* ================= Invicta 15.5: a loja de cada negociante ================= */
   /* Tocar num negociante abre a loja dele: a pessoa atrás do balcão, o que paga por cada coisa hoje,
      o teu stock, o mercado da cidade e as melhorias para ganhar confiança. Só funções e var aqui. */
@@ -41302,7 +41346,7 @@ select,
       goods = [N.lo, N.li].map((q) => gc[q][0]).join("");
     return `<div class="ngsc"><div class="ngpt">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</div><svg class="ngct" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".18" stop-color="#5e3a1e"/><stop offset="1" stop-color="#2e1b0c"/></linearGradient></defs><path d="M0 18h400v72H0Z" fill="url(#ngw)"/><path d="M0 18h400v6H0Z" fill="#a8743f"/><path d="M0 40h400M0 62h400" stroke="#24140a" stroke-width="1.2" opacity=".45"/><path d="M40 24v66M140 24v66M260 24v66M360 24v66" stroke="#24140a" stroke-width="1" opacity=".35"/></svg><div class="nggd">${goods}<span>📦</span></div><div class="ngnp"><b>${N.e} ${esc(N.n)}</b><small>Negociante · ${esc(N.z)}</small></div><div class="ngq">“${esc(ngQuote(N))}”</div></div>`;
   }
-  function ngUI() {
+  function ngUI_() {
     const box = $("ngBox"),
       N = NGP.k != null ? ngL()[NGP.k] : null;
     if (!box || !N) return;
@@ -41540,7 +41584,7 @@ select,
           : `<path d="M20 170V96h200v74Z" fill="${shade(c, 0.85)}"/><path d="M40 110h160M40 124h160M40 138h160" stroke="#fff" stroke-opacity=".15"/><path d="M270 170V60h8v110ZM274 64l90 20M274 64l-30 18" stroke="#f2c230" stroke-width="5" fill="none"/><path d="M0 172h400v28H0Z" fill="#0f2c3a"/><path d="M300 178h70l-8 10h-56Z" fill="#cfd6dc"/>`;
     return `<svg class="qgart" viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="qgsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="${shade(c, 0.6)}"/></linearGradient></defs><rect width="400" height="200" fill="url(#qgsk)"/>${[40, 120, 210, 330, 370].map((x, n) => `<circle cx="${x}" cy="${18 + (n % 3) * 9}" r="1.3" fill="#fff" opacity=".7"/>`).join("")}<circle cx="350" cy="34" r="16" fill="#f4ecd0" opacity=".85"/>${bld}<g transform="translate(100 120)"><rect x="-18" y="-26" width="36" height="24" fill="${c}" stroke="#000" stroke-opacity=".4"/><text y="-8" text-anchor="middle" font-size="16">${G.e}</text></g>${ic}</svg>`;
   }
-  function qgUI() {
+  function qgUI_() {
     const box = $("qgBox"),
       k = QGM,
       G = k && gqOf(k),
@@ -41707,7 +41751,7 @@ select,
     gqRefresh();
   }
   /* no mapa: o QG de cada gangue, quando já sabes onde fica */
-  function qgSVG(k) {
+  function qgSVG_(k) {
     return Object.entries(qgL())
       .map(([g, Q]) => {
         if (!qgKnown(g)) return "";
@@ -41719,7 +41763,7 @@ select,
       })
       .join("");
   }
-  function qgCard(G) {
+  function qgCard_(G) {
     const k = G.k,
       Q = qgL()[k],
       kn = qgKnown(k),
@@ -41760,7 +41804,7 @@ select,
     ];
   }
   /* quem trabalha onde: as pessoas de cada zona repartem-se pelos negócios e pontos de controlo dessa zona */
-  function staffMap() {
+  function staffMap_() {
     if (staffMap.c && staffMap.c.n === D.length) return staffMap.c;
     const bz = {},
       pc = {},
@@ -41790,17 +41834,17 @@ select,
     return (staffMap().bz[c.i] || []).map((i) => D[i]);
   }
   /* cada carta do pessoal que tens dá +5% ao rendimento do negócio (até +20%) */
-  function bzStaffMult(c) {
+  function bzStaffMult_(c) {
     const n = bzStaff(c).filter((x) => cnt[x.i]).length;
     return 1 + Math.min(0.2, 0.05 * n);
   }
-  function bzStaffHTML(c) {
+  function bzStaffHTML_(c) {
     const L = bzStaff(c);
     if (!L.length) return "";
     const n = L.filter((x) => cnt[x.i]).length;
     return `<div class="bzs bzst"><strong>👥 Pessoal do negócio</strong><p>Cada carta do pessoal que tens dá +5% ao rendimento (até +20%). Agora: <b>+${Math.round((bzStaffMult(c) - 1) * 100)}%</b> (${n} de ${L.length}).</p><div class="stfl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div></div>`;
   }
-  function bzStaffMini(c) {
+  function bzStaffMini_(c) {
     const L = bzStaff(c);
     if (!L.length || !(cnt[c.i] || biz[c.i])) return "";
     return `<p class="zd">👥 Pessoal: ${L.map((x) => (cnt[x.i] ? esc(x.nm) : "❔")).join(", ")} · +5% por cada carta que tens</p>`;
@@ -41824,7 +41868,7 @@ select,
       : `+${p.b}% nos golpes em ${p.z}`;
   }
   /* bónus dos pontos de controlo nos golpes */
-  function pcB(g) {
+  function pcB_(g) {
     let b = 0;
     pcL().forEach((p) => {
       if (!pcOwn(p)) return;
@@ -41833,7 +41877,7 @@ select,
     });
     return b;
   }
-  function pcSVG(k) {
+  function pcSVG_(k) {
     return pcL()
       .map((p) => {
         const z = Z.find((x) => x[0] === p.z);
@@ -41857,7 +41901,7 @@ select,
   function goTier() {
     return Math.min(8, Math.floor((ST.win || 0) / 6));
   }
-  function goScale() {
+  function goScale_() {
     const t = goTier();
     if (goScale.t === t) return;
     goScale.t = t;
@@ -41879,7 +41923,7 @@ select,
       g.slots = g.slots0.concat(add).slice(0, Math.max(10, g.slots0.length));
     });
   }
-  function goBanner() {
+  function goBanner_() {
     const t = goTier(),
       nx = (t + 1) * 6 - (ST.win || 0);
     return `<div class="gotier"><b>📈 Nível dos golpes: ${t}</b><small>${t ? `+${t * 10}% de recompensa, mais difíceis${t >= 2 ? " e com mais gente na equipa" : ""}. ` : "Os golpes crescem contigo. "}${t < 8 ? `Sobe de nível daqui a ${nx} ${nx === 1 ? "golpe concluído" : "golpes concluídos"}.` : "Nível máximo."}</small></div>`;
@@ -42003,7 +42047,7 @@ ${dg ? `<g transform="translate(18 120)"><foreignObject width="70" height="84"><
 <text x="316" y="76" text-anchor="middle" font-size="9" font-family="Inter" font-weight="800" fill="#ffcc4d">${"★".repeat(L[k] || 0)}${"☆".repeat(3 - (L[k] || 0))}</text>
 </svg>`;
   }
-  function base2HTML() {
+  function base2HTML_() {
     const L = BS.lv || {},
       tot = Object.values(L).reduce((a, v) => a + v, 0),
       ks = Object.keys(BROOM);
@@ -42087,6 +42131,228 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
+  /* ================= Invicta 15.7: guarda-costas ================= */
+  /* As funções novas correm dentro de um try: se alguma falhar com os dados de alguém, o erro fica no diagnóstico
+     e a app continua a abrir (um erro no arranque deixava os menus parados). */
+  function fichaPoster() {
+    try {
+      return fichaPoster_();
+    } catch (e) {
+      errLog("fichaPoster: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function pcSVG(k) {
+    try {
+      return pcSVG_(k);
+    } catch (e) {
+      errLog("pcSVG: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function qgSVG(k) {
+    try {
+      return qgSVG_(k);
+    } catch (e) {
+      errLog("qgSVG: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function qgCard(G) {
+    try {
+      return qgCard_(G);
+    } catch (e) {
+      errLog("qgCard: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function bzStaffMult(c) {
+    try {
+      return bzStaffMult_(c);
+    } catch (e) {
+      errLog("bzStaffMult: " + (e && e.message), e && e.stack);
+      return 1;
+    }
+  }
+  function bzStaffMini(c) {
+    try {
+      return bzStaffMini_(c);
+    } catch (e) {
+      errLog("bzStaffMini: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function bzStaffHTML(c) {
+    try {
+      return bzStaffHTML_(c);
+    } catch (e) {
+      errLog("bzStaffHTML: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function mpLabels(k) {
+    try {
+      return mpLabels_(k);
+    } catch (e) {
+      errLog("mpLabels: " + (e && e.message), e && e.stack);
+      return new Set(Z.map((z) => z[0]));
+    }
+  }
+  function base2HTML() {
+    try {
+      return base2HTML_();
+    } catch (e) {
+      errLog("base2HTML: " + (e && e.message), e && e.stack);
+      return `<div class="bs2"><p>Não foi possível desenhar a base. Tenta outra vez daqui a pouco.</p></div>`;
+    }
+  }
+  function pcB(g) {
+    try {
+      return pcB_(g);
+    } catch (e) {
+      errLog("pcB: " + (e && e.message), e && e.stack);
+      return 0;
+    }
+  }
+  function goScale() {
+    try {
+      return goScale_();
+    } catch (e) {
+      errLog("goScale: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function goBanner() {
+    try {
+      return goBanner_();
+    } catch (e) {
+      errLog("goBanner: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function dyFirst() {
+    try {
+      return dyFirst_();
+    } catch (e) {
+      errLog("dyFirst: " + (e && e.message), e && e.stack);
+      return false;
+    }
+  }
+  function dyPackOk() {
+    try {
+      return dyPackOk_();
+    } catch (e) {
+      errLog("dyPackOk: " + (e && e.message), e && e.stack);
+      return true;
+    }
+  }
+  function dyPackLeft() {
+    try {
+      return dyPackLeft_();
+    } catch (e) {
+      errLog("dyPackLeft: " + (e && e.message), e && e.stack);
+      return 0;
+    }
+  }
+  function fpAfter(j) {
+    try {
+      return fpAfter_(j);
+    } catch (e) {
+      errLog("fpAfter: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function fbCheck() {
+    try {
+      return fbCheck_();
+    } catch (e) {
+      errLog("fbCheck: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function dlEqTag(x, k, mine) {
+    try {
+      return dlEqTag_(x, k, mine);
+    } catch (e) {
+      errLog("dlEqTag: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function dlFx(x, k, how, mine) {
+    try {
+      return dlFx_(x, k, how, mine);
+    } catch (e) {
+      errLog("dlFx: " + (e && e.message), e && e.stack);
+      return [];
+    }
+  }
+  function artBody(c, L, u, o) {
+    try {
+      return artBody_(c, L, u, o);
+    } catch (e) {
+      errLog("artBody: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function artFace(c, L) {
+    try {
+      return artFace_(c, L);
+    } catch (e) {
+      errLog("artFace: " + (e && e.message), e && e.stack);
+      return "";
+    }
+  }
+  function skylineP(col, i) {
+    try {
+      return skylineP_(col, i);
+    } catch (e) {
+      errLog("skylineP: " + (e && e.message), e && e.stack);
+      return skyline(col);
+    }
+  }
+  function qgUI() {
+    try {
+      return qgUI_();
+    } catch (e) {
+      errLog("qgUI: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function ngUI() {
+    try {
+      return ngUI_();
+    } catch (e) {
+      errLog("ngUI: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function fprUI() {
+    try {
+      return fprUI_();
+    } catch (e) {
+      errLog("fprUI: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function mpLayout() {
+    try {
+      return mpLayout_();
+    } catch (e) {
+      errLog("mpLayout: " + (e && e.message), e && e.stack);
+      return undefined;
+    }
+  }
+  function staffMap() {
+    try {
+      return staffMap_();
+    } catch (e) {
+      errLog("staffMap: " + (e && e.message), e && e.stack);
+      return ({ n: D.length, bz: {}, pc: {} });
+    }
+  }
+  try {
+    chatMore();
+  } catch (e) {}
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
     if (PH.size) {

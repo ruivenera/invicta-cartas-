@@ -436,12 +436,12 @@
     });
     return out;
   }
-  function dlEqTag(x, k, mine) {
+  function dlEqTag_(x, k, mine) {
     if (k == null) return "";
     const L = dlEqItems(x, k, mine !== false);
     return L.length ? `<span class="dleq">${L.map((it) => `${{ gun: "🎯", car: "🚗", gear: "🧰", food: "🍽️", lux: "⌚" }[it.kind] || "✨"}+${eqPts(it)}`).join(" ")}</span>` : "";
   }
-  function dlFx(x, k, how, mine) {
+  function dlFx_(x, k, how, mine) {
     return dlEqItems(x, k, mine).map((it) => ({ c: it, me: mine, how: it.kind === "food" ? "food" : how || "atk", t: `+${eqPts(it)} ${STN[k]}` }));
   }
   function dlFxHTML(L) {

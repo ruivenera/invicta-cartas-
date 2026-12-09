@@ -62,10 +62,11 @@
   /* empurra um ponto para fora da água (rio e mar), para o lado de onde veio */
   function mpDry(A, R) {
     for (const [px, py, hw] of mpRivers()) {
+      const need = hw + R;
       let dx = A.x - px,
-        dy = A.y - py,
-        d = Math.hypot(dx, dy),
-        need = hw + R;
+        dy = A.y - py;
+      if (dx >= need || dx <= -need || dy >= need || dy <= -need) continue;
+      let d = Math.hypot(dx, dy);
       if (d >= need) continue;
       if (d < 0.5) {
         dx = 0;
@@ -81,10 +82,47 @@
   }
   /* arruma tudo o que se põe no mapa: negócios, negociantes, pontos de controlo e QG.
      Ninguém fica em cima de ninguém, nem dos centros das zonas, dos golpes e dos sítios, nem dentro de água. */
-  function mpLayout() {
+  function mpLayout_() {
     const key = BIZ.length + ":" + Z.length + ":3";
     if (mpLayout.k === key) return;
+    /* a arrumação é sempre igual para a mesma versão: guarda-se no telemóvel para não se refazer ao abrir */
+    const ck = "invictaMpL",
+      ver = (typeof APPV !== "undefined" ? APPV : "") + ":" + key + ":" + ngL().length + ":" + pcL().length;
+    try {
+      const S = JSON.parse(localStorage.getItem(ck) || "null");
+      if (S && S.v === ver) {
+        BIZ.forEach((c) => {
+          if (c.bz.ox == null) {
+            c.bz.ox = c.bz.x;
+            c.bz.oy = c.bz.y;
+          }
+          const p = S.b[c.i];
+          if (p) {
+            c.bz.x = p[0];
+            c.bz.y = p[1];
+          }
+        });
+        ngL().forEach((N) => {
+          if (N.ox == null) {
+            N.ox = N.x;
+            N.oy = N.y;
+          }
+          const p = S.n[N.k];
+          if (p) {
+            N.x = p[0];
+            N.y = p[1];
+          }
+        });
+        mpLayout.pc = S.pc || {};
+        mpLayout.qg = S.qg || {};
+        mpLayout.k = key;
+        return;
+      }
+    } catch (e) {}
+    /* sem nada guardado: só se arruma quando se abre o mapa, para não atrasar a abertura da app */
+    if (document.body.dataset.v !== "mapa" && (location.hash || "").replace("#", "") !== "mapa") return;
     mpLayout.k = key;
+    mpInit.k = null;
     const M = [],
       add = (o) => M.push(Object.assign(o, { x: o.ox, y: o.oy }));
     BIZ.forEach((c) => {
@@ -112,7 +150,8 @@
     const F = Z.map((z) => [z[1], z[2], 34])
       .concat(Object.values(GPOS).map((p) => [p[0], p[1], 30]))
       .concat(POI.map((p) => [p[2], p[3], 24]));
-    for (let it = 0; it < 220; it++) {
+    for (let it = 0; it < 150; it++) {
+      const dry = it % 5 === 4 || it === 149;
       for (let a = 0; a < M.length; a++) {
         const A = M[a];
         for (let b = a + 1; b < M.length; b++) {
@@ -152,7 +191,7 @@
         }
         A.x += (A.ox - A.x) * 0.015;
         A.y += (A.oy - A.y) * 0.015;
-        mpDry(A, A.r * 0.55);
+        if (dry) mpDry(A, A.r * 0.55);
       }
     }
     mpLayout.pc = {};
@@ -169,9 +208,15 @@
       } else if (m.t === "p") mpLayout.pc[m.k] = [x, y];
       else mpLayout.qg[m.k] = [x, y];
     });
+    try {
+      const S = { v: ver, b: {}, n: {}, pc: mpLayout.pc, qg: mpLayout.qg };
+      BIZ.forEach((c) => (S.b[c.i] = [c.bz.x, c.bz.y]));
+      ngL().forEach((N) => (S.n[N.k] = [N.x, N.y]));
+      localStorage.setItem(ck, JSON.stringify(S));
+    } catch (e) {}
   }
   /* etiquetas das zonas que cabem sem se tapar umas às outras, para o tamanho atual dos ícones */
-  function mpLabels(k) {
+  function mpLabels_(k) {
     const imp = (n) => D.filter((c) => c.pl === n).length + BIZ.filter((c) => c.pl === n).length * 3 + (["Baixa", "Gaia", "Matosinhos", "Espinho", "Maia", "Póvoa de Varzim"].includes(n) ? 100 : 0),
       L = Z.map(([n, x, y, sd]) => {
         const w = (n.length * 7.6 + 18) * k,

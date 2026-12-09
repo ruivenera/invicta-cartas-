@@ -31,18 +31,18 @@
     };
     return Math.round((p(b) - p(a)) / 864e5);
   }
-  function dyPackOk() {
+  function dyPackOk_() {
     return !DY.p || dyDays(DY.p, today()) >= 3;
   }
-  function dyPackLeft() {
+  function dyPackLeft_() {
     return DY.p ? Math.max(0, 3 - dyDays(DY.p, today())) : 0;
   }
   /* no dia em que se começa não há prémio: o primeiro é o Pacote Dourado do dia seguinte */
-  function dyFirst() {
+  function dyFirst_() {
     return !!(ST.ini && !ST.g1 && dkey(new Date(ST.ini)) === today());
   }
   /* ---------- o primeiro negócio que sair fica teu sem pagar ---------- */
-  function fbCheck() {
+  function fbCheck_() {
     if (ST.fb) return;
     if (BIZ.some((c) => biz[c.i])) {
       ST.fb = 1;
@@ -62,7 +62,7 @@
     }, 400);
   }
   /* ---------- ficha criminal: o cartaz mostra quem fez o último golpe ---------- */
-  function fichaPoster() {
+  function fichaPoster_() {
     const pp = document.querySelector(".poster .pp"),
       nm = document.querySelector(".poster .nm");
     if (!pp) return;
@@ -202,10 +202,10 @@
     if (!fpMember(pid)) return;
     TRD = null;
     FPRF = pid;
-    fpUI();
+    fprUI();
     if (!$("dFam").open) $("dFam").showModal();
   }
-  function fpUI() {
+  function fprUI_() {
     const box = $("famDlg"),
       v = famLoad(),
       j = v.st,
@@ -260,12 +260,12 @@
     if (r.j && r.j.ok) {
       if ($("fpTx")) $("fpTx").value = "";
       famView(r.j);
-      fpUI();
+      fprUI();
       sfx("click");
     } else toast("💬 " + ((r.j && r.j.err) || "Não deu para enviar."));
   }
   /* depois de cada sincronização: avisa de mensagens novas e atualiza o perfil aberto */
-  function fpAfter(j) {
+  function fpAfter_(j) {
     const v = famLoad(),
       L = ((j && j.dm) || []).filter((x) => x.para === v.pid),
       top = L.reduce((a, x) => Math.max(a, x.id), 0);
@@ -275,7 +275,7 @@
       v.dms = top;
       if (x && !(FPRF === x.de && $("dFam") && $("dFam").open)) toast(`💬 ${famName(x.de)}: ${x.tx.slice(0, 80)}`);
     }
-    if ($("dFam") && $("dFam").open && FPRF && !TRD) fpUI();
+    if ($("dFam") && $("dFam").open && FPRF && !TRD) fprUI();
   }
   document.addEventListener("click", (e) => {
     const t = e.target;
@@ -315,4 +315,3 @@
     },
     true,
   );
-  chatMore();

@@ -21,7 +21,7 @@
     ];
   }
   /* quem trabalha onde: as pessoas de cada zona repartem-se pelos negócios e pontos de controlo dessa zona */
-  function staffMap() {
+  function staffMap_() {
     if (staffMap.c && staffMap.c.n === D.length) return staffMap.c;
     const bz = {},
       pc = {},
@@ -51,17 +51,17 @@
     return (staffMap().bz[c.i] || []).map((i) => D[i]);
   }
   /* cada carta do pessoal que tens dá +5% ao rendimento do negócio (até +20%) */
-  function bzStaffMult(c) {
+  function bzStaffMult_(c) {
     const n = bzStaff(c).filter((x) => cnt[x.i]).length;
     return 1 + Math.min(0.2, 0.05 * n);
   }
-  function bzStaffHTML(c) {
+  function bzStaffHTML_(c) {
     const L = bzStaff(c);
     if (!L.length) return "";
     const n = L.filter((x) => cnt[x.i]).length;
     return `<div class="bzs bzst"><strong>👥 Pessoal do negócio</strong><p>Cada carta do pessoal que tens dá +5% ao rendimento (até +20%). Agora: <b>+${Math.round((bzStaffMult(c) - 1) * 100)}%</b> (${n} de ${L.length}).</p><div class="stfl">${L.map((x) => (cnt[x.i] ? `<button class="stp" data-i="${x.i}"><span class="im">${pic(x)}</span><small>${esc(x.nm.split(" ")[0])}</small></button>` : `<span class="stp lk"><span class="im">❔</span><small>${esc((x.role || "").split(" ")[0])}</small></span>`)).join("")}</div></div>`;
   }
-  function bzStaffMini(c) {
+  function bzStaffMini_(c) {
     const L = bzStaff(c);
     if (!L.length || !(cnt[c.i] || biz[c.i])) return "";
     return `<p class="zd">👥 Pessoal: ${L.map((x) => (cnt[x.i] ? esc(x.nm) : "❔")).join(", ")} · +5% por cada carta que tens</p>`;
@@ -85,7 +85,7 @@
       : `+${p.b}% nos golpes em ${p.z}`;
   }
   /* bónus dos pontos de controlo nos golpes */
-  function pcB(g) {
+  function pcB_(g) {
     let b = 0;
     pcL().forEach((p) => {
       if (!pcOwn(p)) return;
@@ -94,7 +94,7 @@
     });
     return b;
   }
-  function pcSVG(k) {
+  function pcSVG_(k) {
     return pcL()
       .map((p) => {
         const z = Z.find((x) => x[0] === p.z);
@@ -118,7 +118,7 @@
   function goTier() {
     return Math.min(8, Math.floor((ST.win || 0) / 6));
   }
-  function goScale() {
+  function goScale_() {
     const t = goTier();
     if (goScale.t === t) return;
     goScale.t = t;
@@ -140,7 +140,7 @@
       g.slots = g.slots0.concat(add).slice(0, Math.max(10, g.slots0.length));
     });
   }
-  function goBanner() {
+  function goBanner_() {
     const t = goTier(),
       nx = (t + 1) * 6 - (ST.win || 0);
     return `<div class="gotier"><b>📈 Nível dos golpes: ${t}</b><small>${t ? `+${t * 10}% de recompensa, mais difíceis${t >= 2 ? " e com mais gente na equipa" : ""}. ` : "Os golpes crescem contigo. "}${t < 8 ? `Sobe de nível daqui a ${nx} ${nx === 1 ? "golpe concluído" : "golpes concluídos"}.` : "Nível máximo."}</small></div>`;

@@ -92,7 +92,7 @@
           : `<path d="M20 170V96h200v74Z" fill="${shade(c, 0.85)}"/><path d="M40 110h160M40 124h160M40 138h160" stroke="#fff" stroke-opacity=".15"/><path d="M270 170V60h8v110ZM274 64l90 20M274 64l-30 18" stroke="#f2c230" stroke-width="5" fill="none"/><path d="M0 172h400v28H0Z" fill="#0f2c3a"/><path d="M300 178h70l-8 10h-56Z" fill="#cfd6dc"/>`;
     return `<svg class="qgart" viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="qgsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="${shade(c, 0.6)}"/></linearGradient></defs><rect width="400" height="200" fill="url(#qgsk)"/>${[40, 120, 210, 330, 370].map((x, n) => `<circle cx="${x}" cy="${18 + (n % 3) * 9}" r="1.3" fill="#fff" opacity=".7"/>`).join("")}<circle cx="350" cy="34" r="16" fill="#f4ecd0" opacity=".85"/>${bld}<g transform="translate(100 120)"><rect x="-18" y="-26" width="36" height="24" fill="${c}" stroke="#000" stroke-opacity=".4"/><text y="-8" text-anchor="middle" font-size="16">${G.e}</text></g>${ic}</svg>`;
   }
-  function qgUI() {
+  function qgUI_() {
     const box = $("qgBox"),
       k = QGM,
       G = k && gqOf(k),
@@ -259,7 +259,7 @@
     gqRefresh();
   }
   /* no mapa: o QG de cada gangue, quando já sabes onde fica */
-  function qgSVG(k) {
+  function qgSVG_(k) {
     return Object.entries(qgL())
       .map(([g, Q]) => {
         if (!qgKnown(g)) return "";
@@ -271,7 +271,7 @@
       })
       .join("");
   }
-  function qgCard(G) {
+  function qgCard_(G) {
     const k = G.k,
       Q = qgL()[k],
       kn = qgKnown(k),

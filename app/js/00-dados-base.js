@@ -6,7 +6,7 @@
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "15.3";
+  const APPV = "15.7";
   let errShown = false;
   function errLog(m, st) {
     try {
