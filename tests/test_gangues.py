@@ -54,7 +54,8 @@ def test_emboscar_uma_carrinha(app):
     app.ev("msSet('mapa')")
     app.page.wait_for_timeout(300)
     assert app.ev("document.querySelectorAll('#mk .gqv').length") == len(vs) - 1
-    assert app.ev("document.querySelectorAll('#mk .gqb').length") >= 15
+    # cada zona de gangue tem um círculo fixo da cor dela
+    assert app.ev("document.querySelectorAll('#mk circle.gqz').length") == app.ev("gqL().reduce((a,G)=>a+G.z.filter(z=>Z.some(x=>x[0]===z)).length,0)")
     assert app.errors == []
 
 

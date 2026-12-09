@@ -187,11 +187,11 @@
       rt = IN.d === d,
       won = rt && IN.w === d,
       sh = Object.keys(SH).filter((i) => cnt[i]).length;
-    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div><div class="tdg">
-   <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
+    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr && DY.p === d ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div><div class="tdg">
+   <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Prémio diário</strong><small>${dyFirst() ? "Amanhã: 1 Pacote Dourado" : `${fr ? "✅ Recolhido" : "Toca para recolher"} · ${dyPackOk() || (ST.ini && !ST.g1) ? "com pacote" : `pacote daqui a ${dyPackLeft()} d`}`}</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
-   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${!ulOk("riv") ? "" : RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button>${ulOk("neg") ? `<button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>` : ""}${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() && ulOk("mn") ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
+   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${!ulOk("riv") ? "" : RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque: ${esc(rvG().n)}</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button>${ulOk("neg") ? `<button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>` : ""}${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() && ulOk("mn") ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
     fillLast(el.querySelector(".tdg"));
     cycUI();
   }
@@ -342,19 +342,22 @@
   function rvStart() {
     const l = rvOwnBiz();
     if (!l.length) return;
-    const c = l[Math.floor(Math.random() * l.length)];
-    RV.a = { b: c.i, t: Date.now(), end: rvH(3) };
+    const c = l[Math.floor(Math.random() * l.length)],
+      G = rvNextG();
+    RV.gi = (RV.gi || 0) + 1;
+    RV.a = { b: c.i, t: Date.now(), end: rvH(3), g: G.k };
     RV.last = null;
-    rvLog(`🚨 Os Corvos atacaram o ${c.nm}.`);
+    rvLog(`🚨 ${G.n} ${rvVb(G.n, "atacaram", "atacou")} o ${c.nm}.`);
     save();
     rvBadge();
     sfx("click");
-    toast(`🐦‍⬛ Os Corvos estão a atacar o teu ${c.nm}! Tens 3 horas para responder em 🎯 Golpes › ⚔️ Rivais.`);
+    toast(`${G.e} ${G.n} ${rvVb(G.n, "estão", "está")} a atacar o teu ${c.nm}! Tens 3 horas para responder em 🎯 Golpes › ⚔️ Rivais.`);
     todayUI();
     if (GSUB === "rivais") rivUI();
   }
   function rvLose(auto) {
-    const c = D[RV.a.b],
+    const G = rvG(),
+      c = D[RV.a.b],
       p = Math.floor(pend(c));
     if (biz[c.i]) biz[c.i] = Date.now();
     const sj = Math.floor(sujo * 0.15 * (1 - 0.25 * ((BS.lv || {}).cof || 0)) * (bzSec(c.i) ? 0.5 : 1));
@@ -370,14 +373,15 @@
     RV.l++;
     RV.a = null;
     RV.next = rvH(6 + Math.random() * 5);
-    const tx = RVLOSE[Math.floor(Math.random() * RVLOSE.length)].replace("{a}", "A equipa");
+    const LL = rvLines(G.k, false),
+      tx = LL[Math.floor(Math.random() * LL.length)].replace("{a}", "A equipa");
     RV.last = { win: false, h: auto ? "Chegaram tarde" : "Perderam a rua", x: tx, d: `Levaram ${lost} do ${c.nm}.` };
     rvLog(`❌ ${c.nm}: levaram ${lost}.`);
     save();
     hud();
     rvBadge();
     todayUI();
-    toast(auto ? `🐦‍⬛ Enquanto estavas fora, os Corvos assaltaram o ${c.nm}: levaram ${lost}.` : `🐦‍⬛ Os Corvos levaram ${lost} do ${c.nm}.`);
+    toast(auto ? `${G.e} Enquanto estavas fora, ${rvLow(G.n)} ${rvVb(G.n, "assaltaram", "assaltou")} o ${c.nm}: ${rvVb(G.n, "levaram", "levou")} ${lost}.` : `${G.e} ${G.n} ${rvVb(G.n, "levaram", "levou")} ${lost} do ${c.nm}.`);
     if (GSUB === "rivais") rivUI();
   }
   /* forced: o resultado do duelo de defesa (Invicta 15.1) */
@@ -389,6 +393,7 @@
       return;
     }
     const s = rvSel(),
+      G = rvG(),
       c = D[RV.a.b],
       win = forced != null ? !!forced : Math.random() * 100 < ch,
       a = s.length ? D[s[0]].nm : "A equipa";
@@ -408,8 +413,8 @@
       RV.last = {
         win: true,
         h: "Negócio defendido",
-        x: RVWIN[Math.floor(Math.random() * RVWIN.length)].replace("{a}", a),
-        d: `+${eur(r)} sujos que os Corvos deixaram para trás.${RV.w % 2 === 0 && RV.lv < 5 ? " Os Corvos vão voltar mais fortes." : ""}`,
+        x: ((L) => L[Math.floor(Math.random() * L.length)])(rvLines(G.k, true)).replace("{a}", a),
+        d: `+${eur(r)} sujos que ${rvLow(G.n)} ${rvVb(G.n, "deixaram", "deixou")} para trás.${G.k === "R" && RV.w % 2 === 0 && RV.lv < 5 ? " Os Corvos vão voltar mais fortes." : ""}`,
       };
       rvLog(`🛡️ ${c.nm} defendido por ${s.map((i) => D[i].nk).join(", ")} (+${eur(r)}).`);
       save();
@@ -530,23 +535,24 @@
   function rivUI() {
     const el = $("rivBox");
     if (!el) return;
-    const boss = D.find((c) => c.nm === "Vítor Corvo"),
+    const HG = RV.a ? rvG() : rvNextG(),
+      boss = rvBoss(HG.k),
       own = rvOwnBiz(),
       s = rvSel(),
       it = rvIntel();
     const stars = "★".repeat(RV.lv) + "☆".repeat(5 - RV.lv);
-    let h = dfCard() + `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">🐦‍⬛</span>`}</span><div><small>Gangue rival</small><strong>Os Corvos</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de ${D.filter((c) => c.f === "R").length} cartas dos Corvos${it >= 3 ? " · espiar 2 vezes na defesa" : ""}</p></div></div>`;
+    let h = dfCard() + `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">${HG.e}</span>`}</span><div><small>${RV.a ? "Está a atacar" : "Próxima a atacar"}</small><strong>${HG.e} ${esc(HG.n)}</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de ${D.filter((c) => c.f === "R").length} cartas dos Corvos${it >= 3 ? " · espiar 2 vezes na defesa" : ""}</p></div></div>`;
     if (RV.last)
       h += `<div class="rvres ${RV.last.win ? "w" : "l"}"><strong>${RV.last.win ? "✅" : "❌"} ${esc(RV.last.h)}</strong><p>${esc(RV.last.x)}</p><small>${esc(RV.last.d)}</small></div>`;
     if (RV.a) {
       const c = D[RV.a.b];
       h += `<div class="rva"><div class="rvat"><span class="im">${pic(c)}</span><div><strong>🚨 Ataque ao ${esc(c.nm)}</strong><p>⏳ Tens ${rvLeft()} para responder. Se não fizeres nada, levam a receita do negócio e 15% do dinheiro sujo.</p></div></div></div>`;
     } else if (!own.length)
-      h += `<p class="rvcalm">Os Corvos só atacam quem tem negócios. Compra um negócio no 🗺️ Mapa e eles aparecem.</p>`;
+      h += `<p class="rvcalm">As gangues só atacam quem tem negócios. Quando tiveres o primeiro, os Corvos, a Confraria das Pipas e os Lobos da Lota começam a revezar-se.</p>`;
     else {
       const m = (RV.next || 0) - Date.now(),
         z = own[Math.floor(Date.now() / 3.6e6) % own.length];
-      h += `<p class="rvcalm">🐦‍⬛ Dizem que os Corvos andam a rondar o ${esc(z.nm)}. ${RV.wdone ? "Esta semana já atacaram. Voltam para a semana, noutro dia." : "Atacam uma vez por semana, num dia diferente. Esta semana ainda não apareceram."}</p>`;
+      h += `<p class="rvcalm">${HG.e} Dizem que ${rvLow(HG.n)} ${rvVb(HG.n, "andam", "anda")} a rondar o ${esc(z.nm)}. ${RV.wdone ? "Esta semana já houve ataque. Para a semana é a vez de outra gangue." : "Há um ataque por semana, num dia diferente, e as gangues revezam-se: Corvos, Lobos da Lota, Confraria das Pipas."}</p>`;
     }
     const cnd = rvCands().sort((a, b) => defPow(b) - defPow(a)),
       show = [...s.map((i) => D[i]), ...cnd.filter((c) => !s.includes(c.i)).slice(0, 9)];

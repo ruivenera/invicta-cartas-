@@ -644,6 +644,18 @@
       if (r.ob) OB = Object.assign(OB, r.ob);
       if (r.dg) DG = Object.assign(DG, r.dg);
     }
+    /* Invicta 15.4: quem começa do zero não recebe prendas (Sónia, cães, kit, negócio). Só os 3 pacotes de iniciante,
+       com uma pessoa e um equipamento garantidos para o primeiro golpe, e um Pacote Dourado no dia seguinte. */
+    if (!r) {
+      ST.v13 = 1;
+      ST.dogs = 1;
+      ST.kit = 1;
+      ST.sp = 3;
+      ST.ini = Date.now();
+      // os presentes antigos de atualização não são para quem começa agora
+      ST.znI = 1;
+      ST.opg = 1;
+    }
   } catch (e) {}
   try {
     CFG = Object.assign(CFG, JSON.parse(localStorage.getItem("invictaCfg") || "{}"));
@@ -866,11 +878,11 @@
     ["preto", "#25252e"],
   ];
   const VGM = [
-    { nm: "Sónia Soares", e: "📋", fx: "+4 segundos nos minijogos com tempo e +3% nos golpes com plano.", p: { k: "gift", t: "Prenda de boas-vindas: a mãe chega sempre primeiro." } },
-    { nm: "Nuno Venera", e: "🔧", fx: "No alarme de fios, risca um fio errado. +2% em cada escolha da fuga.", p: { k: "wires", t: "Prova do mecânico: corta o fio certo três vezes seguidas." } },
-    { nm: "Alessandra Fidalgo", e: "🔐", fx: "No cofre, a zona verde fica maior e o disco de combinação aceita um número ao lado.", p: { k: "combo", t: "Prova da especialista: abre um disco de três números sem errar nenhum." } },
-    { nm: "Carlos Fidalgo", e: "😂", fx: "Nos imprevistos, conta uma anedota: resulta sempre e dá +8%.", p: { k: "rol", n: 1, t: "Acerta na roleta da entrada. O Carlos só entra na equipa de quem tem sorte." } },
-    { nm: "Palmira Félix", e: "💶", fx: "+10% de lucro em todos os golpes ganhos.", p: { k: "lav", n: 20000, t: "Lava 20 000 € de dinheiro sujo. A Madrinha quer as contas em ordem." } },
+    { nm: "Sónia Soares", e: "📋", fx: "+4 segundos nos minijogos com tempo e +3% nos golpes com plano.", p: { k: "plan", n: 5, t: "Conclui 5 golpes com um plano da sala de planeamento. A Sónia só confia em quem planeia." } },
+    { nm: "Nuno Venera", e: "🔧", fx: "No alarme de fios, risca um fio errado. +2% em cada escolha da fuga.", p: { k: "wires", t: "Prova do mecânico: corta o fio certo cinco vezes seguidas." } },
+    { nm: "Alessandra Fidalgo", e: "🔐", fx: "No cofre, a zona verde fica maior e o disco de combinação aceita um número ao lado.", p: { k: "combo", t: "Prova da especialista: abre um disco de quatro números sem errar nenhum." } },
+    { nm: "Carlos Fidalgo", e: "😂", fx: "Nos imprevistos, conta uma anedota: resulta sempre e dá +8%.", p: { k: "rol", n: 3, t: "Acerta 3 vezes na roleta da entrada. O Carlos só entra na equipa de quem tem sorte." } },
+    { nm: "Palmira Félix", e: "💶", fx: "+10% de lucro em todos os golpes ganhos.", p: { k: "lav", n: 60000, t: "Lava 60 000 € de dinheiro sujo. A Madrinha quer as contas em ordem." } },
     { nm: "António Júlio Soares", e: "🚓", fx: "−10 de alerta no início do golpe e menos um carro da polícia na perseguição.", p: { k: "all", n: 5, t: "Junta as cartas dos outros cinco mestres. O Patriarca é o último a entrar." } },
   ];
   const SCH = [

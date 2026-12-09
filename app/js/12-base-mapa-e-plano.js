@@ -99,7 +99,7 @@
   <div class="ngact"><button class="bb col" data-ncol ${pc < 1 ? "disabled" : ""}>💶 Recolher tudo</button>${pd >= 1 ? `<button class="bb" data-vdmap>🚐 Vender mercadoria</button>` : ""}<button class="bb buy" data-nlav ${la < 1 || sujo < 1 ? "disabled" : ""}>🧺 Lavar tudo</button></div><p class="hbase ngpj">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo na mão: <b>${eur(Math.floor(sujo))}</b></p>`;
     h = mbBox() + h;
     if (!own.length) {
-      morph(el, h + `<p class="rvcalm">Ainda não tens negócios. Escolhe o negócio grátis acima ou vai a 🛒 À venda: com a carta da marca, compras o negócio e começa a render.</p>`);
+      morph(el, h + `<p class="rvcalm">Ainda não tens negócios. O primeiro negócio que te sair num pacote fica teu sem pagar. Depois, em 🛒 À venda, compras os outros com a carta do negócio.</p>`);
       return;
     }
     h += `<div class="ngl">${own
@@ -379,14 +379,14 @@
       )
       .join("")}</div>`;
   }
-  /* --- equipas guardadas: editor de 4 pessoas --- */
+  /* --- equipas guardadas: editor de 8 pessoas (um especialista de cada área) --- */
   function tmEdUI() {
     const el = $("tmEd");
     if (!el) return;
     el.innerHTML = [0, 1, 2]
       .map((j) => {
         const T = TM[j] || { c: [] },
-          c4 = [0, 1, 2, 3].map((k) => (T.c[k] != null && D[T.c[k]] && cnt[T.c[k]] ? D[T.c[k]] : null));
+          c4 = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => (T.c[k] != null && D[T.c[k]] && cnt[T.c[k]] ? D[T.c[k]] : null));
         return `<div class="tme2"><strong>⭐ Equipa ${"ABC"[j]}</strong><div class="tm4">${c4.map((c, k) => `<button class="tm4b ${c ? "on" : ""} ${TMP && TMP.j === j && TMP.k === k ? "sel" : ""}" data-tmp="${j}:${k}">${c ? `<span class="im">${pic(c)}</span><small>${esc(c.nk)}</small>` : `<em>➕</em><small>Pessoa ${k + 1}</small>`}</button>`).join("")}</div>${TMP && TMP.j === j ? tmPick(j, TMP.k) : ""}</div>`;
       })
       .join("");
@@ -536,8 +536,8 @@
     if (ts) {
       const [j, k, i] = ts.dataset.tmset.split(":").map(Number);
       TM[j] = TM[j] || { c: [] };
-      const c = TM[j].c.slice(0, 4);
-      while (c.length < 4) c.push(null);
+      const c = TM[j].c.slice(0, 8);
+      while (c.length < 8) c.push(null);
       c[k] = i >= 0 ? i : null;
       TM[j] = { c };
       if (!c.some((x) => x != null)) TM[j] = null;

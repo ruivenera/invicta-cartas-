@@ -223,7 +223,7 @@
   function openPack(gold) {
     const legend = gold === "legend";
     gold = gold === true || legend;
-    const got = [draw(gold), draw(gold), legend ? draw(WL) : draw(gold)];
+    const got = !gold && ST.sp > 0 ? spDraw() : [draw(gold), draw(gold), legend ? draw(WL) : draw(gold)];
     packs++;
     const isNew = got.map((c) => {
         const n = !cnt[c.i];
@@ -594,6 +594,7 @@
     return `<button class="bb buy" data-buy="${c.i}" ${s === "poor" ? "disabled" : ""}>🏪 Comprar · ${eur(bPrice(c))}</button>`;
   }
   function bRow(c) {
+    if (!cnt[c.i] && !biz[c.i]) return `<div class="brow s-nocard"><span class="bico" style="--bc:#9aa0ad">❓</span><div><strong>Negócio por descobrir</strong><small>Encontra a carta nos pacotes${gqOwner(c) ? ` · ${gqOwner(c).e} é d${gqOwner(c).k === "CP" ? "a" : "os"} ${esc(gqOwner(c).n.replace(/^(Os|A) /, ""))}` : ""}</small></div></div>`;
     return `<div class="brow s-${bstate(c)}"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>${eur(bInc(c))}/h · ${esc(c.r)}${biz[c.i] ? " · ✅ É teu" + (mgrC(c) ? " · 👔" : "") + (opOn(c) ? " · ☠️" : "") : ""}</small></div>${bAction(c)}</div>`;
   }
   function markers() {
@@ -606,9 +607,15 @@
     if (layers.p) s += Z.map(([n, x, y]) => `<circle class="ph ${ZPOL[n] || "psi"}" cx="${x}" cy="${y}" r="74"/>`).join("");
     if (layers.b)
       s += BIZ.map((c) => {
+        /* só se vêem os teus, os que já encontraste (com ?) e os das gangues (com o emblema delas) */
         const st = bstate(c),
-          on = sel.t === "b" && sel.v === c.i;
-        return `<g class="bm s-${st} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(c.nm)}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${c.lk.col}"/><text y="5.5" text-anchor="middle" font-size="14">${c.lk.em}</text>${st === "own" && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
+          on = sel.t === "b" && sel.v === c.i,
+          G = gqOwner(c),
+          mine = st === "own";
+        if (!mine && !G && !cnt[c.i]) return "";
+        const ic = mine ? c.lk.em : G ? G.e : "❓",
+          col = G && !mine ? G.col : c.lk.col;
+        return `<g class="bm s-${st} ${G && !mine ? "gq" : ""} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(mine || cnt[c.i] ? c.nm : G ? "Negócio de " + G.n : "Negócio")}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${col}"/><text y="5.5" text-anchor="middle" font-size="14">${ic}</text>${mine && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
       }).join("");
     if (layers.z)
       s += Z.map(([n, x, y, sd]) => {
@@ -636,9 +643,9 @@
           lk = !unlocked(gk),
           dn = !!done[g.id],
           on = sel.t === "g" && sel.v === gk;
-        return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "🔒" : dn ? "✓" : "🎯"}</text></g>`;
+        return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${lk ? "Golpe por desbloquear" : esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "❓" : dn ? "✓" : "🎯"}</text></g>`;
       }).join("");
-    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + patrolSVG(k);
+    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + patrolSVG(k);
   }
   function panel() {
     let h = "";
@@ -648,6 +655,10 @@
     }
     if (sel.t === "v") {
       $("mpanel").innerHTML = gqVanPanel(sel.v);
+      return;
+    }
+    if (sel.t === "pt") {
+      $("mpanel").innerHTML = mpPatPanel(sel.v);
       return;
     }
     if (sel.t === "z") {
@@ -663,7 +674,8 @@
       h += `<h4>👤 Quem anda por cá</h4>${ch.length ? `<div class="zc">${ch.map((c) => front(c)).join("")}</div>` : `<p class="zd">Ninguém desta série vive aqui.</p>`}`;
     } else if (sel.t === "b") {
       const c = D[sel.v];
-      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${esc(c.nm)}</h3><p class="zd">“${esc(c.nk)}”</p><p>${esc(c.bio)}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}${gqBizPanel(c)}</div></div>`;
+      const kn = cnt[c.i] || biz[c.i];
+      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${kn ? esc(c.nm) : "❓ Negócio por descobrir"}</h3><p class="zd">${kn ? `“${esc(c.nk)}”` : "Ainda não encontraste a carta deste negócio."}</p><p>${kn ? esc(c.bio) : ""}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}${gqBizPanel(c)}</div></div>`;
     } else {
       h = `<div class="pk">Golpe · ${esc(GO[sel.v].pl)}</div>` + gCard(sel.v);
     }
@@ -701,13 +713,24 @@
     $("bizInc").textContent =
       eur(incAll()) + "/h" + (BIZ.some(opOn) ? " + " + eur(BIZ.reduce((a, c) => a + (opOn(c) ? opInc(c) : 0), 0)) + " sujos/h" : "");
     $("bizN").textContent = BIZ.filter((c) => biz[c.i]).length + "/" + BIZ.length;
-    $("bizl").innerHTML = BIZ.slice()
-      .sort((a, b) => a.bz.price - b.bz.price)
-      .map(
-        (c) =>
-          `<div class="btile s-${bstate(c)}"><div class="bt"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${esc(c.nk)}</p><div class="bf"><span>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</span><span>${eur(bInc(c))}/h</span></div>${bAction(c)}<button class="bmap" data-bsel="${c.i}">🗺️ Ver no mapa</button></div>`,
-      )
-      .join("");
+    /* primeiro os teus, depois os que podes comprar e, separados, os bloqueados (com ?) */
+    const L = BIZ.slice().sort((a, b) => a.bz.price - b.bz.price),
+      tile = (c) =>
+        `<div class="btile s-${bstate(c)}"><div class="bt"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${esc(c.nk)}</p><div class="bf"><span>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</span><span>${eur(bInc(c))}/h</span></div>${bAction(c)}<button class="bmap" data-bsel="${c.i}">🗺️ Ver no mapa</button></div>`,
+      own = L.filter((c) => biz[c.i]),
+      can = L.filter((c) => !biz[c.i] && cnt[c.i]),
+      lk = L.filter((c) => !biz[c.i] && !cnt[c.i]);
+    $("bizl").innerHTML =
+      (own.length ? `<h4 class="bzsep">✅ Os teus (${own.length})</h4>${own.map(tile).join("")}` : `<p class="rvcalm bzsep">Ainda não tens negócios. O primeiro que te sair nas cartas é teu de graça.</p>`) +
+      (can.length ? `<h4 class="bzsep">🛒 Tens a carta, podes comprar (${can.length})</h4>${can.map(tile).join("")}` : "") +
+      (lk.length
+        ? `<h4 class="bzsep lk">🔒 Bloqueados (${lk.length})</h4>${lk
+            .map((c) => {
+              const G = gqOwner(c);
+              return `<div class="btile s-nocard lkd"><div class="bt"><span class="bico" style="--bc:${G ? G.col : "#9aa0ad"}">❓</span><div><strong>???</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${G ? `${G.e} Na mão d${G.k === "CP" ? "a" : "os"} ${esc(G.n.replace(/^(Os|A) /, ""))}.` : "Encontra a carta para o descobrir."}</p></div>`;
+            })
+            .join("")}`
+        : "");
   }
   function buy(i) {
     const c = D[i];
@@ -945,7 +968,7 @@
       slots: ["p", "p", "p", "car", "gun", "gear"],
       rw: 15000,
       intro: "Noite de torneio de póquer no Casino Espinhal. O cofre das fichas fica aberto durante a troca de turno.",
-      win: "Trocaram as fichas verdadeiras por fichas de chocolate. Quando deram por isso, a Dupla já estava a jantar na Madalena.",
+      win: "Trocaram as fichas verdadeiras por fichas de chocolate. Quando deram por isso, a Família já estava a jantar na Madalena.",
       lose: "Um crupiê reconheceu o Tó do Fado. O plano acabou ali mesmo, entre duas roletas.",
     },
     {
@@ -956,8 +979,8 @@
       diff: 88,
       slots: ["myth", "myth", "car", "gun", "gear", "gear"],
       rw: 50000,
-      intro: "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Dupla Venera junta tem cabeça para isto.",
-      win: "Entraram pela porta da frente e saíram pela porta da frente. O cofre ficou vazio e a Inspetora Helena ganhou mais uma fotografia para a parede. A Dupla Venera é oficialmente a lenda da Invicta.",
+      intro: "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Família Venera junta tem cabeça para isto.",
+      win: "Entraram pela porta da frente e saíram pela porta da frente. O cofre ficou vazio e a Inspetora Helena ganhou mais uma fotografia para a parede. A Família Venera é oficialmente a lenda da Invicta.",
       lose: "O alarme tocou um segundo antes do previsto. A dupla escapou pelos telhados da Baixa, mas o cofre fica para outra noite.",
     },
   ];
@@ -1168,10 +1191,10 @@
       return x;
     };
     f("g1").intro =
-      "Antes dos bancos, a equipa da Dupla Venera precisa de rodagem. O cofre da Dona Glória guarda as poupanças de meio Bolhão e tem uma fechadura dos anos 70.";
+      "Antes dos bancos, a equipa da Família Venera precisa de rodagem. O cofre da Dona Glória guarda as poupanças de meio Bolhão e tem uma fechadura dos anos 70.";
     f("g8").win = "Trocaram as fichas verdadeiras por fichas de chocolate. Quando deram por isso, a equipa já estava a jantar na Madalena.";
     f("g6").intro =
-      "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Dupla Venera junta tem cabeça para isto: o Rui e a Wadilla têm de estar os dois na equipa.";
+      "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Família Venera junta tem cabeça para isto: o Rui e a Wadilla têm de estar os dois na equipa.";
   })();
   /* ---------- Invicta 7.0: mapa e golpes novos ---------- */
   Z.push(
@@ -1632,6 +1655,7 @@
     if ($("dView").open && cur > -1) $("upg").innerHTML = upgUI(D[cur]);
   }
   function ach() {
+    fbCheck();
     try {
       znCheck();
     } catch (e) {}
@@ -1643,7 +1667,7 @@
       ["🎯", "Arsenal completo", "Junta todas as armas.", has("gun")],
       ["🧰", "Caixa de ferramentas", "Junta todo o equipamento.", has("gear")],
       ["✨", "Mítico", "Tira uma carta Mítica.", D.some((c) => c.r === "Mítica" && cnt[c.i])],
-      ["💰", "A Dupla Venera", "Junta o Rui e a Wadilla.", D.filter((c) => c.r === "Mítica").every((c) => cnt[c.i])],
+      ["💰", "A Família Venera", "Junta o Rui e a Wadilla.", D.filter((c) => c.r === "Mítica").every((c) => cnt[c.i])],
       ["⭐", "Mais procurado", "Chega às cinco estrelas.", maxW >= 5],
       ["🤑", "Milionário", "Junta 100 000 € de uma vez.", euros >= 100000],
       ["🏦", "Lendas da Invicta", "Conclui o Golpe Final.", !!done.g6],
@@ -1653,7 +1677,8 @@
       ["🗺️", "Grande Porto", "Conclui todos os golpes.", GO.every((g) => done[g.id])],
       ["🎆", "Festa na cidade", "Junta todos os eventos.", has("event")],
       ["🔓", "Mão de seda", "Abre um cofre na perfeição.", (ST.perfect || 0) > 0],
-      ["👑", "Lenda da Invicta", "Chega ao nível máximo de reputação.", rank() >= 5],
+      ["👑", "Lenda da Invicta", "Chega a Lenda da Invicta na reputação.", rank() >= 5],
+      ["🏛️", "Imortal da Invicta", "Chega ao nível máximo de reputação.", rank() >= RANKS.length - 1],
       ["🔍", "Caçador de segredos", "Descobre o teu primeiro segredo.", D.some((c) => c.kind === "sec" && cnt[c.i])],
       ["🕵️", "Detetive da Invicta", "Descobre os doze segredos.", D.filter((c) => c.kind === "sec").every((c) => cnt[c.i])],
       ["⚡", "Produtivo", "Ganha 10 pacotes na Rotina.", (PB.tot || 0) >= 10],
@@ -1709,7 +1734,7 @@
           return c && cnt[c.i];
         }),
       ],
-      ["🛡️", "Ninguém toca no que é nosso", "Defende cinco ataques dos Corvos.", RV.w >= 5],
+      ["🛡️", "Ninguém toca no que é nosso", "Defende cinco ataques das gangues.", RV.w >= 5],
       ["🏴", "Bandeira negra", "Faz um contra-ataque bem-sucedido aos Corvos.", RV.cd >= 1],
       ["🐦‍⬛", "Rede de informadores", "Junta todas as cartas dos Corvos.", D.filter((c) => c.f === "R").every((c) => cnt[c.i])],
       ["🚔", "Do lado da lei", "Fecha o primeiro caso no Modo Lei.", (LE.ok || 0) >= 1],

@@ -103,7 +103,7 @@
     const l = D.filter((c) => c.kind === "cat" && cnt[c.i]),
       all = D.filter((c) => c.kind === "cat"),
       c = catOn();
-    let h = `<h3 class="hq">🐈 Gato de serviço <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">O gato de serviço espia para a Dupla: faz o reconhecimento dos golpes de graça, ouve pistas sobre toupeiras, descobre até onde o rival licita no leilão e baralha o inspetor.</p>`;
+    let h = `<h3 class="hq">🐈 Gato de serviço <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">O gato de serviço espia para a Família: faz o reconhecimento dos golpes de graça, ouve pistas sobre toupeiras, descobre até onde o rival licita no leilão e baralha o inspetor.</p>`;
     if (!l.length) return h + `<p class="rvcalm">Ainda não tens gatos. Saem nos pacotes.</p>`;
     h += `<div class="dogl">${l
       .map((x) => {
@@ -159,11 +159,11 @@
     if (!JG) return;
     const g = GO.find((x) => x.id === JG.g),
       k = jgCalc(),
-      lawOpts = Object.entries(JGL).concat(k.b ? [["bea", ["👩‍⚖️", D[BEA].nm, 0, 20, "A tua advogada de confiança. Não cobra à Dupla."]]] : []),
+      lawOpts = Object.entries(JGL).concat(k.b ? [["bea", ["👩‍⚖️", D[BEA].nm, 0, 20, "A tua advogada de confiança. Não cobra à Família."]]] : []),
       wits = D.filter((c) => !c.kind && cnt[c.i] && c.f !== "V" && c.f !== "L")
         .sort((a, z) => est(z)[3] - est(a)[3])
         .slice(0, 8);
-    let h = `<div class="jgh"><em>⚖️</em><div><small>Tribunal de São João Novo</small><h2 class="hti">A Dupla Venera vai a julgamento</h2><small>Acusados do golpe «${esc(g ? g.n : "")}»${jgJudge() ? " · Conheces o juiz Mário Teixeira" : ""}</small></div></div>`;
+    let h = `<div class="jgh"><em>⚖️</em><div><small>Tribunal de São João Novo</small><h2 class="hti">A Família Venera vai a julgamento</h2><small>Acusados do golpe «${esc(g ? g.n : "")}»${jgJudge() ? " · Conheces o juiz Mário Teixeira" : ""}</small></div></div>`;
     h += `<h3 class="hq">1. Advogado</h3><div class="jgo">${lawOpts
       .map(([kk, v]) => `<button class="obb ${JG.law === kk ? "sel" : ""}" data-jglaw="${kk}"><b>${v[0]} ${esc(v[1])}</b><small>${v[2] ? eur(v[2]) + " limpos · " : "Grátis · "}+${v[3]}%</small><small>${esc(v[4])}</small></button>`)
       .join("")}</div>`;
@@ -205,7 +205,7 @@
       res = "abs";
       wanted = Math.max(0, wanted - 1);
       ST.abs = (ST.abs || 0) + 1;
-      msg = "Absolvidos! A Dupla sai pela porta da frente do tribunal, de sorriso na cara. −1 estrela de procurado.";
+      msg = "Absolvidos! A Família sai pela porta da frente do tribunal, de sorriso na cara. −1 estrela de procurado.";
     } else if (r < ch + 20) {
       res = "sus";
       const f = Math.min(euros, 3000);
@@ -214,7 +214,7 @@
     } else {
       res = "pr";
       PR = { on: 1, t: Date.now(), until: Date.now() + 3 * 864e5, next: Date.now(), tries: 0 };
-      msg = "Condenados! A Dupla vai para a prisão de Custoias durante 3 dias. Enquanto lá estiverem, os negócios rendem metade, as caves param e não há golpes. A não ser que fujam…";
+      msg = "Condenados! A Família vai para a prisão de Custoias durante 3 dias. Enquanto lá estiverem, os negócios rendem metade, as caves param e não há golpes. A não ser que fujam…";
     }
     if (found) msg = `🚨 O suborno foi descoberto em pleno julgamento! ${msg}`;
     JG = null;
@@ -312,13 +312,13 @@
         wanted = wUp(wanted + 1);
         maxW = Math.max(maxW, wanted);
         ST.esc = (ST.esc || 0) + 1;
-        obLog("⛓️", "A Dupla fugiu de Custoias! Toda a polícia do Porto anda à procura deles.");
+        obLog("⛓️", "A Família fugiu de Custoias! Toda a polícia do Porto anda à procura deles.");
         save();
         hud();
         golpes();
         ach();
         sfx("Lendária");
-        $("jgBox").innerHTML = `<div class="cine pcine"><div class="lbx t"></div><svg class="scn" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="#10142c"/><text x="180" y="108" text-anchor="middle" font-size="70">🏃‍♀️🏃‍♂️</text></svg><div class="lbx b"></div><div class="stamp">FUGIRAM!</div></div><p class="hp">A Dupla Venera fugiu de Custoias! Estão livres, mas com mais uma estrela de procurado.</p><button class="hgo" data-jgclose>Continuar</button>`;
+        $("jgBox").innerHTML = `<div class="cine pcine"><div class="lbx t"></div><svg class="scn" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="#10142c"/><text x="180" y="108" text-anchor="middle" font-size="70">🏃‍♀️🏃‍♂️</text></svg><div class="lbx b"></div><div class="stamp">FUGIRAM!</div></div><p class="hp">A Família Venera fugiu de Custoias! Estão livres, mas com mais uma estrela de procurado.</p><button class="hgo" data-jgclose>Continuar</button>`;
         return;
       }
       prNewStage();
@@ -345,15 +345,15 @@
     if (PR.on && Date.now() >= PR.until) {
       PR = { on: 0 };
       wanted = 0;
-      obLog("⛓️", "A Dupla cumpriu a pena e saiu de Custoias com a ficha limpa.");
-      toast("🔓 A Dupla cumpriu a pena e saiu de Custoias. Ficha limpa: 0 estrelas.", "ok");
+      obLog("⛓️", "A Família cumpriu a pena e saiu de Custoias com a ficha limpa.");
+      toast("🔓 A Família cumpriu a pena e saiu de Custoias. Ficha limpa: 0 estrelas.", "ok");
       return true;
     }
     return false;
   }
   function prBanner() {
     if (!PR.on) return "";
-    return `<div class="hxb"><em>⛓️</em><div><strong>A Dupla está presa em Custoias</strong><small>Sai a ${new Date(PR.until).toLocaleDateString("pt-PT", { weekday: "long", day: "numeric" })} às ${new Date(PR.until).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}. Os negócios rendem metade e as caves estão paradas.</small><button class="bb" data-propen>🏃 Plano de fuga</button></div></div>`;
+    return `<div class="hxb"><em>⛓️</em><div><strong>A Família está presa em Custoias</strong><small>Sai a ${new Date(PR.until).toLocaleDateString("pt-PT", { weekday: "long", day: "numeric" })} às ${new Date(PR.until).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}. Os negócios rendem metade e as caves estão paradas.</small><button class="bb" data-propen>🏃 Plano de fuga</button></div></div>`;
   }
   /* --- leilão de domingo --- */
   function auWin() {
@@ -368,7 +368,7 @@
   }
   function auEnsure() {
     if (!auWin() || AU.wk === wkKey()) return false;
-    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L" && !c.hx && !c.ed && relOk(c);
+    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L" && c.f !== "V" && !c.hx && !c.ed && !c.holo && !c.t1 && !c.pass && !c.gg && relOk(c);
     let pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Lendária");
     if (!pool.length) pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Épica");
     if (!pool.length) pool = D.filter((c) => ok(c) && c.r === "Lendária");
@@ -403,7 +403,7 @@
       sujo -= nb;
       cnt[AU.lot] = (cnt[AU.lot] || 0) + 1;
       ST.auw = (ST.auw || 0) + 1;
-      AU.log.unshift(`🔨 ${rn} desistiu. Vendido à Dupla por ${eur(nb)}!`);
+      AU.log.unshift(`🔨 ${rn} desistiu. Vendido à Família por ${eur(nb)}!`);
       obLog("🔨", `Ganhaste ${D[AU.lot].nm} no leilão por ${eur(nb)} sujos.`);
       album();
       ach();

@@ -32,7 +32,9 @@ def test_estradas_ligam_todas_as_zonas_e_ha_ruas(app):
     )
     assert r[1] == 1 and r[2] >= r[0] - 1
     assert app.ev("document.querySelectorAll('#mpRd path').length") >= 2
-    assert app.ev("document.querySelectorAll('#mpSt clipPath').length") >= 20
+    # ruas desenhadas à mão, sem quadrículas brancas por cima
+    assert app.ev("document.querySelectorAll('#mpSt clipPath').length") == 0
+    assert app.ev("document.querySelectorAll('#mpSt path').length") >= 20
     assert "Av. da Boavista" in app.ev("$('mpSt').textContent")
     # as ruas só aparecem quando se aproxima o mapa
     app.ev("setZoom(1)")

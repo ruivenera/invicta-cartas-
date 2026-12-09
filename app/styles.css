@@ -3375,8 +3375,8 @@ html {
 }
 .card.lock .cart > svg,
 .card.lock .cart > img {
-  filter: blur(6px) saturate(0.75);
-  transform: scale(1.12);
+  filter: blur(15px) brightness(0.6) saturate(0.35);
+  transform: scale(1.3);
 }
 .mcard .card.lock .cart > svg,
 .mcard .card.lock .cart > img,
@@ -13718,4 +13718,240 @@ body.fr-t1 .card::after {
 }
 #zfs {
   font-size: 16px;
+}
+
+/* ================= Invicta 15.4 ================= */
+.bzsep {
+  grid-column: 1/-1;
+  margin: 14px 0 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.bzsep:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.bzsep.lk {
+  color: #9aa3ad;
+}
+.btile.lkd {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+}
+.btile.lkd .bq {
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 900;
+  color: #8a94a0;
+}
+.map.z2 rect[fill="url(#ub)"],
+.map.z2 rect[fill="url(#ub2)"] {
+  opacity: 0.12;
+}
+.map.z2 path[fill="url(#ol)"] {
+  opacity: 0.3;
+}
+#mk .pat {
+  cursor: pointer;
+}
+circle.gqz {
+  animation: none !important;
+  pointer-events: none;
+}
+/* cartaz de procurados com a última equipa */
+.poster .pp.n3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.poster .pp .pq {
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  color: #efe2c4;
+  font-family: Righteous, Inter, sans-serif;
+}
+.poster .pp div > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.55) contrast(1.08);
+}
+.poster .nm.lng {
+  font-size: 15px;
+  line-height: 1.3;
+}
+/* perfil de cada pessoa da família */
+button.famm.fmb {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  grid-template-columns: 36px 1fr auto;
+}
+.famm .fmgo {
+  font-style: normal;
+  font-size: 22px;
+  color: var(--mut);
+}
+.fph {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.fph .famav {
+  font-size: 40px;
+}
+.fph small {
+  opacity: 0.75;
+}
+.fpgb {
+  margin: 12px 0;
+}
+.fpgb .fpbt {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.fpgb span {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.fpgb b {
+  font-size: 18px;
+}
+.fpgb i {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.fpgb s {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f5b041, #e67e22);
+}
+.fpst {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.fpst > div {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.fpst em {
+  font-style: normal;
+  display: block;
+}
+.fpst b {
+  display: block;
+  font-size: 15px;
+}
+.fpst span {
+  font-size: 10px;
+  opacity: 0.75;
+  line-height: 1.2;
+  display: block;
+}
+.fptop {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.fpc {
+  text-align: center;
+  font-size: 11px;
+}
+.fpc .im {
+  display: block;
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.fpc .im svg,
+.fpc .im img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fpc.hidc .im svg,
+.fpc.hidc .im img {
+  filter: blur(8px) brightness(0.6);
+}
+.fpc b {
+  display: block;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+.fpc small {
+  opacity: 0.7;
+}
+.fpact {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+.fpact button {
+  flex: 1;
+}
+.fpmsg {
+  max-height: 34vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 2px;
+}
+.fpm {
+  max-width: 80%;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-radius: 14px 14px 14px 4px;
+  padding: 7px 10px;
+}
+.fpm.eu {
+  align-self: flex-end;
+  background: #1f6f8b;
+  color: #fff;
+  border-color: #1f6f8b;
+  border-radius: 14px 14px 4px 14px;
+}
+.fpm p {
+  margin: 0;
+  font-size: 14px;
+}
+.fpm small {
+  font-size: 10px;
+  opacity: 0.7;
+}
+.fpin {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.fpin input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
 }

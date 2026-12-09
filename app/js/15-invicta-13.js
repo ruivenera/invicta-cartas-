@@ -421,7 +421,7 @@
   function vgReady(nm) {
     const m = VGM.find((x) => x.nm === nm),
       pr = m && vgProg(m);
-    return !!(pr && pr[0] >= pr[1] && !vgHas(nm));
+    return !!(pr && pr[0] >= pr[1] && !vgHas(nm) && rank() >= 2);
   }
   function vgGive(nm) {
     const c = vgCard(nm);
@@ -450,6 +450,7 @@
         ready = pr && pr[0] >= pr[1];
       let act = "";
       if (has) act = `<span class="vgok">✅ Na coleção · toca no retrato para a veres</span>`;
+      else if (rank() < 2) act = `<span class="vgq">🔒 A Velha Guarda só recebe quem já é ${RANKS[2][1]} (reputação nos golpes).</span>`;
       else if (m.p.k === "wires") act = `<button class="bb vgb" data-vgtr="fios" data-vgpr="1">🔧 Fazer a prova</button>`;
       else if (m.p.k === "combo") act = `<button class="bb vgb" data-vgtr="disco" data-vgpr="1">🔐 Fazer a prova</button>`;
       else if (ready) act = `<button class="hgo vgb" data-vgget="${c.i}">🎁 Receber a carta</button>`;
@@ -524,20 +525,20 @@
           return again("🔁 Recomeçar a prova");
         }
         st.round++;
-        if (st.round >= 3) {
-          say(true, "✂️ Três fios certos seguidos! O Nuno está orgulhoso.");
+        if (st.round >= 5) {
+          say(true, "✂️ Cinco fios certos seguidos! O Nuno está orgulhoso.");
           return won("Nuno Venera");
         }
-        say(true, `✂️ Certo! Já vais em ${st.round} de 3.`);
+        say(true, `✂️ Certo! Já vais em ${st.round} de 5.`);
         setTimeout(() => {
           if ($("dMg").open && $("mgBox2") === box) vgRound(st);
         }, 1300);
       });
     else
-      mgCombo(box, { n: 3, time: st.prova ? 30 : 34, tol: 0, R: st.prova ? 5 : 6 }, (r) => {
+      mgCombo(box, { n: st.prova ? 4 : 3, time: st.prova ? 36 : 34, tol: 0, R: st.prova ? 5 : 6 }, (r) => {
         const ok = r.miss === 0 && !r.timeout;
         if (st.prova && ok) {
-          say(true, "🔓 Abriu à primeira! A Alessandra aprova.");
+          say(true, "🔓 Quatro números à primeira! A Alessandra aprova.");
           return won("Alessandra Fidalgo");
         }
         const m = ok ? (r.v === 12 ? "🔓 Perfeito! Os três números à primeira." : "🔓 Aberto!") : r.timeout ? "⏰ Acabou o tempo. Os números certos estão por baixo." : "❌ Houve números errados. Os certos estão por baixo.";

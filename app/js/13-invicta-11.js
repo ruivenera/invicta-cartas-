@@ -286,7 +286,10 @@
   }
   /* --- negócio do mês (dia 21) --- */
   function mbDue() {
-    if (!MB.first) return "first";
+    if (!MB.first) {
+      if (!BIZ.some((c) => biz[c.i])) return "";
+      MB.first = true;
+    }
     const d = new Date();
     return d.getDate() >= 21 && MB.last !== ymOf(d) ? ymOf(d) : "";
   }
@@ -445,7 +448,7 @@
           g = gname(),
           L = [
             [
-              [a, `Ouviste falar do golpe «${g}»? Dizem que foi a Dupla Venera.`],
+              [a, `Ouviste falar do golpe «${g}»? Dizem que foi a Família Venera.`],
               [b, ["Eu estava lá perto. Só vi um carro a fugir e alguém a sorrir.", "Dizem tanta coisa… Eu cá não vi nada. E se vi, já me esqueci.", "Se foram eles, foi bem feito. Nem um vidro partido."][k % 3]],
             ],
             [
@@ -470,7 +473,7 @@
           [se, sl] = sp(c),
           o = thf.filter((x) => x !== c),
           r2 = o.length ? pick(o) : null,
-          l = [[c, pick([`Tenho ${sv} de ${sn} e sou ${se} ${sl}. Se a Dupla Venera precisar de alguém para o próximo golpe, é só ligar.`, `Já viram a minha ficha? ${sn}: ${sv}. ${se} ${sl}. A equipa Venera fica a ganhar comigo.`, `Ouvi dizer que a equipa Venera vai precisar de mais gente. ${sv} de ${sn}, ${sl.toLowerCase()} de primeira. Estou disponível.`])]];
+          l = [[c, pick([`Tenho ${sv} de ${sn} e sou ${se} ${sl}. Se a Família Venera precisar de alguém para o próximo golpe, é só ligar.`, `Já viram a minha ficha? ${sn}: ${sv}. ${se} ${sl}. A equipa Venera fica a ganhar comigo.`, `Ouvi dizer que a equipa Venera vai precisar de mais gente. ${sv} de ${sn}, ${sl.toLowerCase()} de primeira. Estou disponível.`])]];
         if (r2) {
           const [sn2, sv2] = top(r2);
           l.push([r2, sv2 >= sv ? `${sv}? Eu tenho ${sv2} de ${sn2} e não ando a gabar-me no grupo.` : `Calma. Eu só tenho ${sv2} de ${sn2}, mas nunca falhei uma fuga.`]);
@@ -484,7 +487,7 @@
       T.push({
         t: "🚓 Conversa de esquadra",
         l: [
-          [a, dn.length ? `A Dupla Venera já tem ${dn.length} golpe${dn.length > 1 ? "s" : ""} no currículo. Um dia escorregam.` : "Esta cidade anda calma demais. Não gosto."],
+          [a, dn.length ? `A Família Venera já tem ${dn.length} golpe${dn.length > 1 ? "s" : ""} no currículo. Um dia escorregam.` : "Esta cidade anda calma demais. Não gosto."],
           [b, pick(["Tenho uma pista nova. Só preciso de um mandado.", "Escorregam, escorregam. Mas aqueles dois nunca deixam rasto.", "Mais um café e vamos ver as câmaras outra vez."])],
         ],
       });
@@ -497,7 +500,7 @@
     // a dupla
     if (ruiW && wadW)
       T.push({
-        t: "💛 A Dupla Venera",
+        t: "💛 A Família Venera",
         l: pick([
           [
             [wadW, "Já viste o tamanho do cofre do Banco Central?"],
@@ -1789,7 +1792,7 @@
   function dogPanel() {
     const l = dogOwned(),
       all = D.filter((c) => c.kind === "dog");
-    let h = `<h3 class="hq">🐕 Cães da Dupla <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">Cada cão tem um posto: guardar a base, guardar uma cave ou ajudar a despistar a polícia nas fugas. Os cães saem nos pacotes.</p>`;
+    let h = `<h3 class="hq">🐕 Cães da Família <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">Cada cão tem um posto: guardar a base, guardar uma cave ou ajudar a despistar a polícia nas fugas. Os cães saem nos pacotes.</p>`;
     if (!l.length) return h + `<p class="rvcalm">Ainda não tens cães.</p>`;
     h += `<div class="dogl">${l
       .map((d) => {

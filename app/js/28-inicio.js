@@ -5,7 +5,7 @@
     if (!Array.isArray(ST.nw)) ST.nw = [];
     return ST.nw;
   }
-  /* crónica: o que a Dupla fez, contado como notícia */
+  /* crónica: o que a Família fez, contado como notícia */
   function nwAdd(e, x) {
     const L = nwS();
     L.unshift({ t: Date.now(), e, x });
@@ -68,12 +68,12 @@
     const L = [],
       add = (pr, e, t, s, at) => L.push({ pr, e, t, s, at });
     if (dfBaseOn()) add(100, "🏠", "Defender a base dos Corvos", `Faltam ${dfLeft()} · 5 rounds carta a carta`, 'data-dfbase');
-    if (RV.a) add(95, "🚨", `Defender o ${D[RV.a.b].nm}`, `Os Corvos estão lá · faltam ${rvLeft()}`, 'data-td="rival"');
+    if (RV.a) add(95, rvG().e, `Defender o ${D[RV.a.b].nm}`, `${rvG().n} ${rvVb(rvG().n, "estão", "está")} lá · faltam ${rvLeft()}`, 'data-td="rival"');
     const gr = gqS().ra;
     if (gr && gr.on) add(96, gqOf(gr.g).e, `Defender o ${D[gr.b].nm}`, `${gqOf(gr.g).n} vieram vingar-se · faltam ${obLeft(gr.end)}`, "data-gqr");
     const gv = gqVans()[0];
     if (gv && ulOk("riv")) add(45, "🚐", `Emboscar a carrinha d${gv.G.k === "CP" ? "a" : "os"} ${gv.G.n.replace(/^(Os|A) /, "")}`, `${eur(gv.v)} em ${gdName(gv.op)} · chega daqui a ${obLeft(gv.dep + gv.dur)}`, `data-gqv="${gv.id}"`);
-    if (DY.d !== today()) add(90, "🎁", "Recolher o pacote diário", "3 cartas grátis, todos os dias", 'data-td="daily"');
+    if (DY.d !== today() && !dyFirst()) add(90, "🎁", "Recolher o prémio diário", dyPackOk() ? "Hoje traz um pacote grátis" : `Dinheiro todos os dias · pacote grátis de 3 em 3 dias`, 'data-td="daily"');
     if (PB.n > 0) add(85, "🎴", `Abrir ${PB.n} ${PB.n === 1 ? "pacote" : "pacotes"}`, "Cartas novas para a coleção e para a equipa", 'data-now="pack"');
     const gk = GO.findIndex((g, k) => unlocked(k) && !done[g.id]);
     if (gk >= 0 && !hxLeft()) {
@@ -109,9 +109,9 @@
     return {
       "inicio:hoje": "📅 O resumo do dia: notícias e tempo, o que fazer agora, prémios diários e missões.",
       "inicio:rotina": "⚡ Atividades reais (estudar, ler, treinar) que dão pacotes.",
-      "inicio:fam": "👨‍👩‍👧 A família: trocas, objetivo comum, mural e duelos ao domingo.",
+      "inicio:fam": "👨‍👩‍👧 A família: toca numa pessoa para veres o perfil, mandar mensagem ou propor troca.",
       "inicio:conq": "🏆 Conquistas e estilos de carta que já desbloqueaste.",
-      "inicio:historia": "📖 A história da Dupla Venera e o guia de cada parte do jogo.",
+      "inicio:historia": "📖 A história da Família Venera e o guia de cada parte do jogo.",
       "inicio:cfg": "⚙️ Som, avisos no telemóvel, cópia de segurança e modo leve.",
       "colecao:album": "🎴 Todas as cartas. Toca numa para a ver, melhorar e equipar.",
       "colecao:bairros": "🗺️ Cada carta é de uma zona. Junta as de um bairro para ganhares medalhas e bónus.",
@@ -119,8 +119,8 @@
       "golpes:golpes": "🎯 Escolhe um golpe, vê a equipa e a % de sucesso. Um golpe novo por semana e 3 repetições. Cada golpe dá até 3 ⭐.",
       "golpes:plan": "📋 Escolhe quem entra em cada papel, o equipamento e as táticas antes do golpe.",
       "golpes:gym": "🏋️ As cartas treinam em tempo real e ganham +1 para sempre numa estatística.",
-      "golpes:equipa": "👥 A Velha Guarda, as equipas guardadas e os laços entre cartas.",
-      "golpes:rivais": "⚔️ Os Corvos atacam os negócios e a base. Defende carta a carta, como no duelo.",
+      "golpes:equipa": "👥 A Velha Guarda, as equipas guardadas (até 8 pessoas) e os laços entre cartas.",
+      "golpes:rivais": "⚔️ As três gangues revezam-se a atacar os teus negócios. Defende carta a carta, como no duelo.",
       "policia:ops": "🚔 Do outro lado da lei: resolve casos com as cartas da polícia.",
       "policia:piquete": "🚨 Onde anda a polícia hoje. Evita essas zonas nos golpes e nas carrinhas.",
       "policia:efetivos": "👮 As cartas da polícia que já encontraste.",
@@ -129,10 +129,10 @@
       "negocios:meus": "💼 Os teus negócios: recolhe o limpo, lava o sujo e gere cada um em ⚙️ Gerir.",
       "negocios:caves": "🕳️ Operações nas caves: produzem mercadoria e fazem subir a investigação.",
       "negocios:vendas": "🚐 Manda carrinhas vender a mercadoria aos negociantes de cada zona.",
-      "negocios:venda": "🛒 Negócios que podes comprar com a carta da marca.",
+      "negocios:venda": "🛒 Negócios que podes comprar com a carta do negócio.",
       "loja:pk": "🎴 Pacotes de cartas: o diário, o dourado e os especiais.",
       "loja:mn": "🕶️ Cartas raras a pronto e o leilão de domingo.",
-      "loja:sv": "🧺 Lavar dinheiro, esconder a Dupla e chamar a advogada.",
+      "loja:sv": "🧺 Lavar dinheiro, esconder a Família e chamar a advogada.",
     };
   }
   function thUpd() {

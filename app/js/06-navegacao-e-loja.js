@@ -109,15 +109,16 @@
       return (h >>> 0) / 4294967296;
     };
   }
-  const MNP = { Rara: 2500, Épica: 6000, Lendária: 18000, Mítica: 150000 },
+  const MNP = { Comum: 600, Rara: 1800, Épica: 4800, Lendária: 14000 },
     LEG = 15000,
     WL = { Comum: 0, Rara: 0, Épica: 0, Lendária: 10, Mítica: 1.2, Secreta: 0 };
   function offers() {
     const r = seedRand(today() + "mercado"),
       used = new Set(),
-      sl = ["Rara", "Épica", "Lendária", r() < 0.15 ? "Mítica" : "Lendária"];
+      sl = ["Comum", "Rara", "Épica", "Lendária"];
     return sl.map((rr) => {
-      const pool = D.filter((c) => c.r === rr && !c.hx && !c.ed && relOk(c) && !used.has(c.i));
+      /* só cartas normais: nada da Família Venera, nada holográfico, de edição limitada ou da temporada */
+      const pool = D.filter((c) => c.r === rr && !c.hx && !c.ed && !c.holo && !c.t1 && !c.pass && !c.gg && c.f !== "V" && !["sec", "trof"].includes(c.kind) && relOk(c) && !used.has(c.i));
       const c = pool[Math.floor(r() * pool.length)];
       used.add(c.i);
       return c;
@@ -311,7 +312,9 @@
       localStorage.setItem("invictaIntro3", "1");
     } catch (e) {}
     $("dWelcome").close();
-    if (!packs) {
+    if (ST.sp > 0) {
+      useNormal();
+    } else if (!packs) {
       openPack(true);
     } else {
       euros += 2000;

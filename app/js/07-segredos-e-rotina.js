@@ -145,7 +145,7 @@
     FRANCESINHA: "🥪 Pediste uma francesinha para entrega. Chega daqui a quarenta minutos, já fria.",
     MAE: "👩 “Já jantaste? Leva casaco, que está nevoeiro.”",
     FINO: "🍺 Um fino a caminho. A conta vai para a Caixa Geral de Desconfiança.",
-    VENERA: "💰 “A Dupla Venera não atende chamadas. Deixe mensagem depois do alarme.”",
+    VENERA: "💰 “A Família Venera não atende chamadas. Deixe mensagem depois do alarme.”",
     DRAGOEIRO: "🐉 “Bilhetes esgotados. Fale com a Sandra da bilheteira.”",
     BIFANA: "🥩 “Bifanas só depois das duas da manhã. Antes disso é para amadores.”",
   };
@@ -429,7 +429,7 @@
     "Fila na Casa Guedelhas chega à Batalha. Ninguém sabe porquê, mas toda a gente espera.",
     "Turista sobe os degraus todos dos Clérigos e pede a senha do wi-fi lá em cima.",
     "Elétrico 22 apanhado em excesso de velocidade. Condutor diz que “foi o vento”.",
-    "Inspetora Helena Barros promete apanhar a Dupla Venera “antes do São João”.",
+    "Inspetora Helena Barros promete apanhar a Família Venera “antes do São João”.",
     "Rádio pirata volta a emitir de uma garagem de Rio Tinto. Só passa música para assaltar bancos.",
     "Castelo do Queijo continua sem queijo. Turistas desiludidos.",
     "Trotinete encontrada no fundo do Douro, com a bateria a 12%.",
@@ -446,7 +446,7 @@
     if (POL.psi >= 40) L.push("PSI aumenta as patrulhas na Baixa e na Ribeira.");
     L.push("Estrela de Hollywood vista a comer uma francesinha na Baixa. A produção não confirma nem desmente.");
     L.push("Capitão Granito volta a parar um carro de fuga na VCI. O condutor pediu desculpa ao herói.");
-    if (wanted >= 3) L.push(`Judiciária em alerta máximo: a Dupla Venera está com ${stars(wanted)}.`);
+    if (wanted >= 3) L.push(`Judiciária em alerta máximo: a Família Venera está com ${stars(wanted)}.`);
     if (ST.loot) L.push(`O total roubado na cidade já vai em ${eur(ST.loot)}. A polícia pede calma.`);
     const nb = BIZ.filter((c) => biz[c.i]).length;
     if (nb) L.push(`Investidor misterioso já é dono de ${nb} negócio${nb > 1 ? "s" : ""} na cidade.`);
@@ -546,7 +546,7 @@
       ph: "Que tarefa despachaste?",
     },
   ];
-  var ACT_MAX = 2,
+  var ACT_MAX = 1,
     DAY_MAX = 6;
   function actAll() {
     return ACT.concat(PB.cu || []);
@@ -670,7 +670,7 @@
       else
         h += `<div class="ring" id="rring">${ringSVG(1 - left / tm.dur)}<b id="rleft">${mmss(left)}</b></div><p class="hbase">Podes fechar a app. O tempo continua a contar.</p><button class="hx" data-rcancel>⏹️ Desistir da sessão</button>`;
     } else if (full)
-      h += `<p class="rdone">${PB.day.n >= DAY_MAX ? "Já ganhaste os 6 pacotes de hoje. Amanhã há mais." : "Já fizeste isto duas vezes hoje. Experimenta outra atividade."}</p>`;
+      h += `<p class="rdone">${PB.day.n >= DAY_MAX ? "Já ganhaste os 6 pacotes de hoje. Amanhã há mais." : "Já fizeste isto hoje. Experimenta outra atividade."}</p>`;
     else
       h += `<div class="hrow">${a.min ? `<button class="hgo" data-rstart="${k}" ${tm ? "disabled" : ""}>▶️ Começar ${a.min} min</button>` : ""}<button class="hx2" data-rlog="${k}">✍️ Já fiz, quero registar</button></div>${tm ? `<p class="hbase">Já tens uma sessão de ${actAll().find((x) => x.k === tm.k).s} a decorrer.</p>` : ""}`;
     h += `<button class="hx" data-rclose>Fechar</button>`;

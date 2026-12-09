@@ -371,12 +371,6 @@
   /* --- mapa --- */
   function gqSVG(k) {
     let s = "";
-    if (layers.b)
-      gqL().forEach((G) =>
-        gqBiz(G).forEach((c) => {
-          s += `<g class="gqb" transform="translate(${c.bz.x + 13 * k} ${c.bz.y - 13 * k}) scale(${k})"><circle r="8.5" fill="${G.col}" stroke="#fff" stroke-width="1.6"/><text y="3.6" text-anchor="middle" font-size="9.5">${G.e}</text></g>`;
-        }),
-      );
     const now = Date.now();
     gqVans(now).forEach((v) => {
       const P = gqVanPos(v, now),
@@ -384,6 +378,18 @@
         on = sel.t === "v" && sel.v === v.id;
       s += `<line x1="${P.x.toFixed(1)}" y1="${P.y.toFixed(1)}" x2="${v.N.x}" y2="${v.N.y}" stroke="${v.G.col}" stroke-opacity=".45" stroke-width="${(4 * k).toFixed(1)}" stroke-dasharray="${(8 * k).toFixed(1)} ${(6 * k).toFixed(1)}"/><g class="gqv ${on ? "on" : ""}" data-gv="${v.id}" tabindex="0" role="button" aria-label="Carrinha de ${esc(v.G.n)}"><g transform="scale(${k})"><circle r="17" fill="${v.G.col}" stroke="#ffd166" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🚐</text><circle cx="13" cy="-12" r="8" fill="#fff"/><text x="13" y="-8.5" text-anchor="middle" font-size="9.5">${v.G.e}</text></g><animateMotion dur="${left.toFixed(0)}s" fill="freeze" path="M${P.x.toFixed(1)} ${P.y.toFixed(1)} L${v.N.x} ${v.N.y}"/></g>`;
     });
+    return s;
+  }
+  /* território de cada gangue: um círculo fixo da cor dela em cada zona */
+  function gqTerrSVG(k) {
+    let s = "";
+    gqL().forEach((G) =>
+      G.z.forEach((zn) => {
+        const z = Z.find((x) => x[0] === zn);
+        if (!z) return;
+        s += `<circle class="gqz" cx="${z[1]}" cy="${z[2]}" r="78" fill="${G.col}" fill-opacity=".07" stroke="${G.col}" stroke-opacity=".55" stroke-width="${(3 * k).toFixed(1)}"/><g transform="translate(${z[1] + 56} ${z[2] - 56}) scale(${k})"><circle r="11" fill="${G.col}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12">${G.e}</text></g>`;
+      }),
+    );
     return s;
   }
   function gqVanPanel(id) {
@@ -439,7 +445,7 @@
               const op = gqOp(G, c),
                 cb = gqCd("b" + c.i),
                 cc = gqCd("c" + c.i);
-              return `<div class="gqn"><div class="ngh"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${cnt[c.i] ? "🎴 tens a carta" : "🎴 carta por encontrar"}</small></div></div><p class="ngr">🏪 À frente: ${esc(REVT[c.lk.em] || c.nk)}${op ? `<br>🕳️ Na cave: ${esc(OPT[op].n)}` : "<br>🚫 Sem cave"}</p><div class="hrow2"><button class="bb" data-gqb="${c.i}" ${cb ? "disabled" : ""}>🏪 ${cb ? `Em alerta · ${obLeft(cb)}` : `Assaltar a caixa · ${eur(gqTill(G, c))}`}</button>${op ? `<button class="bb" data-gqc="${c.i}" ${cc ? "disabled" : ""}>🕳️ ${cc ? `Em alerta · ${obLeft(cc)}` : `Assaltar a cave · ${eur(Math.round(gqStock(G, c) * 0.7))}`}</button>` : ""}</div></div>`;
+              return `<div class="gqn"><div class="ngh"><span class="bico" style="--bc:${cnt[c.i] ? c.lk.col : G.col}">${cnt[c.i] ? c.lk.em : "❓"}</span><div><strong>${cnt[c.i] ? esc(c.nm) : "Negócio por descobrir"}</strong><small>📍 ${esc(c.pl)} · ${cnt[c.i] ? "🎴 tens a carta" : "🎴 carta por encontrar"}</small></div></div><p class="ngr">🏪 À frente: ${cnt[c.i] ? esc(REVT[c.lk.em] || c.nk) : "ninguém sabe bem o quê"}${op ? `<br>🕳️ Na cave: ${esc(OPT[op].n)}` : "<br>🚫 Sem cave"}</p><div class="hrow2"><button class="bb" data-gqb="${c.i}" ${cb ? "disabled" : ""}>🏪 ${cb ? `Em alerta · ${obLeft(cb)}` : `Assaltar a caixa · ${eur(gqTill(G, c))}`}</button>${op ? `<button class="bb" data-gqc="${c.i}" ${cc ? "disabled" : ""}>🕳️ ${cc ? `Em alerta · ${obLeft(cc)}` : `Assaltar a cave · ${eur(Math.round(gqStock(G, c) * 0.7))}`}</button>` : ""}</div></div>`;
             })
             .join("")}</div>`
         : `<p class="rvcalm">Já não têm negócios: são todos teus!</p>`

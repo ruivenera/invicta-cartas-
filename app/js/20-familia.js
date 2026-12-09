@@ -126,6 +126,16 @@
       dup: famDup().slice(0, 400),
       wk: famWk(),
       v: APPV,
+      top: Object.entries(US)
+        .filter(([i]) => D[i] && cnt[i])
+        .sort((a, b) => b[1].g + (b[1].d || 0) - (a[1].g + (a[1].d || 0)))
+        .slice(0, 5)
+        .map(([i, u]) => [+i, u.g + (u.d || 0)]),
+      rk: rank(),
+      rep: ST.rep || 0,
+      gs: gsTot(),
+      ga: ST.att || 0,
+      nb: BIZ.filter((c) => biz[c.i]).length,
     };
   }
   /* ---------- sincronizar e aplicar as trocas ---------- */
@@ -173,6 +183,7 @@
     famBadge();
     if (ISUB === "fam") famUI();
     if ($("dFam") && $("dFam").open && TRD) famTradeUI();
+    fpAfter(j);
     if ($("dTemp") && $("dTemp").open) t1Dlg();
   }
   function famName(pid) {
@@ -446,7 +457,7 @@
     }<h3 class="hq">🏆 Ranking da Temporada 1</h3>${famRankHTML()}<h3 class="hq">👥 Quem está na família</h3><div class="famms">${j.ms
       .map((m) => {
         const p = m.pid === me ? famPub() : m.pub || {};
-        return `<div class="famm ${m.pid === me ? "me" : ""}"><span class="famav">${esc(m.av || "🙂")}</span><div><b>${esc(m.nm)}${m.pid === me ? " (tu)" : ""}${m.pid === j.dono ? " 👑" : ""}</b><small>${+p.n || 0} cartas · ${(p.dup || []).length} repetidas para trocar · ${m.pid === me ? "agora" : famAgo(m.t)}</small></div></div>`;
+        return `<button class="famm fmb ${m.pid === me ? "me" : ""}" data-fprf="${m.pid}" aria-label="Ver o perfil de ${esc(m.nm)}"><span class="famav">${esc(m.av || "🙂")}</span><div><b>${esc(m.nm)}${m.pid === me ? " (tu)" : ""}${m.pid === j.dono ? " 👑" : ""}</b><small>${+p.n || 0}/${+p.N || D.length} cartas · ${(p.dup || []).length} repetidas · ${m.pid === me ? "agora" : famAgo(m.t)}</small></div><em class="fmgo">›</em></button>`;
       })
       .join("")}</div><p class="famnote">Atualizado ${famAgo(v.stT)}. <button class="famlink" data-fsync>🔄 Atualizar agora</button></p>${famHow()}<details class="famhist"><summary>⚙️ O teu perfil na família</summary><div class="famprof"><label>O teu nome<input id="famNm" maxlength="20" value="${esc(v.nm || "")}"></label><div class="famavs">${famAvs()
       .map((a) => `<button class="${a === v.av ? "on" : ""}" data-fav="${a}" aria-label="Boneco ${a}">${a}</button>`)

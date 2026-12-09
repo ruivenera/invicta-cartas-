@@ -147,6 +147,7 @@
     famEv(k, v == null ? 1 : v);
     if (k === "lavar") VG.c.lav = (VG.c.lav || 0) + (v || 0);
     if (k === "roleta") VG.c.rol = (VG.c.rol || 0) + (v || 1);
+    if (k === "plano") VG.c.plan = (VG.c.plan || 0) + (v || 1);
     misGen();
     let ch = false;
     MS.l.forEach((m) => {
@@ -191,7 +192,7 @@
       toast("Esta equipa está vazia.");
       return;
     }
-    TM[j] = { c: l.slice(0, 4) };
+    TM[j] = { c: l.slice(0, 8) };
     save();
     sfx("click");
     toast(`⭐ Equipa ${"ABC"[j]} guardada.`, "ok");
@@ -259,7 +260,7 @@
             ? `<button class="tmu" data-tmu="${j}" data-ctx="${ctx}" aria-label="Usar a equipa ${"ABC"[j]}"><b>${"ABC"[j]}</b><span class="tma">${l
                 .slice(0, 4)
                 .map((i) => `<span class="im">${pic(D[i])}</span>`)
-                .join("")}</span></button>`
+                .join("")}${l.length > 4 ? `<small>+${l.length - 4}</small>` : ""}</span></button>`
             : `<span class="tme"><b>${"ABC"[j]}</b> vazia</span>`
         }<button class="tms" data-tms="${j}" data-ctx="${ctx}" aria-label="Guardar a equipa atual em ${"ABC"[j]}">💾</button></div>`;
       })

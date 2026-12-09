@@ -3400,8 +3400,8 @@ html {
 }
 .card.lock .cart > svg,
 .card.lock .cart > img {
-  filter: blur(6px) saturate(0.75);
-  transform: scale(1.12);
+  filter: blur(15px) brightness(0.6) saturate(0.35);
+  transform: scale(1.3);
 }
 .mcard .card.lock .cart > svg,
 .mcard .card.lock .cart > img,
@@ -13745,6 +13745,242 @@ body.fr-t1 .card::after {
   font-size: 16px;
 }
 
+/* ================= Invicta 15.4 ================= */
+.bzsep {
+  grid-column: 1/-1;
+  margin: 14px 0 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.bzsep:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.bzsep.lk {
+  color: #9aa3ad;
+}
+.btile.lkd {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+}
+.btile.lkd .bq {
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 900;
+  color: #8a94a0;
+}
+.map.z2 rect[fill="url(#ub)"],
+.map.z2 rect[fill="url(#ub2)"] {
+  opacity: 0.12;
+}
+.map.z2 path[fill="url(#ol)"] {
+  opacity: 0.3;
+}
+#mk .pat {
+  cursor: pointer;
+}
+circle.gqz {
+  animation: none !important;
+  pointer-events: none;
+}
+/* cartaz de procurados com a última equipa */
+.poster .pp.n3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.poster .pp .pq {
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  color: #efe2c4;
+  font-family: Righteous, Inter, sans-serif;
+}
+.poster .pp div > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.55) contrast(1.08);
+}
+.poster .nm.lng {
+  font-size: 15px;
+  line-height: 1.3;
+}
+/* perfil de cada pessoa da família */
+button.famm.fmb {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  grid-template-columns: 36px 1fr auto;
+}
+.famm .fmgo {
+  font-style: normal;
+  font-size: 22px;
+  color: var(--mut);
+}
+.fph {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.fph .famav {
+  font-size: 40px;
+}
+.fph small {
+  opacity: 0.75;
+}
+.fpgb {
+  margin: 12px 0;
+}
+.fpgb .fpbt {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.fpgb span {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.fpgb b {
+  font-size: 18px;
+}
+.fpgb i {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.fpgb s {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f5b041, #e67e22);
+}
+.fpst {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.fpst > div {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.fpst em {
+  font-style: normal;
+  display: block;
+}
+.fpst b {
+  display: block;
+  font-size: 15px;
+}
+.fpst span {
+  font-size: 10px;
+  opacity: 0.75;
+  line-height: 1.2;
+  display: block;
+}
+.fptop {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.fpc {
+  text-align: center;
+  font-size: 11px;
+}
+.fpc .im {
+  display: block;
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.fpc .im svg,
+.fpc .im img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fpc.hidc .im svg,
+.fpc.hidc .im img {
+  filter: blur(8px) brightness(0.6);
+}
+.fpc b {
+  display: block;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+.fpc small {
+  opacity: 0.7;
+}
+.fpact {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+.fpact button {
+  flex: 1;
+}
+.fpmsg {
+  max-height: 34vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 2px;
+}
+.fpm {
+  max-width: 80%;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-radius: 14px 14px 14px 4px;
+  padding: 7px 10px;
+}
+.fpm.eu {
+  align-self: flex-end;
+  background: #1f6f8b;
+  color: #fff;
+  border-color: #1f6f8b;
+  border-radius: 14px 14px 4px 14px;
+}
+.fpm p {
+  margin: 0;
+  font-size: 14px;
+}
+.fpm small {
+  font-size: 10px;
+  opacity: 0.7;
+}
+.fpin {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.fpin input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
 </style>
 </head>
 <body>
@@ -13768,7 +14004,7 @@ body.fr-t1 .card::after {
         <span>Invicta · Cartas Colecionáveis<br>Série 1 · Porto</span>
       </div>
       <h1>Os fora‑da‑lei da Invicta 🌉</h1>
-      <p>Coleciona, equipa a tua equipa e faz golpes do Bolhão a Espinho num Porto de paródia. As cartas mais raras são a Dupla Venera ✨.</p>
+      <p>Coleciona, equipa a tua equipa e faz golpes do Bolhão a Espinho num Porto de paródia. As cartas mais raras são a Família Venera ✨.</p>
       <div class="hst">
         <div class="pill"><b><span id="hN">0</span>/<span id="hT">0</span></b><small>cartas</small></div>
         <div class="pill"><b id="hE">0 €</b><small>💶 limpo</small></div><div class="pill sj"><b id="hS">0 €</b><small>💵 sujo</small></div>
@@ -13793,7 +14029,7 @@ body.fr-t1 .card::after {
 
 <nav class="gsub isub gsub5 gsub6" data-view="inicio" aria-label="Início"><div class="wrap gsw"><button data-is="hoje" aria-pressed="true"><span>📅</span>Hoje</button><button data-is="rotina" aria-pressed="false"><span>⚡</span>Rotina</button><button data-is="fam" aria-pressed="false"><span>👨‍👩‍👧</span>Família</button><button data-is="conq" aria-pressed="false"><span>🏆</span>Conquistas</button><button data-is="historia" aria-pressed="false"><span>📖</span>Guia</button><button data-is="cfg" aria-pressed="false"><span>⚙️</span>Definições</button></div></nav>
 <section class="rot" id="rotina" data-view="inicio" data-si="rotina"><div class="wrap">
-  <div class="roth"><div><h2>⚡ Rotina Venera</h2><p class="lede">Cada pacote aqui vem de uma coisa real: ler, criar, estudar, treinar, trabalhar com foco ou os teus próprios hábitos. Até seis pacotes por dia, mais prémios pela sequência de dias e pela semana produtiva.</p></div><div class="rinv"><b id="pbN">0</b><span>🎴 por abrir</span><b id="pbG">0</b><span>🏆 dourados</span></div></div>
+  <div class="roth"><div><h2>⚡ Rotina Venera</h2><p class="lede">Cada pacote aqui vem de uma coisa real: ler, criar, estudar, treinar, trabalhar com foco ou os teus próprios hábitos. Cada atividade dá 1 pacote por dia, até seis, mais prémios pela sequência de dias e pela semana produtiva.</p></div><div class="rinv"><b id="pbN">0</b><span>🎴 por abrir</span><b id="pbG">0</b><span>🏆 dourados</span></div></div>
   <div id="rtimer"></div>
   <div class="rgrid" id="rgrid"></div>
   <div id="rtx"></div>
@@ -13807,16 +14043,23 @@ body.fr-t1 .card::after {
     <h2>📖 Inverno na Invicta</h2>
     <p>O Porto enche-se de turistas, as caves de Gaia de garrafas centenárias e os cofres da Caixa Geral de Desconfiança de dinheiro que ninguém sabe explicar. Na Foz, uma dupla decide que chegou a hora.</p>
     <p>Rui Venera, “O Cofre”, e Wadilla Amorim, “A Rainha do Golpe”, são a melhor dupla que a Invicta já viu, e namorados. Ele abre qualquer fechadura sem tremer. Ela entra em qualquer sala como se fosse a dona. Juntos não falham um passo e querem fazer o maior assalto da história da cidade. Para lá chegar precisam de equipa, carros, ferramentas e alguma sorte, porque a Inspetora Helena Barros e o Cabo Nuno Almeida juraram apanhá-los antes do São João.</p>
-    <p>São onze golpes, do Bolhão ao aeroporto, do museu do parque ao comboio de Campanhã, até ao cofre central nos Aliados. O último só abre com a Dupla Venera completa. E pela cidade há doze segredos escondidos, para quem souber procurar.</p>
+    <p>São 30 golpes, do Bolhão ao aeroporto, das caves de Gaia ao casino da Póvoa, até ao cofre central nos Aliados. O golpe final só abre com a Família Venera completa. Pela cidade há doze segredos escondidos, e três gangues (os Corvos, a Confraria das Pipas e os Lobos da Lota) que não querem a família Venera no caminho.</p>
   </div>
   <ol class="how">
+    <li><em>🆕</em><div><strong>Começar do zero</strong><span>Quem começa recebe só 3 pacotes de iniciante: sai sempre uma pessoa e um equipamento, o que chega para o primeiro golpe. Não há cartas oferecidas, nem cães, nem negócio. O primeiro negócio que te sair num pacote fica teu sem pagar e abre as 🕳️ caves. No dia seguinte ao começo recebes 1 Pacote Dourado.</span></div></li>
+    <li><em>🎁</em><div><strong>Prémio diário</strong><span>Todos os dias recolhes dinheiro em 📅 Hoje (mais dias seguidos, mais dinheiro). O pacote grátis vem de 3 em 3 dias. Na ⚡ Rotina, cada atividade (ler, estudar, treinar…) dá 1 pacote por dia.</span></div></li>
+    <li><em>🛒</em><div><strong>Mercado negro</strong><span>Todos os dias há 4 cartas à venda: uma Comum, uma Rara, uma Épica e uma Lendária. Nunca aparecem a Família Venera, as Míticas, as holográficas nem as cartas de edição limitada.</span></div></li>
+    <li><em>🧑‍🤝‍🧑</em><div><strong>Perfil de cada pessoa</strong><span>Em Início → Família, toca numa pessoa para veres o perfil: cartas (por exemplo 120/651), nível, reputação, estrelas, duelos e as cartas que mais usa. Dali mandas uma mensagem ou propões uma troca.</span></div></li>
+    <li><em>❓</em><div><strong>O que ainda não descobriste</strong><span>No mapa e nas listas, os negócios e os golpes que ainda não tens aparecem com ❓ (os negócios das gangues mostram o emblema da gangue). As cartas que te faltam aparecem desfocadas até as encontrares. As zonas de cada gangue têm um círculo fixo da cor dela.</span></div></li>
+    <li><em>🏅</em><div><strong>Níveis de reputação</strong><span>São 11: Carteirista, Batedor, Assaltante, Profissional, Mestre do Cofre, Lenda da Invicta, Padrinho da Ribeira, Barão do Douro, Dono da Invicta, Mito do Norte e Imortal da Invicta. A Velha Guarda só aceita quem já é Assaltante.</span></div></li>
+    <li><em>⭐</em><div><strong>Equipas guardadas</strong><span>Cada equipa guardada leva até 8 pessoas, para os assaltos maiores: dá para levar um especialista de cada área.</span></div></li>
     <li><em>🏆</em><div><strong>Temporada 1: O Tesouro da Invicta</strong><span>De 7 de dezembro de 2026 a 6 de junho de 2027. Tudo o que fazes dá XP: Rotina, ciclo do dia, golpes, pacotes e investimentos no tesouro. O passe tem 60 níveis e os prémios entram sozinhos, com seis cartas que só existem no passe. A 7 de cada mês sai um capítulo com 4 cartas novas e no último mês abre o Grande Golpe, para quem chegar ao nível 40.</span></div></li>
     <li><em>👨‍👩‍👧</em><div><strong>Jogar em família</strong><span>Cada pessoa instala a Invicta no seu telemóvel e entra na mesma família em Início → Família, com o código. Trocam cartas repetidas, dão prendas, cumprem juntos a meta da semana e há um ranking da temporada.</span></div></li>
     <li><em>🗺️</em><div><strong>Bairros</strong><span>Cada carta é de um bairro do Porto. Em Coleção → Bairros vês quantas tens de cada um e ganhas medalhas: bronze com 1/4, prata com metade e ouro com todas. As medalhas dão pacotes e bónus nos golpes e nos negócios do bairro. Todos os dias há uma ronda grátis num bairro à escolha, e podes comprar pacotes só de um bairro.</span></div></li>
     <li><em>⚔️</em><div><strong>Duelos da família</strong><span>A partir de 14 de dezembro, há uma jornada por semana: desafias cada pessoa da família uma vez. Equipa de 5 pessoas com 14 pontos de orçamento, 5 rounds e três trunfos (Espiar, Adrenalina e Golpe de mestre). Quem acabar a semana em 1.º ganha um Pacote Dourado.</span></div></li>
     <li><em>📰</em><div><strong>Mural da família</strong><span>As cartas raras, os níveis da temporada, as trocas e os duelos aparecem sozinhos no mural. Podes escrever e reagir com 👏 😂 😮 🔥 ❤️.</span></div></li>
     <li><em>🔔</em><div><strong>Avisos no telemóvel</strong><span>Com a Invicta no ecrã principal (iOS 16.4 ou mais recente), liga os avisos em ⚙️ Definições. Ficas a saber das trocas da família, dos negócios cheios, do golpe novo, do leilão de domingo, da Rotina e da temporada. Nunca entre as 23h e as 9h.</span></div></li>
-    <li><em>🎴</em><div><strong>Cartas e pacotes</strong><span>Todos os dias tens um pacote grátis com 3 cartas em 📅 Hoje. Ganhas mais pacotes na ⚡ Rotina, quando lês, estudas, treinas ou trabalhas com foco, e mais um se acertares na roleta da entrada (uma tentativa por dia). As cartas brilhantes ✨ são raras e valem mais.</span></div></li>
+    <li><em>🎴</em><div><strong>Cartas e pacotes</strong><span>De 3 em 3 dias tens um pacote grátis com 3 cartas em 📅 Hoje. Ganhas mais pacotes na ⚡ Rotina (1 por cada atividade: ler, estudar, treinar ou trabalhar com foco) e mais um se acertares na roleta da entrada (uma tentativa por dia). As cartas brilhantes ✨ são raras e valem mais.</span></div></li>
     <li><em>⬆️</em><div><strong>Melhorar cartas</strong><span>Cada carta sobe até ao nível 5. Pagas com repetidas e euros, ou com ✨ pó de cartas, que ganhas a desfazer repetidas nos 🧰 Serviços da Loja.</span></div></li>
     <li><em>🎯</em><div><strong>Golpes por semana</strong><span>Um golpe novo por semana: depois, a polícia anda atrás de vocês durante 7 dias. Os golpes que já fizeste podem repetir-se até 3 vezes por semana, com contagem à parte.</span></div></li>
     <li><em>🚐</em><div><strong>Mercadoria, carrinhas e negociantes</strong><span>As caves produzem mercadoria (até 24 horas). Em 💼 Negócios › 🚐 Vendas, ou em ⚙️ Gerir, mandas uma carrinha a um negociante: há um em cada zona do Porto, marcado 🤝 no mapa. Cada um adora uma coisa (+45%), gosta de outra (+20%) e não quer uma terceira (−30%), e paga mais a cada entrega. Também podes vender à porta, por 60%. O piquete pode mandar parar a carrinha.</span></div></li>
@@ -13824,26 +14067,26 @@ body.fr-t1 .card::after {
     <li><em>⛏️</em><div><strong>Túneis</strong><span>Em ⚙️ Gerir, cada negócio pode escavar até 3 túneis para outros negócios teus. Demoram algumas horas e aparecem no mapa a castanho. Uma carrinha leva a mercadoria das caves ligadas de uma vez, com menos risco, as caves ligadas rendem mais e na defesa ganhas o trunfo ⛏️ Reforço.</span></div></li>
     <li><em>🗺️</em><div><strong>O mapa</strong><span>O mapa abre mais perto e aproxima até 800%. Todas as zonas estão ligadas por estradas e, ao aproximar, aparecem as ruas de cada cidade e os nomes das avenidas do Porto. O botão ⛶ abre o mapa em ecrã inteiro. Vai de Vila do Conde e da Póvoa até Esmoriz, com a Barrinha, a praia e o acampamento.</span></div></li>
     <li><em>🗡️</em><div><strong>Gangues do Porto</strong><span>Os Corvos (Campanhã, Gondomar, Rio Tinto, Valongo e o Dragoeiro), a Confraria das Pipas (Gaia, Ribeira, Afurada e Avintes) e os Lobos da Lota (Matosinhos, Leixões, Leça, Póvoa e Vila do Conde) têm 10 cartas cada. Os negócios dessas zonas que não são teus são deles. Em 🎯 Golpes › ⚔️ Rivais ou no 🗺️ Mapa podes emboscar as carrinhas deles (3 rounds), assaltar a caixa (3 rounds, às vezes ganhas a carta do negócio) ou a cave (5 rounds). Há no máximo 4 ataques por dia. Cada vitória deixa-os furiosos: à terceira, vingam-se num negócio teu.</span></div></li>
-    <li><em>🛡️</em><div><strong>Defesa carta a carta</strong><span>Quando os Corvos atacam um negócio (3 rounds) ou a base (5 rounds), defendes como num duelo: escolhes a carta e a estatística e usas trunfos. Em empate ganha quem defende. O contra-ataque ao esconderijo deles também é assim. As salas da base dão pontos aos defensores.</span></div></li>
+    <li><em>🛡️</em><div><strong>Defesa carta a carta</strong><span>Quando uma gangue ataca um negócio (3 rounds) ou os Corvos atacam a base (5 rounds), defendes como num duelo: escolhes a carta e a estatística e usas trunfos. Em empate ganha quem defende. O contra-ataque ao esconderijo deles também é assim. As salas da base dão pontos aos defensores.</span></div></li>
     <li><em>⭐</em><div><strong>Estrelas nos golpes</strong><span>Cada golpe dá até 3 estrelas: 1 por o fazer, 2 sem erros e sem pressa, 3 limpo e com pouco alerta. As estrelas juntas dão pacotes e dinheiro. Repetir o mesmo golpe fica 3% mais difícil de cada vez (até −12%), porque a polícia já conhece o sítio.</span></div></li>
     <li><em>📊</em><div><strong>Raridade, trabalho e comida</strong><span>Quanto mais rara a carta, mais pontos tem no total: Comum 22 a 24, Rara 25 a 27, Épica 28 a 30, Lendária 31 a 33, Holográfica 34 a 36 e Mítica 37 a 39. O trabalho decide onde estão os pontos: um taxista tem mais Condução, um hacker mais Astúcia, um segurança mais Músculo e uma peixeira mais Lábia. A comida e a bebida dão +1 (Comum), +2 (Rara) ou +3 (Épica ou melhor) numa área a quem as comer; vês qual no canto da carta.</span></div></li>
     <li><em>📋</em><div><strong>Plano, equipamento e ginásio</strong><span>No 📋 Plano escolhes quem entra, equipas cada pessoa (arma, veículo, equipamento, lanche e relógio) e escolhes as táticas. No 🏋️ Ginásio, as cartas treinam em tempo real e ganham +1 para sempre. Cada treino na mesma estatística custa mais 150 €.</span></div></li>
     <li><em>💵</em><div><strong>Dinheiro sujo e limpo</strong><span>Os golpes pagam em dinheiro sujo. Serve para o mercado negro e subornos. Para pacotes, negócios e melhorias, lava-o primeiro nos teus negócios.</span></div></li>
-    <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de uma marca, compras o negócio, que rende dinheiro limpo por hora. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas operações com a carta certa, um chefe e um ritmo. Rendem sujo, mas a PJI investiga.</span></div></li>
-    <li><em>⚖️</em><div><strong>Tribunal e Custoias</strong><span>Se um golpe correr mal, a Judiciária pode apanhar a Dupla. No julgamento escolhes o advogado, as testemunhas e o suborno. Se forem condenados, vão 3 dias para Custoias: os negócios rendem metade e as caves param, a não ser que fujam com a ajuda dos colegas de cela.</span></div></li>
-    <li><em>🔁</em><div><strong>O ciclo do dia</strong><span>Em 📅 Hoje: faz uma atividade da Rotina, abre o pacote do dia, recolhe os negócios e faz um golpe quando puderes. Fechar os passos dá um pacote extra.</span></div></li>
+    <li><em>🏪</em><div><strong>Negócios e caves</strong><span>Com a carta de um negócio, compras o negócio, que rende dinheiro limpo por hora. O primeiro que te sair é grátis. No dia 21 de cada mês escolhes 1 de 3 negócios grátis. Nas caves montas operações com a carta certa, um chefe e um ritmo. Rendem sujo, mas a PJI investiga.</span></div></li>
+    <li><em>⚖️</em><div><strong>Tribunal e Custoias</strong><span>Se um golpe correr mal, a Judiciária pode apanhar a Família. No julgamento escolhes o advogado, as testemunhas e o suborno. Se forem condenados, vão 3 dias para Custoias: os negócios rendem metade e as caves param, a não ser que fujam com a ajuda dos colegas de cela.</span></div></li>
+    <li><em>🔁</em><div><strong>O ciclo do dia</strong><span>Em 📅 Hoje: faz uma atividade da Rotina, recolhe o prémio do dia, recolhe os negócios e faz um golpe quando puderes. Fechar os passos dá um pacote extra.</span></div></li>
     <li><em>💶</em><div><strong>Limpo, sujo e pó</strong><span>Limpo é o dinheiro que gastas na loja e nos negócios. Sujo vem dos golpes e das caves e tens de o lavar nos negócios (ou no primo, que fica com 35%). Pó ✨ sai das cartas repetidas que desfazes e serve para subir cartas de nível.</span></div></li>
-    <li><em>👑</em><div><strong>A Velha Guarda</strong><span>Seis mestres em cartas holográficas, que brilham quando passas o dedo por cima. Cada um tem uma prova e, na equipa, ajuda num momento do golpe. Vê-os em 🎯 Golpes → Equipa.</span></div></li>
+    <li><em>👑</em><div><strong>A Velha Guarda</strong><span>Seis mestres em cartas holográficas, que brilham quando passas o dedo por cima. Só aceitam quem já é Assaltante, e cada um tem uma prova mais difícil (mais rounds, mais números no cofre). Na equipa, cada um ajuda num momento do golpe. Vê-os em 🎯 Golpes → Equipa.</span></div></li>
     <li><em>✂️</em><div><strong>Fios e disco do cofre</strong><span>Nos golpes, o alarme pode ter fios em vez de código: lê a nota e corta o fio certo antes do tempo acabar. O cofre pode ter um disco de combinação: roda-o com o dedo e fixa cada número quando ouvires o clique. Treina na Escola da Velha Guarda.</span></div></li>
     <li><em>🎄</em><div><strong>Edição de Natal</strong><span>Até 6 de janeiro há um Pacote de Natal na 🛒 Loja, com 12 cartas que depois nunca mais saem. Nos dias 24 e 25 há prendas.</span></div></li>
     <li><em>🔨</em><div><strong>Leilão de domingo</strong><span>Todos os domingos das 19h à meia-noite há uma carta rara a leilão no Mercado negro, contra os Corvos ou os Alfacinhas de Lisboa. Paga-se em sujo.</span></div></li>
-    <li><em>🕵️</em><div><strong>Inspetor e Alfacinha</strong><span>O Inspetor Brás persegue a Dupla a cada golpe: quando chega ao máximo, os golpes ficam mais difíceis. O Alfacinha de Lisboa lança um desafio por semana, com prémio ou multa.</span></div></li>
+    <li><em>🕵️</em><div><strong>Inspetor e Alfacinha</strong><span>O Inspetor Brás persegue a Família a cada golpe: quando chega ao máximo, os golpes ficam mais difíceis. O Alfacinha de Lisboa lança um desafio por semana, com prémio ou multa.</span></div></li>
     <li><em>📰</em><div><strong>Jornal da Invicta</strong><span>Todos os dias há uma manchete que muda alguma coisa: chuva, festas, greves, operações stop… Vê-a em 📅 Hoje.</span></div></li>
     <li><em>🧩</em><div><strong>Coleções com bónus</strong><span>Completar certos grupos de cartas (a família, os cães, os gatos, a comida do Porto…) dá bónus para sempre. Vê-as na Coleção.</span></div></li>
     <li><em>🐕</em><div><strong>Cães</strong><span>Os cães guardam a base (menos perdas nas rusgas e mais defesa contra os Corvos), guardam as caves (defesa e faro para toupeiras) ou vão nos golpes para despistar a polícia na fuga. Escolhe o posto de cada um em 🗺️ Mapa → Base.</span></div></li>
     <li><em>🐀</em><div><strong>Submundo</strong><span>As caves têm problemas para resolver (pagar, esconder ou arriscar), toupeiras da PJI para desmascarar e ataques dos Corvos. No 🗺️ Mapa mandas carrinhas entre negócios. Com operações em todos os bairros, chegas a Imperador da Invicta Obscura.</span></div></li>
     <li><em>🏠</em><div><strong>Base de planeamento</strong><span>No 🗺️ Mapa, em Base, melhoras as 7 salas (armaria, garagem, ginásio…). Cada melhoria dá bónus para sempre aos golpes.</span></div></li>
-    <li><em>⚔️</em><div><strong>Rivais</strong><span>Os Corvos atacam um negócio uma vez por semana. Defende com uma equipa ou paga proteção. Duas defesas seguidas abrem o contra-ataque.</span></div></li>
+    <li><em>⚔️</em><div><strong>Rivais</strong><span>As três gangues revezam-se: uma vez por semana, num dia diferente, uma delas ataca um negócio teu (os Corvos, depois os Lobos da Lota, depois a Confraria das Pipas). Defende carta a carta ou paga proteção. Duas defesas seguidas abrem o contra-ataque ao esconderijo dos Corvos.</span></div></li>
     <li><em>🚔</em><div><strong>Modo Lei</strong><span>Com 3 cartas de polícia, passas para o outro lado: até 3 casos por dia para descobrir o suspeito e montar o cerco.</span></div></li>
     <li><em>⭐</em><div><strong>Estrelas de procurado</strong><span>Cada golpe chama a PSI, a GNI ou a PJI. As estrelas descem com o tempo. Nos Serviços podes esconder-te, subornar ou chamar a advogada.</span></div></li>
     <li><em>💬</em><div><strong>Comunidade</strong><span>Na 🎴 Coleção, o bairro ganha vida à medida que juntas pessoas. Ouve os boatos e vê quem se candidata à equipa Venera.</span></div></li>
@@ -13863,21 +14106,21 @@ body.fr-t1 .card::after {
 
 <nav class="gsub gsub5" data-view="golpes" aria-label="Golpes"><div class="wrap gsw"><button data-gs="golpes" aria-pressed="true"><span>🎯</span>Golpes</button><button data-gs="plan" aria-pressed="false"><span>📋</span>Plano</button><button data-gs="gym" aria-pressed="false"><span>🏋️</span>Ginásio</button><button data-gs="equipa" aria-pressed="false"><span>💰</span>Equipa</button><button data-gs="rivais" aria-pressed="false"><span>⚔️</span>Rivais<i class="rvdot" id="rvDot" hidden></i></button></div></nav>
 <section class="ficha" id="ficha" data-view="golpes" data-sub="golpes"><div class="wrap fg">
-  <div class="poster"><h3>PROCURADOS</h3><div class="pp"><div id="pRui"></div><div id="pWad"></div></div><div class="nm">A Dupla Venera</div><div class="stx" id="fStars">☆☆☆☆☆</div><div class="rw">Recompensa<b id="fReward">0 €</b></div></div>
+  <div class="poster"><h3>PROCURADOS</h3><div class="pp"><div id="pRui"></div><div id="pWad"></div></div><div class="nm">A Família Venera</div><div class="stx" id="fStars">☆☆☆☆☆</div><div class="rw">Recompensa<b id="fReward">0 €</b></div></div>
   <div><h2 style="font-size:clamp(28px,4vw,40px)">🗂️ Ficha criminal</h2><div class="rk" style="margin-top:14px"><small>Nível de reputação</small><h3 id="fRank">Carteirista</h3><div class="rbar"><i id="fBar"></i></div><small id="fNext"></small><div class="ranks"><span data-rk="0">Carteirista</span><span data-rk="1">Batedor</span><span data-rk="2">Assaltante</span><span data-rk="3">Profissional</span><span data-rk="4">Mestre do Cofre</span><span data-rk="5">Lenda da Invicta</span></div></div><div class="fstats" id="fStats"></div></div>
 </div></section>
 
-<section class="vgsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>👑 A Velha Guarda</h2><p class="lede">Os chefes da antiga Guarda da Invicta e a família da Dupla. Seis cartas holográficas que não saem em pacotes: cada mestre tem uma prova e, na equipa, ajuda à sua maneira.</p><div id="vgBox"></div></div></section>
-<section class="duosec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>💰 A equipa da Dupla Venera</h2><p class="lede">Enquanto o Rui e a Wadilla estão fora, os golpes são feitos pela equipa deles: as tuas cartas de pessoas, exceto a Lei & Ordem e os heróis. Os chefes mandam ordens por mensagem e voltam quando encontrares as cartas deles.</p><div class="duo" id="duo"></div></div></section>
+<section class="vgsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>👑 A Velha Guarda</h2><p class="lede">Os mestres da antiga Guarda da Invicta e os pais do Rui e da Wadilla. Seis cartas holográficas que não saem em pacotes. Só aceitam quem já chegou a Assaltante na reputação, e cada mestre tem uma prova difícil. Na equipa, cada um ajuda à sua maneira.</p><div id="vgBox"></div></div></section>
+<section class="duosec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>💰 A equipa da Família Venera</h2><p class="lede">Enquanto o Rui e a Wadilla estão fora, os golpes são feitos pela equipa deles: as tuas cartas de pessoas, exceto a Lei & Ordem e os heróis. Os chefes mandam ordens por mensagem e voltam quando encontrares as cartas deles.</p><div class="duo" id="duo"></div></div></section>
 <section class="plansec" data-view="golpes" data-sub="plan"><div class="wrap"><h2>📋 Sala de planeamento</h2><p class="lede">Escolhe o golpe, põe cada carta no seu papel e decide as táticas no placar. O plano fica guardado e é usado quando executares o golpe.</p><div id="planBox"></div></div></section>
 <section class="gymsec" data-view="golpes" data-sub="gym"><div class="wrap"><h2>🏋️ Ginásio da equipa</h2><p class="lede">As cartas treinam devagar, em tempo real. Cada treino dá +1 para sempre numa estatística. O Bruno e a Carina aprendem a dobrar.</p><div id="gymBox"></div></div></section>
-<section class="tmsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>⭐ Equipas guardadas</h2><p class="lede">Até 4 pessoas por equipa. Toca num lugar para escolher quem entra. Depois usa a equipa no plano, nos Rivais ou no Modo Lei.</p><div id="tmEd"></div></div></section>
+<section class="tmsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>⭐ Equipas guardadas</h2><p class="lede">Até 8 pessoas por equipa, para os assaltos maiores: dá para levar um especialista de cada área. Toca num lugar para escolher quem entra. Depois usa a equipa no plano, nos Rivais ou no Modo Lei.</p><div id="tmEd"></div></div></section>
 <section class="crewsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>👥 Especialistas e laços</h2><p class="lede">Cada pessoa tem uma especialidade. Quanto mais rara a carta, mais ajuda no golpe. Quem se conhece trabalha melhor junto.</p><div id="crewBox"></div><h3 class="hq">💬 Grupo da equipa</h3><div class="chat" id="chat2"></div></div></section>
-<section class="rivsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>⚔️ Rivais: os Corvos</h2><p class="lede">O gangue dos Corvos ataca um dos teus negócios uma vez por semana, num dia diferente de cada vez. Escolhe quem defende, paga proteção ou arrisca perder a receita. Duas defesas seguidas abrem o contra-ataque ao esconderijo deles.</p><div id="rivBox"></div></div></section>
+<section class="rivsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>⚔️ Rivais: as três gangues</h2><p class="lede">Os Corvos, os Lobos da Lota e a Confraria das Pipas revezam-se: uma vez por semana, num dia diferente, uma delas ataca um negócio teu. Escolhe quem defende, paga proteção ou arrisca perder a receita. Duas defesas seguidas abrem o contra-ataque ao esconderijo dos Corvos.</p><div id="rivBox"></div></div></section>
 <section class="gqsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>🗡️ Gangues do Porto</h2><p class="lede">Os Corvos, a Confraria das Pipas e os Lobos da Lota mandam em zonas da cidade. Os negócios dessas zonas que ainda não são teus são deles, com uma operação escondida na cave. Embosca as carrinhas deles na rua, assalta a caixa dos negócios ou esvazia as caves. Tudo carta a carta, como no duelo. Mas cuidado: eles vingam-se.</p><div id="gqBox"></div></div></section>
 <section class="golpes" id="golpesSec" data-view="golpes" data-sub="golpes"><div class="wrap">
-  <h2>🎯 Os Golpes da Dupla Venera</h2>
-  <p class="lede">Seis golpes principais por ordem e mais dezasseis que abrem pelo caminho, de Leixões à Feira. A equipa é escolhida entre as tuas melhores cartas, mas podes trocar qualquer membro no plano. O saque chega em dinheiro sujo: lava-o nos negócios.</p>
+  <h2>🎯 Os teus golpes na Invicta</h2>
+  <p class="lede">30 golpes, do Bolhão ao Banco Central: os primeiros abrem por ordem e os outros pelo caminho. Até os desbloqueares, aparecem com ❓. A equipa é escolhida entre as tuas melhores cartas, mas podes trocar qualquer membro no plano. O saque chega em dinheiro sujo: lava-o nos negócios.</p>
   <div id="gsBar"></div>
   <div class="gl" id="gl"></div>
 </div></section>
@@ -13965,7 +14208,7 @@ body.fr-t1 .card::after {
       <g transform="translate(-80 -980)"><circle r="32" fill="#18203a" opacity=".55"/><path d="M0-26L8 0L0 26L-8 0Z" fill="#fff"/><path d="M0-26L8 0H-8Z" fill="#d9653b"/><text y="-34" text-anchor="middle" class="rd" style="font-size:13px">N</text></g>
       <g transform="translate(1020 1610)"><rect width="100" height="6" fill="#fff"/><rect width="50" height="6" fill="#18203a"/><text y="22" class="rd" style="font-size:11px;fill:#18203a">0</text><text x="100" y="22" class="rd" text-anchor="end" style="font-size:11px;fill:#18203a">2 km</text></g>
       <path d="M194 -652C240 -642 300 -664 360 -654C420 -644 480 -664 560 -656C640 -650 700 -672 780 -662" stroke="#3f9fc0" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="url(#ub2)" opacity=".75"><path d="M200 -990C260 -1000 330 -980 340 -916C344 -866 300 -846 240 -852C210 -856 196 -906 200 -990Z"/><path d="M206 -760C260 -770 330 -748 336 -700C330 -672 290 -670 250 -676C214 -684 200 -712 206 -760Z"/></g><text class="mi" x="440" y="-960" text-anchor="middle">Póvoa de Varzim</text><text class="mi" x="440" y="-740" text-anchor="middle">Vila do Conde</text><text class="mi" x="560" y="-626" text-anchor="middle" style="font-style:italic;fill:#fff;stroke:#3f9fc0">Rio Ave</text><g transform="translate(262 -560)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A28</text></g>
-<g class="xrd" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#8a7f6a" stroke-width="7"/><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#fff6d8" stroke-width="4"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300C214 1400 226 1520 240 1650M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#9c5a12" stroke-width="7"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300C214 1400 226 1520 240 1650M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#e89b3a" stroke-width="4"/><path d="M196 170C204 60 212 -80 220 -240C226 -400 230 -560 232 -700C234 -800 226 -880 222 -940" stroke="#fff6d8" stroke-width="3"/></g><g transform="translate(760 -40)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(1000 330)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(330 1000)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A29</text></g><g transform="translate(1080 112)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A42</text></g><g transform="translate(812 664)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A20</text></g><g transform="translate(214 -120)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#fff" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#141414">N13</text></g><text class="mi" x="470" y="330" text-anchor="middle" style="font-size:15px">Circunvalação</text><g class="esm"><path d="M156 1370C178 1358 222 1362 246 1378C256 1394 236 1406 206 1406C180 1406 160 1396 156 1370Z" fill="#7cc6e0" stroke="#5aa9c4" stroke-width="2"/><path d="M176 1384q12-6 24 0t24 0" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M156 1514C176 1502 214 1506 230 1524C238 1548 222 1566 196 1568C172 1566 158 1546 156 1514Z" fill="#8fbf74"/><g fill="#5f8f4a"><circle cx="174" cy="1528" r="5"/><circle cx="190" cy="1540" r="5"/><circle cx="208" cy="1530" r="5"/><circle cx="182" cy="1552" r="5"/><circle cx="214" cy="1550" r="5"/></g><text class="mi" x="330" y="1610" text-anchor="middle">Esmoriz</text><g transform="translate(300 1500)"><rect x="-19" y="-9" width="38" height="18" rx="4" fill="#fff" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#141414">N109</text></g></g><g id="mk"></g>
+<g class="xrd" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#8a7f6a" stroke-width="7"/><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#fff6d8" stroke-width="4"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300C214 1400 226 1520 240 1650M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#9c5a12" stroke-width="7"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300C214 1400 226 1520 240 1650M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#e89b3a" stroke-width="4"/><path d="M196 170C204 60 212 -80 220 -240C226 -400 230 -560 232 -700C234 -800 226 -880 222 -940" stroke="#fff6d8" stroke-width="3"/></g><g transform="translate(760 -40)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(1000 330)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(330 1000)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A29</text></g><g transform="translate(1080 112)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A42</text></g><g transform="translate(812 664)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A20</text></g><g transform="translate(214 -120)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#fff" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#141414">N13</text></g><text class="mi" x="470" y="330" text-anchor="middle" style="font-size:15px">Circunvalação</text><g class="esm"><path d="M126 1366C150 1358 190 1360 212 1372C224 1386 210 1400 184 1402C162 1404 146 1398 138 1392L118 1394L120 1376Z" fill="#4ea3c4" stroke="#3f9fc0" stroke-width="2"/><path d="M150 1380q10-5 20 0t20 0" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/><text class="mi" x="184" y="1420" text-anchor="middle" style="font-size:12px;font-style:italic;fill:#fff;stroke:#3f9fc0">Barrinha</text><path d="M156 1514C176 1502 214 1506 230 1524C238 1548 222 1566 196 1568C172 1566 158 1546 156 1514Z" fill="#8fbf74"/><g fill="#5f8f4a"><circle cx="174" cy="1528" r="5"/><circle cx="190" cy="1540" r="5"/><circle cx="208" cy="1530" r="5"/><circle cx="182" cy="1552" r="5"/><circle cx="214" cy="1550" r="5"/></g><text class="mi" x="330" y="1610" text-anchor="middle">Esmoriz</text><g transform="translate(300 1500)"><rect x="-19" y="-9" width="38" height="18" rx="4" fill="#fff" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#141414">N109</text></g></g><g id="mk"></g>
     </svg></div>
     <div class="zp" id="mpanel" aria-live="polite"></div>
   </div>
@@ -13973,13 +14216,13 @@ body.fr-t1 .card::after {
   <div class="rtbox" id="rtBox"></div>
   
 </div></section>
-<section class="basesec" data-view="mapa" data-mp="base"><div class="wrap"><h2>🏠 Base de planeamento</h2><p class="lede">O esconderijo da Dupla Venera, debaixo de um armazém em Campanhã. Cada sala melhorada ajuda nos golpes, no ginásio, no cofre e na lavagem.</p><div id="baseBox"></div></div></section>
+<section class="basesec" data-view="mapa" data-mp="base"><div class="wrap"><h2>🏠 Base de planeamento</h2><p class="lede">O esconderijo da Família Venera, debaixo de um armazém em Campanhã. Cada sala melhorada ajuda nos golpes, no ginásio, no cofre e na lavagem.</p><div id="baseBox"></div></div></section>
 <nav class="gsub nsub" data-view="negocios" aria-label="Negócios"><div class="wrap gsw"><button data-nss="meus" aria-pressed="true"><span>💼</span>Os meus</button><button data-nss="caves" aria-pressed="false"><span>🕳️</span>Caves</button><button data-nss="vendas" aria-pressed="false"><span>🚐</span>Vendas</button><button data-nss="venda" aria-pressed="false"><span>🛒</span>À venda</button></div></nav>
 <section class="negsec" data-view="negocios" data-ns="meus"><div class="wrap"><h2>💼 Os teus negócios</h2><p class="lede">Todos rendem dinheiro limpo por hora, até 12 horas acumuladas, e uns rendem muito mais do que outros. Os que têm cave podem montar um negócio obscuro que rende dinheiro sujo.</p><div id="negBox"></div></div></section>
 <section class="negsec" data-view="negocios" data-ns="caves"><div class="wrap"><h2>🕳️ Caves e negócios obscuros</h2><p class="lede">Mais de 30 operações, de francesinhas sem licença a notas falsas, e algumas só existem em certas zonas do Porto. Cada uma precisa da carta de operação. Na sala da cave escolhes a operação, o chefe e o ritmo. Rendem dinheiro sujo e fazem subir a investigação da PJI. As cartas de caves ajudam a esconder tudo.</p><div id="caveBox"></div></div></section>
 <section class="negsec" data-view="negocios" data-ns="vendas"><div class="wrap"><h2>🚐 Vendas e negociantes</h2><p class="lede">As caves produzem mercadoria. Manda uma carrinha vendê-la a um negociante: há um em cada zona do Porto, cada um paga mais por umas coisas do que por outras e confia mais em ti a cada entrega. Também podes vender à porta, mais barato.</p><div id="vdBox"></div></div></section>
 <section class="negsec" data-view="negocios" data-ns="venda"><div class="wrap"><div class="bizh"><h3>🏪 Negócios da Invicta <span id="bizN" class="cnt"></span></h3><div class="bizr"><span>Rendimento: <b id="bizInc">0 €/h</b></span><button id="colAll" class="bb col">💶 Recolher tudo</button><button class="bb buy" data-lavall>🧺 Lavar tudo</button></div></div>
-  <p class="lede">Cada marca é uma carta. Quando a tiveres, podes comprar o negócio com euros. Os negócios rendem dinheiro por hora, mesmo com a página fechada, até 12 horas acumuladas.</p>
+  <p class="lede">Cada negócio é uma carta. Quando a tiveres, podes comprar o negócio com euros (o primeiro que te sair é grátis). Os negócios rendem dinheiro por hora, mesmo com a página fechada, até 12 horas acumuladas.</p>
   <div class="bizl" id="bizl"></div></div></section>
 
 
@@ -14021,10 +14264,10 @@ body.fr-t1 .card::after {
 <dialog id="dPack"><div class="dv"><div class="dbox"><h2 class="ptitle" id="pT">O teu pacote</h2><div class="pack" id="pack"></div><div class="dact"><button class="pri" id="revAll" hidden>✨ Revelar todas</button><button class="pri" id="again" hidden>🎴 Abrir outro</button><button class="sec" id="packClose" data-close hidden>Ver álbum</button></div></div></div></dialog>
 <dialog id="dWelcome" class="heist"><div class="hv"><div class="hbox wbox">
   <div id="wSlides">
-    <div><div class="wbig">🌉</div><h2 class="hti">Bem-vindo à Invicta 11</h2><p class="hp">Um Porto de paródia, a Dupla Venera, mais de 400 cartas para colecionar e 12 segredos escondidos. As abas em baixo levam-te à coleção, aos golpes, aos negócios, ao mapa e à loja.</p></div>
-    <div><div class="wbig">🎴</div><h2 class="hti">3 cartas por dia</h2><p class="hp">Recolhe o pacote diário em 📅 Hoje, joga a roleta da entrada e ganha mais pacotes na ⚡ Rotina. Melhora as cartas com repetidas ou ✨ pó de cartas.</p></div>
+    <div><div class="wbig">🌉</div><h2 class="hti">Bem-vindo à Invicta</h2><p class="hp">Um Porto de paródia, a Família Venera, 651 cartas para colecionar, 30 golpes, três gangues e 12 segredos escondidos. As abas em baixo levam-te à coleção, aos golpes, aos negócios, ao mapa e à loja.</p></div>
+    <div><div class="wbig">🎴</div><h2 class="hti">3 pacotes para começar</h2><p class="hp">Começas só com 3 pacotes de iniciante: sai sempre uma pessoa e um equipamento, o suficiente para o primeiro golpe. Amanhã há um Pacote Dourado. Depois, dinheiro todos os dias, um pacote grátis de 3 em 3 dias e 1 pacote por cada atividade da ⚡ Rotina.</p></div>
     <div><div class="wbig">🎯</div><h2 class="hti">Golpes por semana</h2><p class="hp">Um golpe novo por semana: depois, a polícia fica atrás de vocês 7 dias. Os golpes já feitos repetem-se até 3 vezes por semana. Usa o tempo para treinar, equipar e montar a equipa.</p></div>
-    <div><div class="wbig">🏪</div><h2 class="hti">Negócios e cidade</h2><p class="hp">Os negócios rendem por hora e no dia 21 de cada mês ganhas um. Melhora a base no 🗺️ Mapa, defende-te dos Corvos e, com 3 cartas de polícia, abre o Modo Lei.</p></div>
+    <div><div class="wbig">🏪</div><h2 class="hti">Negócios e cidade</h2><p class="hp">O primeiro negócio que te sair nas cartas é teu de graça e abre as caves. Os negócios rendem por hora. Melhora a base no 🗺️ Mapa, defende-te das três gangues e, com 3 cartas de polícia, abre o Modo Lei.</p></div>
     <div><div class="wbig">🧭</div><h2 class="hti">Primeiros passos</h2><p class="hp">Em 📅 Hoje tens uma lista de primeiros passos com prémio no fim. A cópia de segurança está em ⚙️ Definições: guarda o teu código.</p></div>
   </div>
   <div class="wdots" id="wDots"></div>
@@ -14047,13 +14290,13 @@ body.fr-t1 .card::after {
   <div class="pkinfo" id="pkInfo" data-sl="pk"></div>
   <div class="pks" data-sl="pk">
     <div class="pkc x" id="pkX" hidden><em>🎄</em><strong>Pacote de Natal</strong><p>3 cartas da edição limitada de Natal, com pelo menos uma nova enquanto te faltarem. Só até 6 de janeiro: depois, estas cartas nunca mais saem. Até 3 por dia.</p><small class="pkxn" id="pkXn"></small><button data-pk="xmas">Abrir · 1 500 €</button></div>
-    <div class="pkc n"><em>🎴</em><strong>Pacote Invicta</strong><p>3 cartas de qualquer raridade. Ganhas um por dia no prémio diário, mais na ⚡ Rotina e um extra se acertares na roleta da entrada.</p><button data-pk="normal">Abrir</button></div>
+    <div class="pkc n"><em>🎴</em><strong>Pacote Invicta</strong><p>3 cartas de qualquer raridade. Ganhas um de 3 em 3 dias no prémio diário, 1 por cada atividade da ⚡ Rotina e um extra se acertares na roleta da entrada.</p><button data-pk="normal">Abrir</button></div>
     <div class="pkc g"><em>🏆</em><strong>Pacote Dourado</strong><p>3 cartas, nunca comuns, com mais hipóteses de Lendárias e Míticas. Com euros, só podes comprar 1 por dia. Os que ganhas na Rotina não contam.</p><button data-pk="gold">Abrir · 2 500 €</button></div>
     <div class="pkc l"><em>🌟</em><strong>Pacote Lendário</strong><p>Duas cartas douradas e uma Lendária garantida, com hipótese de Mítica. Só 1 por semana.</p><button data-pk="legend">Abrir · 15 000 €</button></div>
   </div>
   <div id="auBox" data-sl="mn"></div>
   <div class="mnh" data-sl="mn"><h3>🕶️ Mercado negro</h3><span id="mnTimer"></span></div>
-  <p class="lede" data-sl="mn">Quatro cartas por dia, vendidas a pronto e sem perguntas. Aceita dinheiro sujo. Às vezes aparece uma Mítica.</p>
+  <p class="lede" data-sl="mn">Quatro cartas por dia, uma Comum, uma Rara, uma Épica e uma Lendária, vendidas a pronto e sem perguntas. Aceita dinheiro sujo. A Família Venera, as holográficas, as Míticas e as cartas de edição limitada nunca aparecem aqui.</p>
   <div class="mns" id="mnOffers" data-sl="mn"></div>
   <h3 data-sl="sv">🧰 Serviços</h3>
   <div class="svc" data-sl="sv">
@@ -14121,7 +14364,7 @@ body.fr-t1 .card::after {
   });
   const F = {
     V: {
-      n: "A Dupla Venera",
+      n: "A Família Venera",
       e: "💰",
       d: "Os assaltantes de bancos mais procurados da Invicta. Nunca disparam um tiro e nunca deixam rasto.",
       c: ["#d4a017", "#ffe9a8", "#3a2a05"],
@@ -14158,7 +14401,7 @@ body.fr-t1 .card::after {
     L: {
       n: "Lei & Ordem",
       e: "🚓",
-      d: "Guardas, inspetores, advogados e juízes que tentam pôr ordem na Invicta e apanhar a Dupla Venera.",
+      d: "Guardas, inspetores, advogados e juízes que tentam pôr ordem na Invicta e apanhar a Família Venera.",
       c: ["#3d4fb5", "#b4c0ff", "#1c2565"],
       k: "#4d63e0",
     },
@@ -14179,7 +14422,7 @@ body.fr-t1 .card::after {
     gun: {
       n: "Arsenal",
       e: "🎯",
-      d: "Do martelinho de São João à granada de fumo. A Dupla Venera nunca disparou um tiro, mas gosta de estar preparada.",
+      d: "Do martelinho de São João à granada de fumo. A Família Venera nunca disparou um tiro, mas gosta de estar preparada.",
       c: ["#2a0b14", "#8e1b3a", "#1a050b"],
       k: "#c0392b",
     },
@@ -14198,9 +14441,9 @@ body.fr-t1 .card::after {
       k: "#ff5d8f",
     },
     brand: {
-      n: "Marcas",
-      e: "🏷️",
-      d: "Vinte negócios da Invicta. Com a carta, podes comprar o negócio no mapa e recolher o rendimento.",
+      n: "Negócios",
+      e: "🏪",
+      d: "Os negócios da Invicta. Com a carta, podes comprar o negócio no mapa e recolher o rendimento.",
       c: ["#3b2a63", "#f0a35e", "#1c1430"],
       k: "#c9971c",
     },
@@ -14505,7 +14748,7 @@ body.fr-t1 .card::after {
       "L",
       "Épica",
       "Cabo da GNI",
-      "Anda há anos atrás da Dupla Venera. Sabe de cor a lei dos fitofarmacêuticos, mas ainda não descobriu como eles abrem os cofres.",
+      "Anda há anos atrás da Família Venera. Sabe de cor a lei dos fitofarmacêuticos, mas ainda não descobriu como eles abrem os cofres.",
       [9, 8, 8, 7],
       "Campanhã",
       "🥪 Café Santiaguinho",
@@ -14517,7 +14760,7 @@ body.fr-t1 .card::after {
       "L",
       "Lendária",
       "Inspetora da Judiciária",
-      "Nunca fechou um caso pela metade. O único que lhe falta é o da Dupla Venera, e tem a fotografia deles na parede.",
+      "Nunca fechou um caso pela metade. O único que lhe falta é o da Família Venera, e tem a fotografia deles na parede.",
       [10, 6, 7, 7],
       "Baixa",
       "🥩 Bifanas Tonga",
@@ -14744,7 +14987,7 @@ body.fr-t1 .card::after {
       "gun",
       "Rara",
       "Arma de fogo",
-      "Fica sempre no coldre. A Dupla Venera nunca disparou um tiro.",
+      "Fica sempre no coldre. A Família Venera nunca disparou um tiro.",
       [7, 6, 7, 8],
       "🔒 Coldre",
       { ic: "pistol" },
@@ -15684,7 +15927,7 @@ body.fr-t1 .card::after {
       30000,
       1300,
       [10, 9, 9, 8],
-      "Roleta, póquer e um cofre cheio de fichas. A casa ganha sempre, exceto quando chega a Dupla Venera.",
+      "Roleta, póquer e um cofre cheio de fichas. A casa ganha sempre, exceto quando chega a Família Venera.",
     ],
     [
       "Tasca da Afurada",
@@ -15817,7 +16060,7 @@ body.fr-t1 .card::after {
       "gun",
       "Épica",
       "Arma de distração",
-      "Mil serpentinas em meio segundo. Enquanto toda a gente aplaude, a Dupla já saiu pelas traseiras.",
+      "Mil serpentinas em meio segundo. Enquanto toda a gente aplaude, a Família já saiu pelas traseiras.",
       [5, 7, 6, 9],
       "🎊 Festa",
       { ic: "confetti" },
@@ -16145,7 +16388,7 @@ body.fr-t1 .card::after {
       sc: "gull",
       st: [10, 4, 10, 8],
       rw: "+2 000 €",
-      bio: "Rouba bifanas das mãos dos turistas na Ribeira desde antes de a Dupla Venera nascer. A única ladra da cidade que a Judiciária nunca vai apanhar.",
+      bio: "Rouba bifanas das mãos dos turistas na Ribeira desde antes de a Família Venera nascer. A única ladra da cidade que a Judiciária nunca vai apanhar.",
       hint: "Às vezes atravessa o ecrã quando abres um pacote. Toca-lhe antes que fuja.",
     },
     {
@@ -16211,7 +16454,7 @@ body.fr-t1 .card::after {
       sc: "bifana",
       st: [6, 7, 8, 10],
       rw: "+1 000 €",
-      bio: "Às quatro da manhã a Baixa só tem duas coisas abertas: a esquadra e a tasca das bifanas. A Dupla Venera já passou pelas duas.",
+      bio: "Às quatro da manhã a Baixa só tem duas coisas abertas: a esquadra e a tasca das bifanas. A Família Venera já passou pelas duas.",
       hint: "As melhores bifanas comem-se de madrugada. Abre a app entre as 2h e as 5h.",
     },
   ];
@@ -16377,7 +16620,7 @@ body.fr-t1 .card::after {
       "O Motorista",
       "V",
       "Épica",
-      "Piloto de fuga da Dupla Venera",
+      "Piloto de fuga da Família Venera",
       "Conduz a carrinha do pão como se fosse um carro de corrida. É o homem de confiança do Rui enquanto ele anda por Vigo.",
       [6, 6, 10, 7],
       "Campanhã",
@@ -16402,7 +16645,7 @@ body.fr-t1 .card::after {
       "L",
       "Épica",
       "Comissário da PSI",
-      "Comanda a esquadra dos Aliados e tem um mapa da Invicta coberto de pioneses. Os vermelhos são todos da Dupla Venera.",
+      "Comanda a esquadra dos Aliados e tem um mapa da Invicta coberto de pioneses. Os vermelhos são todos da Família Venera.",
       [10, 5, 6, 9],
       "Baixa",
       "🚓 PSI",
@@ -16664,7 +16907,7 @@ body.fr-t1 .card::after {
       "S",
       "Lendária",
       "Anti-heroína",
-      "Desaparece no nevoeiro do mar. Ninguém sabe se trabalha para a polícia, para a Dupla Venera ou só para si. É a única heroína que entra em golpes.",
+      "Desaparece no nevoeiro do mar. Ninguém sabe se trabalha para a polícia, para a Família Venera ou só para si. É a única heroína que entra em golpes.",
       [10, 5, 8, 9],
       "Foz",
       "🌫️ Nevoeiro",
@@ -19703,7 +19946,7 @@ body.fr-t1 .card::after {
     F.R = {
       n: "Os Corvos",
       e: "🐦‍⬛",
-      d: "O gangue rival da Dupla Venera. Querem os negócios da Invicta e não pedem licença. Cada carta deles que tenhas é um informador lá dentro: +3% para defender e contra-atacar.",
+      d: "O gangue rival da Família Venera. Querem os negócios da Invicta e não pedem licença. Cada carta deles que tenhas é um informador lá dentro: +3% para defender e contra-atacar.",
       c: ["#1b1b22", "#d6d6e0", "#050508"],
       k: "#3a3a48",
     };
@@ -19716,7 +19959,7 @@ body.fr-t1 .card::after {
       "R",
       "Lendária",
       "Chefe dos Corvos",
-      "Cresceu em Campanhã a ver a Dupla Venera nos jornais e jurou que um dia ficava com a cidade. Nunca levanta a voz: deixa uma pena preta em cada negócio que ataca.",
+      "Cresceu em Campanhã a ver a Família Venera nos jornais e jurou que um dia ficava com a cidade. Nunca levanta a voz: deixa uma pena preta em cada negócio que ataca.",
       [9, 8, 7, 8],
       "Campanhã",
       "🐦‍⬛ Os Corvos",
@@ -19811,7 +20054,7 @@ body.fr-t1 .card::after {
       kind: "trof",
       r: "Lendária",
       role: "Troféu de golpe",
-      bio: "A bandeira preta do esconderijo dos Corvos, arrancada no contra-ataque. Está pendurada na garagem da Dupla Venera, ao lado das chaves da carrinha do pão.",
+      bio: "A bandeira preta do esconderijo dos Corvos, arrancada no contra-ataque. Está pendurada na garagem da Família Venera, ao lado das chaves da carrinha do pão.",
       st: [10, 9, 10, 8],
       br: "🏆 Só no contra-ataque",
       lk: { em: "🏴", col: "#3a3a48", g: "rival" },
@@ -19855,7 +20098,7 @@ body.fr-t1 .card::after {
     golpe: { e: "🎯", t: () => `Conclui o golpe da semana com sucesso`, n: [1], rw: 2500 },
     zona: { e: "📍", t: (n, z) => `Conclui um golpe em ${z}`, n: [1], rw: 1200 },
     plano: { e: "📋", t: () => `Conclui o golpe da semana com um plano da sala de planeamento`, n: [1], rw: 2000 },
-    defesa: { e: "🛡️", t: (n) => `Defende ${n} ataques dos Corvos`, n: [2, 3], rw: 1500 },
+    defesa: { e: "🛡️", t: (n) => `Defende ${n} ataques das gangues`, n: [2, 3], rw: 1500 },
     pacote: { e: "🎴", t: (n) => `Abre ${n} pacotes`, n: [5, 6, 8], rw: 800 },
     nova: { e: "🆕", t: (n) => `Junta ${n} cartas novas`, n: [3, 4, 5], rw: 1200 },
     lavar: { e: "🧺", t: (n) => `Lava ${n.toLocaleString("pt-PT")} € de dinheiro sujo`, n: [5000, 8000, 12000], rw: 1000 },
@@ -19883,7 +20126,7 @@ body.fr-t1 .card::after {
     ],
     fr: [
       ["", "Sem moldura", "⬜", "Sempre disponível"],
-      ["granito", "Granito", "🪨", "Defende 3 ataques dos Corvos"],
+      ["granito", "Granito", "🪨", "Defende 3 ataques das gangues"],
       ["ouro", "Ouro", "🥇", "Ganha 20 conquistas"],
       ["azul", "Azul Invicta", "💙", "Abre o baú da semana 3 vezes"],
       ["neon", "Néon", "💡", "Chega a Sargento no Modo Lei"],
@@ -19981,7 +20224,7 @@ body.fr-t1 .card::after {
     F.base = {
       n: "Base",
       e: "🏠",
-      d: "Peças para a base de planeamento da Dupla Venera. Cada uma abre um nível novo numa sala da base.",
+      d: "Peças para a base de planeamento da Família Venera. Cada uma abre um nível novo numa sala da base.",
       c: ["#0b2333", "#bfe3ff", "#04121c"],
       k: "#2f8fb0",
     };
@@ -20728,7 +20971,7 @@ body.fr-t1 .card::after {
     F.dog = {
       n: "Cães",
       e: "🐕",
-      d: "Os cães da Dupla Venera. Guardam a base e as caves, e ajudam a despistar a polícia nas fugas dos golpes.",
+      d: "Os cães da Família Venera. Guardam a base e as caves, e ajudam a despistar a polícia nas fugas dos golpes.",
       c: ["#f3d9a4", "#5a3b22", "#2b1a0c"],
       k: "#c98a2b",
     };
@@ -20763,9 +21006,9 @@ body.fr-t1 .card::after {
       keep[k] = F[k];
       delete F[k];
     });
-    F.cat = { n: "Gatos de bairro", e: "🐈", d: "Gatos que andam por todo o lado, ouvem tudo e roubam pistas. Um gato de serviço espia para a Dupla.", c: ["#ffe1c2", "#6b3a1f", "#2a1408"], k: "#e07a2f" };
+    F.cat = { n: "Gatos de bairro", e: "🐈", d: "Gatos que andam por todo o lado, ouvem tudo e roubam pistas. Um gato de serviço espia para a Família.", c: ["#ffe1c2", "#6b3a1f", "#2a1408"], k: "#e07a2f" };
     F.cus = { n: "Malta de Custoias", e: "⛓️", d: "Colegas de cela da prisão de Custoias. Cá fora ajudam nos golpes; lá dentro ajudam a fugir.", c: ["#d9d9de", "#3a3d4a", "#111"], k: "#6b7080" };
-    F.lx = { n: "Os Alfacinhas", e: "🚋", d: "A quadrilha de Lisboa que quer mandar no Porto. Licitam nos leilões e lançam desafios à Dupla.", c: ["#ffe9a8", "#c8102e", "#2a0a10"], k: "#c8102e" };
+    F.lx = { n: "Os Alfacinhas", e: "🚋", d: "A quadrilha de Lisboa que quer mandar no Porto. Licitam nos leilões e lançam desafios à Família.", c: ["#ffe9a8", "#c8102e", "#2a0a10"], k: "#c8102e" };
     F.plc = { n: "Lugares míticos", e: "🏛️", d: "Cartas de cenário. Enquanto as tiveres, mudam os golpes que se fazem perto delas.", c: ["#d8ecff", "#1f4e9c", "#061224"], k: "#3a6fd8" };
     tail.forEach((k) => (F[k] = keep[k]));
     STL.cat = ["Espionagem", "Furtividade", "Agilidade", "Manha"];
@@ -20790,7 +21033,7 @@ body.fr-t1 .card::after {
     ["Tareco", "O Gordinho", "Comum", "Gato da peixaria", "Gordo, laranja e preguiçoso. Mas quando cheira a sardinha, sabe sempre quem anda por onde.", [6, 5, 4, 8], { fur: "#e58a35", fur2: "#ffd9a8", eye: "#3fa34d", col: "#2bb673", bg: ["#fff1d6", "#a3561f"], tab: 1 }],
     ["Pantufa", "A Madame", "Rara", "Gata do Palácio de Cristal", "Branca, fofa e muito snob. Passeia pelos jardins e traz notícias de toda a gente importante.", [8, 7, 6, 7], { fur: "#f4f1ea", fur2: "#e8c9cf", eye: "#4aa3df", col: "#ff8fab", bg: ["#ffe3ec", "#8e3a5a"], fl: 1 }],
     ["Mia da Ribeira", "A Equilibrista", "Rara", "Gata dos telhados", "Salta de telhado em telhado na Ribeira e vê tudo o que se passa nas janelas.", [7, 8, 9, 6], { fur: "#3a2a20", fur2: "#d9a55a", eye: "#e9c46a", col: "#ffd166", bg: ["#d8f0ff", "#1f5f8a"], calico: 1 }],
-    ["Sombra", "A Sombra", "Épica", "Gato preto · espião da Dupla", "Preto como a noite. Entra em esquadras, sai com papéis na boca e ninguém se lembra de o ter visto.", [10, 10, 8, 8], { fur: "#16161c", fur2: "#2c2c36", eye: "#f2c14e", col: "#7b2cbf", bg: ["#d9c8ff", "#2a1a4f"] }],
+    ["Sombra", "A Sombra", "Épica", "Gato preto · espião da Família", "Preto como a noite. Entra em esquadras, sai com papéis na boca e ninguém se lembra de o ter visto.", [10, 10, 8, 8], { fur: "#16161c", fur2: "#2c2c36", eye: "#f2c14e", col: "#7b2cbf", bg: ["#d9c8ff", "#2a1a4f"] }],
     ["Marquês", "O Patrão", "Lendária", "Gato do Marquês · chefe dos gatos", "O gato mais respeitado do Porto. Manda em todos os gatos da cidade e cobra em latas de atum.", [10, 8, 7, 10], { fur: "#d9772f", fur2: "#fff1d6", eye: "#3fa34d", col: "#d4a017", bg: ["#fff3c4", "#8a5a12"], fl: 1, tab: 1, crown: 1 }],
   ].forEach((x) => K12(x[0], x[1], "cat", "cat", x[2], x[3], x[4], x[5], x[6]));
   // veículos
@@ -20826,8 +21069,8 @@ body.fr-t1 .card::after {
     ["Palácio da Bolsa", "O salão árabe", "Rara", "+3% nos golpes da Ribeira e da Baixa", "Os grandes negócios da cidade fecham-se aqui. Quem ouve as conversas certas sabe onde está o dinheiro.", [8, 7, 5, 10], { ic: "🏛️", z: ["Ribeira", "Baixa"], b: 3 }],
   ].forEach((x) => K12(x[0], x[1], "plc", "plc", x[2], x[3], x[4], x[5], x[6]));
   // inimigos
-  P12("Brás Cardoso", "O Cão de Caça", "L", "Lendária", "Inspetor da PJI · persegue a Dupla", "Jurou que apanha a Dupla Venera antes de se reformar. Não dorme, não esquece e nunca larga um caso.", [10, 7, 7, 8], "Baixa", { s: 1, h: "short", hc: "#6b6b6b", o: "#3b3b46", suit: 1, m: "flat", b: "must", pol: "pji", a: ["badge"] });
-  P12("Duarte Pimenta", "O Alfacinha", "lx", "Lendária", "Chefe da quadrilha de Lisboa", "Veio de Lisboa com um fato caro e muita conversa. Quer o Porto, os negócios e, se puder, a fama da Dupla Venera.", [9, 7, 7, 10], "Baixa", { s: 0, h: "slick", hc: "#2a1a10", o: "#c8102e", suit: 1, m: "smirk", a: ["chain"], sp: "cerebro" });
+  P12("Brás Cardoso", "O Cão de Caça", "L", "Lendária", "Inspetor da PJI · persegue a Família", "Jurou que apanha a Família Venera antes de se reformar. Não dorme, não esquece e nunca larga um caso.", [10, 7, 7, 8], "Baixa", { s: 1, h: "short", hc: "#6b6b6b", o: "#3b3b46", suit: 1, m: "flat", b: "must", pol: "pji", a: ["badge"] });
+  P12("Duarte Pimenta", "O Alfacinha", "lx", "Lendária", "Chefe da quadrilha de Lisboa", "Veio de Lisboa com um fato caro e muita conversa. Quer o Porto, os negócios e, se puder, a fama da Família Venera.", [9, 7, 7, 10], "Baixa", { s: 0, h: "slick", hc: "#2a1a10", o: "#c8102e", suit: 1, m: "smirk", a: ["chain"], sp: "cerebro" });
   P12("Inês Sá", "Elétrico 28", "lx", "Épica", "Braço direito do Alfacinha", "Conduz como se as ruas de Alfama fossem uma pista. Faz qualquer fuga em subida.", [7, 6, 10, 7], "Baixa", { s: 1, h: "long", hc: "#1a1a1a", o: "#ffd166", m: "smirk", a: ["hoops"], sp: "fuga" }, 1);
   P12("Kiko do Chiado", "O Carteirista", "lx", "Rara", "Carteirista de Lisboa", "Tira uma carteira do bolso de alguém e ainda lhe pede as horas.", [8, 4, 8, 7], "Baixa", { s: 0, h: "short", hc: "#5a3b22", o: "#2b2d42", m: "smile", t: "flat", tc: "#2b2d42", sp: "disfarce" });
   // guardas de Custoias
@@ -20852,7 +21095,7 @@ body.fr-t1 .card::after {
     F.VG = {
       n: "A Velha Guarda",
       e: "👑",
-      d: "Os chefes da antiga Guarda da Invicta e a família da Dupla. Cartas holográficas que não saem em pacotes: cada mestre só entra na coleção de quem passar a prova dele.",
+      d: "Os chefes da antiga Guarda da Invicta e a família da Família. Cartas holográficas que não saem em pacotes: cada mestre só entra na coleção de quem passar a prova dele.",
       c: ["#5b3fa8", "#efe6ff", "#140b2e"],
       k: "#8a6fd1",
     };
@@ -20870,7 +21113,7 @@ body.fr-t1 .card::after {
     [
       "António Júlio Soares",
       "O Patriarca",
-      "Antigo GNI · mestre do crime",
+      "Velha Guarda · antigo GNI",
       "Avô do Rui. Passou a vida fardado na GNI e conhece todos os truques da polícia por dentro. Depois de se reformar, passou a usá-los do outro lado. É o chefe da Velha Guarda.",
       [10, 7, 8, 9],
       "Baixa",
@@ -20879,7 +21122,7 @@ body.fr-t1 .card::after {
     [
       "Palmira Félix",
       "A Madrinha",
-      "Mestre da Velha Guarda",
+      "Velha Guarda · a madrinha",
       "Avó do Rui. Na Velha Guarda, ninguém dava um passo sem a bênção dela. Sabe onde está o dinheiro de meio Porto e quem o deve à outra metade.",
       [10, 4, 5, 10],
       "Bolhão",
@@ -20889,7 +21132,7 @@ body.fr-t1 .card::after {
     [
       "Carlos Fidalgo",
       "O Brincalhão",
-      "Mestre da distração · pai da Wadilla",
+      "Velha Guarda · mestre da distração",
       "Pai da Wadilla. Conta uma anedota e o segurança esquece-se de onde deixou as chaves. Na Velha Guarda, era ele que fazia rir os guardas enquanto os outros esvaziavam o cofre.",
       [7, 6, 6, 10],
       "Foz",
@@ -20898,8 +21141,8 @@ body.fr-t1 .card::after {
     [
       "Alessandra Fidalgo",
       "A Especialista",
-      "Especialista brasileira · mãe da Wadilla",
-      "Mãe da Wadilla. Chegou do Brasil com uma mala pequena e uma fama enorme: não há fechadura que lhe resista. Foi ela que ensinou a Wadilla a sorrir enquanto trabalha.",
+      "Velha Guarda · especialista em cofres",
+      "Mãe da Wadilla. A experiência veio dos tempos do Brasil, de onde trouxe uma mala pequena e uma fama enorme: não há fechadura que lhe resista. Foi ela que ensinou a Wadilla a sorrir enquanto trabalha.",
       [10, 5, 6, 9],
       "Foz",
       { sk: "#a8704a", h: "long", hc: "#2b1a12", o: "#009c3b", m: "smile", a: ["hoops"], sp: "cofre" },
@@ -20908,7 +21151,7 @@ body.fr-t1 .card::after {
     [
       "Nuno Venera",
       "O Mecânico",
-      "Mecânico · pai do Rui",
+      "Velha Guarda · mestre mecânico",
       "Pai do Rui. Afina um motor de ouvido e corta o fio certo de um alarme de olhos fechados. Na Velha Guarda, os carros de fuga saíam todos da oficina dele.",
       [8, 8, 10, 6],
       "Campanhã",
@@ -20917,7 +21160,7 @@ body.fr-t1 .card::after {
     [
       "Sónia Soares",
       "A Estratega",
-      "Mestre de planeamento · mãe do Rui",
+      "Velha Guarda · mestre do planeamento",
       "Mãe do Rui. Planeia um golpe como quem planeia o almoço de domingo: horários, plano B e comida para todos. Na Velha Guarda, nenhum plano saía sem a assinatura dela.",
       [10, 5, 7, 9],
       "Baixa",
@@ -21002,7 +21245,7 @@ body.fr-t1 .card::after {
     };
     // Capítulo 1 · dezembro: as luzes da Baixa
     K(1, "Mapa do Tesouro", "A cruz debaixo da Sé", "gear", "Lendária", "Equipamento · pista", "Estava dentro de um livro velho num alfarrabista da Rua das Flores. Tem uma cruz desenhada por baixo da Sé.", [9, 8, 7, 10], { t1: "🗺️", col: "#c9a227" });
-    P(1, "Alfarrabista Mário", "O Guardião dos Livros", "Rara", "Alfarrabista da Rua das Flores", "Vende livros velhos e mapas ainda mais velhos. Foi ele que vendeu o mapa à Dupla, sem saber o que vendia.", [8, 3, 4, 8], "Baixa", { s: 1, h: "bald", hc: "#9a9a9a", b: "full", o: "#5a4632", m: "smile", a: ["glasses"], sp: "cerebro" });
+    P(1, "Alfarrabista Mário", "O Guardião dos Livros", "Rara", "Alfarrabista da Rua das Flores", "Vende livros velhos e mapas ainda mais velhos. Foi ele que vendeu o mapa à Família, sem saber o que vendia.", [8, 3, 4, 8], "Baixa", { s: 1, h: "bald", hc: "#9a9a9a", b: "full", o: "#5a4632", m: "smile", a: ["glasses"], sp: "cerebro" });
     K(1, "Túneis da Ribeira", "Por baixo das casas", "plc", "Épica", "+4% nos golpes da Ribeira", "Galerias antigas por baixo das casas coloridas. Há quem diga que vão dar à Sé.", [8, 7, 9, 6], { t1: "🕳️", col: "#5a4632", z: ["Ribeira"], b: 4 });
     K(1, "Lanterna de Mineiro", "Luz para os túneis", "gear", "Comum", "Equipamento", "Para ver nos túneis sem acender as luzes da rua.", [6, 7, 5, 4], { t1: "🔦", col: "#c9a227" });
     // Capítulo 2 · janeiro: o inverno no Douro
@@ -21032,13 +21275,13 @@ body.fr-t1 .card::after {
     K(6, "Carrinha do Tesouro", "Matrícula de padaria", "car", "Lendária", "Carrinha blindada", "Feita para levar o tesouro da Invicta sem ninguém dar por ela. Blindada, com matrícula de padaria.", [7, 10, 9, 8], { t1: "🚚", col: "#b8860b" });
     // prémios do passe (não saem em pacotes) e o tesouro
     const X = { hx: 1, pass: 1 };
-    K(0, "Bússola da Dupla", "Aponta para o tesouro", "gear", "Épica", "Equipamento", "Não aponta para norte. Aponta para o tesouro. Prémio do nível 10 do passe.", [8, 8, 9, 9], { t1: "🧭", col: "#d4a017" }, Object.assign({ plv: 10 }, X));
+    K(0, "Bússola da Família", "Aponta para o tesouro", "gear", "Épica", "Equipamento", "Não aponta para norte. Aponta para o tesouro. Prémio do nível 10 do passe.", [8, 8, 9, 9], { t1: "🧭", col: "#d4a017" }, Object.assign({ plv: 10 }, X));
     K(0, "Chave da Casa da Moeda", "Só abre uma porta", "gear", "Lendária", "Equipamento", "Uma chave de ferro com o brasão da cidade. Só abre uma porta. Prémio do nível 20 do passe.", [10, 9, 8, 10], { t1: "🗝️", col: "#8a6a2a" }, Object.assign({ plv: 20 }, X));
     K(0, "Lancha Dourada", "A mais rápida do Douro", "car", "Lendária", "Lancha · rio", "Ninguém a apanha no rio, nem de dia nem de noite. Prémio do nível 30 do passe.", [10, 7, 9, 8], { t1: "🛥️", col: "#c9a227", body: "speed" }, Object.assign({ plv: 30 }, X));
-    K(0, "Esconderijo da Sé", "Debaixo das pedras", "plc", "Lendária", "+6% nos golpes da Baixa e da Ribeira", "Uma sala escondida debaixo da Sé, onde a Dupla guarda tudo o que encontra. Prémio do nível 40 do passe.", [10, 10, 8, 10], { t1: "⛪", col: "#5a4632", z: ["Baixa", "Ribeira"], b: 6 }, Object.assign({ plv: 40 }, X));
+    K(0, "Esconderijo da Sé", "Debaixo das pedras", "plc", "Lendária", "+6% nos golpes da Baixa e da Ribeira", "Uma sala escondida debaixo da Sé, onde a Família guarda tudo o que encontra. Prémio do nível 40 do passe.", [10, 10, 8, 10], { t1: "⛪", col: "#5a4632", z: ["Baixa", "Ribeira"], b: 6 }, Object.assign({ plv: 40 }, X));
     K(0, "Capa da Lenda", "Ninguém a vê chegar", "gear", "Lendária", "Disfarce", "Quem a veste passa por qualquer porta da Invicta. Prémio do nível 50 do passe.", [9, 9, 8, 10], { t1: "🦸", col: "#7b2cbf" }, Object.assign({ plv: 50 }, X));
     K(0, "Bandeira da Temporada 1", "Lenda da Invicta", "gear", "Lendária", "Troféu da temporada", "Só a tem quem chegou ao fim do passe da primeira temporada. Prémio do nível 60.", [10, 10, 10, 10], { t1: "🏴", col: "#c8102e" }, Object.assign({ plv: 60 }, X));
-    K(0, "O Tesouro da Invicta", "Duzentos anos escondido", "gear", "Lendária", "Tesouro da temporada", "Lingotes, moedas e joias da antiga Casa da Moeda, escondidos debaixo da Sé durante duzentos anos. Agora são da Dupla Venera. Só se ganha no Grande Golpe.", [10, 10, 10, 10], { t1: "👑", col: "#ffd200" }, { hx: 1, holo: 1, gg: 1 });
+    K(0, "O Tesouro da Invicta", "Duzentos anos escondido", "gear", "Lendária", "Tesouro da temporada", "Lingotes, moedas e joias da antiga Casa da Moeda, escondidos debaixo da Sé durante duzentos anos. Agora são da Família Venera. Só se ganha no Grande Golpe.", [10, 10, 10, 10], { t1: "👑", col: "#ffd200" }, { hx: 1, holo: 1, gg: 1 });
   }
   /* ================= Invicta 14.4: mais negócios famosos do Porto (em versão Invicta) ================= */
   [
@@ -21292,7 +21535,7 @@ body.fr-t1 .card::after {
     const i = D.length;
     D.push({ i, no: String(i + 1).padStart(2, "0"), nm: "Caravana do Joost", nk: "Casa com Rodas", f: "car", kind: "car", r: "Rara", role: "Caravana", bio: "Uma caravana holandesa de 1998, branca e laranja, com cortinas aos quadrados. Anda devagar, mas cabe lá a equipa inteira e ninguém manda parar uma caravana de turistas.", st: [3, 8, 9, 9], br: "🚐 Caravana", lk: { body: "caravan", col: "#f4a300" } });
   }
-  POI.push(["🏖️", "Praia de Esmoriz", 140, 1490], ["🌊", "Barrinha de Esmoriz", 214, 1386]);
+  POI.push(["🏖️", "Praia de Esmoriz", 146, 1500]);
   [
     [["Rita da Padaria", "Avó Glória do Pão de Ló"], "A padaria de Esmoriz", 3, "Glória: “Rita, o pão de ló está pronto.” Rita: “Então vai na caixa de baixo. A de cima é para a encomenda.”"],
     [["Zé dos Cachorros", "Fernanda das Tripas"], "As rulotes de Esmoriz", 3, "Fernanda: “Doce ou salgado?” Zé: “Primeiro o cachorro, depois a tripa. É a lei da praia.”"],
@@ -21348,6 +21591,19 @@ body.fr-t1 .card::after {
       }
       c.st = fit(w, T);
     });
+  }
+  /* ================= Invicta 15.4: gangues no seu próprio grupo e números certos ================= */
+  {
+    const keep = {};
+    ["obj", "cid", "esp"].forEach((k) => {
+      keep[k] = FGRP[k];
+      delete FGRP[k];
+    });
+    FGRP.pes.f = FGRP.pes.f.filter((f) => !["R", "CP", "LL", "lx"].includes(f));
+    FGRP.gq = { n: "🗡️ Gangues", f: ["R", "CP", "LL", "lx"] };
+    Object.assign(FGRP, keep);
+    const nb = D.filter((c) => c.kind === "brand").length;
+    F.brand.d = `Os ${nb} negócios da Invicta, do Porto a Esmoriz. Com a carta, podes comprar o negócio no mapa e recolher o rendimento. O primeiro negócio que te sair fica teu sem pagar.`;
   }
   const N = D.length;
   {
@@ -21995,6 +22251,18 @@ body.fr-t1 .card::after {
       if (r.ob) OB = Object.assign(OB, r.ob);
       if (r.dg) DG = Object.assign(DG, r.dg);
     }
+    /* Invicta 15.4: quem começa do zero não recebe prendas (Sónia, cães, kit, negócio). Só os 3 pacotes de iniciante,
+       com uma pessoa e um equipamento garantidos para o primeiro golpe, e um Pacote Dourado no dia seguinte. */
+    if (!r) {
+      ST.v13 = 1;
+      ST.dogs = 1;
+      ST.kit = 1;
+      ST.sp = 3;
+      ST.ini = Date.now();
+      // os presentes antigos de atualização não são para quem começa agora
+      ST.znI = 1;
+      ST.opg = 1;
+    }
   } catch (e) {}
   try {
     CFG = Object.assign(CFG, JSON.parse(localStorage.getItem("invictaCfg") || "{}"));
@@ -22217,11 +22485,11 @@ body.fr-t1 .card::after {
     ["preto", "#25252e"],
   ];
   const VGM = [
-    { nm: "Sónia Soares", e: "📋", fx: "+4 segundos nos minijogos com tempo e +3% nos golpes com plano.", p: { k: "gift", t: "Prenda de boas-vindas: a mãe chega sempre primeiro." } },
-    { nm: "Nuno Venera", e: "🔧", fx: "No alarme de fios, risca um fio errado. +2% em cada escolha da fuga.", p: { k: "wires", t: "Prova do mecânico: corta o fio certo três vezes seguidas." } },
-    { nm: "Alessandra Fidalgo", e: "🔐", fx: "No cofre, a zona verde fica maior e o disco de combinação aceita um número ao lado.", p: { k: "combo", t: "Prova da especialista: abre um disco de três números sem errar nenhum." } },
-    { nm: "Carlos Fidalgo", e: "😂", fx: "Nos imprevistos, conta uma anedota: resulta sempre e dá +8%.", p: { k: "rol", n: 1, t: "Acerta na roleta da entrada. O Carlos só entra na equipa de quem tem sorte." } },
-    { nm: "Palmira Félix", e: "💶", fx: "+10% de lucro em todos os golpes ganhos.", p: { k: "lav", n: 20000, t: "Lava 20 000 € de dinheiro sujo. A Madrinha quer as contas em ordem." } },
+    { nm: "Sónia Soares", e: "📋", fx: "+4 segundos nos minijogos com tempo e +3% nos golpes com plano.", p: { k: "plan", n: 5, t: "Conclui 5 golpes com um plano da sala de planeamento. A Sónia só confia em quem planeia." } },
+    { nm: "Nuno Venera", e: "🔧", fx: "No alarme de fios, risca um fio errado. +2% em cada escolha da fuga.", p: { k: "wires", t: "Prova do mecânico: corta o fio certo cinco vezes seguidas." } },
+    { nm: "Alessandra Fidalgo", e: "🔐", fx: "No cofre, a zona verde fica maior e o disco de combinação aceita um número ao lado.", p: { k: "combo", t: "Prova da especialista: abre um disco de quatro números sem errar nenhum." } },
+    { nm: "Carlos Fidalgo", e: "😂", fx: "Nos imprevistos, conta uma anedota: resulta sempre e dá +8%.", p: { k: "rol", n: 3, t: "Acerta 3 vezes na roleta da entrada. O Carlos só entra na equipa de quem tem sorte." } },
+    { nm: "Palmira Félix", e: "💶", fx: "+10% de lucro em todos os golpes ganhos.", p: { k: "lav", n: 60000, t: "Lava 60 000 € de dinheiro sujo. A Madrinha quer as contas em ordem." } },
     { nm: "António Júlio Soares", e: "🚓", fx: "−10 de alerta no início do golpe e menos um carro da polícia na perseguição.", p: { k: "all", n: 5, t: "Junta as cartas dos outros cinco mestres. O Patriarca é o último a entrar." } },
   ];
   const SCH = [
@@ -22517,7 +22785,7 @@ body.fr-t1 .card::after {
   function openPack(gold) {
     const legend = gold === "legend";
     gold = gold === true || legend;
-    const got = [draw(gold), draw(gold), legend ? draw(WL) : draw(gold)];
+    const got = !gold && ST.sp > 0 ? spDraw() : [draw(gold), draw(gold), legend ? draw(WL) : draw(gold)];
     packs++;
     const isNew = got.map((c) => {
         const n = !cnt[c.i];
@@ -22888,6 +23156,7 @@ body.fr-t1 .card::after {
     return `<button class="bb buy" data-buy="${c.i}" ${s === "poor" ? "disabled" : ""}>🏪 Comprar · ${eur(bPrice(c))}</button>`;
   }
   function bRow(c) {
+    if (!cnt[c.i] && !biz[c.i]) return `<div class="brow s-nocard"><span class="bico" style="--bc:#9aa0ad">❓</span><div><strong>Negócio por descobrir</strong><small>Encontra a carta nos pacotes${gqOwner(c) ? ` · ${gqOwner(c).e} é d${gqOwner(c).k === "CP" ? "a" : "os"} ${esc(gqOwner(c).n.replace(/^(Os|A) /, ""))}` : ""}</small></div></div>`;
     return `<div class="brow s-${bstate(c)}"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>${eur(bInc(c))}/h · ${esc(c.r)}${biz[c.i] ? " · ✅ É teu" + (mgrC(c) ? " · 👔" : "") + (opOn(c) ? " · ☠️" : "") : ""}</small></div>${bAction(c)}</div>`;
   }
   function markers() {
@@ -22900,9 +23169,15 @@ body.fr-t1 .card::after {
     if (layers.p) s += Z.map(([n, x, y]) => `<circle class="ph ${ZPOL[n] || "psi"}" cx="${x}" cy="${y}" r="74"/>`).join("");
     if (layers.b)
       s += BIZ.map((c) => {
+        /* só se vêem os teus, os que já encontraste (com ?) e os das gangues (com o emblema delas) */
         const st = bstate(c),
-          on = sel.t === "b" && sel.v === c.i;
-        return `<g class="bm s-${st} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(c.nm)}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${c.lk.col}"/><text y="5.5" text-anchor="middle" font-size="14">${c.lk.em}</text>${st === "own" && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
+          on = sel.t === "b" && sel.v === c.i,
+          G = gqOwner(c),
+          mine = st === "own";
+        if (!mine && !G && !cnt[c.i]) return "";
+        const ic = mine ? c.lk.em : G ? G.e : "❓",
+          col = G && !mine ? G.col : c.lk.col;
+        return `<g class="bm s-${st} ${G && !mine ? "gq" : ""} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(mine || cnt[c.i] ? c.nm : G ? "Negócio de " + G.n : "Negócio")}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${col}"/><text y="5.5" text-anchor="middle" font-size="14">${ic}</text>${mine && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
       }).join("");
     if (layers.z)
       s += Z.map(([n, x, y, sd]) => {
@@ -22930,9 +23205,9 @@ body.fr-t1 .card::after {
           lk = !unlocked(gk),
           dn = !!done[g.id],
           on = sel.t === "g" && sel.v === gk;
-        return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "🔒" : dn ? "✓" : "🎯"}</text></g>`;
+        return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${lk ? "Golpe por desbloquear" : esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "❓" : dn ? "✓" : "🎯"}</text></g>`;
       }).join("");
-    $("mk").innerHTML = eggMk(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + patrolSVG(k);
+    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + patrolSVG(k);
   }
   function panel() {
     let h = "";
@@ -22942,6 +23217,10 @@ body.fr-t1 .card::after {
     }
     if (sel.t === "v") {
       $("mpanel").innerHTML = gqVanPanel(sel.v);
+      return;
+    }
+    if (sel.t === "pt") {
+      $("mpanel").innerHTML = mpPatPanel(sel.v);
       return;
     }
     if (sel.t === "z") {
@@ -22957,7 +23236,8 @@ body.fr-t1 .card::after {
       h += `<h4>👤 Quem anda por cá</h4>${ch.length ? `<div class="zc">${ch.map((c) => front(c)).join("")}</div>` : `<p class="zd">Ninguém desta série vive aqui.</p>`}`;
     } else if (sel.t === "b") {
       const c = D[sel.v];
-      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${esc(c.nm)}</h3><p class="zd">“${esc(c.nk)}”</p><p>${esc(c.bio)}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}${gqBizPanel(c)}</div></div>`;
+      const kn = cnt[c.i] || biz[c.i];
+      h = `<div class="pk">Negócio · ${esc(c.pl)}</div><div class="bp"><div class="bcard">${front(c)}</div><div><h3>${kn ? esc(c.nm) : "❓ Negócio por descobrir"}</h3><p class="zd">${kn ? `“${esc(c.nk)}”` : "Ainda não encontraste a carta deste negócio."}</p><p>${kn ? esc(c.bio) : ""}</p><ul class="bfacts"><li><span>Preço</span><b>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</b></li><li><span>Rendimento</span><b>${eur(bInc(c))}/h</b></li><li><span>Acumula até</span><b>${HMAX} h</b></li><li><span>Lavagem</span><b>${eur(lavCap(c))}/h · ${lavFee(c)}%</b></li></ul>${bAction(c)}${gqBizPanel(c)}</div></div>`;
     } else {
       h = `<div class="pk">Golpe · ${esc(GO[sel.v].pl)}</div>` + gCard(sel.v);
     }
@@ -22995,13 +23275,24 @@ body.fr-t1 .card::after {
     $("bizInc").textContent =
       eur(incAll()) + "/h" + (BIZ.some(opOn) ? " + " + eur(BIZ.reduce((a, c) => a + (opOn(c) ? opInc(c) : 0), 0)) + " sujos/h" : "");
     $("bizN").textContent = BIZ.filter((c) => biz[c.i]).length + "/" + BIZ.length;
-    $("bizl").innerHTML = BIZ.slice()
-      .sort((a, b) => a.bz.price - b.bz.price)
-      .map(
-        (c) =>
-          `<div class="btile s-${bstate(c)}"><div class="bt"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${esc(c.nk)}</p><div class="bf"><span>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</span><span>${eur(bInc(c))}/h</span></div>${bAction(c)}<button class="bmap" data-bsel="${c.i}">🗺️ Ver no mapa</button></div>`,
-      )
-      .join("");
+    /* primeiro os teus, depois os que podes comprar e, separados, os bloqueados (com ?) */
+    const L = BIZ.slice().sort((a, b) => a.bz.price - b.bz.price),
+      tile = (c) =>
+        `<div class="btile s-${bstate(c)}"><div class="bt"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${esc(c.nk)}</p><div class="bf"><span>${eur(biz[c.i] ? c.bz.price : bPrice(c))}</span><span>${eur(bInc(c))}/h</span></div>${bAction(c)}<button class="bmap" data-bsel="${c.i}">🗺️ Ver no mapa</button></div>`,
+      own = L.filter((c) => biz[c.i]),
+      can = L.filter((c) => !biz[c.i] && cnt[c.i]),
+      lk = L.filter((c) => !biz[c.i] && !cnt[c.i]);
+    $("bizl").innerHTML =
+      (own.length ? `<h4 class="bzsep">✅ Os teus (${own.length})</h4>${own.map(tile).join("")}` : `<p class="rvcalm bzsep">Ainda não tens negócios. O primeiro que te sair nas cartas é teu de graça.</p>`) +
+      (can.length ? `<h4 class="bzsep">🛒 Tens a carta, podes comprar (${can.length})</h4>${can.map(tile).join("")}` : "") +
+      (lk.length
+        ? `<h4 class="bzsep lk">🔒 Bloqueados (${lk.length})</h4>${lk
+            .map((c) => {
+              const G = gqOwner(c);
+              return `<div class="btile s-nocard lkd"><div class="bt"><span class="bico" style="--bc:${G ? G.col : "#9aa0ad"}">❓</span><div><strong>???</strong><small>📍 ${esc(c.pl)} · ${esc(c.r)}</small></div></div><p>${G ? `${G.e} Na mão d${G.k === "CP" ? "a" : "os"} ${esc(G.n.replace(/^(Os|A) /, ""))}.` : "Encontra a carta para o descobrir."}</p></div>`;
+            })
+            .join("")}`
+        : "");
   }
   function buy(i) {
     const c = D[i];
@@ -23239,7 +23530,7 @@ body.fr-t1 .card::after {
       slots: ["p", "p", "p", "car", "gun", "gear"],
       rw: 15000,
       intro: "Noite de torneio de póquer no Casino Espinhal. O cofre das fichas fica aberto durante a troca de turno.",
-      win: "Trocaram as fichas verdadeiras por fichas de chocolate. Quando deram por isso, a Dupla já estava a jantar na Madalena.",
+      win: "Trocaram as fichas verdadeiras por fichas de chocolate. Quando deram por isso, a Família já estava a jantar na Madalena.",
       lose: "Um crupiê reconheceu o Tó do Fado. O plano acabou ali mesmo, entre duas roletas.",
     },
     {
@@ -23250,8 +23541,8 @@ body.fr-t1 .card::after {
       diff: 88,
       slots: ["myth", "myth", "car", "gun", "gear", "gear"],
       rw: 50000,
-      intro: "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Dupla Venera junta tem cabeça para isto.",
-      win: "Entraram pela porta da frente e saíram pela porta da frente. O cofre ficou vazio e a Inspetora Helena ganhou mais uma fotografia para a parede. A Dupla Venera é oficialmente a lenda da Invicta.",
+      intro: "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Família Venera junta tem cabeça para isto.",
+      win: "Entraram pela porta da frente e saíram pela porta da frente. O cofre ficou vazio e a Inspetora Helena ganhou mais uma fotografia para a parede. A Família Venera é oficialmente a lenda da Invicta.",
       lose: "O alarme tocou um segundo antes do previsto. A dupla escapou pelos telhados da Baixa, mas o cofre fica para outra noite.",
     },
   ];
@@ -23462,10 +23753,10 @@ body.fr-t1 .card::after {
       return x;
     };
     f("g1").intro =
-      "Antes dos bancos, a equipa da Dupla Venera precisa de rodagem. O cofre da Dona Glória guarda as poupanças de meio Bolhão e tem uma fechadura dos anos 70.";
+      "Antes dos bancos, a equipa da Família Venera precisa de rodagem. O cofre da Dona Glória guarda as poupanças de meio Bolhão e tem uma fechadura dos anos 70.";
     f("g8").win = "Trocaram as fichas verdadeiras por fichas de chocolate. Quando deram por isso, a equipa já estava a jantar na Madalena.";
     f("g6").intro =
-      "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Dupla Venera junta tem cabeça para isto: o Rui e a Wadilla têm de estar os dois na equipa.";
+      "O cofre central da Caixa Geral de Desconfiança, nos Aliados. Só a Família Venera junta tem cabeça para isto: o Rui e a Wadilla têm de estar os dois na equipa.";
   })();
   /* ---------- Invicta 7.0: mapa e golpes novos ---------- */
   Z.push(
@@ -23926,6 +24217,7 @@ body.fr-t1 .card::after {
     if ($("dView").open && cur > -1) $("upg").innerHTML = upgUI(D[cur]);
   }
   function ach() {
+    fbCheck();
     try {
       znCheck();
     } catch (e) {}
@@ -23937,7 +24229,7 @@ body.fr-t1 .card::after {
       ["🎯", "Arsenal completo", "Junta todas as armas.", has("gun")],
       ["🧰", "Caixa de ferramentas", "Junta todo o equipamento.", has("gear")],
       ["✨", "Mítico", "Tira uma carta Mítica.", D.some((c) => c.r === "Mítica" && cnt[c.i])],
-      ["💰", "A Dupla Venera", "Junta o Rui e a Wadilla.", D.filter((c) => c.r === "Mítica").every((c) => cnt[c.i])],
+      ["💰", "A Família Venera", "Junta o Rui e a Wadilla.", D.filter((c) => c.r === "Mítica").every((c) => cnt[c.i])],
       ["⭐", "Mais procurado", "Chega às cinco estrelas.", maxW >= 5],
       ["🤑", "Milionário", "Junta 100 000 € de uma vez.", euros >= 100000],
       ["🏦", "Lendas da Invicta", "Conclui o Golpe Final.", !!done.g6],
@@ -23947,7 +24239,8 @@ body.fr-t1 .card::after {
       ["🗺️", "Grande Porto", "Conclui todos os golpes.", GO.every((g) => done[g.id])],
       ["🎆", "Festa na cidade", "Junta todos os eventos.", has("event")],
       ["🔓", "Mão de seda", "Abre um cofre na perfeição.", (ST.perfect || 0) > 0],
-      ["👑", "Lenda da Invicta", "Chega ao nível máximo de reputação.", rank() >= 5],
+      ["👑", "Lenda da Invicta", "Chega a Lenda da Invicta na reputação.", rank() >= 5],
+      ["🏛️", "Imortal da Invicta", "Chega ao nível máximo de reputação.", rank() >= RANKS.length - 1],
       ["🔍", "Caçador de segredos", "Descobre o teu primeiro segredo.", D.some((c) => c.kind === "sec" && cnt[c.i])],
       ["🕵️", "Detetive da Invicta", "Descobre os doze segredos.", D.filter((c) => c.kind === "sec").every((c) => cnt[c.i])],
       ["⚡", "Produtivo", "Ganha 10 pacotes na Rotina.", (PB.tot || 0) >= 10],
@@ -24003,7 +24296,7 @@ body.fr-t1 .card::after {
           return c && cnt[c.i];
         }),
       ],
-      ["🛡️", "Ninguém toca no que é nosso", "Defende cinco ataques dos Corvos.", RV.w >= 5],
+      ["🛡️", "Ninguém toca no que é nosso", "Defende cinco ataques das gangues.", RV.w >= 5],
       ["🏴", "Bandeira negra", "Faz um contra-ataque bem-sucedido aos Corvos.", RV.cd >= 1],
       ["🐦‍⬛", "Rede de informadores", "Junta todas as cartas dos Corvos.", D.filter((c) => c.f === "R").every((c) => cnt[c.i])],
       ["🚔", "Do lado da lei", "Fecha o primeiro caso no Modo Lei.", (LE.ok || 0) >= 1],
@@ -24320,6 +24613,11 @@ body.fr-t1 .card::after {
     [3500, "Profissional"],
     [7000, "Mestre do Cofre"],
     [12000, "Lenda da Invicta"],
+    [18000, "Padrinho da Ribeira"],
+    [26000, "Barão do Douro"],
+    [36000, "Dono da Invicta"],
+    [50000, "Mito do Norte"],
+    [70000, "Imortal da Invicta"],
   ];
   function rank() {
     let k = 0;
@@ -24335,11 +24633,9 @@ body.fr-t1 .card::after {
       rate = ST.att ? Math.round((ST.win / ST.att) * 100) : 0,
       rw = 25000 + ST.rep * 8 + ST.loot * 0.1;
     $("fRank").textContent = RANKS[k][1];
-    if (!ficha.p) {
-      ficha.p = 1;
-      $("pRui").innerHTML = art(D.find((c) => c.nm === "Rui Venera"));
-      $("pWad").innerHTML = art(D.find((c) => c.nm === "Wadilla Amorim"));
-    }
+    fichaPoster();
+    const rks = document.querySelector(".ficha .ranks");
+    if (rks && rks.children.length !== RANKS.length) rks.innerHTML = RANKS.map((r, q) => `<span data-rk="${q}">${esc(r[1])}</span>`).join("");
     document.querySelectorAll("[data-rk]").forEach((s) => s.classList.toggle("on", +s.dataset.rk <= k));
     $("fNext").textContent = nx
       ? `${ST.rep.toLocaleString("pt-PT")} / ${nx[0].toLocaleString("pt-PT")} de reputação para ${nx[1]}`
@@ -24372,24 +24668,45 @@ body.fr-t1 .card::after {
   };
   function dailyBtn() {
     const b = $("dayBtn"),
-      ok = DY.d !== today();
+      f1 = dyFirst(),
+      ok = DY.d !== today() && !f1;
     b.disabled = !ok;
-    b.textContent = ok ? "🎁 Prémio diário" : "🎁 Volta amanhã";
+    b.textContent = ok ? "🎁 Prémio diário" : f1 ? "🎁 Amanhã: Dourado" : "🎁 Volta amanhã";
   }
   function daily() {
     if (DY.d === today()) return;
+    if (dyFirst()) {
+      note("O primeiro prémio diário chega amanhã: 1 Pacote Dourado. A partir daí há dinheiro todos os dias e um pacote grátis de 3 em 3 dias.");
+      return;
+    }
     DY.s = DY.d === yest() ? (DY.s || 0) + 1 : 1;
     DY.d = today();
     const v = 250 * Math.min(DY.s, 7);
     euros += v;
-    PB.n++;
+    if (ST.ini && !ST.g1 && dkey(new Date(ST.ini)) !== today()) {
+      ST.g1 = 1;
+      DY.p = today();
+      PB.g = (PB.g || 0) + 1;
+      save();
+      hud();
+      dailyBtn();
+      todayUI();
+      note(`Voltaste! Ganhaste 1 Pacote Dourado e +${eur(v)}. O pacote grátis passa a chegar de 3 em 3 dias.`);
+      sfx("Lendária");
+      return;
+    }
+    const pk = dyPackOk();
+    if (pk) {
+      DY.p = today();
+      PB.n++;
+    }
     save();
     hud();
     dailyBtn();
     todayUI();
-    note(`Dia ${DY.s} seguido: o pacote grátis de hoje (3 cartas) e +${eur(v)}.`);
+    note(pk ? `Dia ${DY.s} seguido: o pacote grátis (3 cartas) e +${eur(v)}. O próximo pacote chega daqui a 3 dias.` : `Dia ${DY.s} seguido: +${eur(v)}. O próximo pacote grátis chega daqui a ${dyPackLeft()} ${dyPackLeft() === 1 ? "dia" : "dias"}.`);
     sfx("coin");
-    useNormal();
+    if (pk) useNormal();
   }
   /* ---------- golpe jogável: seis fases, minijogos e animação ---------- */
   const APP = {
@@ -24455,7 +24772,7 @@ body.fr-t1 .card::after {
   }
   function startHeist(k) {
     if (PR.on) {
-      toast("⛓️ A Dupla está presa em Custoias. Foge ou cumpre a pena primeiro.");
+      toast("⛓️ A Família está presa em Custoias. Foge ou cumpre a pena primeiro.");
       prOpen();
       return;
     }
@@ -25094,11 +25411,12 @@ body.fr-t1 .card::after {
     insAdd(win ? 20 : 30);
     if (!win && !PR.on && !JG && Math.random() < Math.min(0.85, 0.2 + 0.08 * wanted + (INS.lv >= 100 ? 0.3 : 0))) {
       JG = { g: g.id, t: Date.now(), law: "of", wit: [], br: "no" };
-      extra.push("⚖️ A Judiciária apanhou a Dupla. Vão a julgamento!");
+      extra.push("⚖️ A Judiciária apanhou a Família. Vão a julgamento!");
     }
     ST.att++;
     ST.hd = today();
     useAdd(H.t, win);
+    ST.lt = H.t.filter((x) => x.c && !x.c.kind).map((x) => x.c.i).slice(0, 4);
     sxAdd(win ? (first ? 150 : 60) : 30, "golpe");
     if (win && first) famMu("golpe", `fez o golpe novo ${g.n}.`);
     if (win) {
@@ -25460,15 +25778,16 @@ body.fr-t1 .card::after {
       return (h >>> 0) / 4294967296;
     };
   }
-  const MNP = { Rara: 2500, Épica: 6000, Lendária: 18000, Mítica: 150000 },
+  const MNP = { Comum: 600, Rara: 1800, Épica: 4800, Lendária: 14000 },
     LEG = 15000,
     WL = { Comum: 0, Rara: 0, Épica: 0, Lendária: 10, Mítica: 1.2, Secreta: 0 };
   function offers() {
     const r = seedRand(today() + "mercado"),
       used = new Set(),
-      sl = ["Rara", "Épica", "Lendária", r() < 0.15 ? "Mítica" : "Lendária"];
+      sl = ["Comum", "Rara", "Épica", "Lendária"];
     return sl.map((rr) => {
-      const pool = D.filter((c) => c.r === rr && !c.hx && !c.ed && relOk(c) && !used.has(c.i));
+      /* só cartas normais: nada da Família Venera, nada holográfico, de edição limitada ou da temporada */
+      const pool = D.filter((c) => c.r === rr && !c.hx && !c.ed && !c.holo && !c.t1 && !c.pass && !c.gg && c.f !== "V" && !["sec", "trof"].includes(c.kind) && relOk(c) && !used.has(c.i));
       const c = pool[Math.floor(r() * pool.length)];
       used.add(c.i);
       return c;
@@ -25662,7 +25981,9 @@ body.fr-t1 .card::after {
       localStorage.setItem("invictaIntro3", "1");
     } catch (e) {}
     $("dWelcome").close();
-    if (!packs) {
+    if (ST.sp > 0) {
+      useNormal();
+    } else if (!packs) {
       openPack(true);
     } else {
       euros += 2000;
@@ -25862,7 +26183,7 @@ body.fr-t1 .card::after {
     FRANCESINHA: "🥪 Pediste uma francesinha para entrega. Chega daqui a quarenta minutos, já fria.",
     MAE: "👩 “Já jantaste? Leva casaco, que está nevoeiro.”",
     FINO: "🍺 Um fino a caminho. A conta vai para a Caixa Geral de Desconfiança.",
-    VENERA: "💰 “A Dupla Venera não atende chamadas. Deixe mensagem depois do alarme.”",
+    VENERA: "💰 “A Família Venera não atende chamadas. Deixe mensagem depois do alarme.”",
     DRAGOEIRO: "🐉 “Bilhetes esgotados. Fale com a Sandra da bilheteira.”",
     BIFANA: "🥩 “Bifanas só depois das duas da manhã. Antes disso é para amadores.”",
   };
@@ -26146,7 +26467,7 @@ body.fr-t1 .card::after {
     "Fila na Casa Guedelhas chega à Batalha. Ninguém sabe porquê, mas toda a gente espera.",
     "Turista sobe os degraus todos dos Clérigos e pede a senha do wi-fi lá em cima.",
     "Elétrico 22 apanhado em excesso de velocidade. Condutor diz que “foi o vento”.",
-    "Inspetora Helena Barros promete apanhar a Dupla Venera “antes do São João”.",
+    "Inspetora Helena Barros promete apanhar a Família Venera “antes do São João”.",
     "Rádio pirata volta a emitir de uma garagem de Rio Tinto. Só passa música para assaltar bancos.",
     "Castelo do Queijo continua sem queijo. Turistas desiludidos.",
     "Trotinete encontrada no fundo do Douro, com a bateria a 12%.",
@@ -26163,7 +26484,7 @@ body.fr-t1 .card::after {
     if (POL.psi >= 40) L.push("PSI aumenta as patrulhas na Baixa e na Ribeira.");
     L.push("Estrela de Hollywood vista a comer uma francesinha na Baixa. A produção não confirma nem desmente.");
     L.push("Capitão Granito volta a parar um carro de fuga na VCI. O condutor pediu desculpa ao herói.");
-    if (wanted >= 3) L.push(`Judiciária em alerta máximo: a Dupla Venera está com ${stars(wanted)}.`);
+    if (wanted >= 3) L.push(`Judiciária em alerta máximo: a Família Venera está com ${stars(wanted)}.`);
     if (ST.loot) L.push(`O total roubado na cidade já vai em ${eur(ST.loot)}. A polícia pede calma.`);
     const nb = BIZ.filter((c) => biz[c.i]).length;
     if (nb) L.push(`Investidor misterioso já é dono de ${nb} negócio${nb > 1 ? "s" : ""} na cidade.`);
@@ -26263,7 +26584,7 @@ body.fr-t1 .card::after {
       ph: "Que tarefa despachaste?",
     },
   ];
-  var ACT_MAX = 2,
+  var ACT_MAX = 1,
     DAY_MAX = 6;
   function actAll() {
     return ACT.concat(PB.cu || []);
@@ -26387,7 +26708,7 @@ body.fr-t1 .card::after {
       else
         h += `<div class="ring" id="rring">${ringSVG(1 - left / tm.dur)}<b id="rleft">${mmss(left)}</b></div><p class="hbase">Podes fechar a app. O tempo continua a contar.</p><button class="hx" data-rcancel>⏹️ Desistir da sessão</button>`;
     } else if (full)
-      h += `<p class="rdone">${PB.day.n >= DAY_MAX ? "Já ganhaste os 6 pacotes de hoje. Amanhã há mais." : "Já fizeste isto duas vezes hoje. Experimenta outra atividade."}</p>`;
+      h += `<p class="rdone">${PB.day.n >= DAY_MAX ? "Já ganhaste os 6 pacotes de hoje. Amanhã há mais." : "Já fizeste isto hoje. Experimenta outra atividade."}</p>`;
     else
       h += `<div class="hrow">${a.min ? `<button class="hgo" data-rstart="${k}" ${tm ? "disabled" : ""}>▶️ Começar ${a.min} min</button>` : ""}<button class="hx2" data-rlog="${k}">✍️ Já fiz, quero registar</button></div>${tm ? `<p class="hbase">Já tens uma sessão de ${actAll().find((x) => x.k === tm.k).s} a decorrer.</p>` : ""}`;
     h += `<button class="hx" data-rclose>Fechar</button>`;
@@ -27029,7 +27350,7 @@ body.fr-t1 .card::after {
     sfx("coin");
     toast(`🚐 Uma semana escondidos em Vigo, paga com dinheiro ${w}. −3 estrelas.`, "ok");
   }
-  /* Dupla Venera e mensagens */
+  /* Família Venera e mensagens */
   function duoUI() {
     const el = $("duo");
     if (!el) return;
@@ -28037,7 +28358,12 @@ body.fr-t1 .card::after {
       ps = D.filter((c) => !c.kind && cnt[c.i] && c.f !== "L" && c.f !== "S");
     if (!ps.length) return;
     let m;
-    if (own.length && Math.random() < 0.5) {
+    const du = Math.random() < 0.3 ? chatDuoTick() : null;
+    if (du) {
+      du[0].h = new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+      CHAT.push(du[0]);
+      m = du[1];
+    } else if (own.length && Math.random() < 0.5) {
       const b = own[Math.floor(Math.random() * own.length)];
       m = { i: b.ids[0], t: b.l };
     } else {
@@ -28135,8 +28461,8 @@ body.fr-t1 .card::after {
   /* mapa: patrulhas a circular */
   function patrolSVG(k) {
     let s = PATR.map(
-      ([f, e, d, dur]) =>
-        `<g class="pat"><g transform="scale(${k})"><circle r="14" fill="${POLF[f].col}" stroke="#fff" stroke-width="2.5"/><text y="5.5" text-anchor="middle" font-size="15">${e}</text></g><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></g>`,
+      ([f, e, d, dur], q) =>
+        `<g class="pat" data-pat="${q}" role="button" aria-label="Patrulha da ${POLF[f].n}"><g transform="scale(${k})"><circle r="14" fill="${POLF[f].col}" stroke="#fff" stroke-width="2.5"/><text y="5.5" text-anchor="middle" font-size="15">${e}</text></g><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></g>`,
     ).join("");
     if (wanted >= 6)
       s += `<g class="pat"><g transform="scale(${k})"><circle r="16" fill="${POLF.army.col}" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17">🚁</text></g><animateMotion dur="26s" repeatCount="indefinite" path="M470 500a90 90 0 1 0 180 0a90 90 0 1 0-180 0"/></g>`;
@@ -28971,11 +29297,11 @@ body.fr-t1 .card::after {
       rt = IN.d === d,
       won = rt && IN.w === d,
       sh = Object.keys(SH).filter((i) => cnt[i]).length;
-    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div><div class="tdg">
-   <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Pacote diário</strong><small>${fr ? "✅ Recolhido" : "Toca para recolher"} · 3 cartas</small></button>
+    el.innerHTML = `<div class="tdh"><h2>📅 O teu dia</h2><span>${(fr && DY.p === d ? 3 : 0) + (won ? 3 : 0) + PB.day.n * 3} cartas ganhas hoje</span></div><div class="tdg">
+   <button class="tdc ${fr ? "ok" : "todo"}" data-td="daily"><em>🎁</em><strong>Prémio diário</strong><small>${dyFirst() ? "Amanhã: 1 Pacote Dourado" : `${fr ? "✅ Recolhido" : "Toca para recolher"} · ${dyPackOk() || (ST.ini && !ST.g1) ? "com pacote" : `pacote daqui a ${dyPackLeft()} d`}`}</small></button>
    <button class="tdc ${rt ? (won ? "ok" : "used") : "todo"}" data-td="roleta"><em>🎰</em><strong>Roleta da entrada</strong><small>${rt ? (won ? "🎯 Acertaste! +1 pacote" : "Tentativa usada · amanhã há mais") : "1 tentativa · três iguais = pacote"}</small></button>
    <button class="tdc ${PB.day.n >= DAY_MAX ? "ok" : ""}" data-td="rotina"><em>⚡</em><strong>Rotina</strong><small>${PB.day.n} de ${DAY_MAX} pacotes ganhos</small></button>
-   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${!ulOk("riv") ? "" : RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque dos Corvos</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button>${ulOk("neg") ? `<button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>` : ""}${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() && ulOk("mn") ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
+   <button class="tdc" data-td="brilho"><em>✨</em><strong>Brilhantes</strong><small>${sh} na coleção</small></button>${!ulOk("riv") ? "" : RV.a ? `<button class="tdc alert" data-td="rival"><em>🚨</em><strong>Ataque: ${esc(rvG().n)}</strong><small>${esc(D[RV.a.b].nm)} · faltam ${rvLeft()}</small></button>` : `<button class="tdc" data-td="rival"><em>🐦‍⬛</em><strong>Rivais</strong><small>${rvOwnBiz().length ? `Tudo calmo · ${RV.w} defesas` : "Só atacam quem tem negócios"}</small></button>`}<button class="tdc ${hxLeft() ? "used" : "todo"}" data-td="golpe"><em>${hxLeft() ? "🚨" : "🎯"}</em><strong>Golpe da semana</strong><small>${hxLeft() ? `Novo daqui a ${hxShort()}` : "Golpe novo disponível"} · 🔁 ${Math.max(0, HXR - hxRep().length)} repetições</small></button>${ulOk("neg") ? `<button class="tdc ${mbDue() ? "todo" : "ok"}" data-td="mb"><em>🎁</em><strong>Negócio do mês</strong><small>${mbDue() ? "Escolhe 1 de 3 grátis" : "Próximo a " + mbNext()}</small></button>` : ""}${PR.on ? `<button class="tdc alert" data-td="pr"><em>⛓️</em><strong>Presos em Custoias</strong><small>Toca para planear a fuga</small></button>` : ""}${JG ? `<button class="tdc alert" data-td="jg"><em>⚖️</em><strong>Julgamento</strong><small>Prepara a defesa</small></button>` : ""}${auWin() && ulOk("mn") ? `<button class="tdc todo" data-td="au"><em>🔨</em><strong>Leilão de domingo</strong><small>${AU.done ? (AU.res === "win" ? "Ganhaste!" : "Já fechou") : "Está a decorrer"}</small></button>` : ""}${lxCard()}${BIZ.some((c) => biz[c.i] && BX[c.i] && BX[c.i].op) ? `<button class="tdc ${obProblems() ? "todo" : "ok"}" data-td="caves"><em>${impTitle()[0]}</em><strong>Submundo</strong><small>${obProblems() ? `${obProblems()} problema${obProblems() > 1 ? "s" : ""} nas caves` : "Tudo calmo nas caves"}</small></button>` : ""}</div>`;
     fillLast(el.querySelector(".tdg"));
     cycUI();
   }
@@ -29126,19 +29452,22 @@ body.fr-t1 .card::after {
   function rvStart() {
     const l = rvOwnBiz();
     if (!l.length) return;
-    const c = l[Math.floor(Math.random() * l.length)];
-    RV.a = { b: c.i, t: Date.now(), end: rvH(3) };
+    const c = l[Math.floor(Math.random() * l.length)],
+      G = rvNextG();
+    RV.gi = (RV.gi || 0) + 1;
+    RV.a = { b: c.i, t: Date.now(), end: rvH(3), g: G.k };
     RV.last = null;
-    rvLog(`🚨 Os Corvos atacaram o ${c.nm}.`);
+    rvLog(`🚨 ${G.n} ${rvVb(G.n, "atacaram", "atacou")} o ${c.nm}.`);
     save();
     rvBadge();
     sfx("click");
-    toast(`🐦‍⬛ Os Corvos estão a atacar o teu ${c.nm}! Tens 3 horas para responder em 🎯 Golpes › ⚔️ Rivais.`);
+    toast(`${G.e} ${G.n} ${rvVb(G.n, "estão", "está")} a atacar o teu ${c.nm}! Tens 3 horas para responder em 🎯 Golpes › ⚔️ Rivais.`);
     todayUI();
     if (GSUB === "rivais") rivUI();
   }
   function rvLose(auto) {
-    const c = D[RV.a.b],
+    const G = rvG(),
+      c = D[RV.a.b],
       p = Math.floor(pend(c));
     if (biz[c.i]) biz[c.i] = Date.now();
     const sj = Math.floor(sujo * 0.15 * (1 - 0.25 * ((BS.lv || {}).cof || 0)) * (bzSec(c.i) ? 0.5 : 1));
@@ -29154,14 +29483,15 @@ body.fr-t1 .card::after {
     RV.l++;
     RV.a = null;
     RV.next = rvH(6 + Math.random() * 5);
-    const tx = RVLOSE[Math.floor(Math.random() * RVLOSE.length)].replace("{a}", "A equipa");
+    const LL = rvLines(G.k, false),
+      tx = LL[Math.floor(Math.random() * LL.length)].replace("{a}", "A equipa");
     RV.last = { win: false, h: auto ? "Chegaram tarde" : "Perderam a rua", x: tx, d: `Levaram ${lost} do ${c.nm}.` };
     rvLog(`❌ ${c.nm}: levaram ${lost}.`);
     save();
     hud();
     rvBadge();
     todayUI();
-    toast(auto ? `🐦‍⬛ Enquanto estavas fora, os Corvos assaltaram o ${c.nm}: levaram ${lost}.` : `🐦‍⬛ Os Corvos levaram ${lost} do ${c.nm}.`);
+    toast(auto ? `${G.e} Enquanto estavas fora, ${rvLow(G.n)} ${rvVb(G.n, "assaltaram", "assaltou")} o ${c.nm}: ${rvVb(G.n, "levaram", "levou")} ${lost}.` : `${G.e} ${G.n} ${rvVb(G.n, "levaram", "levou")} ${lost} do ${c.nm}.`);
     if (GSUB === "rivais") rivUI();
   }
   /* forced: o resultado do duelo de defesa (Invicta 15.1) */
@@ -29173,6 +29503,7 @@ body.fr-t1 .card::after {
       return;
     }
     const s = rvSel(),
+      G = rvG(),
       c = D[RV.a.b],
       win = forced != null ? !!forced : Math.random() * 100 < ch,
       a = s.length ? D[s[0]].nm : "A equipa";
@@ -29192,8 +29523,8 @@ body.fr-t1 .card::after {
       RV.last = {
         win: true,
         h: "Negócio defendido",
-        x: RVWIN[Math.floor(Math.random() * RVWIN.length)].replace("{a}", a),
-        d: `+${eur(r)} sujos que os Corvos deixaram para trás.${RV.w % 2 === 0 && RV.lv < 5 ? " Os Corvos vão voltar mais fortes." : ""}`,
+        x: ((L) => L[Math.floor(Math.random() * L.length)])(rvLines(G.k, true)).replace("{a}", a),
+        d: `+${eur(r)} sujos que ${rvLow(G.n)} ${rvVb(G.n, "deixaram", "deixou")} para trás.${G.k === "R" && RV.w % 2 === 0 && RV.lv < 5 ? " Os Corvos vão voltar mais fortes." : ""}`,
       };
       rvLog(`🛡️ ${c.nm} defendido por ${s.map((i) => D[i].nk).join(", ")} (+${eur(r)}).`);
       save();
@@ -29314,23 +29645,24 @@ body.fr-t1 .card::after {
   function rivUI() {
     const el = $("rivBox");
     if (!el) return;
-    const boss = D.find((c) => c.nm === "Vítor Corvo"),
+    const HG = RV.a ? rvG() : rvNextG(),
+      boss = rvBoss(HG.k),
       own = rvOwnBiz(),
       s = rvSel(),
       it = rvIntel();
     const stars = "★".repeat(RV.lv) + "☆".repeat(5 - RV.lv);
-    let h = dfCard() + `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">🐦‍⬛</span>`}</span><div><small>Gangue rival</small><strong>Os Corvos</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de ${D.filter((c) => c.f === "R").length} cartas dos Corvos${it >= 3 ? " · espiar 2 vezes na defesa" : ""}</p></div></div>`;
+    let h = dfCard() + `<div class="rvh"><span class="im rvb">${boss && cnt[boss.i] ? pic(boss) : `<span class="unk">${HG.e}</span>`}</span><div><small>${RV.a ? "Está a atacar" : "Próxima a atacar"}</small><strong>${HG.e} ${esc(HG.n)}</strong><span class="rvst" title="Força">${stars}</span><p>🛡️ ${RV.w} ${RV.w === 1 ? "defesa" : "defesas"} · ❌ ${RV.l} ${RV.l === 1 ? "perda" : "perdas"} · 💸 ${RV.p} ${RV.p === 1 ? "proteção" : "proteções"}${RV.cd ? ` · 🏴 ${RV.cd} ${RV.cd === 1 ? "contra-ataque" : "contra-ataques"}` : ""}</p><p>🕵️ Informadores: ${it} de ${D.filter((c) => c.f === "R").length} cartas dos Corvos${it >= 3 ? " · espiar 2 vezes na defesa" : ""}</p></div></div>`;
     if (RV.last)
       h += `<div class="rvres ${RV.last.win ? "w" : "l"}"><strong>${RV.last.win ? "✅" : "❌"} ${esc(RV.last.h)}</strong><p>${esc(RV.last.x)}</p><small>${esc(RV.last.d)}</small></div>`;
     if (RV.a) {
       const c = D[RV.a.b];
       h += `<div class="rva"><div class="rvat"><span class="im">${pic(c)}</span><div><strong>🚨 Ataque ao ${esc(c.nm)}</strong><p>⏳ Tens ${rvLeft()} para responder. Se não fizeres nada, levam a receita do negócio e 15% do dinheiro sujo.</p></div></div></div>`;
     } else if (!own.length)
-      h += `<p class="rvcalm">Os Corvos só atacam quem tem negócios. Compra um negócio no 🗺️ Mapa e eles aparecem.</p>`;
+      h += `<p class="rvcalm">As gangues só atacam quem tem negócios. Quando tiveres o primeiro, os Corvos, a Confraria das Pipas e os Lobos da Lota começam a revezar-se.</p>`;
     else {
       const m = (RV.next || 0) - Date.now(),
         z = own[Math.floor(Date.now() / 3.6e6) % own.length];
-      h += `<p class="rvcalm">🐦‍⬛ Dizem que os Corvos andam a rondar o ${esc(z.nm)}. ${RV.wdone ? "Esta semana já atacaram. Voltam para a semana, noutro dia." : "Atacam uma vez por semana, num dia diferente. Esta semana ainda não apareceram."}</p>`;
+      h += `<p class="rvcalm">${HG.e} Dizem que ${rvLow(HG.n)} ${rvVb(HG.n, "andam", "anda")} a rondar o ${esc(z.nm)}. ${RV.wdone ? "Esta semana já houve ataque. Para a semana é a vez de outra gangue." : "Há um ataque por semana, num dia diferente, e as gangues revezam-se: Corvos, Lobos da Lota, Confraria das Pipas."}</p>`;
     }
     const cnd = rvCands().sort((a, b) => defPow(b) - defPow(a)),
       show = [...s.map((i) => D[i]), ...cnd.filter((c) => !s.includes(c.i)).slice(0, 9)];
@@ -29627,6 +29959,7 @@ body.fr-t1 .card::after {
     famEv(k, v == null ? 1 : v);
     if (k === "lavar") VG.c.lav = (VG.c.lav || 0) + (v || 0);
     if (k === "roleta") VG.c.rol = (VG.c.rol || 0) + (v || 1);
+    if (k === "plano") VG.c.plan = (VG.c.plan || 0) + (v || 1);
     misGen();
     let ch = false;
     MS.l.forEach((m) => {
@@ -29671,7 +30004,7 @@ body.fr-t1 .card::after {
       toast("Esta equipa está vazia.");
       return;
     }
-    TM[j] = { c: l.slice(0, 4) };
+    TM[j] = { c: l.slice(0, 8) };
     save();
     sfx("click");
     toast(`⭐ Equipa ${"ABC"[j]} guardada.`, "ok");
@@ -29739,7 +30072,7 @@ body.fr-t1 .card::after {
             ? `<button class="tmu" data-tmu="${j}" data-ctx="${ctx}" aria-label="Usar a equipa ${"ABC"[j]}"><b>${"ABC"[j]}</b><span class="tma">${l
                 .slice(0, 4)
                 .map((i) => `<span class="im">${pic(D[i])}</span>`)
-                .join("")}</span></button>`
+                .join("")}${l.length > 4 ? `<small>+${l.length - 4}</small>` : ""}</span></button>`
             : `<span class="tme"><b>${"ABC"[j]}</b> vazia</span>`
         }<button class="tms" data-tms="${j}" data-ctx="${ctx}" aria-label="Guardar a equipa atual em ${"ABC"[j]}">💾</button></div>`;
       })
@@ -30433,7 +30766,7 @@ body.fr-t1 .card::after {
   <div class="ngact"><button class="bb col" data-ncol ${pc < 1 ? "disabled" : ""}>💶 Recolher tudo</button>${pd >= 1 ? `<button class="bb" data-vdmap>🚐 Vender mercadoria</button>` : ""}<button class="bb buy" data-nlav ${la < 1 || sujo < 1 ? "disabled" : ""}>🧺 Lavar tudo</button></div><p class="hbase ngpj">🕵️ Investigação da PJI: <b>${Math.round(POL.pj)}%</b> · 💵 Sujo na mão: <b>${eur(Math.floor(sujo))}</b></p>`;
     h = mbBox() + h;
     if (!own.length) {
-      morph(el, h + `<p class="rvcalm">Ainda não tens negócios. Escolhe o negócio grátis acima ou vai a 🛒 À venda: com a carta da marca, compras o negócio e começa a render.</p>`);
+      morph(el, h + `<p class="rvcalm">Ainda não tens negócios. O primeiro negócio que te sair num pacote fica teu sem pagar. Depois, em 🛒 À venda, compras os outros com a carta do negócio.</p>`);
       return;
     }
     h += `<div class="ngl">${own
@@ -30713,14 +31046,14 @@ body.fr-t1 .card::after {
       )
       .join("")}</div>`;
   }
-  /* --- equipas guardadas: editor de 4 pessoas --- */
+  /* --- equipas guardadas: editor de 8 pessoas (um especialista de cada área) --- */
   function tmEdUI() {
     const el = $("tmEd");
     if (!el) return;
     el.innerHTML = [0, 1, 2]
       .map((j) => {
         const T = TM[j] || { c: [] },
-          c4 = [0, 1, 2, 3].map((k) => (T.c[k] != null && D[T.c[k]] && cnt[T.c[k]] ? D[T.c[k]] : null));
+          c4 = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => (T.c[k] != null && D[T.c[k]] && cnt[T.c[k]] ? D[T.c[k]] : null));
         return `<div class="tme2"><strong>⭐ Equipa ${"ABC"[j]}</strong><div class="tm4">${c4.map((c, k) => `<button class="tm4b ${c ? "on" : ""} ${TMP && TMP.j === j && TMP.k === k ? "sel" : ""}" data-tmp="${j}:${k}">${c ? `<span class="im">${pic(c)}</span><small>${esc(c.nk)}</small>` : `<em>➕</em><small>Pessoa ${k + 1}</small>`}</button>`).join("")}</div>${TMP && TMP.j === j ? tmPick(j, TMP.k) : ""}</div>`;
       })
       .join("");
@@ -30870,8 +31203,8 @@ body.fr-t1 .card::after {
     if (ts) {
       const [j, k, i] = ts.dataset.tmset.split(":").map(Number);
       TM[j] = TM[j] || { c: [] };
-      const c = TM[j].c.slice(0, 4);
-      while (c.length < 4) c.push(null);
+      const c = TM[j].c.slice(0, 8);
+      while (c.length < 8) c.push(null);
       c[k] = i >= 0 ? i : null;
       TM[j] = { c };
       if (!c.some((x) => x != null)) TM[j] = null;
@@ -31170,7 +31503,10 @@ body.fr-t1 .card::after {
   }
   /* --- negócio do mês (dia 21) --- */
   function mbDue() {
-    if (!MB.first) return "first";
+    if (!MB.first) {
+      if (!BIZ.some((c) => biz[c.i])) return "";
+      MB.first = true;
+    }
     const d = new Date();
     return d.getDate() >= 21 && MB.last !== ymOf(d) ? ymOf(d) : "";
   }
@@ -31329,7 +31665,7 @@ body.fr-t1 .card::after {
           g = gname(),
           L = [
             [
-              [a, `Ouviste falar do golpe «${g}»? Dizem que foi a Dupla Venera.`],
+              [a, `Ouviste falar do golpe «${g}»? Dizem que foi a Família Venera.`],
               [b, ["Eu estava lá perto. Só vi um carro a fugir e alguém a sorrir.", "Dizem tanta coisa… Eu cá não vi nada. E se vi, já me esqueci.", "Se foram eles, foi bem feito. Nem um vidro partido."][k % 3]],
             ],
             [
@@ -31354,7 +31690,7 @@ body.fr-t1 .card::after {
           [se, sl] = sp(c),
           o = thf.filter((x) => x !== c),
           r2 = o.length ? pick(o) : null,
-          l = [[c, pick([`Tenho ${sv} de ${sn} e sou ${se} ${sl}. Se a Dupla Venera precisar de alguém para o próximo golpe, é só ligar.`, `Já viram a minha ficha? ${sn}: ${sv}. ${se} ${sl}. A equipa Venera fica a ganhar comigo.`, `Ouvi dizer que a equipa Venera vai precisar de mais gente. ${sv} de ${sn}, ${sl.toLowerCase()} de primeira. Estou disponível.`])]];
+          l = [[c, pick([`Tenho ${sv} de ${sn} e sou ${se} ${sl}. Se a Família Venera precisar de alguém para o próximo golpe, é só ligar.`, `Já viram a minha ficha? ${sn}: ${sv}. ${se} ${sl}. A equipa Venera fica a ganhar comigo.`, `Ouvi dizer que a equipa Venera vai precisar de mais gente. ${sv} de ${sn}, ${sl.toLowerCase()} de primeira. Estou disponível.`])]];
         if (r2) {
           const [sn2, sv2] = top(r2);
           l.push([r2, sv2 >= sv ? `${sv}? Eu tenho ${sv2} de ${sn2} e não ando a gabar-me no grupo.` : `Calma. Eu só tenho ${sv2} de ${sn2}, mas nunca falhei uma fuga.`]);
@@ -31368,7 +31704,7 @@ body.fr-t1 .card::after {
       T.push({
         t: "🚓 Conversa de esquadra",
         l: [
-          [a, dn.length ? `A Dupla Venera já tem ${dn.length} golpe${dn.length > 1 ? "s" : ""} no currículo. Um dia escorregam.` : "Esta cidade anda calma demais. Não gosto."],
+          [a, dn.length ? `A Família Venera já tem ${dn.length} golpe${dn.length > 1 ? "s" : ""} no currículo. Um dia escorregam.` : "Esta cidade anda calma demais. Não gosto."],
           [b, pick(["Tenho uma pista nova. Só preciso de um mandado.", "Escorregam, escorregam. Mas aqueles dois nunca deixam rasto.", "Mais um café e vamos ver as câmaras outra vez."])],
         ],
       });
@@ -31381,7 +31717,7 @@ body.fr-t1 .card::after {
     // a dupla
     if (ruiW && wadW)
       T.push({
-        t: "💛 A Dupla Venera",
+        t: "💛 A Família Venera",
         l: pick([
           [
             [wadW, "Já viste o tamanho do cofre do Banco Central?"],
@@ -32673,7 +33009,7 @@ body.fr-t1 .card::after {
   function dogPanel() {
     const l = dogOwned(),
       all = D.filter((c) => c.kind === "dog");
-    let h = `<h3 class="hq">🐕 Cães da Dupla <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">Cada cão tem um posto: guardar a base, guardar uma cave ou ajudar a despistar a polícia nas fugas. Os cães saem nos pacotes.</p>`;
+    let h = `<h3 class="hq">🐕 Cães da Família <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">Cada cão tem um posto: guardar a base, guardar uma cave ou ajudar a despistar a polícia nas fugas. Os cães saem nos pacotes.</p>`;
     if (!l.length) return h + `<p class="rvcalm">Ainda não tens cães.</p>`;
     h += `<div class="dogl">${l
       .map((d) => {
@@ -32824,7 +33160,7 @@ body.fr-t1 .card::after {
     const l = D.filter((c) => c.kind === "cat" && cnt[c.i]),
       all = D.filter((c) => c.kind === "cat"),
       c = catOn();
-    let h = `<h3 class="hq">🐈 Gato de serviço <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">O gato de serviço espia para a Dupla: faz o reconhecimento dos golpes de graça, ouve pistas sobre toupeiras, descobre até onde o rival licita no leilão e baralha o inspetor.</p>`;
+    let h = `<h3 class="hq">🐈 Gato de serviço <span class="cnt">${l.length}/${all.length}</span></h3><p class="hbase">O gato de serviço espia para a Família: faz o reconhecimento dos golpes de graça, ouve pistas sobre toupeiras, descobre até onde o rival licita no leilão e baralha o inspetor.</p>`;
     if (!l.length) return h + `<p class="rvcalm">Ainda não tens gatos. Saem nos pacotes.</p>`;
     h += `<div class="dogl">${l
       .map((x) => {
@@ -32880,11 +33216,11 @@ body.fr-t1 .card::after {
     if (!JG) return;
     const g = GO.find((x) => x.id === JG.g),
       k = jgCalc(),
-      lawOpts = Object.entries(JGL).concat(k.b ? [["bea", ["👩‍⚖️", D[BEA].nm, 0, 20, "A tua advogada de confiança. Não cobra à Dupla."]]] : []),
+      lawOpts = Object.entries(JGL).concat(k.b ? [["bea", ["👩‍⚖️", D[BEA].nm, 0, 20, "A tua advogada de confiança. Não cobra à Família."]]] : []),
       wits = D.filter((c) => !c.kind && cnt[c.i] && c.f !== "V" && c.f !== "L")
         .sort((a, z) => est(z)[3] - est(a)[3])
         .slice(0, 8);
-    let h = `<div class="jgh"><em>⚖️</em><div><small>Tribunal de São João Novo</small><h2 class="hti">A Dupla Venera vai a julgamento</h2><small>Acusados do golpe «${esc(g ? g.n : "")}»${jgJudge() ? " · Conheces o juiz Mário Teixeira" : ""}</small></div></div>`;
+    let h = `<div class="jgh"><em>⚖️</em><div><small>Tribunal de São João Novo</small><h2 class="hti">A Família Venera vai a julgamento</h2><small>Acusados do golpe «${esc(g ? g.n : "")}»${jgJudge() ? " · Conheces o juiz Mário Teixeira" : ""}</small></div></div>`;
     h += `<h3 class="hq">1. Advogado</h3><div class="jgo">${lawOpts
       .map(([kk, v]) => `<button class="obb ${JG.law === kk ? "sel" : ""}" data-jglaw="${kk}"><b>${v[0]} ${esc(v[1])}</b><small>${v[2] ? eur(v[2]) + " limpos · " : "Grátis · "}+${v[3]}%</small><small>${esc(v[4])}</small></button>`)
       .join("")}</div>`;
@@ -32926,7 +33262,7 @@ body.fr-t1 .card::after {
       res = "abs";
       wanted = Math.max(0, wanted - 1);
       ST.abs = (ST.abs || 0) + 1;
-      msg = "Absolvidos! A Dupla sai pela porta da frente do tribunal, de sorriso na cara. −1 estrela de procurado.";
+      msg = "Absolvidos! A Família sai pela porta da frente do tribunal, de sorriso na cara. −1 estrela de procurado.";
     } else if (r < ch + 20) {
       res = "sus";
       const f = Math.min(euros, 3000);
@@ -32935,7 +33271,7 @@ body.fr-t1 .card::after {
     } else {
       res = "pr";
       PR = { on: 1, t: Date.now(), until: Date.now() + 3 * 864e5, next: Date.now(), tries: 0 };
-      msg = "Condenados! A Dupla vai para a prisão de Custoias durante 3 dias. Enquanto lá estiverem, os negócios rendem metade, as caves param e não há golpes. A não ser que fujam…";
+      msg = "Condenados! A Família vai para a prisão de Custoias durante 3 dias. Enquanto lá estiverem, os negócios rendem metade, as caves param e não há golpes. A não ser que fujam…";
     }
     if (found) msg = `🚨 O suborno foi descoberto em pleno julgamento! ${msg}`;
     JG = null;
@@ -33033,13 +33369,13 @@ body.fr-t1 .card::after {
         wanted = wUp(wanted + 1);
         maxW = Math.max(maxW, wanted);
         ST.esc = (ST.esc || 0) + 1;
-        obLog("⛓️", "A Dupla fugiu de Custoias! Toda a polícia do Porto anda à procura deles.");
+        obLog("⛓️", "A Família fugiu de Custoias! Toda a polícia do Porto anda à procura deles.");
         save();
         hud();
         golpes();
         ach();
         sfx("Lendária");
-        $("jgBox").innerHTML = `<div class="cine pcine"><div class="lbx t"></div><svg class="scn" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="#10142c"/><text x="180" y="108" text-anchor="middle" font-size="70">🏃‍♀️🏃‍♂️</text></svg><div class="lbx b"></div><div class="stamp">FUGIRAM!</div></div><p class="hp">A Dupla Venera fugiu de Custoias! Estão livres, mas com mais uma estrela de procurado.</p><button class="hgo" data-jgclose>Continuar</button>`;
+        $("jgBox").innerHTML = `<div class="cine pcine"><div class="lbx t"></div><svg class="scn" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="#10142c"/><text x="180" y="108" text-anchor="middle" font-size="70">🏃‍♀️🏃‍♂️</text></svg><div class="lbx b"></div><div class="stamp">FUGIRAM!</div></div><p class="hp">A Família Venera fugiu de Custoias! Estão livres, mas com mais uma estrela de procurado.</p><button class="hgo" data-jgclose>Continuar</button>`;
         return;
       }
       prNewStage();
@@ -33066,15 +33402,15 @@ body.fr-t1 .card::after {
     if (PR.on && Date.now() >= PR.until) {
       PR = { on: 0 };
       wanted = 0;
-      obLog("⛓️", "A Dupla cumpriu a pena e saiu de Custoias com a ficha limpa.");
-      toast("🔓 A Dupla cumpriu a pena e saiu de Custoias. Ficha limpa: 0 estrelas.", "ok");
+      obLog("⛓️", "A Família cumpriu a pena e saiu de Custoias com a ficha limpa.");
+      toast("🔓 A Família cumpriu a pena e saiu de Custoias. Ficha limpa: 0 estrelas.", "ok");
       return true;
     }
     return false;
   }
   function prBanner() {
     if (!PR.on) return "";
-    return `<div class="hxb"><em>⛓️</em><div><strong>A Dupla está presa em Custoias</strong><small>Sai a ${new Date(PR.until).toLocaleDateString("pt-PT", { weekday: "long", day: "numeric" })} às ${new Date(PR.until).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}. Os negócios rendem metade e as caves estão paradas.</small><button class="bb" data-propen>🏃 Plano de fuga</button></div></div>`;
+    return `<div class="hxb"><em>⛓️</em><div><strong>A Família está presa em Custoias</strong><small>Sai a ${new Date(PR.until).toLocaleDateString("pt-PT", { weekday: "long", day: "numeric" })} às ${new Date(PR.until).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}. Os negócios rendem metade e as caves estão paradas.</small><button class="bb" data-propen>🏃 Plano de fuga</button></div></div>`;
   }
   /* --- leilão de domingo --- */
   function auWin() {
@@ -33089,7 +33425,7 @@ body.fr-t1 .card::after {
   }
   function auEnsure() {
     if (!auWin() || AU.wk === wkKey()) return false;
-    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L" && !c.hx && !c.ed && relOk(c);
+    const ok = (c) => !["sec", "trof", "brand", "event", "opc"].includes(c.kind) && c.r !== "Mítica" && c.r !== "Secreta" && !(c.lk && c.lk.law) && c.f !== "L" && c.f !== "V" && !c.hx && !c.ed && !c.holo && !c.t1 && !c.pass && !c.gg && relOk(c);
     let pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Lendária");
     if (!pool.length) pool = D.filter((c) => ok(c) && !cnt[c.i] && c.r === "Épica");
     if (!pool.length) pool = D.filter((c) => ok(c) && c.r === "Lendária");
@@ -33124,7 +33460,7 @@ body.fr-t1 .card::after {
       sujo -= nb;
       cnt[AU.lot] = (cnt[AU.lot] || 0) + 1;
       ST.auw = (ST.auw || 0) + 1;
-      AU.log.unshift(`🔨 ${rn} desistiu. Vendido à Dupla por ${eur(nb)}!`);
+      AU.log.unshift(`🔨 ${rn} desistiu. Vendido à Família por ${eur(nb)}!`);
       obLog("🔨", `Ganhaste ${D[AU.lot].nm} no leilão por ${eur(nb)} sujos.`);
       album();
       ach();
@@ -33796,7 +34132,7 @@ body.fr-t1 .card::after {
   function vgReady(nm) {
     const m = VGM.find((x) => x.nm === nm),
       pr = m && vgProg(m);
-    return !!(pr && pr[0] >= pr[1] && !vgHas(nm));
+    return !!(pr && pr[0] >= pr[1] && !vgHas(nm) && rank() >= 2);
   }
   function vgGive(nm) {
     const c = vgCard(nm);
@@ -33825,6 +34161,7 @@ body.fr-t1 .card::after {
         ready = pr && pr[0] >= pr[1];
       let act = "";
       if (has) act = `<span class="vgok">✅ Na coleção · toca no retrato para a veres</span>`;
+      else if (rank() < 2) act = `<span class="vgq">🔒 A Velha Guarda só recebe quem já é ${RANKS[2][1]} (reputação nos golpes).</span>`;
       else if (m.p.k === "wires") act = `<button class="bb vgb" data-vgtr="fios" data-vgpr="1">🔧 Fazer a prova</button>`;
       else if (m.p.k === "combo") act = `<button class="bb vgb" data-vgtr="disco" data-vgpr="1">🔐 Fazer a prova</button>`;
       else if (ready) act = `<button class="hgo vgb" data-vgget="${c.i}">🎁 Receber a carta</button>`;
@@ -33899,20 +34236,20 @@ body.fr-t1 .card::after {
           return again("🔁 Recomeçar a prova");
         }
         st.round++;
-        if (st.round >= 3) {
-          say(true, "✂️ Três fios certos seguidos! O Nuno está orgulhoso.");
+        if (st.round >= 5) {
+          say(true, "✂️ Cinco fios certos seguidos! O Nuno está orgulhoso.");
           return won("Nuno Venera");
         }
-        say(true, `✂️ Certo! Já vais em ${st.round} de 3.`);
+        say(true, `✂️ Certo! Já vais em ${st.round} de 5.`);
         setTimeout(() => {
           if ($("dMg").open && $("mgBox2") === box) vgRound(st);
         }, 1300);
       });
     else
-      mgCombo(box, { n: 3, time: st.prova ? 30 : 34, tol: 0, R: st.prova ? 5 : 6 }, (r) => {
+      mgCombo(box, { n: st.prova ? 4 : 3, time: st.prova ? 36 : 34, tol: 0, R: st.prova ? 5 : 6 }, (r) => {
         const ok = r.miss === 0 && !r.timeout;
         if (st.prova && ok) {
-          say(true, "🔓 Abriu à primeira! A Alessandra aprova.");
+          say(true, "🔓 Quatro números à primeira! A Alessandra aprova.");
           return won("Alessandra Fidalgo");
         }
         const m = ok ? (r.v === 12 ? "🔓 Perfeito! Os três números à primeira." : "🔓 Aberto!") : r.timeout ? "⏰ Acabou o tempo. Os números certos estão por baixo." : "❌ Houve números errados. Os certos estão por baixo.";
@@ -34398,13 +34735,13 @@ body.fr-t1 .card::after {
       att = () => ST.att || 0,
       win = () => ST.win || 0;
     ulDef.c = {
-      neg: { e: "🏪", n: "Negócios e Mapa", how: "Faz o primeiro golpe.", d: "Negócios que rendem dinheiro por hora, o negócio de boas-vindas e o mapa da Invicta.", ok: () => att() >= 1, p: () => [att(), 1] },
-      serv: { e: "🧺", n: "Serviços da Loja", how: "Faz o primeiro golpe.", d: "Lavar dinheiro sujo, esconder a Dupla e chamar a advogada.", ok: () => att() >= 1 || sujo > 0 || wanted > 0, p: () => [att(), 1] },
-      plan: { e: "📋", n: "Planeamento, Equipa e Velha Guarda", how: "Aberto desde o início.", d: "Sala de planeamento com táticas, equipas guardadas, laços entre cartas e os mestres da Velha Guarda.", ok: () => true, p: () => [1, 1] },
-      pol: { e: "🚓", n: "Polícia", how: "Faz 2 golpes.", d: "Quem anda atrás da Dupla e, com 3 cartas de polícia, o Modo Lei.", ok: () => att() >= 2 || wanted >= 2, p: () => [Math.min(2, att()), 2] },
+      neg: { e: "🏪", n: "Negócios e Mapa", how: "Faz o primeiro golpe.", d: "Negócios que rendem dinheiro por hora e o mapa da Invicta. O primeiro negócio que te sair nas cartas é teu de graça.", ok: () => att() >= 1 || nb() >= 1, p: () => [Math.min(1, att() + nb()), 1] },
+      serv: { e: "🧺", n: "Serviços da Loja", how: "Faz o primeiro golpe.", d: "Lavar dinheiro sujo, esconder a Família e chamar a advogada.", ok: () => att() >= 1 || sujo > 0 || wanted > 0, p: () => [att(), 1] },
+      plan: { e: "📋", n: "Planeamento, Equipa e Velha Guarda", how: "Aberto desde o início.", d: "Sala de planeamento com táticas, equipas guardadas de até 8 pessoas e laços entre cartas. Os mestres da Velha Guarda só aceitam quem já é Assaltante.", ok: () => true, p: () => [1, 1] },
+      pol: { e: "🚓", n: "Polícia", how: "Faz 2 golpes.", d: "Quem anda atrás da Família e, com 3 cartas de polícia, o Modo Lei.", ok: () => att() >= 2 || wanted >= 2, p: () => [Math.min(2, att()), 2] },
       gym: { e: "🏋️", n: "Ginásio", how: "Conclui 2 golpes.", d: "Treinos que sobem as estatísticas das cartas.", ok: () => win() >= 2, p: () => [Math.min(2, win()), 2] },
-      riv: { e: "⚔️", n: "Rivais: os Corvos", how: "Conclui 2 golpes e tem um negócio.", d: "Os Corvos atacam um negócio por semana. Defende-o ou paga proteção.", ok: () => win() >= 2 && nb() >= 1, p: () => [Math.min(2, win()) + Math.min(1, nb()), 3] },
-      cave: { e: "🕳️", n: "Caves e submundo", how: "Tem 2 negócios.", d: "Operações escondidas nas caves dos negócios, com eventos, toupeiras e rotas.", ok: () => nb() >= 2, p: () => [Math.min(2, nb()), 2] },
+      riv: { e: "⚔️", n: "Rivais: as três gangues", how: "Conclui 2 golpes e tem um negócio.", d: "Os Corvos, os Lobos da Lota e a Confraria das Pipas revezam-se a atacar um negócio por semana. Defende-o ou paga proteção.", ok: () => win() >= 2 && nb() >= 1, p: () => [Math.min(2, win()) + Math.min(1, nb()), 3] },
+      cave: { e: "🕳️", n: "Caves e submundo", how: "Tem um negócio.", d: "Operações escondidas nas caves dos negócios, com eventos, toupeiras, carrinhas e negociantes.", ok: () => nb() >= 1, p: () => [Math.min(1, nb()), 1] },
       base: { e: "🏠", n: "Base de planeamento", how: "Conclui 3 golpes.", d: "Sete salas para melhorar, com bónus para sempre, e os postos dos cães.", ok: () => win() >= 3, p: () => [Math.min(3, win()), 3] },
       lx: { e: "🚋", n: "Desafios do Alfacinha", how: "Conclui 3 golpes.", d: "Um desafio por semana da quadrilha de Lisboa, com prémio ou multa.", ok: () => win() >= 3, p: () => [Math.min(3, win()), 3] },
       mn: { e: "🕶️", n: "Mercado negro e leilão", how: "Junta 40 cartas.", d: "Cartas raras a pronto e o leilão de domingo contra os rivais.", ok: () => own() >= 40, p: () => [Math.min(40, own()), 40] },
@@ -35199,6 +35536,16 @@ body.fr-t1 .card::after {
       dup: famDup().slice(0, 400),
       wk: famWk(),
       v: APPV,
+      top: Object.entries(US)
+        .filter(([i]) => D[i] && cnt[i])
+        .sort((a, b) => b[1].g + (b[1].d || 0) - (a[1].g + (a[1].d || 0)))
+        .slice(0, 5)
+        .map(([i, u]) => [+i, u.g + (u.d || 0)]),
+      rk: rank(),
+      rep: ST.rep || 0,
+      gs: gsTot(),
+      ga: ST.att || 0,
+      nb: BIZ.filter((c) => biz[c.i]).length,
     };
   }
   /* ---------- sincronizar e aplicar as trocas ---------- */
@@ -35246,6 +35593,7 @@ body.fr-t1 .card::after {
     famBadge();
     if (ISUB === "fam") famUI();
     if ($("dFam") && $("dFam").open && TRD) famTradeUI();
+    fpAfter(j);
     if ($("dTemp") && $("dTemp").open) t1Dlg();
   }
   function famName(pid) {
@@ -35519,7 +35867,7 @@ body.fr-t1 .card::after {
     }<h3 class="hq">🏆 Ranking da Temporada 1</h3>${famRankHTML()}<h3 class="hq">👥 Quem está na família</h3><div class="famms">${j.ms
       .map((m) => {
         const p = m.pid === me ? famPub() : m.pub || {};
-        return `<div class="famm ${m.pid === me ? "me" : ""}"><span class="famav">${esc(m.av || "🙂")}</span><div><b>${esc(m.nm)}${m.pid === me ? " (tu)" : ""}${m.pid === j.dono ? " 👑" : ""}</b><small>${+p.n || 0} cartas · ${(p.dup || []).length} repetidas para trocar · ${m.pid === me ? "agora" : famAgo(m.t)}</small></div></div>`;
+        return `<button class="famm fmb ${m.pid === me ? "me" : ""}" data-fprf="${m.pid}" aria-label="Ver o perfil de ${esc(m.nm)}"><span class="famav">${esc(m.av || "🙂")}</span><div><b>${esc(m.nm)}${m.pid === me ? " (tu)" : ""}${m.pid === j.dono ? " 👑" : ""}</b><small>${+p.n || 0}/${+p.N || D.length} cartas · ${(p.dup || []).length} repetidas · ${m.pid === me ? "agora" : famAgo(m.t)}</small></div><em class="fmgo">›</em></button>`;
       })
       .join("")}</div><p class="famnote">Atualizado ${famAgo(v.stT)}. <button class="famlink" data-fsync>🔄 Atualizar agora</button></p>${famHow()}<details class="famhist"><summary>⚙️ O teu perfil na família</summary><div class="famprof"><label>O teu nome<input id="famNm" maxlength="20" value="${esc(v.nm || "")}"></label><div class="famavs">${famAvs()
       .map((a) => `<button class="${a === v.av ? "on" : ""}" data-fav="${a}" aria-label="Boneco ${a}">${a}</button>`)
@@ -35927,7 +36275,7 @@ body.fr-t1 .card::after {
           break;
         }
       if (!capOn(6)) add("temp", capDate(6) + 10 * 36e5 + 5 * 6e4, "👑 O Grande Golpe abriu", sxLv() >= 40 ? "Tens nível para tentar. Boa sorte debaixo da Sé!" : "Precisas do nível 40 do passe para tentar.");
-      if (PR.on && PR.until) add("pr", PR.until, "⛓️ A Dupla saiu de Custoias", "Os negócios voltam a render tudo.");
+      if (PR.on && PR.until) add("pr", PR.until, "⛓️ A Família saiu de Custoias", "Os negócios voltam a render tudo.");
       if (famLoad().code) {
         let t = dlT0() + 10 * 36e5;
         while (t < now + 60000) t += 7 * 864e5;
@@ -37827,7 +38175,7 @@ body.fr-t1 .card::after {
     if (kind === "ctr" && (RV.a || RV.cw < 2)) return;
     if (kind === "base" && !dfBaseOn()) return;
     const n = kind === "biz" ? 3 : 5,
-      mine = dfMine(n, kind);
+      mine = dfMine(n, kind, kind === "biz" && RV.a && RV.a.g ? RV.a.g : "R");
     if (mine.length < n) return toast(`🛡️ Precisas de ${n} cartas de pessoas para ${kind === "ctr" ? "atacar" : "defender"}.`);
     RV.sel = mine.slice(0, 3).map((x) => x.i);
     const c = kind === "biz" ? D[RV.a.b] : null,
@@ -37837,12 +38185,14 @@ body.fr-t1 .card::after {
     if (tun) ex.tun = ["⛏️ Reforço do túnel (+2)", 2];
     if (kind === "biz" && bzSec(c.i)) ex.seg = ["🛡️ Seguranças (+2)", 2];
     if (dg && kind !== "ctr") ex.dog = [`🐕 ${dg.nm} (+${Math.min(3, 1 + Math.floor(est(dg)[1] / 5))})`, Math.min(3, 1 + Math.floor(est(dg)[1] / 5))];
-    const op = dfFoes(n, kind === "biz" ? 0 : 1, "R", kind === "ctr"),
+    const GK = kind === "biz" && RV.a && RV.a.g ? RV.a.g : "R",
+      GN = (gqL().find((g) => g.k === GK) || { n: "Os Corvos" }).n,
+      op = dfFoes(n, kind === "biz" ? 0 : 1, GK, kind === "ctr"),
       spy = 1 + (rvIntel() >= 3 ? 1 : 0),
       tr = { spy, adr: 1, gm: 1 };
     Object.keys(ex).forEach((k) => (tr[k] = 1));
     const T = {
-      biz: [`🛡️ Defesa do ${c ? c.nm : ""}`, `Os Corvos (nível ${RV.lv}) entraram no ${c ? esc(c.nm) : ""}. Três rounds, carta a carta.`],
+      biz: [`🛡️ Defesa do ${c ? c.nm : ""}`, `${GN} (nível ${gqLv(GK)}) ${rvVb(GN, "entraram", "entrou")} no ${c ? esc(c.nm) : ""}. Três rounds, carta a carta.`],
       base: ["🏠 Defesa da base", `Os Corvos (nível ${RV.lv}) estão à porta do esconderijo em Campanhã. Cinco rounds. As salas da base dão pontos extra aos defensores.`],
       ctr: ["🏴 Assalto ao esconderijo dos Corvos", "Entram no armazém dos Corvos em Campanhã. Cinco rounds, e o Vítor Corvo está lá dentro."],
     }[kind];
@@ -37851,7 +38201,7 @@ body.fr-t1 .card::after {
       def: kind !== "ctr",
       n,
       wk: "",
-      o: { nm: kind === "ctr" ? "Esconderijo dos Corvos" : "Os Corvos", av: "🐦‍⬛" },
+      o: { nm: kind === "ctr" ? "Esconderijo dos Corvos" : GN, av: (gqL().find((g) => g.k === GK) || { e: "🐦‍⬛" }).e },
       op,
       otac: "none",
       my: mine,
@@ -37867,11 +38217,11 @@ body.fr-t1 .card::after {
       ti: T[0],
       sub: T[1],
       rules: [
-        `${n} rounds: cada carta tua joga uma vez contra uma carta dos Corvos.`,
-        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} atacam os Corvos e tu respondes com a carta certa.`,
+        `${n} rounds: cada carta tua joga uma vez contra uma carta ${rvDe(GN)}.`,
+        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} atacam eles e tu respondes com a carta certa.`,
         `Trunfos: 🕵️ Espiar${spy > 1 ? " (2 vezes, graças aos informadores)" : ""}, 💪 Adrenalina (+2), 🎯 Golpe de mestre (até +3)${Object.values(ex).length ? ", " + Object.values(ex).map((x) => x[0]).join(", ") : ""}.`,
         kind === "ctr" ? "Para tomar o esconderijo tens de ganhar mais rounds do que eles." : "Em caso de empate, ganha quem defende.",
-        `Força média: a tua equipa ${dfAvg(mine)} · os Corvos ${dfAvg(op)}.`,
+        `Força média: a tua equipa ${dfAvg(mine)} · ${rvLow(GN)} ${dfAvg(op)}.`,
         "Se fechares a meio, os rounds que faltam contam como perdidos.",
       ],
       onEnd: dfEnd,
@@ -37889,9 +38239,10 @@ body.fr-t1 .card::after {
     }
     if (M.mode === "biz") {
       rvDefend(won);
-      M.endH = won ? "Negócio defendido!" : "Os Corvos levaram a melhor";
+      const GN = M.o.nm;
+      M.endH = won ? "Negócio defendido!" : `${GN} ${rvVb(GN, "levaram", "levou")} a melhor`;
       M.endTxt = RV.last ? `${esc(RV.last.x)} ${esc(RV.last.d)}` : "";
-      nwAdd(won ? "🛡️" : "🐦‍⬛", won ? "Os Corvos foram corridos de um negócio da cidade. Testemunhas falam de uma equipa bem organizada." : "Assalto a um negócio da cidade: os Corvos levaram a receita.");
+      nwAdd(won ? "🛡️" : M.o.av, won ? `${GN} ${rvVb(GN, "foram corridos", "foi corrida")} de um negócio da cidade. Testemunhas falam de uma equipa bem organizada.` : `Assalto a um negócio da cidade: ${rvLow(GN)} ${rvVb(GN, "levaram", "levou")} a receita.`);
     } else if (M.mode === "ctr") {
       rvCounter(won);
       M.endH = won ? "Esconderijo tomado!" : "Emboscada dos Corvos";
@@ -38001,7 +38352,7 @@ body.fr-t1 .card::after {
     if (!Array.isArray(ST.nw)) ST.nw = [];
     return ST.nw;
   }
-  /* crónica: o que a Dupla fez, contado como notícia */
+  /* crónica: o que a Família fez, contado como notícia */
   function nwAdd(e, x) {
     const L = nwS();
     L.unshift({ t: Date.now(), e, x });
@@ -38064,12 +38415,12 @@ body.fr-t1 .card::after {
     const L = [],
       add = (pr, e, t, s, at) => L.push({ pr, e, t, s, at });
     if (dfBaseOn()) add(100, "🏠", "Defender a base dos Corvos", `Faltam ${dfLeft()} · 5 rounds carta a carta`, 'data-dfbase');
-    if (RV.a) add(95, "🚨", `Defender o ${D[RV.a.b].nm}`, `Os Corvos estão lá · faltam ${rvLeft()}`, 'data-td="rival"');
+    if (RV.a) add(95, rvG().e, `Defender o ${D[RV.a.b].nm}`, `${rvG().n} ${rvVb(rvG().n, "estão", "está")} lá · faltam ${rvLeft()}`, 'data-td="rival"');
     const gr = gqS().ra;
     if (gr && gr.on) add(96, gqOf(gr.g).e, `Defender o ${D[gr.b].nm}`, `${gqOf(gr.g).n} vieram vingar-se · faltam ${obLeft(gr.end)}`, "data-gqr");
     const gv = gqVans()[0];
     if (gv && ulOk("riv")) add(45, "🚐", `Emboscar a carrinha d${gv.G.k === "CP" ? "a" : "os"} ${gv.G.n.replace(/^(Os|A) /, "")}`, `${eur(gv.v)} em ${gdName(gv.op)} · chega daqui a ${obLeft(gv.dep + gv.dur)}`, `data-gqv="${gv.id}"`);
-    if (DY.d !== today()) add(90, "🎁", "Recolher o pacote diário", "3 cartas grátis, todos os dias", 'data-td="daily"');
+    if (DY.d !== today() && !dyFirst()) add(90, "🎁", "Recolher o prémio diário", dyPackOk() ? "Hoje traz um pacote grátis" : `Dinheiro todos os dias · pacote grátis de 3 em 3 dias`, 'data-td="daily"');
     if (PB.n > 0) add(85, "🎴", `Abrir ${PB.n} ${PB.n === 1 ? "pacote" : "pacotes"}`, "Cartas novas para a coleção e para a equipa", 'data-now="pack"');
     const gk = GO.findIndex((g, k) => unlocked(k) && !done[g.id]);
     if (gk >= 0 && !hxLeft()) {
@@ -38105,9 +38456,9 @@ body.fr-t1 .card::after {
     return {
       "inicio:hoje": "📅 O resumo do dia: notícias e tempo, o que fazer agora, prémios diários e missões.",
       "inicio:rotina": "⚡ Atividades reais (estudar, ler, treinar) que dão pacotes.",
-      "inicio:fam": "👨‍👩‍👧 A família: trocas, objetivo comum, mural e duelos ao domingo.",
+      "inicio:fam": "👨‍👩‍👧 A família: toca numa pessoa para veres o perfil, mandar mensagem ou propor troca.",
       "inicio:conq": "🏆 Conquistas e estilos de carta que já desbloqueaste.",
-      "inicio:historia": "📖 A história da Dupla Venera e o guia de cada parte do jogo.",
+      "inicio:historia": "📖 A história da Família Venera e o guia de cada parte do jogo.",
       "inicio:cfg": "⚙️ Som, avisos no telemóvel, cópia de segurança e modo leve.",
       "colecao:album": "🎴 Todas as cartas. Toca numa para a ver, melhorar e equipar.",
       "colecao:bairros": "🗺️ Cada carta é de uma zona. Junta as de um bairro para ganhares medalhas e bónus.",
@@ -38115,8 +38466,8 @@ body.fr-t1 .card::after {
       "golpes:golpes": "🎯 Escolhe um golpe, vê a equipa e a % de sucesso. Um golpe novo por semana e 3 repetições. Cada golpe dá até 3 ⭐.",
       "golpes:plan": "📋 Escolhe quem entra em cada papel, o equipamento e as táticas antes do golpe.",
       "golpes:gym": "🏋️ As cartas treinam em tempo real e ganham +1 para sempre numa estatística.",
-      "golpes:equipa": "👥 A Velha Guarda, as equipas guardadas e os laços entre cartas.",
-      "golpes:rivais": "⚔️ Os Corvos atacam os negócios e a base. Defende carta a carta, como no duelo.",
+      "golpes:equipa": "👥 A Velha Guarda, as equipas guardadas (até 8 pessoas) e os laços entre cartas.",
+      "golpes:rivais": "⚔️ As três gangues revezam-se a atacar os teus negócios. Defende carta a carta, como no duelo.",
       "policia:ops": "🚔 Do outro lado da lei: resolve casos com as cartas da polícia.",
       "policia:piquete": "🚨 Onde anda a polícia hoje. Evita essas zonas nos golpes e nas carrinhas.",
       "policia:efetivos": "👮 As cartas da polícia que já encontraste.",
@@ -38125,10 +38476,10 @@ body.fr-t1 .card::after {
       "negocios:meus": "💼 Os teus negócios: recolhe o limpo, lava o sujo e gere cada um em ⚙️ Gerir.",
       "negocios:caves": "🕳️ Operações nas caves: produzem mercadoria e fazem subir a investigação.",
       "negocios:vendas": "🚐 Manda carrinhas vender a mercadoria aos negociantes de cada zona.",
-      "negocios:venda": "🛒 Negócios que podes comprar com a carta da marca.",
+      "negocios:venda": "🛒 Negócios que podes comprar com a carta do negócio.",
       "loja:pk": "🎴 Pacotes de cartas: o diário, o dourado e os especiais.",
       "loja:mn": "🕶️ Cartas raras a pronto e o leilão de domingo.",
-      "loja:sv": "🧺 Lavar dinheiro, esconder a Dupla e chamar a advogada.",
+      "loja:sv": "🧺 Lavar dinheiro, esconder a Família e chamar a advogada.",
     };
   }
   function thUpd() {
@@ -38640,12 +38991,6 @@ body.fr-t1 .card::after {
   /* --- mapa --- */
   function gqSVG(k) {
     let s = "";
-    if (layers.b)
-      gqL().forEach((G) =>
-        gqBiz(G).forEach((c) => {
-          s += `<g class="gqb" transform="translate(${c.bz.x + 13 * k} ${c.bz.y - 13 * k}) scale(${k})"><circle r="8.5" fill="${G.col}" stroke="#fff" stroke-width="1.6"/><text y="3.6" text-anchor="middle" font-size="9.5">${G.e}</text></g>`;
-        }),
-      );
     const now = Date.now();
     gqVans(now).forEach((v) => {
       const P = gqVanPos(v, now),
@@ -38653,6 +38998,18 @@ body.fr-t1 .card::after {
         on = sel.t === "v" && sel.v === v.id;
       s += `<line x1="${P.x.toFixed(1)}" y1="${P.y.toFixed(1)}" x2="${v.N.x}" y2="${v.N.y}" stroke="${v.G.col}" stroke-opacity=".45" stroke-width="${(4 * k).toFixed(1)}" stroke-dasharray="${(8 * k).toFixed(1)} ${(6 * k).toFixed(1)}"/><g class="gqv ${on ? "on" : ""}" data-gv="${v.id}" tabindex="0" role="button" aria-label="Carrinha de ${esc(v.G.n)}"><g transform="scale(${k})"><circle r="17" fill="${v.G.col}" stroke="#ffd166" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🚐</text><circle cx="13" cy="-12" r="8" fill="#fff"/><text x="13" y="-8.5" text-anchor="middle" font-size="9.5">${v.G.e}</text></g><animateMotion dur="${left.toFixed(0)}s" fill="freeze" path="M${P.x.toFixed(1)} ${P.y.toFixed(1)} L${v.N.x} ${v.N.y}"/></g>`;
     });
+    return s;
+  }
+  /* território de cada gangue: um círculo fixo da cor dela em cada zona */
+  function gqTerrSVG(k) {
+    let s = "";
+    gqL().forEach((G) =>
+      G.z.forEach((zn) => {
+        const z = Z.find((x) => x[0] === zn);
+        if (!z) return;
+        s += `<circle class="gqz" cx="${z[1]}" cy="${z[2]}" r="78" fill="${G.col}" fill-opacity=".07" stroke="${G.col}" stroke-opacity=".55" stroke-width="${(3 * k).toFixed(1)}"/><g transform="translate(${z[1] + 56} ${z[2] - 56}) scale(${k})"><circle r="11" fill="${G.col}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12">${G.e}</text></g>`;
+      }),
+    );
     return s;
   }
   function gqVanPanel(id) {
@@ -38708,7 +39065,7 @@ body.fr-t1 .card::after {
               const op = gqOp(G, c),
                 cb = gqCd("b" + c.i),
                 cc = gqCd("c" + c.i);
-              return `<div class="gqn"><div class="ngh"><span class="bico" style="--bc:${c.lk.col}">${c.lk.em}</span><div><strong>${esc(c.nm)}</strong><small>📍 ${esc(c.pl)} · ${cnt[c.i] ? "🎴 tens a carta" : "🎴 carta por encontrar"}</small></div></div><p class="ngr">🏪 À frente: ${esc(REVT[c.lk.em] || c.nk)}${op ? `<br>🕳️ Na cave: ${esc(OPT[op].n)}` : "<br>🚫 Sem cave"}</p><div class="hrow2"><button class="bb" data-gqb="${c.i}" ${cb ? "disabled" : ""}>🏪 ${cb ? `Em alerta · ${obLeft(cb)}` : `Assaltar a caixa · ${eur(gqTill(G, c))}`}</button>${op ? `<button class="bb" data-gqc="${c.i}" ${cc ? "disabled" : ""}>🕳️ ${cc ? `Em alerta · ${obLeft(cc)}` : `Assaltar a cave · ${eur(Math.round(gqStock(G, c) * 0.7))}`}</button>` : ""}</div></div>`;
+              return `<div class="gqn"><div class="ngh"><span class="bico" style="--bc:${cnt[c.i] ? c.lk.col : G.col}">${cnt[c.i] ? c.lk.em : "❓"}</span><div><strong>${cnt[c.i] ? esc(c.nm) : "Negócio por descobrir"}</strong><small>📍 ${esc(c.pl)} · ${cnt[c.i] ? "🎴 tens a carta" : "🎴 carta por encontrar"}</small></div></div><p class="ngr">🏪 À frente: ${cnt[c.i] ? esc(REVT[c.lk.em] || c.nk) : "ninguém sabe bem o quê"}${op ? `<br>🕳️ Na cave: ${esc(OPT[op].n)}` : "<br>🚫 Sem cave"}</p><div class="hrow2"><button class="bb" data-gqb="${c.i}" ${cb ? "disabled" : ""}>🏪 ${cb ? `Em alerta · ${obLeft(cb)}` : `Assaltar a caixa · ${eur(gqTill(G, c))}`}</button>${op ? `<button class="bb" data-gqc="${c.i}" ${cc ? "disabled" : ""}>🕳️ ${cc ? `Em alerta · ${obLeft(cc)}` : `Assaltar a cave · ${eur(Math.round(gqStock(G, c) * 0.7))}`}</button>` : ""}</div></div>`;
             })
             .join("")}</div>`
         : `<p class="rvcalm">Já não têm negócios: são todos teus!</p>`
@@ -38923,31 +39280,56 @@ body.fr-t1 .card::after {
     });
     return `<path d="${cas}" stroke="#a99a78" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="${top}" stroke="#fffaf0" stroke-width="4.4" fill="none" stroke-linecap="round"/>${lab}`;
   }
-  /* ruas: uma malha torta à volta de cada zona, recortada num círculo; as grandes avenidas do Porto têm nome */
+  /* ruas: cada cidade tem avenidas que saem do centro (as que vão para as outras zonas continuam nas estradas)
+     e circulares que as cruzam, como uma teia. Nada de quadrados: as ruas ligam-se umas às outras e às estradas. */
   function mpCity(n) {
     const big = ["Baixa", "Bolhão", "Ribeira", "Boavista", "Paranhos", "Campanhã", "Gaia"],
       town = ["Matosinhos", "Foz", "Espinho", "Póvoa de Varzim", "Vila do Conde", "Maia", "Gondomar", "Valongo", "Ermesinde", "Rio Tinto", "Senhora da Hora", "Santa Maria da Feira", "Esmoriz", "Leça da Palmeira", "São Mamede de Infesta", "Avintes", "Afurada", "Leça do Balio", "Baltar", "Praia da Madalena", "NorteChopping", "Estádio do Dragoeiro", "Leixões"];
-    return big.includes(n) ? 78 : town.includes(n) ? 54 : 0;
+    return big.includes(n) ? 74 : town.includes(n) ? 50 : 0;
   }
   function mpStreetsSVG() {
-    let s = "";
-    Z.forEach((z, q) => {
-      const R = mpCity(z[0]);
+    const { P, E } = mpEdges(),
+      nb = P.map(() => []);
+    E.forEach(([i, j]) => {
+      nb[i].push(j);
+      nb[j].push(i);
+    });
+    let d = "";
+    const pt = (x, y) => `${x.toFixed(0)} ${y.toFixed(0)}`;
+    P.forEach((p, i) => {
+      const R = mpCity(p.n);
       if (!R) return;
-      const [n, x, y] = z,
-        h = mpHash(n),
-        ang = (((h % 50) - 25) * Math.PI) / 180,
-        sp = 13 + (h % 4),
-        ca = Math.cos(ang),
-        sa = Math.sin(ang),
-        id = "mpc" + q;
-      let d = "";
-      for (let t = -R; t <= R; t += sp) {
-        const w = ((h >> (t & 7)) % 5) - 2;
-        d += `M${(x + ca * -R - sa * t).toFixed(0)} ${(y + sa * -R + ca * t + w).toFixed(0)}L${(x + ca * R - sa * t).toFixed(0)} ${(y + sa * R + ca * t - w).toFixed(0)}`;
-        d += `M${(x - sa * -R + ca * t + w).toFixed(0)} ${(y + ca * -R + sa * t).toFixed(0)}L${(x - sa * R + ca * t - w).toFixed(0)} ${(y + ca * R + sa * t).toFixed(0)}`;
+      const h = mpHash(p.n),
+        step = (Math.PI * 2) / (R > 60 ? 9 : 6);
+      let A = nb[i].map((j) => Math.atan2(P[j].y - p.y, P[j].x - p.x));
+      for (let q = 0; q < (R > 60 ? 9 : 6); q++) {
+        const a = q * step + ((h % 30) / 30) * step;
+        if (A.every((b) => Math.abs(((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI) > 0.3)) A.push(a);
       }
-      s += `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" stroke="#d6c9ab" stroke-width="3.4"/><path d="${d}" stroke="#fffdf6" stroke-width="2"/></g>`;
+      A = A.map((a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)).sort((x, y) => x - y);
+      const rings = R > 60 ? [0.32, 0.62, 0.95] : [0.45, 0.92];
+      /* avenidas */
+      A.forEach((a, q) => {
+        const L = R * (0.92 + ((h >> q) % 3) * 0.04),
+          w = (((h >> (q + 2)) % 7) - 3) * 0.02;
+        d += `M${pt(p.x, p.y)}Q${pt(p.x + Math.cos(a + w) * L * 0.5, p.y + Math.sin(a + w) * L * 0.5)} ${pt(p.x + Math.cos(a) * L, p.y + Math.sin(a) * L)}`;
+      });
+      /* circulares que cruzam as avenidas */
+      rings.forEach((f, rq) => {
+        const pts = A.map((a, q) => {
+          const r = R * f * (1 + ((((h >> (q + rq)) % 5) - 2) * 0.03));
+          return [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r];
+        });
+        d += `M${pt(pts[0][0], pts[0][1])}` + pts.slice(1).map((x) => `L${pt(x[0], x[1])}`).join("") + "Z";
+      });
+      /* ruelas entre a primeira e a segunda circular */
+      A.forEach((a, q) => {
+        const b = q + 1 < A.length ? A[q + 1] : A[0] + Math.PI * 2,
+          m = (a + b) / 2,
+          r1 = R * rings[0],
+          r2 = R * rings[1];
+        if (b - a > 0.5) d += `M${pt(p.x + Math.cos(m) * r1, p.y + Math.sin(m) * r1)}L${pt(p.x + Math.cos(m) * r2, p.y + Math.sin(m) * r2)}`;
+      });
     });
     const AV = [
       ["Av. da Boavista", "M404 444C330 450 230 446 140 440"],
@@ -38960,18 +39342,35 @@ body.fr-t1 .card::after {
       ["Av. da República", "M590 652C592 700 596 760 600 822"],
       ["Av. Brasil", "M120 430C114 480 108 530 102 576"],
       ["Marginal do Douro", "M600 612C650 616 720 612 800 622"],
-      ["Av. da Liberdade", "M150 1420C160 1460 176 1490 200 1520"],
-      ["Rua 19", "M180 1210C200 1240 220 1270 240 1300"],
+      ["Av. da Liberdade", "M152 1420C162 1456 182 1474 214 1462"],
+      ["Rua 19", "M168 1196C178 1220 190 1240 200 1270"],
     ];
-    s += `<g class="mpav">${AV.map(([n, d], k) => `<path id="mpav${k}" d="${d}" stroke="#d6c9ab" stroke-width="5.4"/><path d="${d}" stroke="#fff" stroke-width="3.6"/>`).join("")}</g><g class="stl">${AV.map(([n], k) => `<text dy="-4"><textPath href="#mpav${k}" startOffset="50%" text-anchor="middle">${esc(n)}</textPath></text>`).join("")}</g>`;
-    return s;
+    return `<path d="${d}" stroke="#d9ccad" stroke-width="4"/><path d="${d}" stroke="#fffdf6" stroke-width="2.4"/><g class="mpav">${AV.map(([n, dd], k) => `<path id="mpav${k}" d="${dd}" stroke="#d6c9ab" stroke-width="5.4"/><path d="${dd}" stroke="#fff" stroke-width="3.6"/>`).join("")}</g><g class="stl">${AV.map(([n], k) => `<text dy="-4"><textPath href="#mpav${k}" startOffset="50%" text-anchor="middle">${esc(n)}</textPath></text>`).join("")}</g>`;
+  }
+  /* patrulhas: cada carro diz quem vai lá dentro; o piquete de serviço é sempre o primeiro a chegar aos golpes */
+  function mpPatCrew(q) {
+    const P = PATR[q];
+    if (!P) return null;
+    const pq = pqNow(),
+      L = DUOS.filter((d) => d.f === P[0] && !(d.a === pq.a && d.b === pq.b));
+    if (!L.length) return null;
+    const d = L[(q + pqIdx(Date.now())) % L.length];
+    return { f: P[0], e: P[1], a: D.find((c) => c.nm === d.a), b: D.find((c) => c.nm === d.b), v: D.find((c) => c.nm === d.v), vn: d.v, z: d.z };
+  }
+  function mpPatPanel(q) {
+    const C = mpPatCrew(q),
+      pq = pqNow();
+    if (!C) return "";
+    const F2 = POLF[C.f] || POLF.psi,
+      pc = (c) => (c ? front(c) : "");
+    return `<div class="pk">Patrulha · ${esc(F2.n)}</div><h3>${C.e} ${C.e === "🚤" ? "Lancha" : "Carro"} de patrulha</h3><p class="zd">De serviço agora: <b>${esc(C.a ? cNm(C.a) : "?")}</b> e <b>${esc(C.b ? cNm(C.b) : "?")}</b>${C.vn ? `, no ${esc(C.v ? cNm(C.v) : C.vn)}` : ""}. Fazem a ronda e mudam de turno com o piquete, de 3 em 3 horas.</p><div class="zc">${pc(C.a)}${pc(C.b)}${pc(C.v)}</div><p class="zpol" style="--pc:${F2.col}">🚨 O piquete de serviço (${esc(pq.a)} e ${esc(pq.b)}, em ${esc(pq.z)}) é sempre o mais rápido a chegar aos golpes. As patrulhas de rotina chegam depois.</p>`;
   }
   function mpInit() {
     const st = $("mpSt"),
       rd = $("mpRd"),
       key = Z.length;
-    if (!st || !rd || mpInit.k === key) return;
-    mpInit.k = key;
+    if (!st || !rd || mpInit.k === key + ":2") return;
+    mpInit.k = key + ":2";
     st.innerHTML = mpStreetsSVG();
     rd.innerHTML = mpRoadsSVG();
   }
@@ -38990,6 +39389,327 @@ body.fr-t1 .card::after {
   window.addEventListener("hashchange", () => {
     if (document.body.classList.contains("mapfs") && location.hash.slice(1) !== "mapa") mpFull(false);
   });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest("#mk .pat[data-pat]");
+    if (t) select("pt", +t.dataset.pat);
+  });
+  /* ================= Invicta 15.4: começo do zero, prémios espaçados, rivais à vez e perfis da família ================= */
+  /* Só funções e var aqui: o ecrã é desenhado antes de este módulo correr. */
+  var FPRF = null;
+
+  /* ---------- pacotes de iniciante: 3 pacotes, com uma pessoa e um equipamento garantidos ---------- */
+  function spDraw() {
+    ST.sp = Math.max(0, (ST.sp || 0) - 1);
+    const out = [draw(false), draw(false), draw(false)],
+      low = (c) => (c.r === "Comum" || c.r === "Rara") && !c.hx && !c.ed && !c.cap && !c.holo && relOk(c),
+      isPer = (c) => !c.kind && !["L", "S", "R", "CP", "LL", "lx", "V", "VG"].includes(c.f) && !/^Velha Guarda/.test(c.role || "") && low(c),
+      isGear = (c) => c.kind === "gear" && low(c),
+      pick = (f) => {
+        const l = D.filter(f);
+        return l.length ? l[Math.floor(Math.random() * l.length)] : null;
+      };
+    if (!D.some((c) => cnt[c.i] && !c.kind && c.f !== "L" && c.f !== "S") && !out.some(isPer)) {
+      const p = pick(isPer);
+      if (p) out[0] = p;
+    }
+    if (!D.some((c) => cnt[c.i] && c.kind === "gear") && !out.some((c) => c.kind === "gear")) {
+      const g = pick(isGear);
+      if (g) out[1] = g;
+    }
+    return out;
+  }
+  /* ---------- prémio diário: dinheiro todos os dias, pacote grátis de 3 em 3 dias ---------- */
+  function dyDays(a, b) {
+    const p = (s) => {
+      const [y, m, d] = String(s).split("-").map(Number);
+      return Date.UTC(y, m - 1, d);
+    };
+    return Math.round((p(b) - p(a)) / 864e5);
+  }
+  function dyPackOk() {
+    return !DY.p || dyDays(DY.p, today()) >= 3;
+  }
+  function dyPackLeft() {
+    return DY.p ? Math.max(0, 3 - dyDays(DY.p, today())) : 0;
+  }
+  /* no dia em que se começa não há prémio: o primeiro é o Pacote Dourado do dia seguinte */
+  function dyFirst() {
+    return !!(ST.ini && !ST.g1 && dkey(new Date(ST.ini)) === today());
+  }
+  /* ---------- o primeiro negócio que sair fica teu sem pagar ---------- */
+  function fbCheck() {
+    if (ST.fb) return;
+    if (BIZ.some((c) => biz[c.i])) {
+      ST.fb = 1;
+      return;
+    }
+    const c = BIZ.find((x) => cnt[x.i] && (!x.bz || !x.bz.req || done[x.bz.req]) && !(typeof gqOwner === "function" && gqOwner(x)));
+    if (!c) return;
+    biz[c.i] = Date.now();
+    ST.fb = 1;
+    save();
+    setTimeout(() => {
+      try {
+        note(`${(c.lk && c.lk.em) || "🏪"} ${c.nm} é teu, sem pagar: o primeiro negócio que sai num pacote fica logo contigo. Rende ${eur(bInc(c))} por hora e abre as 🕳️ caves.`);
+        zone();
+        hud();
+      } catch (e) {}
+    }, 400);
+  }
+  /* ---------- ficha criminal: o cartaz mostra quem fez o último golpe ---------- */
+  function fichaPoster() {
+    const pp = document.querySelector(".poster .pp"),
+      nm = document.querySelector(".poster .nm");
+    if (!pp) return;
+    const L = (ST.lt || [])
+        .map((i) => D[i])
+        .filter((c) => c && cnt[c.i])
+        .slice(0, 4),
+      k = L.map((c) => c.i).join(",") || "-";
+    if (pp.dataset.k === k) return;
+    pp.dataset.k = k;
+    pp.className = "pp n" + Math.max(2, L.length);
+    pp.innerHTML = L.length ? L.map((c) => `<div>${art(c)}</div>`).join("") : `<div class="pq">?</div><div class="pq">?</div>`;
+    if (nm) nm.textContent = L.length ? L.map((c) => c.nm).join(" · ") : "Ainda sem golpes: o cartaz espera pela primeira equipa";
+    nm && nm.classList.toggle("lng", L.length > 2);
+  }
+  /* ---------- rivais: as três gangues revezam-se nos ataques ---------- */
+  function rvOrd() {
+    return ["R", "LL", "CP"];
+  }
+  function rvGq(k) {
+    return gqL().find((g) => g.k === k) || gqL()[0];
+  }
+  function rvG() {
+    return rvGq((RV.a && RV.a.g) || "R");
+  }
+  function rvNextG() {
+    return rvGq(rvOrd()[(RV.gi || 0) % 3]);
+  }
+  function rvBoss(k) {
+    return D.find((c) => c.f === k && /^Chefe/.test(c.role || "")) || D.find((c) => c.f === k && !c.kind) || null;
+  }
+  function rvLow(n) {
+    return String(n).replace(/^Os /, "os ").replace(/^A /, "a ");
+  }
+  function rvVb(n, pl, sg) {
+    return /^A /.test(String(n)) ? sg : pl;
+  }
+  function rvDe(n) {
+    return String(n).replace(/^Os /, "dos ").replace(/^A /, "da ");
+  }
+  function rvLines(k, win) {
+    if (k === "CP")
+      return win
+        ? [
+            "{a} trocou o dinheiro da caixa por rolhas. A Confraria só reparou em Gaia.",
+            "{a} fechou a rua com duas esplanadas e a Confraria teve de fugir de rabelo.",
+            "O Bento Tanoeiro tentou levar o cofre dentro de uma pipa, mas {a} rolou-a de volta para dentro.",
+            "{a} encheu o negócio de turistas. A Confraria não gosta de testemunhas e foi-se embora.",
+          ]
+        : [
+            "A Confraria meteu a caixa registadora numa pipa e levou-a rio abaixo.",
+            "A Leonor das Caves distraiu toda a gente com uma visita guiada e, no fim, faltava o dinheiro.",
+            "{a} chegou tarde: só encontrou uma rolha de cortiça em cima do balcão.",
+          ];
+    if (k === "LL")
+      return win
+        ? [
+            "{a} cortou a amarra da lancha e os Lobos ficaram a ver o dinheiro a boiar.",
+            "O Bruto do Cais tentou arrombar a porta, mas {a} já estava do outro lado com um balde de gelo.",
+            "{a} avisou a capitania. Os Lobos fugiram para Leixões sem levar nada.",
+            "{a} trocou o saco do dinheiro por um saco de carapaus. Os Lobos só repararam na lota.",
+          ]
+        : [
+            "Os Lobos entraram pelas traseiras a cheirar a peixe e levaram a caixa registadora.",
+            "A Esperança Varina levou o dinheiro na canastra, debaixo das sardinhas.",
+            "{a} chegou tarde: só encontrou uma escama de peixe em cima do balcão.",
+          ];
+    return win ? RVWIN : RVLOSE;
+  }
+  /* ---------- mais falas do Porto e conversas a dois no grupo da equipa ---------- */
+  function chatMore() {
+    if (chatMore.ok) return;
+    chatMore.ok = 1;
+    const M = {
+      cofre: ["Este cofre é mais teimoso que um tripeiro em dia de jogo.", "Fechadura alemã? Abre-se com paciência e um galão.", "Atão, quem é que fechou isto com tanta força, carago?"],
+      hacker: ["Pus o semáforo da Rotunda da Boavista a piscar. Foi sem querer, juro.", "O wi-fi do café ao lado da esquadra não tem password. Bô, isso não se faz."],
+      vigia: ["Do Miradouro da Vitória vejo tudo. Até o piquete a comer uma bifana.", "Passou uma carrinha da Confraria na Ribeira. Ia carregada até ao tejadilho.", "Os Lobos andam a rondar o mercado de Matosinhos. Cheira-me a peixe."],
+      disfarce: ["Hoje fui turista na Torre dos Clérigos. Paguei bilhete e tudo.", "Vesti-me de estudante da praxe. Ninguém olha duas vezes para um caloiro."],
+      fuga: ["Pela VCI chego a Gaia em sete minutos. Seis se o semáforo for meu amigo.", "Conheço as vielas da Sé de olhos fechados. Já fugi delas assim."],
+      tiro: ["Na Feira de São Mateus ganhei três ursos. O dono pediu-me para não voltar.", "No São João acertei com o martelinho num polícia. Foi sem querer, ele riu-se."],
+      cerebro: ["Atão, o plano é simples: entra, sai e ninguém vê nada.", "Primeiro uma francesinha, depois o golpe. Sempre por esta ordem.", "Se o piquete passa às dez, nós passamos às dez e cinco. Não há que enganar."],
+      musculo: ["Carreguei as grades de cerveja da tasca todas sozinho. O dono ainda me deu uma bifana.", "Ó meu, se for preciso empurro a carrinha até Matosinhos."],
+    };
+    Object.keys(M).forEach((k) => {
+      if (GENL[k]) GENL[k].push(...M[k]);
+    });
+  }
+  function chatDuo() {
+    return [
+      ["Ó {b}, já comeste uma francesinha hoje?", "Ainda não, carago. Depois do golpe pago eu."],
+      ["{b}, o piquete passou duas vezes na Boavista.", "Deixa passar. Nós vamos pela Constituição."],
+      ["Ó {b}, vais ao São João este ano?", "Vou, e levo o martelinho mais pesado da Invicta."],
+      ["{b}, viste o jogo ontem no Dragoeiro?", "Nem me fales. Até o árbitro parecia da Confraria."],
+      ["Ó {b}, a ponte de cima está outra vez em obras.", "Então vamos pela do Infante, que é mais bonita."],
+      ["{b}, deixa-me ver o plano mais uma vez.", "Outra vez? Já o sabes de cor, carago."],
+      ["Ó {b}, trouxeste os bolos de arroz?", "Trouxe dois. Um é para quem ficar de vigia."],
+      ["{b}, os Lobos da Lota andam a rondar Matosinhos.", "Que rondem. Hoje o peixe é nosso."],
+      ["Ó {b}, está a chover outra vez no Porto.", "No Porto não chove, molha-se. É diferente."],
+      ["{b}, a tua tia da Foz ainda tem aquele carro antigo?", "Tem, mas só o tira para ir à missa e ao pão."],
+      ["Ó {b}, os Corvos voltaram a Campanhã.", "Bô, os Corvos voltam sempre. Como as gaivotas."],
+      ["{b}, quem ficou com o último pastel de nata?", "Não fui eu. Mas também não foi o pastel que fugiu sozinho."],
+      ["Ó {b}, sabes onde fica a esquadra nova?", "Sei, é ao lado da tasca. Os polícias almoçam lá todos os dias."],
+      ["{b}, amanhã há feira em Espinho.", "Então vou de disfarce de peixeiro. Ninguém desconfia de quem vende carapau."],
+    ];
+  }
+  function chatDuoTick() {
+    const ps = D.filter((c) => !c.kind && cnt[c.i] && c.f !== "L" && c.f !== "S");
+    if (ps.length < 2) return null;
+    const a = ps[Math.floor(Math.random() * ps.length)],
+      o = ps.filter((c) => c.i !== a.i),
+      b = o[Math.floor(Math.random() * o.length)],
+      L = chatDuo(),
+      d = L[Math.floor(Math.random() * L.length)],
+      nm = (c) => c.nm.split(" ")[0];
+    return [
+      { i: a.i, t: d[0].replace("{b}", nm(b)) },
+      { i: b.i, t: d[1].replace("{b}", nm(a)) },
+    ];
+  }
+  /* ---------- perfis da família, mensagens e trocas ---------- */
+  function fpMember(pid) {
+    const v = famLoad(),
+      j = v.st;
+    return j && j.ms ? j.ms.find((m) => m.pid === pid) : null;
+  }
+  function fpDuels(j, pid) {
+    let w = 0,
+      l = 0;
+    ((j && j.dl) || []).forEach((x) => {
+      if (x.a === pid) x.sc[0] > x.sc[1] ? w++ : x.sc[0] < x.sc[1] && l++;
+      else if (x.d === pid) x.sc[1] > x.sc[0] ? w++ : x.sc[1] < x.sc[0] && l++;
+    });
+    return [w, l];
+  }
+  function fpOpen(pid) {
+    if (!fpMember(pid)) return;
+    TRD = null;
+    FPRF = pid;
+    fpUI();
+    if (!$("dFam").open) $("dFam").showModal();
+  }
+  function fpUI() {
+    const box = $("famDlg"),
+      v = famLoad(),
+      j = v.st,
+      m = FPRF && fpMember(FPRF);
+    if (!box || !m || !j) return;
+    const me = m.pid === v.pid,
+      p = me ? famPub() : m.pub || {},
+      n = +p.n || 0,
+      N = +p.N || D.length,
+      pc = Math.min(100, Math.round((n / Math.max(1, N)) * 100)),
+      rk = RANKS[Math.max(0, Math.min(RANKS.length - 1, +p.rk || 0))],
+      [dw, dlo] = fpDuels(j, m.pid),
+      top = (p.top || []).filter((x) => Array.isArray(x) && D[x[0]]),
+      dms = (j.dm || []).filter((x) => (x.de === m.pid && x.para === v.pid) || (x.de === v.pid && x.para === m.pid)).slice(-30),
+      keep = $("fpTx") ? $("fpTx").value : "",
+      stat = (e, t, val) => `<div><em>${e}</em><b>${val}</b><span>${t}</span></div>`;
+    box.innerHTML = `<div class="famd fpf"><div class="fph"><span class="famav">${esc(m.av || "🙂")}</span><div><h2 class="hti">${esc(m.nm)}${me ? " (tu)" : ""}${m.pid === j.dono ? " 👑" : ""}</h2><small>${esc(rk ? rk[1] : "Carteirista")} · nível ${+p.lv || 1} · ${me ? "agora" : famAgo(m.t)}</small></div></div>
+  <div class="fpgb"><div class="fpbt"><b>🎴 ${n}/${N}</b><span>cartas na coleção · ${pc}%</span></div><i><s style="width:${pc}%"></s></i></div>
+  <div class="fpst">${stat("🎯", "golpes ganhos", (+p.gw || 0) + (p.ga ? `/${+p.ga}` : ""))}${stat("⭐", "estrelas nos golpes", +p.gs || 0)}${stat("📈", "reputação", (+p.rep || 0).toLocaleString("pt-PT"))}${stat("🎴", "pacotes abertos", +p.pk || 0)}${stat("🏪", "negócios", +p.nb || 0)}${stat("⚔️", "duelos", `${dw}V ${dlo}D`)}${stat("🔁", "repetidas", (p.dup || []).length)}${stat("✨", "XP da temporada", +p.xp || 0)}</div>
+  <h3 class="hq">🎯 Cartas mais usadas</h3>${
+    top.length
+      ? `<div class="fptop">${top
+          .map(([i, u]) => {
+            const c = D[i],
+              k = !!cnt[i];
+            return `<div class="fpc ${k ? "" : "hidc"}"><span class="im">${pic(c)}</span><b>${k ? esc(c.nm) : "Carta por descobrir"}</b><small>${esc(c.r)} · ${u}×</small></div>`;
+          })
+          .join("")}</div>`
+      : `<p class="famnote">${me ? "Ainda não usaste cartas em golpes ou duelos." : "Ainda não há cartas usadas. Atualiza quando esta pessoa jogar."}</p>`
+  }${
+    me
+      ? `<p class="famnote">É assim que a família te vê. O nome e o boneco mudam-se em ⚙️ O teu perfil na família.</p>`
+      : `<div class="fpact"><button class="hgo" data-fptrd="${m.pid}">🔄 Propor troca</button><button class="sec" data-fpdl>⚔️ Duelo</button></div>
+  <h3 class="hq">💬 Mensagens</h3><div class="fpmsg" id="fpMsg">${
+    dms.length
+      ? dms.map((x) => `<div class="fpm ${x.de === v.pid ? "eu" : ""}"><p>${esc(x.tx)}</p><small>${famAgo(x.t)}</small></div>`).join("")
+      : `<p class="famnote">Ainda não falaram. Manda a primeira mensagem.</p>`
+  }</div><div class="fpin"><input id="fpTx" maxlength="200" placeholder="Escreve a ${esc(m.nm)}…" autocomplete="off" value="${esc(keep)}"><button class="hgo" data-fpsend>Enviar</button></div>`
+  }<div class="dact"><button class="sec" data-fpclose>Fechar</button></div></div>`;
+    const mb = $("fpMsg");
+    if (mb) mb.scrollTop = mb.scrollHeight;
+  }
+  async function fpSend() {
+    const i = $("fpTx"),
+      tx = ((i && i.value) || "").trim().slice(0, 200),
+      v = famLoad();
+    if (!tx || !FPRF || !v.code) return;
+    if (fpSend.busy) return;
+    fpSend.busy = 1;
+    const r = await famPost(v.code + "/msg", { ...famAuth(), to: FPRF, tx });
+    fpSend.busy = 0;
+    if (r.j && r.j.ok) {
+      if ($("fpTx")) $("fpTx").value = "";
+      famView(r.j);
+      fpUI();
+      sfx("click");
+    } else toast("💬 " + ((r.j && r.j.err) || "Não deu para enviar."));
+  }
+  /* depois de cada sincronização: avisa de mensagens novas e atualiza o perfil aberto */
+  function fpAfter(j) {
+    const v = famLoad(),
+      L = ((j && j.dm) || []).filter((x) => x.para === v.pid),
+      top = L.reduce((a, x) => Math.max(a, x.id), 0);
+    if (v.dms == null) v.dms = top;
+    else if (top > v.dms) {
+      const x = L.filter((y) => y.id > v.dms).pop();
+      v.dms = top;
+      if (x && !(FPRF === x.de && $("dFam") && $("dFam").open)) toast(`💬 ${famName(x.de)}: ${x.tx.slice(0, 80)}`);
+    }
+    if ($("dFam") && $("dFam").open && FPRF && !TRD) fpUI();
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const pf = t.closest("[data-fprf]");
+    if (pf) return fpOpen(pf.dataset.fprf);
+    if (t.closest("[data-fpsend]")) return fpSend();
+    const tr = t.closest("[data-fptrd]");
+    if (tr) {
+      const v = famLoad();
+      if (!famDup().length) return toast("🔄 Ainda não tens cartas repetidas para trocar. Abre mais pacotes!");
+      FPRF = null;
+      TRD = { to: tr.dataset.fptrd, give: null, want: undefined, q: "" };
+      famTradeUI();
+      return;
+    }
+    if (t.closest("[data-fpdl]")) {
+      FPRF = null;
+      if ($("dFam").open) $("dFam").close();
+      toast("⚔️ Os duelos da família estão em 📅 Início › 👨‍👩‍👧 Família, logo acima das trocas.");
+      return;
+    }
+    if (t.closest("[data-fpclose]")) {
+      FPRF = null;
+      if ($("dFam").open) $("dFam").close();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target && e.target.id === "fpTx" && e.key === "Enter") {
+      e.preventDefault();
+      fpSend();
+    }
+  });
+  document.addEventListener(
+    "close",
+    (e) => {
+      if (e.target && e.target.id === "dFam") FPRF = null;
+    },
+    true,
+  );
+  chatMore();
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
     if (PH.size) {

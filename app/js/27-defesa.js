@@ -45,7 +45,7 @@
     if (kind === "ctr" && (RV.a || RV.cw < 2)) return;
     if (kind === "base" && !dfBaseOn()) return;
     const n = kind === "biz" ? 3 : 5,
-      mine = dfMine(n, kind);
+      mine = dfMine(n, kind, kind === "biz" && RV.a && RV.a.g ? RV.a.g : "R");
     if (mine.length < n) return toast(`🛡️ Precisas de ${n} cartas de pessoas para ${kind === "ctr" ? "atacar" : "defender"}.`);
     RV.sel = mine.slice(0, 3).map((x) => x.i);
     const c = kind === "biz" ? D[RV.a.b] : null,
@@ -55,12 +55,14 @@
     if (tun) ex.tun = ["⛏️ Reforço do túnel (+2)", 2];
     if (kind === "biz" && bzSec(c.i)) ex.seg = ["🛡️ Seguranças (+2)", 2];
     if (dg && kind !== "ctr") ex.dog = [`🐕 ${dg.nm} (+${Math.min(3, 1 + Math.floor(est(dg)[1] / 5))})`, Math.min(3, 1 + Math.floor(est(dg)[1] / 5))];
-    const op = dfFoes(n, kind === "biz" ? 0 : 1, "R", kind === "ctr"),
+    const GK = kind === "biz" && RV.a && RV.a.g ? RV.a.g : "R",
+      GN = (gqL().find((g) => g.k === GK) || { n: "Os Corvos" }).n,
+      op = dfFoes(n, kind === "biz" ? 0 : 1, GK, kind === "ctr"),
       spy = 1 + (rvIntel() >= 3 ? 1 : 0),
       tr = { spy, adr: 1, gm: 1 };
     Object.keys(ex).forEach((k) => (tr[k] = 1));
     const T = {
-      biz: [`🛡️ Defesa do ${c ? c.nm : ""}`, `Os Corvos (nível ${RV.lv}) entraram no ${c ? esc(c.nm) : ""}. Três rounds, carta a carta.`],
+      biz: [`🛡️ Defesa do ${c ? c.nm : ""}`, `${GN} (nível ${gqLv(GK)}) ${rvVb(GN, "entraram", "entrou")} no ${c ? esc(c.nm) : ""}. Três rounds, carta a carta.`],
       base: ["🏠 Defesa da base", `Os Corvos (nível ${RV.lv}) estão à porta do esconderijo em Campanhã. Cinco rounds. As salas da base dão pontos extra aos defensores.`],
       ctr: ["🏴 Assalto ao esconderijo dos Corvos", "Entram no armazém dos Corvos em Campanhã. Cinco rounds, e o Vítor Corvo está lá dentro."],
     }[kind];
@@ -69,7 +71,7 @@
       def: kind !== "ctr",
       n,
       wk: "",
-      o: { nm: kind === "ctr" ? "Esconderijo dos Corvos" : "Os Corvos", av: "🐦‍⬛" },
+      o: { nm: kind === "ctr" ? "Esconderijo dos Corvos" : GN, av: (gqL().find((g) => g.k === GK) || { e: "🐦‍⬛" }).e },
       op,
       otac: "none",
       my: mine,
@@ -85,11 +87,11 @@
       ti: T[0],
       sub: T[1],
       rules: [
-        `${n} rounds: cada carta tua joga uma vez contra uma carta dos Corvos.`,
-        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} atacam os Corvos e tu respondes com a carta certa.`,
+        `${n} rounds: cada carta tua joga uma vez contra uma carta ${rvDe(GN)}.`,
+        `Nos rounds 1, 3${n > 3 ? " e 5" : ""} escolhes tu a estatística. ${n > 3 ? "Nos rounds 2 e 4" : "No round 2"} atacam eles e tu respondes com a carta certa.`,
         `Trunfos: 🕵️ Espiar${spy > 1 ? " (2 vezes, graças aos informadores)" : ""}, 💪 Adrenalina (+2), 🎯 Golpe de mestre (até +3)${Object.values(ex).length ? ", " + Object.values(ex).map((x) => x[0]).join(", ") : ""}.`,
         kind === "ctr" ? "Para tomar o esconderijo tens de ganhar mais rounds do que eles." : "Em caso de empate, ganha quem defende.",
-        `Força média: a tua equipa ${dfAvg(mine)} · os Corvos ${dfAvg(op)}.`,
+        `Força média: a tua equipa ${dfAvg(mine)} · ${rvLow(GN)} ${dfAvg(op)}.`,
         "Se fechares a meio, os rounds que faltam contam como perdidos.",
       ],
       onEnd: dfEnd,
@@ -107,9 +109,10 @@
     }
     if (M.mode === "biz") {
       rvDefend(won);
-      M.endH = won ? "Negócio defendido!" : "Os Corvos levaram a melhor";
+      const GN = M.o.nm;
+      M.endH = won ? "Negócio defendido!" : `${GN} ${rvVb(GN, "levaram", "levou")} a melhor`;
       M.endTxt = RV.last ? `${esc(RV.last.x)} ${esc(RV.last.d)}` : "";
-      nwAdd(won ? "🛡️" : "🐦‍⬛", won ? "Os Corvos foram corridos de um negócio da cidade. Testemunhas falam de uma equipa bem organizada." : "Assalto a um negócio da cidade: os Corvos levaram a receita.");
+      nwAdd(won ? "🛡️" : M.o.av, won ? `${GN} ${rvVb(GN, "foram corridos", "foi corrida")} de um negócio da cidade. Testemunhas falam de uma equipa bem organizada.` : `Assalto a um negócio da cidade: ${rvLow(GN)} ${rvVb(GN, "levaram", "levou")} a receita.`);
     } else if (M.mode === "ctr") {
       rvCounter(won);
       M.endH = won ? "Esconderijo tomado!" : "Emboscada dos Corvos";

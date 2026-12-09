@@ -192,3 +192,24 @@ test("família: mural com reações e duelos uma vez por semana", async () => {
   assert.equal((await call(env, `/api/fam/${code}/duelo`, { ...BRU, wk: "2026-W51", d: RUI.pid, sc: [4, 4] })).status, 400);
   assert.equal((await call(env, `/api/fam/${code}/duelo`, { ...BRU, wk: "2026-W51", d: RUI.pid, sc: [2, 3] })).json.dl.length, 2);
 });
+
+test("família: mensagens privadas entre duas pessoas", async () => {
+  const { env, sent } = envAv();
+  const code = (await call(env, "/api/fam/criar", RUI)).json.code;
+  await call(env, `/api/fam/${code}/entrar`, BRU);
+  await call(env, `/api/fam/${code}/entrar`, { ...INT, nm: "Carina" });
+  await call(env, "/api/push/registar", { ...DEV("telebruno1"), sub: SUB("b"), ev: [] });
+  await call(env, `/api/fam/${code}/sync`, { ...BRU, did: "telebruno1" });
+  const m = await call(env, `/api/fam/${code}/msg`, { ...RUI, to: BRU.pid, tx: "Trocas a Dona Glória? <b>já</b>" });
+  assert.equal(m.json.ok, true);
+  assert.equal(m.json.dm.length, 1);
+  assert.equal(m.json.dm[0].tx, "Trocas a Dona Glória? bjá/b");
+  assert.match(sent.at(-1).t, /💬 Rui/);
+  // a terceira pessoa não vê a conversa
+  const c = await call(env, `/api/fam/${code}/sync`, INT);
+  assert.equal(c.json.dm.length, 0);
+  const b = await call(env, `/api/fam/${code}/sync`, BRU);
+  assert.equal(b.json.dm[0].de, RUI.pid);
+  assert.equal((await call(env, `/api/fam/${code}/msg`, { ...RUI, to: RUI.pid, tx: "eu" })).status, 400);
+  assert.equal((await call(env, `/api/fam/${code}/msg`, { ...RUI, to: BRU.pid, tx: "  " })).status, 400);
+});

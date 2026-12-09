@@ -67,6 +67,12 @@ def test_jogador_novo_consegue_fazer_o_primeiro_golpe(app):
     app.open()
     assert app.ev("ulOk('plan')")
     assert app.ev("ST.kit") == 1
+    # começa sem cartas, só com 3 pacotes de iniciante
+    assert app.ev("D.filter(c=>cnt[c.i]).length") == 0
+    assert app.ev("[ST.sp,PB.n,PB.g||0,Object.keys(biz).length]") == [3, 3, 0, 0]
+    for _ in range(3):
+        app.ev("useNormal();if($('dPack').open)$('dPack').close();0")
+    assert app.ev("ST.sp") == 0
     assert app.ev("(()=>{const g=GO[0],t=planTeam(g)||team(g);return t.every(x=>x.c)&&chance(g,t)>0})()")
     # o kit não volta a ser dado
     app.ev("const c=D.find(x=>x.nm==='Kit de Gazuas');delete cnt[c.i];kitCheck()")

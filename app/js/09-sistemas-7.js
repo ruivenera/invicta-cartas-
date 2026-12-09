@@ -405,7 +405,12 @@
       ps = D.filter((c) => !c.kind && cnt[c.i] && c.f !== "L" && c.f !== "S");
     if (!ps.length) return;
     let m;
-    if (own.length && Math.random() < 0.5) {
+    const du = Math.random() < 0.3 ? chatDuoTick() : null;
+    if (du) {
+      du[0].h = new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+      CHAT.push(du[0]);
+      m = du[1];
+    } else if (own.length && Math.random() < 0.5) {
       const b = own[Math.floor(Math.random() * own.length)];
       m = { i: b.ids[0], t: b.l };
     } else {
@@ -503,8 +508,8 @@
   /* mapa: patrulhas a circular */
   function patrolSVG(k) {
     let s = PATR.map(
-      ([f, e, d, dur]) =>
-        `<g class="pat"><g transform="scale(${k})"><circle r="14" fill="${POLF[f].col}" stroke="#fff" stroke-width="2.5"/><text y="5.5" text-anchor="middle" font-size="15">${e}</text></g><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></g>`,
+      ([f, e, d, dur], q) =>
+        `<g class="pat" data-pat="${q}" role="button" aria-label="Patrulha da ${POLF[f].n}"><g transform="scale(${k})"><circle r="14" fill="${POLF[f].col}" stroke="#fff" stroke-width="2.5"/><text y="5.5" text-anchor="middle" font-size="15">${e}</text></g><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></g>`,
     ).join("");
     if (wanted >= 6)
       s += `<g class="pat"><g transform="scale(${k})"><circle r="16" fill="${POLF.army.col}" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17">🚁</text></g><animateMotion dur="26s" repeatCount="indefinite" path="M470 500a90 90 0 1 0 180 0a90 90 0 1 0-180 0"/></g>`;

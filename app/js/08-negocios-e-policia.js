@@ -342,7 +342,7 @@
     sfx("coin");
     toast(`🚐 Uma semana escondidos em Vigo, paga com dinheiro ${w}. −3 estrelas.`, "ok");
   }
-  /* Dupla Venera e mensagens */
+  /* Família Venera e mensagens */
   function duoUI() {
     const el = $("duo");
     if (!el) return;

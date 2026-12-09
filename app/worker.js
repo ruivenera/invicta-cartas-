@@ -75,7 +75,7 @@ async function famApi(request, env, url) {
     }
     return jres({ ok: false, err: "Não deu para criar a família. Tenta outra vez." }, 503);
   }
-  const m = url.pathname.match(/^\/api\/fam\/([A-Za-z0-9-]+)\/(entrar|sync|troca|responder|cancelar|sair|mural|reagir|duelo)$/);
+  const m = url.pathname.match(/^\/api\/fam\/([A-Za-z0-9-]+)\/(entrar|sync|troca|responder|cancelar|sair|mural|reagir|duelo|msg)$/);
   if (!m) return jres({ ok: false, err: "Não encontrado." }, 404);
   const code = m[1].replace(/-/g, "").toUpperCase();
   if (!okFam(code)) return jres({ ok: false, err: "Código de família inválido." }, 400);
@@ -147,6 +147,7 @@ export class Familia {
       tr: f.tr.filter((t) => t.de === pid || t.para === pid).slice(-40).reverse(),
       mu: (f.mu || []).slice(-40).reverse(),
       dl: (f.dl || []).slice(-80),
+      dm: (f.dm || []).filter((x) => x.de === pid || x.para === pid).slice(-60),
     };
   }
   mural(p, k, tx) {
@@ -269,6 +270,25 @@ export class Familia {
       if ((me.mun = (me.mun || 0) + 1) > 40) return famRes({ ok: false, err: "Já escreveste muito hoje. Amanhã há mais." }, 429);
       this.mural(pid, "txt", tx);
       await this.keep();
+      return famRes(this.view(pid));
+    }
+    if (op === "msg") {
+      const tx = s20(b.tx, 200),
+        to = String(b.to || "");
+      if (!tx) return famRes({ ok: false, err: "Escreve alguma coisa." }, 400);
+      if (!f.ms[to] || to === pid) return famRes({ ok: false, err: "Essa pessoa não está na família." }, 400);
+      const day = new Date().toISOString().slice(0, 10);
+      if (me.mud !== day) {
+        me.mud = day;
+        me.mun = 0;
+      }
+      if ((me.mun = (me.mun || 0) + 1) > 80) return famRes({ ok: false, err: "Já escreveste muito hoje. Amanhã há mais." }, 429);
+      f.seq = (f.seq || 0) + 1;
+      f.dm = f.dm || [];
+      f.dm.push({ id: f.seq, t: now, de: pid, para: to, tx });
+      if (f.dm.length > 200) f.dm = f.dm.slice(-200);
+      await this.keep();
+      await this.avisar(to, { k: "fam", t: `💬 ${me.nm}`, b: tx.slice(0, 100) });
       return famRes(this.view(pid));
     }
     if (op === "reagir") {

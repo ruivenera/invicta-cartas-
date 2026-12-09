@@ -2,7 +2,7 @@
 import datetime
 
 NOVO = {"st": {"v13": 1, "v12": 1, "dogs": 1, "att": 20}}
-# o mercado negro abre com 40 cartas: dão-se 45 Comuns (as ofertas são Raras ou melhores)
+# o mercado negro abre com 40 cartas: dão-se 45 Comuns (há uma oferta de cada raridade, de Comum a Lendária)
 DESBLOQ = "D.filter(c=>c.r==='Comum'&&!c.kind).slice(0,45).forEach(c=>cnt[c.i]=1);save();ulScan()"
 BANDA = {"Comum": (22, 24), "Rara": (25, 27), "Épica": (28, 30), "Lendária": (31, 33), "Mítica": (37, 39), "Secreta": (30, 32)}
 
@@ -68,8 +68,8 @@ def test_mercado_negro_mostra_a_carta_toda(app):
     app.page.wait_for_timeout(300)
     txt = app.ev("$('fi').textContent")
     assert nomes[0] in txt and "Ainda não tens esta carta" not in txt
-    # na coleção, a mesma carta continua escondida até a teres
-    i = app.ev("+document.querySelector('#mnOffers .card').dataset.i")
+    # na coleção, as cartas da montra que ainda não tens continuam escondidas
+    i = app.ev("+[...document.querySelectorAll('#mnOffers .card')].map(x=>+x.dataset.i).find(i=>!cnt[i])")
     assert "???" in app.ev(f"front(D[{i}])")
     assert app.errors == []
 

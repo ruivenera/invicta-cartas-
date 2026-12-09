@@ -269,6 +269,11 @@
     [3500, "Profissional"],
     [7000, "Mestre do Cofre"],
     [12000, "Lenda da Invicta"],
+    [18000, "Padrinho da Ribeira"],
+    [26000, "Barão do Douro"],
+    [36000, "Dono da Invicta"],
+    [50000, "Mito do Norte"],
+    [70000, "Imortal da Invicta"],
   ];
   function rank() {
     let k = 0;
@@ -284,11 +289,9 @@
       rate = ST.att ? Math.round((ST.win / ST.att) * 100) : 0,
       rw = 25000 + ST.rep * 8 + ST.loot * 0.1;
     $("fRank").textContent = RANKS[k][1];
-    if (!ficha.p) {
-      ficha.p = 1;
-      $("pRui").innerHTML = art(D.find((c) => c.nm === "Rui Venera"));
-      $("pWad").innerHTML = art(D.find((c) => c.nm === "Wadilla Amorim"));
-    }
+    fichaPoster();
+    const rks = document.querySelector(".ficha .ranks");
+    if (rks && rks.children.length !== RANKS.length) rks.innerHTML = RANKS.map((r, q) => `<span data-rk="${q}">${esc(r[1])}</span>`).join("");
     document.querySelectorAll("[data-rk]").forEach((s) => s.classList.toggle("on", +s.dataset.rk <= k));
     $("fNext").textContent = nx
       ? `${ST.rep.toLocaleString("pt-PT")} / ${nx[0].toLocaleString("pt-PT")} de reputação para ${nx[1]}`
@@ -321,24 +324,45 @@
   };
   function dailyBtn() {
     const b = $("dayBtn"),
-      ok = DY.d !== today();
+      f1 = dyFirst(),
+      ok = DY.d !== today() && !f1;
     b.disabled = !ok;
-    b.textContent = ok ? "🎁 Prémio diário" : "🎁 Volta amanhã";
+    b.textContent = ok ? "🎁 Prémio diário" : f1 ? "🎁 Amanhã: Dourado" : "🎁 Volta amanhã";
   }
   function daily() {
     if (DY.d === today()) return;
+    if (dyFirst()) {
+      note("O primeiro prémio diário chega amanhã: 1 Pacote Dourado. A partir daí há dinheiro todos os dias e um pacote grátis de 3 em 3 dias.");
+      return;
+    }
     DY.s = DY.d === yest() ? (DY.s || 0) + 1 : 1;
     DY.d = today();
     const v = 250 * Math.min(DY.s, 7);
     euros += v;
-    PB.n++;
+    if (ST.ini && !ST.g1 && dkey(new Date(ST.ini)) !== today()) {
+      ST.g1 = 1;
+      DY.p = today();
+      PB.g = (PB.g || 0) + 1;
+      save();
+      hud();
+      dailyBtn();
+      todayUI();
+      note(`Voltaste! Ganhaste 1 Pacote Dourado e +${eur(v)}. O pacote grátis passa a chegar de 3 em 3 dias.`);
+      sfx("Lendária");
+      return;
+    }
+    const pk = dyPackOk();
+    if (pk) {
+      DY.p = today();
+      PB.n++;
+    }
     save();
     hud();
     dailyBtn();
     todayUI();
-    note(`Dia ${DY.s} seguido: o pacote grátis de hoje (3 cartas) e +${eur(v)}.`);
+    note(pk ? `Dia ${DY.s} seguido: o pacote grátis (3 cartas) e +${eur(v)}. O próximo pacote chega daqui a 3 dias.` : `Dia ${DY.s} seguido: +${eur(v)}. O próximo pacote grátis chega daqui a ${dyPackLeft()} ${dyPackLeft() === 1 ? "dia" : "dias"}.`);
     sfx("coin");
-    useNormal();
+    if (pk) useNormal();
   }
   /* ---------- golpe jogável: seis fases, minijogos e animação ---------- */
   const APP = {
@@ -404,7 +428,7 @@
   }
   function startHeist(k) {
     if (PR.on) {
-      toast("⛓️ A Dupla está presa em Custoias. Foge ou cumpre a pena primeiro.");
+      toast("⛓️ A Família está presa em Custoias. Foge ou cumpre a pena primeiro.");
       prOpen();
       return;
     }
@@ -1043,11 +1067,12 @@
     insAdd(win ? 20 : 30);
     if (!win && !PR.on && !JG && Math.random() < Math.min(0.85, 0.2 + 0.08 * wanted + (INS.lv >= 100 ? 0.3 : 0))) {
       JG = { g: g.id, t: Date.now(), law: "of", wit: [], br: "no" };
-      extra.push("⚖️ A Judiciária apanhou a Dupla. Vão a julgamento!");
+      extra.push("⚖️ A Judiciária apanhou a Família. Vão a julgamento!");
     }
     ST.att++;
     ST.hd = today();
     useAdd(H.t, win);
+    ST.lt = H.t.filter((x) => x.c && !x.c.kind).map((x) => x.c.i).slice(0, 4);
     sxAdd(win ? (first ? 150 : 60) : 30, "golpe");
     if (win && first) famMu("golpe", `fez o golpe novo ${g.n}.`);
     if (win) {

@@ -180,31 +180,56 @@
     });
     return `<path d="${cas}" stroke="#a99a78" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="${top}" stroke="#fffaf0" stroke-width="4.4" fill="none" stroke-linecap="round"/>${lab}`;
   }
-  /* ruas: uma malha torta à volta de cada zona, recortada num círculo; as grandes avenidas do Porto têm nome */
+  /* ruas: cada cidade tem avenidas que saem do centro (as que vão para as outras zonas continuam nas estradas)
+     e circulares que as cruzam, como uma teia. Nada de quadrados: as ruas ligam-se umas às outras e às estradas. */
   function mpCity(n) {
     const big = ["Baixa", "Bolhão", "Ribeira", "Boavista", "Paranhos", "Campanhã", "Gaia"],
       town = ["Matosinhos", "Foz", "Espinho", "Póvoa de Varzim", "Vila do Conde", "Maia", "Gondomar", "Valongo", "Ermesinde", "Rio Tinto", "Senhora da Hora", "Santa Maria da Feira", "Esmoriz", "Leça da Palmeira", "São Mamede de Infesta", "Avintes", "Afurada", "Leça do Balio", "Baltar", "Praia da Madalena", "NorteChopping", "Estádio do Dragoeiro", "Leixões"];
-    return big.includes(n) ? 78 : town.includes(n) ? 54 : 0;
+    return big.includes(n) ? 74 : town.includes(n) ? 50 : 0;
   }
   function mpStreetsSVG() {
-    let s = "";
-    Z.forEach((z, q) => {
-      const R = mpCity(z[0]);
+    const { P, E } = mpEdges(),
+      nb = P.map(() => []);
+    E.forEach(([i, j]) => {
+      nb[i].push(j);
+      nb[j].push(i);
+    });
+    let d = "";
+    const pt = (x, y) => `${x.toFixed(0)} ${y.toFixed(0)}`;
+    P.forEach((p, i) => {
+      const R = mpCity(p.n);
       if (!R) return;
-      const [n, x, y] = z,
-        h = mpHash(n),
-        ang = (((h % 50) - 25) * Math.PI) / 180,
-        sp = 13 + (h % 4),
-        ca = Math.cos(ang),
-        sa = Math.sin(ang),
-        id = "mpc" + q;
-      let d = "";
-      for (let t = -R; t <= R; t += sp) {
-        const w = ((h >> (t & 7)) % 5) - 2;
-        d += `M${(x + ca * -R - sa * t).toFixed(0)} ${(y + sa * -R + ca * t + w).toFixed(0)}L${(x + ca * R - sa * t).toFixed(0)} ${(y + sa * R + ca * t - w).toFixed(0)}`;
-        d += `M${(x - sa * -R + ca * t + w).toFixed(0)} ${(y + ca * -R + sa * t).toFixed(0)}L${(x - sa * R + ca * t - w).toFixed(0)} ${(y + ca * R + sa * t).toFixed(0)}`;
+      const h = mpHash(p.n),
+        step = (Math.PI * 2) / (R > 60 ? 9 : 6);
+      let A = nb[i].map((j) => Math.atan2(P[j].y - p.y, P[j].x - p.x));
+      for (let q = 0; q < (R > 60 ? 9 : 6); q++) {
+        const a = q * step + ((h % 30) / 30) * step;
+        if (A.every((b) => Math.abs(((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI) > 0.3)) A.push(a);
       }
-      s += `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" stroke="#d6c9ab" stroke-width="3.4"/><path d="${d}" stroke="#fffdf6" stroke-width="2"/></g>`;
+      A = A.map((a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)).sort((x, y) => x - y);
+      const rings = R > 60 ? [0.32, 0.62, 0.95] : [0.45, 0.92];
+      /* avenidas */
+      A.forEach((a, q) => {
+        const L = R * (0.92 + ((h >> q) % 3) * 0.04),
+          w = (((h >> (q + 2)) % 7) - 3) * 0.02;
+        d += `M${pt(p.x, p.y)}Q${pt(p.x + Math.cos(a + w) * L * 0.5, p.y + Math.sin(a + w) * L * 0.5)} ${pt(p.x + Math.cos(a) * L, p.y + Math.sin(a) * L)}`;
+      });
+      /* circulares que cruzam as avenidas */
+      rings.forEach((f, rq) => {
+        const pts = A.map((a, q) => {
+          const r = R * f * (1 + ((((h >> (q + rq)) % 5) - 2) * 0.03));
+          return [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r];
+        });
+        d += `M${pt(pts[0][0], pts[0][1])}` + pts.slice(1).map((x) => `L${pt(x[0], x[1])}`).join("") + "Z";
+      });
+      /* ruelas entre a primeira e a segunda circular */
+      A.forEach((a, q) => {
+        const b = q + 1 < A.length ? A[q + 1] : A[0] + Math.PI * 2,
+          m = (a + b) / 2,
+          r1 = R * rings[0],
+          r2 = R * rings[1];
+        if (b - a > 0.5) d += `M${pt(p.x + Math.cos(m) * r1, p.y + Math.sin(m) * r1)}L${pt(p.x + Math.cos(m) * r2, p.y + Math.sin(m) * r2)}`;
+      });
     });
     const AV = [
       ["Av. da Boavista", "M404 444C330 450 230 446 140 440"],
@@ -217,18 +242,35 @@
       ["Av. da República", "M590 652C592 700 596 760 600 822"],
       ["Av. Brasil", "M120 430C114 480 108 530 102 576"],
       ["Marginal do Douro", "M600 612C650 616 720 612 800 622"],
-      ["Av. da Liberdade", "M150 1420C160 1460 176 1490 200 1520"],
-      ["Rua 19", "M180 1210C200 1240 220 1270 240 1300"],
+      ["Av. da Liberdade", "M152 1420C162 1456 182 1474 214 1462"],
+      ["Rua 19", "M168 1196C178 1220 190 1240 200 1270"],
     ];
-    s += `<g class="mpav">${AV.map(([n, d], k) => `<path id="mpav${k}" d="${d}" stroke="#d6c9ab" stroke-width="5.4"/><path d="${d}" stroke="#fff" stroke-width="3.6"/>`).join("")}</g><g class="stl">${AV.map(([n], k) => `<text dy="-4"><textPath href="#mpav${k}" startOffset="50%" text-anchor="middle">${esc(n)}</textPath></text>`).join("")}</g>`;
-    return s;
+    return `<path d="${d}" stroke="#d9ccad" stroke-width="4"/><path d="${d}" stroke="#fffdf6" stroke-width="2.4"/><g class="mpav">${AV.map(([n, dd], k) => `<path id="mpav${k}" d="${dd}" stroke="#d6c9ab" stroke-width="5.4"/><path d="${dd}" stroke="#fff" stroke-width="3.6"/>`).join("")}</g><g class="stl">${AV.map(([n], k) => `<text dy="-4"><textPath href="#mpav${k}" startOffset="50%" text-anchor="middle">${esc(n)}</textPath></text>`).join("")}</g>`;
+  }
+  /* patrulhas: cada carro diz quem vai lá dentro; o piquete de serviço é sempre o primeiro a chegar aos golpes */
+  function mpPatCrew(q) {
+    const P = PATR[q];
+    if (!P) return null;
+    const pq = pqNow(),
+      L = DUOS.filter((d) => d.f === P[0] && !(d.a === pq.a && d.b === pq.b));
+    if (!L.length) return null;
+    const d = L[(q + pqIdx(Date.now())) % L.length];
+    return { f: P[0], e: P[1], a: D.find((c) => c.nm === d.a), b: D.find((c) => c.nm === d.b), v: D.find((c) => c.nm === d.v), vn: d.v, z: d.z };
+  }
+  function mpPatPanel(q) {
+    const C = mpPatCrew(q),
+      pq = pqNow();
+    if (!C) return "";
+    const F2 = POLF[C.f] || POLF.psi,
+      pc = (c) => (c ? front(c) : "");
+    return `<div class="pk">Patrulha · ${esc(F2.n)}</div><h3>${C.e} ${C.e === "🚤" ? "Lancha" : "Carro"} de patrulha</h3><p class="zd">De serviço agora: <b>${esc(C.a ? cNm(C.a) : "?")}</b> e <b>${esc(C.b ? cNm(C.b) : "?")}</b>${C.vn ? `, no ${esc(C.v ? cNm(C.v) : C.vn)}` : ""}. Fazem a ronda e mudam de turno com o piquete, de 3 em 3 horas.</p><div class="zc">${pc(C.a)}${pc(C.b)}${pc(C.v)}</div><p class="zpol" style="--pc:${F2.col}">🚨 O piquete de serviço (${esc(pq.a)} e ${esc(pq.b)}, em ${esc(pq.z)}) é sempre o mais rápido a chegar aos golpes. As patrulhas de rotina chegam depois.</p>`;
   }
   function mpInit() {
     const st = $("mpSt"),
       rd = $("mpRd"),
       key = Z.length;
-    if (!st || !rd || mpInit.k === key) return;
-    mpInit.k = key;
+    if (!st || !rd || mpInit.k === key + ":2") return;
+    mpInit.k = key + ":2";
     st.innerHTML = mpStreetsSVG();
     rd.innerHTML = mpRoadsSVG();
   }
@@ -246,4 +288,8 @@
   if ($("zfs")) $("zfs").addEventListener("click", () => mpFull(!document.body.classList.contains("mapfs")));
   window.addEventListener("hashchange", () => {
     if (document.body.classList.contains("mapfs") && location.hash.slice(1) !== "mapa") mpFull(false);
+  });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest("#mk .pat[data-pat]");
+    if (t) select("pt", +t.dataset.pat);
   });

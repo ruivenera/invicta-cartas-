@@ -84,7 +84,7 @@
     F.dog = {
       n: "Cães",
       e: "🐕",
-      d: "Os cães da Dupla Venera. Guardam a base e as caves, e ajudam a despistar a polícia nas fugas dos golpes.",
+      d: "Os cães da Família Venera. Guardam a base e as caves, e ajudam a despistar a polícia nas fugas dos golpes.",
       c: ["#f3d9a4", "#5a3b22", "#2b1a0c"],
       k: "#c98a2b",
     };
@@ -119,9 +119,9 @@
       keep[k] = F[k];
       delete F[k];
     });
-    F.cat = { n: "Gatos de bairro", e: "🐈", d: "Gatos que andam por todo o lado, ouvem tudo e roubam pistas. Um gato de serviço espia para a Dupla.", c: ["#ffe1c2", "#6b3a1f", "#2a1408"], k: "#e07a2f" };
+    F.cat = { n: "Gatos de bairro", e: "🐈", d: "Gatos que andam por todo o lado, ouvem tudo e roubam pistas. Um gato de serviço espia para a Família.", c: ["#ffe1c2", "#6b3a1f", "#2a1408"], k: "#e07a2f" };
     F.cus = { n: "Malta de Custoias", e: "⛓️", d: "Colegas de cela da prisão de Custoias. Cá fora ajudam nos golpes; lá dentro ajudam a fugir.", c: ["#d9d9de", "#3a3d4a", "#111"], k: "#6b7080" };
-    F.lx = { n: "Os Alfacinhas", e: "🚋", d: "A quadrilha de Lisboa que quer mandar no Porto. Licitam nos leilões e lançam desafios à Dupla.", c: ["#ffe9a8", "#c8102e", "#2a0a10"], k: "#c8102e" };
+    F.lx = { n: "Os Alfacinhas", e: "🚋", d: "A quadrilha de Lisboa que quer mandar no Porto. Licitam nos leilões e lançam desafios à Família.", c: ["#ffe9a8", "#c8102e", "#2a0a10"], k: "#c8102e" };
     F.plc = { n: "Lugares míticos", e: "🏛️", d: "Cartas de cenário. Enquanto as tiveres, mudam os golpes que se fazem perto delas.", c: ["#d8ecff", "#1f4e9c", "#061224"], k: "#3a6fd8" };
     tail.forEach((k) => (F[k] = keep[k]));
     STL.cat = ["Espionagem", "Furtividade", "Agilidade", "Manha"];
@@ -146,7 +146,7 @@
     ["Tareco", "O Gordinho", "Comum", "Gato da peixaria", "Gordo, laranja e preguiçoso. Mas quando cheira a sardinha, sabe sempre quem anda por onde.", [6, 5, 4, 8], { fur: "#e58a35", fur2: "#ffd9a8", eye: "#3fa34d", col: "#2bb673", bg: ["#fff1d6", "#a3561f"], tab: 1 }],
     ["Pantufa", "A Madame", "Rara", "Gata do Palácio de Cristal", "Branca, fofa e muito snob. Passeia pelos jardins e traz notícias de toda a gente importante.", [8, 7, 6, 7], { fur: "#f4f1ea", fur2: "#e8c9cf", eye: "#4aa3df", col: "#ff8fab", bg: ["#ffe3ec", "#8e3a5a"], fl: 1 }],
     ["Mia da Ribeira", "A Equilibrista", "Rara", "Gata dos telhados", "Salta de telhado em telhado na Ribeira e vê tudo o que se passa nas janelas.", [7, 8, 9, 6], { fur: "#3a2a20", fur2: "#d9a55a", eye: "#e9c46a", col: "#ffd166", bg: ["#d8f0ff", "#1f5f8a"], calico: 1 }],
-    ["Sombra", "A Sombra", "Épica", "Gato preto · espião da Dupla", "Preto como a noite. Entra em esquadras, sai com papéis na boca e ninguém se lembra de o ter visto.", [10, 10, 8, 8], { fur: "#16161c", fur2: "#2c2c36", eye: "#f2c14e", col: "#7b2cbf", bg: ["#d9c8ff", "#2a1a4f"] }],
+    ["Sombra", "A Sombra", "Épica", "Gato preto · espião da Família", "Preto como a noite. Entra em esquadras, sai com papéis na boca e ninguém se lembra de o ter visto.", [10, 10, 8, 8], { fur: "#16161c", fur2: "#2c2c36", eye: "#f2c14e", col: "#7b2cbf", bg: ["#d9c8ff", "#2a1a4f"] }],
     ["Marquês", "O Patrão", "Lendária", "Gato do Marquês · chefe dos gatos", "O gato mais respeitado do Porto. Manda em todos os gatos da cidade e cobra em latas de atum.", [10, 8, 7, 10], { fur: "#d9772f", fur2: "#fff1d6", eye: "#3fa34d", col: "#d4a017", bg: ["#fff3c4", "#8a5a12"], fl: 1, tab: 1, crown: 1 }],
   ].forEach((x) => K12(x[0], x[1], "cat", "cat", x[2], x[3], x[4], x[5], x[6]));
   // veículos
@@ -182,8 +182,8 @@
     ["Palácio da Bolsa", "O salão árabe", "Rara", "+3% nos golpes da Ribeira e da Baixa", "Os grandes negócios da cidade fecham-se aqui. Quem ouve as conversas certas sabe onde está o dinheiro.", [8, 7, 5, 10], { ic: "🏛️", z: ["Ribeira", "Baixa"], b: 3 }],
   ].forEach((x) => K12(x[0], x[1], "plc", "plc", x[2], x[3], x[4], x[5], x[6]));
   // inimigos
-  P12("Brás Cardoso", "O Cão de Caça", "L", "Lendária", "Inspetor da PJI · persegue a Dupla", "Jurou que apanha a Dupla Venera antes de se reformar. Não dorme, não esquece e nunca larga um caso.", [10, 7, 7, 8], "Baixa", { s: 1, h: "short", hc: "#6b6b6b", o: "#3b3b46", suit: 1, m: "flat", b: "must", pol: "pji", a: ["badge"] });
-  P12("Duarte Pimenta", "O Alfacinha", "lx", "Lendária", "Chefe da quadrilha de Lisboa", "Veio de Lisboa com um fato caro e muita conversa. Quer o Porto, os negócios e, se puder, a fama da Dupla Venera.", [9, 7, 7, 10], "Baixa", { s: 0, h: "slick", hc: "#2a1a10", o: "#c8102e", suit: 1, m: "smirk", a: ["chain"], sp: "cerebro" });
+  P12("Brás Cardoso", "O Cão de Caça", "L", "Lendária", "Inspetor da PJI · persegue a Família", "Jurou que apanha a Família Venera antes de se reformar. Não dorme, não esquece e nunca larga um caso.", [10, 7, 7, 8], "Baixa", { s: 1, h: "short", hc: "#6b6b6b", o: "#3b3b46", suit: 1, m: "flat", b: "must", pol: "pji", a: ["badge"] });
+  P12("Duarte Pimenta", "O Alfacinha", "lx", "Lendária", "Chefe da quadrilha de Lisboa", "Veio de Lisboa com um fato caro e muita conversa. Quer o Porto, os negócios e, se puder, a fama da Família Venera.", [9, 7, 7, 10], "Baixa", { s: 0, h: "slick", hc: "#2a1a10", o: "#c8102e", suit: 1, m: "smirk", a: ["chain"], sp: "cerebro" });
   P12("Inês Sá", "Elétrico 28", "lx", "Épica", "Braço direito do Alfacinha", "Conduz como se as ruas de Alfama fossem uma pista. Faz qualquer fuga em subida.", [7, 6, 10, 7], "Baixa", { s: 1, h: "long", hc: "#1a1a1a", o: "#ffd166", m: "smirk", a: ["hoops"], sp: "fuga" }, 1);
   P12("Kiko do Chiado", "O Carteirista", "lx", "Rara", "Carteirista de Lisboa", "Tira uma carteira do bolso de alguém e ainda lhe pede as horas.", [8, 4, 8, 7], "Baixa", { s: 0, h: "short", hc: "#5a3b22", o: "#2b2d42", m: "smile", t: "flat", tc: "#2b2d42", sp: "disfarce" });
   // guardas de Custoias
@@ -208,7 +208,7 @@
     F.VG = {
       n: "A Velha Guarda",
       e: "👑",
-      d: "Os chefes da antiga Guarda da Invicta e a família da Dupla. Cartas holográficas que não saem em pacotes: cada mestre só entra na coleção de quem passar a prova dele.",
+      d: "Os chefes da antiga Guarda da Invicta e a família da Família. Cartas holográficas que não saem em pacotes: cada mestre só entra na coleção de quem passar a prova dele.",
       c: ["#5b3fa8", "#efe6ff", "#140b2e"],
       k: "#8a6fd1",
     };
@@ -226,7 +226,7 @@
     [
       "António Júlio Soares",
       "O Patriarca",
-      "Antigo GNI · mestre do crime",
+      "Velha Guarda · antigo GNI",
       "Avô do Rui. Passou a vida fardado na GNI e conhece todos os truques da polícia por dentro. Depois de se reformar, passou a usá-los do outro lado. É o chefe da Velha Guarda.",
       [10, 7, 8, 9],
       "Baixa",
@@ -235,7 +235,7 @@
     [
       "Palmira Félix",
       "A Madrinha",
-      "Mestre da Velha Guarda",
+      "Velha Guarda · a madrinha",
       "Avó do Rui. Na Velha Guarda, ninguém dava um passo sem a bênção dela. Sabe onde está o dinheiro de meio Porto e quem o deve à outra metade.",
       [10, 4, 5, 10],
       "Bolhão",
@@ -245,7 +245,7 @@
     [
       "Carlos Fidalgo",
       "O Brincalhão",
-      "Mestre da distração · pai da Wadilla",
+      "Velha Guarda · mestre da distração",
       "Pai da Wadilla. Conta uma anedota e o segurança esquece-se de onde deixou as chaves. Na Velha Guarda, era ele que fazia rir os guardas enquanto os outros esvaziavam o cofre.",
       [7, 6, 6, 10],
       "Foz",
@@ -254,8 +254,8 @@
     [
       "Alessandra Fidalgo",
       "A Especialista",
-      "Especialista brasileira · mãe da Wadilla",
-      "Mãe da Wadilla. Chegou do Brasil com uma mala pequena e uma fama enorme: não há fechadura que lhe resista. Foi ela que ensinou a Wadilla a sorrir enquanto trabalha.",
+      "Velha Guarda · especialista em cofres",
+      "Mãe da Wadilla. A experiência veio dos tempos do Brasil, de onde trouxe uma mala pequena e uma fama enorme: não há fechadura que lhe resista. Foi ela que ensinou a Wadilla a sorrir enquanto trabalha.",
       [10, 5, 6, 9],
       "Foz",
       { sk: "#a8704a", h: "long", hc: "#2b1a12", o: "#009c3b", m: "smile", a: ["hoops"], sp: "cofre" },
@@ -264,7 +264,7 @@
     [
       "Nuno Venera",
       "O Mecânico",
-      "Mecânico · pai do Rui",
+      "Velha Guarda · mestre mecânico",
       "Pai do Rui. Afina um motor de ouvido e corta o fio certo de um alarme de olhos fechados. Na Velha Guarda, os carros de fuga saíam todos da oficina dele.",
       [8, 8, 10, 6],
       "Campanhã",
@@ -273,7 +273,7 @@
     [
       "Sónia Soares",
       "A Estratega",
-      "Mestre de planeamento · mãe do Rui",
+      "Velha Guarda · mestre do planeamento",
       "Mãe do Rui. Planeia um golpe como quem planeia o almoço de domingo: horários, plano B e comida para todos. Na Velha Guarda, nenhum plano saía sem a assinatura dela.",
       [10, 5, 7, 9],
       "Baixa",
@@ -358,7 +358,7 @@
     };
     // Capítulo 1 · dezembro: as luzes da Baixa
     K(1, "Mapa do Tesouro", "A cruz debaixo da Sé", "gear", "Lendária", "Equipamento · pista", "Estava dentro de um livro velho num alfarrabista da Rua das Flores. Tem uma cruz desenhada por baixo da Sé.", [9, 8, 7, 10], { t1: "🗺️", col: "#c9a227" });
-    P(1, "Alfarrabista Mário", "O Guardião dos Livros", "Rara", "Alfarrabista da Rua das Flores", "Vende livros velhos e mapas ainda mais velhos. Foi ele que vendeu o mapa à Dupla, sem saber o que vendia.", [8, 3, 4, 8], "Baixa", { s: 1, h: "bald", hc: "#9a9a9a", b: "full", o: "#5a4632", m: "smile", a: ["glasses"], sp: "cerebro" });
+    P(1, "Alfarrabista Mário", "O Guardião dos Livros", "Rara", "Alfarrabista da Rua das Flores", "Vende livros velhos e mapas ainda mais velhos. Foi ele que vendeu o mapa à Família, sem saber o que vendia.", [8, 3, 4, 8], "Baixa", { s: 1, h: "bald", hc: "#9a9a9a", b: "full", o: "#5a4632", m: "smile", a: ["glasses"], sp: "cerebro" });
     K(1, "Túneis da Ribeira", "Por baixo das casas", "plc", "Épica", "+4% nos golpes da Ribeira", "Galerias antigas por baixo das casas coloridas. Há quem diga que vão dar à Sé.", [8, 7, 9, 6], { t1: "🕳️", col: "#5a4632", z: ["Ribeira"], b: 4 });
     K(1, "Lanterna de Mineiro", "Luz para os túneis", "gear", "Comum", "Equipamento", "Para ver nos túneis sem acender as luzes da rua.", [6, 7, 5, 4], { t1: "🔦", col: "#c9a227" });
     // Capítulo 2 · janeiro: o inverno no Douro
@@ -388,13 +388,13 @@
     K(6, "Carrinha do Tesouro", "Matrícula de padaria", "car", "Lendária", "Carrinha blindada", "Feita para levar o tesouro da Invicta sem ninguém dar por ela. Blindada, com matrícula de padaria.", [7, 10, 9, 8], { t1: "🚚", col: "#b8860b" });
     // prémios do passe (não saem em pacotes) e o tesouro
     const X = { hx: 1, pass: 1 };
-    K(0, "Bússola da Dupla", "Aponta para o tesouro", "gear", "Épica", "Equipamento", "Não aponta para norte. Aponta para o tesouro. Prémio do nível 10 do passe.", [8, 8, 9, 9], { t1: "🧭", col: "#d4a017" }, Object.assign({ plv: 10 }, X));
+    K(0, "Bússola da Família", "Aponta para o tesouro", "gear", "Épica", "Equipamento", "Não aponta para norte. Aponta para o tesouro. Prémio do nível 10 do passe.", [8, 8, 9, 9], { t1: "🧭", col: "#d4a017" }, Object.assign({ plv: 10 }, X));
     K(0, "Chave da Casa da Moeda", "Só abre uma porta", "gear", "Lendária", "Equipamento", "Uma chave de ferro com o brasão da cidade. Só abre uma porta. Prémio do nível 20 do passe.", [10, 9, 8, 10], { t1: "🗝️", col: "#8a6a2a" }, Object.assign({ plv: 20 }, X));
     K(0, "Lancha Dourada", "A mais rápida do Douro", "car", "Lendária", "Lancha · rio", "Ninguém a apanha no rio, nem de dia nem de noite. Prémio do nível 30 do passe.", [10, 7, 9, 8], { t1: "🛥️", col: "#c9a227", body: "speed" }, Object.assign({ plv: 30 }, X));
-    K(0, "Esconderijo da Sé", "Debaixo das pedras", "plc", "Lendária", "+6% nos golpes da Baixa e da Ribeira", "Uma sala escondida debaixo da Sé, onde a Dupla guarda tudo o que encontra. Prémio do nível 40 do passe.", [10, 10, 8, 10], { t1: "⛪", col: "#5a4632", z: ["Baixa", "Ribeira"], b: 6 }, Object.assign({ plv: 40 }, X));
+    K(0, "Esconderijo da Sé", "Debaixo das pedras", "plc", "Lendária", "+6% nos golpes da Baixa e da Ribeira", "Uma sala escondida debaixo da Sé, onde a Família guarda tudo o que encontra. Prémio do nível 40 do passe.", [10, 10, 8, 10], { t1: "⛪", col: "#5a4632", z: ["Baixa", "Ribeira"], b: 6 }, Object.assign({ plv: 40 }, X));
     K(0, "Capa da Lenda", "Ninguém a vê chegar", "gear", "Lendária", "Disfarce", "Quem a veste passa por qualquer porta da Invicta. Prémio do nível 50 do passe.", [9, 9, 8, 10], { t1: "🦸", col: "#7b2cbf" }, Object.assign({ plv: 50 }, X));
     K(0, "Bandeira da Temporada 1", "Lenda da Invicta", "gear", "Lendária", "Troféu da temporada", "Só a tem quem chegou ao fim do passe da primeira temporada. Prémio do nível 60.", [10, 10, 10, 10], { t1: "🏴", col: "#c8102e" }, Object.assign({ plv: 60 }, X));
-    K(0, "O Tesouro da Invicta", "Duzentos anos escondido", "gear", "Lendária", "Tesouro da temporada", "Lingotes, moedas e joias da antiga Casa da Moeda, escondidos debaixo da Sé durante duzentos anos. Agora são da Dupla Venera. Só se ganha no Grande Golpe.", [10, 10, 10, 10], { t1: "👑", col: "#ffd200" }, { hx: 1, holo: 1, gg: 1 });
+    K(0, "O Tesouro da Invicta", "Duzentos anos escondido", "gear", "Lendária", "Tesouro da temporada", "Lingotes, moedas e joias da antiga Casa da Moeda, escondidos debaixo da Sé durante duzentos anos. Agora são da Família Venera. Só se ganha no Grande Golpe.", [10, 10, 10, 10], { t1: "👑", col: "#ffd200" }, { hx: 1, holo: 1, gg: 1 });
   }
   /* ================= Invicta 14.4: mais negócios famosos do Porto (em versão Invicta) ================= */
   [
@@ -648,7 +648,7 @@
     const i = D.length;
     D.push({ i, no: String(i + 1).padStart(2, "0"), nm: "Caravana do Joost", nk: "Casa com Rodas", f: "car", kind: "car", r: "Rara", role: "Caravana", bio: "Uma caravana holandesa de 1998, branca e laranja, com cortinas aos quadrados. Anda devagar, mas cabe lá a equipa inteira e ninguém manda parar uma caravana de turistas.", st: [3, 8, 9, 9], br: "🚐 Caravana", lk: { body: "caravan", col: "#f4a300" } });
   }
-  POI.push(["🏖️", "Praia de Esmoriz", 140, 1490], ["🌊", "Barrinha de Esmoriz", 214, 1386]);
+  POI.push(["🏖️", "Praia de Esmoriz", 146, 1500]);
   [
     [["Rita da Padaria", "Avó Glória do Pão de Ló"], "A padaria de Esmoriz", 3, "Glória: “Rita, o pão de ló está pronto.” Rita: “Então vai na caixa de baixo. A de cima é para a encomenda.”"],
     [["Zé dos Cachorros", "Fernanda das Tripas"], "As rulotes de Esmoriz", 3, "Fernanda: “Doce ou salgado?” Zé: “Primeiro o cachorro, depois a tripa. É a lei da praia.”"],
@@ -704,4 +704,17 @@
       }
       c.st = fit(w, T);
     });
+  }
+  /* ================= Invicta 15.4: gangues no seu próprio grupo e números certos ================= */
+  {
+    const keep = {};
+    ["obj", "cid", "esp"].forEach((k) => {
+      keep[k] = FGRP[k];
+      delete FGRP[k];
+    });
+    FGRP.pes.f = FGRP.pes.f.filter((f) => !["R", "CP", "LL", "lx"].includes(f));
+    FGRP.gq = { n: "🗡️ Gangues", f: ["R", "CP", "LL", "lx"] };
+    Object.assign(FGRP, keep);
+    const nb = D.filter((c) => c.kind === "brand").length;
+    F.brand.d = `Os ${nb} negócios da Invicta, do Porto a Esmoriz. Com a carta, podes comprar o negócio no mapa e recolher o rendimento. O primeiro negócio que te sair fica teu sem pagar.`;
   }

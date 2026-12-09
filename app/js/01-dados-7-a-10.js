@@ -2476,7 +2476,7 @@
     F.R = {
       n: "Os Corvos",
       e: "🐦‍⬛",
-      d: "O gangue rival da Dupla Venera. Querem os negócios da Invicta e não pedem licença. Cada carta deles que tenhas é um informador lá dentro: +3% para defender e contra-atacar.",
+      d: "O gangue rival da Família Venera. Querem os negócios da Invicta e não pedem licença. Cada carta deles que tenhas é um informador lá dentro: +3% para defender e contra-atacar.",
       c: ["#1b1b22", "#d6d6e0", "#050508"],
       k: "#3a3a48",
     };
@@ -2489,7 +2489,7 @@
       "R",
       "Lendária",
       "Chefe dos Corvos",
-      "Cresceu em Campanhã a ver a Dupla Venera nos jornais e jurou que um dia ficava com a cidade. Nunca levanta a voz: deixa uma pena preta em cada negócio que ataca.",
+      "Cresceu em Campanhã a ver a Família Venera nos jornais e jurou que um dia ficava com a cidade. Nunca levanta a voz: deixa uma pena preta em cada negócio que ataca.",
       [9, 8, 7, 8],
       "Campanhã",
       "🐦‍⬛ Os Corvos",
@@ -2584,7 +2584,7 @@
       kind: "trof",
       r: "Lendária",
       role: "Troféu de golpe",
-      bio: "A bandeira preta do esconderijo dos Corvos, arrancada no contra-ataque. Está pendurada na garagem da Dupla Venera, ao lado das chaves da carrinha do pão.",
+      bio: "A bandeira preta do esconderijo dos Corvos, arrancada no contra-ataque. Está pendurada na garagem da Família Venera, ao lado das chaves da carrinha do pão.",
       st: [10, 9, 10, 8],
       br: "🏆 Só no contra-ataque",
       lk: { em: "🏴", col: "#3a3a48", g: "rival" },
@@ -2628,7 +2628,7 @@
     golpe: { e: "🎯", t: () => `Conclui o golpe da semana com sucesso`, n: [1], rw: 2500 },
     zona: { e: "📍", t: (n, z) => `Conclui um golpe em ${z}`, n: [1], rw: 1200 },
     plano: { e: "📋", t: () => `Conclui o golpe da semana com um plano da sala de planeamento`, n: [1], rw: 2000 },
-    defesa: { e: "🛡️", t: (n) => `Defende ${n} ataques dos Corvos`, n: [2, 3], rw: 1500 },
+    defesa: { e: "🛡️", t: (n) => `Defende ${n} ataques das gangues`, n: [2, 3], rw: 1500 },
     pacote: { e: "🎴", t: (n) => `Abre ${n} pacotes`, n: [5, 6, 8], rw: 800 },
     nova: { e: "🆕", t: (n) => `Junta ${n} cartas novas`, n: [3, 4, 5], rw: 1200 },
     lavar: { e: "🧺", t: (n) => `Lava ${n.toLocaleString("pt-PT")} € de dinheiro sujo`, n: [5000, 8000, 12000], rw: 1000 },
@@ -2656,7 +2656,7 @@
     ],
     fr: [
       ["", "Sem moldura", "⬜", "Sempre disponível"],
-      ["granito", "Granito", "🪨", "Defende 3 ataques dos Corvos"],
+      ["granito", "Granito", "🪨", "Defende 3 ataques das gangues"],
       ["ouro", "Ouro", "🥇", "Ganha 20 conquistas"],
       ["azul", "Azul Invicta", "💙", "Abre o baú da semana 3 vezes"],
       ["neon", "Néon", "💡", "Chega a Sargento no Modo Lei"],
@@ -2754,7 +2754,7 @@
     F.base = {
       n: "Base",
       e: "🏠",
-      d: "Peças para a base de planeamento da Dupla Venera. Cada uma abre um nível novo numa sala da base.",
+      d: "Peças para a base de planeamento da Família Venera. Cada uma abre um nível novo numa sala da base.",
       c: ["#0b2333", "#bfe3ff", "#04121c"],
       k: "#2f8fb0",
     };
