@@ -105,7 +105,7 @@
       A({ x: 2, y: 8, w: 2, h: 2, fl: true, an: true, so: false, dr: w2dPista, nm: "Pista", fala: "A música nunca para." });
       A({ x: 0, y: 10, w: 3, h: 1, hz: 17, dr: w2dCx, c1: "#1a1426", c2: "#3a1d52", fd: "painel", ic: ["🍸", "🍾", "🥃"], nm: "Bar", fala: "Duas garrafas para a mesa do canto." });
       S.wall.push({ t: "neon", x: 0, w: 3, s: N.n.split(" ")[0].toUpperCase(), c: "#ff3fa4" });
-      S.disco = 1;
+      S.disco = { x: 3, y: 9 };
     }
     [
       [1, 5, 3],

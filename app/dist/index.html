@@ -45895,8 +45895,8 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       x.fill();
     }
     if (S.disco) {
-      const cx = w2X(2.5),
-        cy = w2Y(6.5);
+      const cx = w2X(S.disco.x == null ? 2.5 : S.disco.x),
+        cy = w2Y(S.disco.y == null ? 6.5 : S.disco.y);
       for (let q = 0; q < 6; q++) {
         const a = t * 0.9 + (q * Math.PI) / 3,
           px = cx + Math.cos(a) * 46,
@@ -45916,8 +45916,8 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       x.fill();
     }
     if (S.disco) {
-      const cx = w2X(2.5),
-        cy = w2Y(6.5) - 30;
+      const cx = w2X(S.disco.x == null ? 2.5 : S.disco.x),
+        cy = w2Y(S.disco.y == null ? 6.5 : S.disco.y) - 30;
       x.fillStyle = "#cfd6df";
       x.beginPath();
       x.arc(cx, cy, 6, 0, Math.PI * 2);
@@ -47244,7 +47244,7 @@ ${(ST.w2n || 0) < 4 || !op ? `<p class="w2hint">${op ? "A mercadoria junta-se na
         w2Add(S, { x: 9, y: 5, w: 1, h: 2, hz: 9, dr: w2dSofa, c1: "#6a1b9a", ac: "deco", nm: "Sofá VIP", fala: "Zona VIP. Tu és VIP." });
         w2Add(S, { x: 9, y: 8, w: 1, h: 2, hz: 9, dr: w2dSofa, c1: "#1b6a9a", ac: "deco", nm: "Sofá", fala: "Só um bocadinho sentado." });
         [5, 6, 8, 9].forEach((y) => spot(8, y, 2));
-        S.disco = 1;
+        S.disco = { x: 6, y: 6 };
       }
       P.lz = [
         [1, 1],
@@ -48116,7 +48116,7 @@ ${(ST.w2n || 0) < 4 || !op ? `<p class="w2hint">${op ? "A mercadoria junta-se na
       A({ x: 2, y: 8, w: 2, h: 2, fl: true, an: true, so: false, dr: w2dPista, nm: "Pista", fala: "A música nunca para." });
       A({ x: 0, y: 10, w: 3, h: 1, hz: 17, dr: w2dCx, c1: "#1a1426", c2: "#3a1d52", fd: "painel", ic: ["🍸", "🍾", "🥃"], nm: "Bar", fala: "Duas garrafas para a mesa do canto." });
       S.wall.push({ t: "neon", x: 0, w: 3, s: N.n.split(" ")[0].toUpperCase(), c: "#ff3fa4" });
-      S.disco = 1;
+      S.disco = { x: 3, y: 9 };
     }
     [
       [1, 5, 3],

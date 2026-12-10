@@ -1245,8 +1245,8 @@
       x.fill();
     }
     if (S.disco) {
-      const cx = w2X(2.5),
-        cy = w2Y(6.5);
+      const cx = w2X(S.disco.x == null ? 2.5 : S.disco.x),
+        cy = w2Y(S.disco.y == null ? 6.5 : S.disco.y);
       for (let q = 0; q < 6; q++) {
         const a = t * 0.9 + (q * Math.PI) / 3,
           px = cx + Math.cos(a) * 46,
@@ -1266,8 +1266,8 @@
       x.fill();
     }
     if (S.disco) {
-      const cx = w2X(2.5),
-        cy = w2Y(6.5) - 30;
+      const cx = w2X(S.disco.x == null ? 2.5 : S.disco.x),
+        cy = w2Y(S.disco.y == null ? 6.5 : S.disco.y) - 30;
       x.fillStyle = "#cfd6df";
       x.beginPath();
       x.arc(cx, cy, 6, 0, Math.PI * 2);

@@ -914,7 +914,7 @@
         w2Add(S, { x: 9, y: 5, w: 1, h: 2, hz: 9, dr: w2dSofa, c1: "#6a1b9a", ac: "deco", nm: "Sofá VIP", fala: "Zona VIP. Tu és VIP." });
         w2Add(S, { x: 9, y: 8, w: 1, h: 2, hz: 9, dr: w2dSofa, c1: "#1b6a9a", ac: "deco", nm: "Sofá", fala: "Só um bocadinho sentado." });
         [5, 6, 8, 9].forEach((y) => spot(8, y, 2));
-        S.disco = 1;
+        S.disco = { x: 6, y: 6 };
       }
       P.lz = [
         [1, 1],
