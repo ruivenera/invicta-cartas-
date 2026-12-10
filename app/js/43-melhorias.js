@@ -140,7 +140,7 @@
     const S = W2.S,
       L = BIZ.filter((c) => biz[c.i]).sort((a, b) => bInc(b) - bInc(a));
     w2Pan(
-      `<p class="w2pt">⇄ Os teus negócios</p><div class="w2tl">${L.map((c) => {
+      `<p class="w2pt">⇄ Os teus negócios</p><button class="bb w2eub" data-w2a="eu">🎭 Escolher com que carta andas</button><div class="w2tl">${L.map((c) => {
         const p = Math.floor(pend(c));
         return `<button class="w2ti ${S.k !== "neg" && S.i === c.i ? "on" : ""}" data-w2a="troca:${c.i}"><span class="w2pe" style="--bc:${c.lk.col}">${c.lk.em}</span><span><b>${esc(c.nm)}</b><small>${p >= 1 ? "💶 " + eur(p) + " na caixa" : eur(bInc(c)) + "/h"}${hasCave(c) && BX[c.i] && BX[c.i].op ? " · 🕳️" : ""}</small></span></button>`;
       }).join("")}</div><button class="w2pk" data-w2a="casa" aria-label="Fechar">✕</button>`,

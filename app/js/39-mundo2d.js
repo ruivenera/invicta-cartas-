@@ -513,6 +513,11 @@
       me = S.me;
     W.sel = t;
     W.mk = null;
+    if (S.pick && S.pick(t)) return;
+    if (t.k && t.dir) {
+      w2Info(t);
+      return w2Act(t);
+    }
     let dest = null;
     if (t.k) {
       const tx = Math.round(t.x),
@@ -1352,6 +1357,16 @@
       w2RR(x, w2X(o.x) - 1, w2Y(o.y) - (o.hz || 0) - 2, o.w * W2T + 2, o.h * W2T + (o.hz || 0) + 3, 5);
       x.stroke();
       x.setLineDash([]);
+    }
+    for (const ch of S.ch) {
+      if (ch.k !== "ev" || ch.hid || ch.out || ch.bub) continue;
+      const px = w2X(ch.x) + 16,
+        py = w2Y(ch.y) - 22 + Math.sin(t * 6) * 2;
+      x.fillStyle = "#e63946";
+      x.beginPath();
+      x.arc(px, py, 7, 0, Math.PI * 2);
+      x.fill();
+      w2Tx(x, "!", px, py + 0.5, 10, "#fff", 900);
     }
     for (const ch of S.ch) if (ch.bub && !ch.hid) w2Bub(x, ch, t);
     for (const p of W.pt) {

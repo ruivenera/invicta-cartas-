@@ -742,6 +742,20 @@
       x.arc(X + 6 + q * 5, Y + h - 6, 1.3, 0, Math.PI * 2);
       x.fill();
     }
+    if (o.jam && S.jam) {
+      for (let q = 0; q < 3; q++) {
+        const s = (t * 0.6 + q / 3) % 1;
+        x.fillStyle = `rgba(60,60,60,${0.45 * (1 - s)})`;
+        x.beginPath();
+        x.arc(X + w / 2 + Math.sin(t * 2 + q) * 4, Y - 18 - s * 22, 4 + s * 6, 0, Math.PI * 2);
+        x.fill();
+      }
+      if (Math.floor(t * 3) % 2) {
+        x.fillStyle = "rgba(230,57,70,.35)";
+        w2RR(x, X - 2, Y - 18, w + 4, h + 20, 5);
+        x.fill();
+      }
+    }
     if (S.off) {
       x.save();
       x.translate(X + w / 2, Y - 2);
@@ -1070,6 +1084,29 @@
     S.opOn = true;
     if (S.nt && kd !== "bar" && kd !== "fora") th.dark = Math.min(0.42, th.dark + 0.16);
     const P = w2Plano(S, kd, c);
+    w2ObVis(S);
+    /* o cone das obras fica perto da porta, num sítio que não tape caminho nenhum */
+    for (const [x, y] of [
+      [3, S.H - 1],
+      [6, S.H - 1],
+      [2, S.H - 1],
+      [7, S.H - 1],
+      [1, S.H - 1],
+      [8, S.H - 1],
+      [0, S.H - 1],
+      [9, S.H - 1],
+      [6, S.H - 2],
+      [3, S.H - 2],
+    ]) {
+      if (!w2Ok(S, x, y) || S.sp.some((p) => p.x === x && p.y === y)) continue;
+      S.blk[y * S.W + x] = 1;
+      if (w2Alcanca(S)) {
+        S.blk[y * S.W + x] = 0;
+        w2Add(S, { id: "obras", t: "obras", x, y, hz: 22, tp: 10, dr: w2dObras, ac: "obras", nm: "Obras", bd: () => (w2ObDef().some(([k]) => w2ObLv(c, k) < 3 && euros >= w2ObCost(c, k, w2ObLv(c, k))) ? "🔨" : "") });
+        break;
+      }
+      S.blk[y * S.W + x] = 0;
+    }
     /* luzes */
     (P.lz.length
       ? P.lz
@@ -1114,11 +1151,11 @@
     }
     const m = mgrC(c);
     if (m && P.mg) S.ch.push(w2Ch({ k: "mgr", x: P.mg[0], y: P.mg[1], d: P.mg[2], lk: w2LookC(m), nm: m.nm, ro: "Gerente", c: m, ai: w2AiStaff, hx: P.mg[0], hy: P.mg[1] }));
-    if (bzSec(i)) {
+    if (bzSec(i) || w2ObLv(c, "se") >= 3) {
       const g = w2Livre(S, P.sg[0], P.sg[1]);
       if (g) S.ch.push(w2Ch({ k: "seg", x: g[0], y: g[1], d: 0, lk: { sk: SK[4], hc: "#111", o: "#1b1b22", h: "buzz", b: "trim", fem: false, p: "#111" }, nm: "Segurança", ro: "Seguranças à porta", ai: w2AiStaff, hx: g[0], hy: g[1] }));
     }
-    const nc = Math.min(S.sp.filter((p) => !p.u).length, 2 + Math.min(4, lvl(c)));
+    const nc = Math.min(S.sp.filter((p) => !p.u).length, 2 + Math.min(4, lvl(c)) + w2ObLv(c, "sa"));
     S.cliN = nc;
     for (let q = 0; q < Math.max(1, nc - 1); q++) w2NovoCli(S, true);
     S.cliT = 1.5;
@@ -1147,6 +1184,7 @@
         w2NovoCli(S, false);
       }
     };
+    if (de !== "fica" || (BX[i] && BX[i].ev)) setTimeout(() => W2 && W2.S === S && w2EvTry(S), de === "fica" ? 50 : 2200);
     S.glow = (x, t) => w2GlowStd(S, x, t);
     S.home = () => w2HomeBiz(S);
     S.info = (o) => w2InfoBiz(S, o);
@@ -1159,6 +1197,32 @@
       return null;
     };
     return S;
+  }
+  /* chega-se a todos os lugares e a todas as coisas a partir da porta? */
+  function w2Alcanca(S) {
+    const W = S.W,
+      seen = new Uint8Array(W * S.H),
+      q = [[4, S.H - 1]];
+    seen[(S.H - 1) * W + 4] = 1;
+    while (q.length) {
+      const [x, y] = q.pop();
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx,
+            ny = y + dy;
+          if ((!dx && !dy) || !w2Pass(S, x, y, nx, ny) || seen[ny * W + nx]) continue;
+          seen[ny * W + nx] = 1;
+          q.push([nx, ny]);
+        }
+    }
+    const ok = (x, y) => x >= 0 && y >= 0 && x < W && y < S.H && seen[y * W + x];
+    if (S.sp.some((p) => !ok(p.x, p.y))) return false;
+    for (const o of S.objs) {
+      if (!o.ac || o.ac === "deco" || o.k) continue;
+      const L = o.at || [];
+      if (L.length && !L.some(([x, y]) => ok(x, y))) return false;
+    }
+    return true;
   }
   /* um quadrado livre perto de (x,y), a que se chega a pé (sem contar com 'fora') */
   function w2Livre(S, x, y, fora) {
@@ -1286,11 +1350,13 @@
     return `<div class="w2ph"><span class="w2pe" style="--bc:${c.lk.col}">${c.lk.em}</span><div><b>${esc(c.nm)}</b><small>${eur(bInc(c))}/h · acumula até 12 h${m ? ` · 👔 ${esc(m.nk || m.nm)}` : ""}</small></div></div>
 <div class="w2st"><span>💶 Na caixa <b data-w2v="pend">${eur(Math.floor(pend(c)))}</b></span><span>👥 Pessoal <b>${own}/${L.length}</b></span>${cv ? `<span>🕳️ <b>${BX[c.i] && BX[c.i].op && OPT[BX[c.i].op] ? esc(OPT[BX[c.i].op].n) : "Cave vazia"}</b></span>` : ""}</div>
 ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas para as usar${cv ? ". O <b>alçapão</b> desce à cave" : ""}.</p>` : ""}
-<div class="w2pb"><button class="bb col" data-w2a="ir:caixa">💶 Caixa</button><button class="bb" data-w2a="ir:cofre">🧺 Cofre</button><button class="bb" data-w2a="ir:ger">👔 Gerir</button>${cv ? `<button class="bb" data-w2a="ir:alc">🕳️ Cave</button>` : ""}<button class="bb w2eu" data-w2a="eu" aria-label="Trocar de personagem">🎭</button></div>`;
+<div class="w2pb"><button class="bb col" data-w2a="ir:caixa">💶 Caixa</button><button class="bb" data-w2a="ir:cofre">🧺 Cofre</button><button class="bb" data-w2a="ir:ger">👔 Gerir</button><button class="bb" data-w2a="ir:obras">🔨 Obras</button>${cv ? `<button class="bb" data-w2a="ir:alc">🕳️ Cave</button>` : ""}</div>`;
   }
   function w2InfoBiz(S, o) {
     const c = S.c;
+    if (o.k === "ev") return w2EvInfo(S, o);
     if (o.k) return w2InfoCh(o);
+    if (o.ac === "obras") return `<p class="w2pt">🔨 Obras</p><p class="w2hint">Melhora o ${esc(c.nm)}: equipamento, sala, decoração e segurança.</p>`;
     switch (o.ac) {
       case "col":
         return `<p class="w2pt">💶 ${esc(o.nm)}</p><p class="w2hint">Tem <b data-w2v="pend">${eur(Math.floor(pend(c)))}</b>. O negócio rende ${eur(bInc(c))}/h e a caixa enche até 12 horas.</p>`;
@@ -1327,6 +1393,8 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
   function w2ActBiz(S, o) {
     const c = S.c,
       me = S.me;
+    if (o.k === "ev") return w2EvAct(S, o);
+    if (o.ac === "obras") return w2ObPan(S);
     if (o.k) {
       const L = o.k === "cli" ? w2Lines(Math.random() < 0.5 ? "cli" : S.kd) || w2Lines("cli") : o.k === "seg" ? ["Ninguém passa sem eu deixar.", "Tudo calmo, patrão."] : o.k === "mgr" ? ["Os números estão bons, patrão.", "Se aumentar o pessoal, rende mais.", "Assina aqui, se faz favor."] : w2Lines("staff");
       w2Say(o, w2Rnd(L), 2.8);
@@ -1387,6 +1455,8 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
     }
     if (a === "eu") return w2EuPan();
     if (a.startsWith("eu:")) return w2EuSet(+a.slice(3));
+    if (a.startsWith("ev:")) return w2EvBtn(S, a.slice(3));
+    if (a.startsWith("obra:")) return w2ObBuy(c, a.slice(5));
     if (a === "gerir") return bizDlg(c.i);
     if (a === "mgr") return bizDlg(c.i, "mgr");
     if (a === "lav") {
@@ -1442,6 +1512,8 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
     S.opOn = opOn(c);
     S.opInc = op ? opInc(c) : 0;
     S.stk = stkOf(c);
+    S.jam = !!op && cvJam(c);
+    if (S.jam) S.su += " · ⚠️ máquina encravada";
     S.fl = 1;
     S.wall.push({ t: "canos", x: 2, w: 6 });
     S.wall.push({ t: "icone", x: 3, w: 2, ic: op ? OPT[op].n.split(" ")[0] : "🕳️" });
@@ -1462,8 +1534,13 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
     for (let q = 0; q < nm; q++) {
       const [x, y] = MP[q];
       if (op) {
-        w2Add(S, { id: "m" + q, t: "maq", x, y, w: 2, h: 1, hz: 15, tp: 14, an: true, dr: w2dMaq, cat, ic: S.catIc, ac: "maq", nm: OPT[op].n.replace(/^\S+\s/, "") });
-        const wk = w2Ch({ k: "obra", x: x + (q % 2), y: y - 1, d: 0, hx: x + (q % 2), hy: y - 1, hd: 0, lk: w2LookR(i * 31 + q * 7), nm: "Trabalhador", ro: gdName(op), ai: w2AiObra, wk: S.opOn && !S.off, wt: 2 + q * 3 });
+        const jm = S.jam && q === c.i % nm;
+        w2Add(S, { id: "m" + q, t: "maq", x, y, w: 2, h: 1, hz: 15, tp: 14, an: true, dr: w2dMaq, cat, ic: S.catIc, ac: "maq", jam: jm, nm: OPT[op].n.replace(/^\S+\s/, ""), bd: jm ? () => (S.jam ? "⚠️ Encravada" : "") : null });
+        const wk = w2Ch({ k: "obra", x: x + (q % 2), y: y - 1, d: 0, hx: x + (q % 2), hy: y - 1, hd: 0, lk: w2LookR(i * 31 + q * 7), nm: "Trabalhador", ro: gdName(op), ai: w2AiObra, wk: S.opOn && !S.off && !jm, wt: 2 + q * 3 });
+        if (jm) {
+          wk.jam = 1;
+          setTimeout(() => W2 && W2.S === S && S.jam && w2Say(wk, "Chefe, a máquina encravou!", 2.6), 1500);
+        }
         S.ch.push(wk);
       } else w2Add(S, { id: "m" + q, t: "cx", x, y, w: 2, h: 1, hz: 12, dr: w2dCx, c1: "#cfcfcf", c2: "#9a9a9a", ic: ["🧹"], ins: 4, ac: "vazio", nm: "Mesa vazia" });
     }
@@ -1526,7 +1603,10 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
         S.tk = Math.floor(W2.t);
         S.stk = stkOf(c);
       }
+      if (S.rz) w2RzTick(S);
     };
+    S.pick = (t) => t.id === "stk" && S.rz && !S.rz.fim && w2RzTap(S);
+    if (de !== "fica") setTimeout(() => W2 && W2.S === S && w2RzTry(S), 2500);
     S.glow = (x, t) => {
       w2GlowStd(S, x, t);
       for (let q = 0; q < (RM ? 6 : 16); q++) {
@@ -1540,7 +1620,7 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
     S.info = (o) => w2InfoCave(S, o);
     S.act = (o) => w2ActCave(S, o);
     S.btn = (a, el) => w2BtnCave(S, a, el);
-    S.live = (k) => (k === "stk" ? eur(S.stk) : null);
+    S.live = (k) => (k === "stk" ? eur(S.stk) : k === "rz" && S.rz ? Math.max(0, Math.ceil(S.rz.dur - (W2.t - S.rz.t0))) + " s" : null);
     return S;
   }
   function w2dCavar(x, o) {
@@ -1568,9 +1648,9 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
       op = S.op,
       tn = tnOf(c.i).filter((t) => tnBuilt(t.k)).length;
     return `<div class="w2ph"><span class="w2pe" style="--bc:#3a2a1e">🕳️</span><div><b>Cave · ${esc(c.nm)}</b><small>${op ? `${esc(OPT[op].n)} · ${eur(S.opInc)} sujos/h` : "Ainda sem operação"}${S.off ? " · 🚨 selada" : ""}</small></div></div>
-<div class="w2st"><span>📦 Mercadoria <b data-w2v="stk">${eur(S.stk)}</b></span><span>🕵️ PJI <b>${Math.round(POL.pj)}%</b></span><span>⛏️ Túneis <b>${tn}</b></span></div>
+<div class="w2st">${S.jam ? `<span class="w2warn">⚠️ Encravada</span>` : ""}<span>📦 Mercadoria <b data-w2v="stk">${eur(S.stk)}</b></span><span>🕵️ PJI <b>${Math.round(POL.pj)}%</b></span><span>⛏️ Túneis <b>${tn}</b></span></div>
 ${(ST.w2n || 0) < 4 || !op ? `<p class="w2hint">${op ? "A mercadoria junta-se nas caixas até 24 h. A <b>carrinha</b> leva-a a um negociante." : "Toca na <b>bancada</b> para montar uma operação."}</p>` : ""}
-<div class="w2pb">${op ? `<button class="bb col" data-w2a="ir:van">🚐 Carrinha</button>` : ""}<button class="bb" data-w2a="ir:op">☠️ Operação</button><button class="bb" data-w2a="ir:esc">⬆️ Subir</button><button class="bb w2eu" data-w2a="eu" aria-label="Trocar de personagem">🎭</button></div>`;
+<div class="w2pb">${op ? `<button class="bb col" data-w2a="ir:van">🚐 Carrinha</button>` : ""}<button class="bb" data-w2a="ir:op">☠️ Operação</button><button class="bb" data-w2a="ir:esc">⬆️ Subir</button></div>`;
   }
   function w2InfoCave(S, o) {
     const c = S.c,
@@ -1624,6 +1704,23 @@ ${(ST.w2n || 0) < 4 || !op ? `<p class="w2hint">${op ? "A mercadoria junta-se na
         return w2Fade(() => w2Load("cave", o.to, "tunel:" + c.i));
       }
       case "maq":
+        if (o.jam && S.jam) {
+          cvFix(c);
+          S.jam = false;
+          S.stk = stkOf(c);
+          S.su = S.su.replace(" · ⚠️ máquina encravada", "");
+          $("w2Su").textContent = S.su;
+          S.ch.filter((h) => h.jam).forEach((h) => {
+            h.jam = 0;
+            h.wk = true;
+            w2Say(h, "Já trabalha! Obrigado, chefe.", 2.2);
+          });
+          w2Pop(w2X(o.x) + 32, w2Y(o.y) - 26, "🔧 Arranjada!", "#7CFC9A");
+          sfx("lock");
+          hapt("medio");
+          toast("🔧 Arranjaste a máquina. A cave volta a produzir a 100%.", "ok");
+          return w2Home();
+        }
         if (S.ch.some((h) => h.k === "obra")) {
           const w = S.ch.filter((h) => h.k === "obra").sort((a, b) => Math.hypot(a.x - me.x, a.y - me.y) - Math.hypot(b.x - me.x, b.y - me.y))[0];
           w2Say(w, S.off ? "Está tudo parado por causa da PJ." : w2Rnd(w2Lines("obra")), 2.4);

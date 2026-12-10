@@ -54,6 +54,7 @@
       ex = {};
     if (tun) ex.tun = ["⛏️ Reforço do túnel (+2)", 2];
     if (kind === "biz" && bzSec(c.i)) ex.seg = ["🛡️ Seguranças (+2)", 2];
+    if (kind === "biz" && w2ObLv(c, "se")) ex.cam = [`📹 Câmaras das obras (+${w2ObLv(c, "se")})`, w2ObLv(c, "se")];
     if (dg && kind !== "ctr") ex.dog = [`🐕 ${dg.nm} (+${Math.min(3, 1 + Math.floor(est(dg)[1] / 5))})`, Math.min(3, 1 + Math.floor(est(dg)[1] / 5))];
     const GK = kind === "biz" && RV.a && RV.a.g ? RV.a.g : "R",
       GN = (gqL().find((g) => g.k === GK) || { n: "Os Corvos" }).n,

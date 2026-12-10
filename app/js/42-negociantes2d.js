@@ -196,14 +196,14 @@
       gc = gdCats(),
       t = ngTrust(N);
     return `<div class="w2ph"><span class="w2pc">${pic(ngCard(N))}</span><div><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${esc(w2NegTema(N.lo).nm)} · 🤝 ${t}/10</small></div></div>
-<div class="w2st"><span>❤️ ${gc[N.lo][0]} 👍 ${gc[N.li][0]} 🚫 ${gc[N.ha][0]}</span><span>💵 Compra hoje <b data-w2v="cap">${eur(ngCap(N))}</b></span>${w2NegRota(S.ng) ? `<span>🚐 <b data-w2v="eta">${w2NegEta(S.ng)}</b></span>` : ""}</div>
+<div class="w2st"><span>❤️ ${gc[N.lo][0]} 👍 ${gc[N.li][0]} 🚫 ${gc[N.ha][0]}</span><span>💵 Compra hoje <b data-w2v="cap">${eur(ngCap(N))}</b></span>${ngDeal(N) ? `<span>🤝 Acordo <b>+${Math.round(ngDeal(N) * 100)}%</b></span>` : ""}${w2NegRota(S.ng) ? `<span>🚐 <b data-w2v="eta">${w2NegEta(S.ng)}</b></span>` : ""}</div>
 ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Fala com ele ao balcão. A <b>balança</b> é para vender, o <b>quadro</b> mostra os preços e a <b>porta das traseiras</b> as melhorias.</p>` : ""}
-<div class="w2pb"><button class="bb col" data-w2a="ir:balanca">💰 Vender</button><button class="bb" data-w2a="ir:precos">📈 Preços</button><button class="bb" data-w2a="ir:tras">🤝 Melhorias</button><button class="bb" data-w2a="ir:van">🚐</button><button class="bb w2eu" data-w2a="eu" aria-label="Trocar de personagem">🎭</button></div>`;
+<div class="w2pb"><button class="bb col" data-w2a="ir:balanca">💰 Vender</button><button class="bb" data-w2a="ir:precos">📈 Preços</button><button class="bb" data-w2a="ir:tras">🤝 Melhorias</button><button class="bb" data-w2a="ir:van">🚐</button></div>`;
   }
   function w2InfoNeg(S, o) {
     const N = S.N;
     if (o.k === "ng")
-      return `<div class="w2ph"><span class="w2pc">${pic(ngCard(N))}</span><div><b>${esc(N.n)}</b><small>“${esc(ngQuote(N))}”</small></div></div><div class="w2pb"><button class="bb col" data-w2a="ng:v">💰 Vender</button><button class="bb" data-w2a="ng:s">📦 Stock</button><button class="bb" data-w2a="ng:m">📈 Mercado</button><button class="bb" data-w2a="ng:u">🤝 Melhorias</button></div>`;
+      return `<div class="w2ph"><span class="w2pc">${pic(ngCard(N))}</span><div><b>${esc(N.n)}</b><small>“${esc(ngQuote(N))}”</small></div></div><div class="w2pb"><button class="bb col" data-w2a="ng:v">💰 Vender</button><button class="bb" data-w2a="ng:s">📦 Stock</button><button class="bb" data-w2a="ng:m">📈 Mercado</button><button class="bb" data-w2a="ng:u">🤝 Melhorias</button></div><div class="w2pb w2pb2"><button class="bb ${ngHagOk(N) ? "col" : ""}" data-w2a="hag">💬 Regatear a próxima entrega${ngDeal(N) ? ` (acordo +${Math.round(ngDeal(N) * 100)}%)` : ""}</button></div>`;
     if (o.k) return w2InfoCh(o);
     if (o.ac === "ngvan") {
       const r = w2NegRota(S.ng);
@@ -242,6 +242,8 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Fala com ele ao balcão. A <b>balança<
     if (a === "eu") return w2EuPan();
     if (a.startsWith("eu:")) return w2EuSet(+a.slice(3));
     if (a.startsWith("ng:")) return w2NegTab(S, a.slice(3));
+    if (a === "hag") return w2HagPan(S);
+    if (a.startsWith("hag:")) return w2Hag(S, +a.slice(4));
     if (a === "ngsend") {
       const k = S.ng;
       w2Close();

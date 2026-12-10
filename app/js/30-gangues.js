@@ -185,6 +185,7 @@
       tr = { spy, adr: 1, gm: 1 };
     if (kind === "gr" && tnHas(tgt.b)) ex.tun = ["⛏️ Reforço do túnel (+2)", 2];
     if (kind === "gr" && bzSec(tgt.b)) ex.seg = ["🛡️ Seguranças (+2)", 2];
+    if (kind === "gr" && w2ObLv(D[tgt.b], "se")) ex.cam = [`📹 Câmaras das obras (+${w2ObLv(D[tgt.b], "se")})`, w2ObLv(D[tgt.b], "se")];
     if (kind === "gr" && dg) ex.dog = [`🐕 ${dg.nm} (+2)`, 2];
     if (kind === "gv" && intel >= 5) ex.inf = ["🕵️ Dica de um informador (+2)", 2];
     Object.keys(ex).forEach((k) => (tr[k] = 1));

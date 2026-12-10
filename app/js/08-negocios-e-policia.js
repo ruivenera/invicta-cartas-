@@ -141,8 +141,15 @@
   }
   function opPend(c) {
     if (!opOn(c)) return 0;
-    const b = BX[c.i];
-    return Math.min(stkH(), (Date.now() - (b.ot || Date.now())) / 3.6e6) * opInc(c);
+    const b = BX[c.i],
+      now = Date.now(),
+      t0 = b.ot || now,
+      h = Math.min(stkH(), (now - t0) / 3.6e6),
+      inc = opInc(c);
+    /* Invicta 16.2: uma máquina encravada produz a metade até a arranjares */
+    if (!cvJam(c)) return h * inc;
+    const hj = Math.max(0, Math.min(h, (b.jt - t0) / 3.6e6));
+    return hj * inc + (h - hj) * inc * 0.5;
   }
   function opAll() {
     return BIZ.reduce((a, c) => a + opPend(c), 0);

@@ -156,6 +156,7 @@ def test_escolher_com_que_carta_se_anda(app):
     a, b = _abre(app)
     app.ev(f"w2Open('biz',{a})")
     app.page.wait_for_timeout(300)
+    app.page.click(".w2tr")
     app.page.click("[data-w2a='eu']")
     k = app.ev("+document.querySelectorAll('#w2P [data-w2a^=\"eu:\"]')[3].dataset.w2a.slice(3)")
     app.page.click(f"[data-w2a='eu:{k}']")

@@ -143,6 +143,7 @@
       raw += p.v;
       full += p.v * ngMult(N, p.cat);
     });
+    full *= 1 + ngDeal(N);
     const cap = ngCap(N),
       over = Math.max(0, raw - cap),
       pay = raw ? Math.round(full * (1 - (over / raw) * 0.5)) : 0;
@@ -371,6 +372,7 @@
     if (P.P.raw < 100) return toast("Há pouca mercadoria. Espera que a cave produza mais.");
     const ok = Math.random() >= P.risk;
     OB.rt.push({ a, n, v: v >= 0 ? v : null, t: Date.now(), d: P.dur, cg: P.P.pay, raw: P.P.raw, rk: +P.risk.toFixed(3), ok, z: N.z, cat: P.parts[0].cat, pb: P.parts.map((p) => p.b) });
+    ngDealUse(N);
     P.parts.forEach((p) => {
       const b = BX[p.b];
       if (b) b.ot = Date.now();
