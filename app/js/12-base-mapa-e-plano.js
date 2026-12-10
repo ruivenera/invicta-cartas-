@@ -120,7 +120,7 @@
             .join("")}</span>`
         : ""
     }</div>
-    <div class="ngb"><button class="bb col" data-col="${c.i}" ${p < 1 ? "disabled" : ""}>💶 ${eur(p)}</button>${o >= 1 ? `<button class="bb" data-vdgo="${c.i}">🚐 ${eur(o)}</button>` : ""}<button class="bb" data-gerir="${c.i}">⚙️ Gerir</button>${cv ? `<button class="bb" data-ncave="${c.i}">🕳️ Cave</button>` : ""}${tnOf(c.i).length ? `<span class="ngtn">⛏️ ${tnOf(c.i).length}</span>` : ""}</div></div>`;
+    <div class="ngb"><button class="bb col" data-col="${c.i}" ${p < 1 ? "disabled" : ""}>💶 ${eur(p)}</button>${o >= 1 ? `<button class="bb" data-vdgo="${c.i}">🚐 ${eur(o)}</button>` : ""}<button class="bb w2in" data-w2biz="${c.i}">🚪 Entrar</button><button class="bb" data-gerir="${c.i}">⚙️ Gerir</button>${cv ? `<button class="bb" data-ncave="${c.i}">🕳️ Cave</button>` : ""}${tnOf(c.i).length ? `<span class="ngtn">⛏️ ${tnOf(c.i).length}</span>` : ""}</div></div>`;
       })
       .join("")}</div>`;
     morph(el, h);
@@ -153,7 +153,7 @@
     <p class="ngr">${op ? `${op.n} · 🕵️ +${opHeat(c).toLocaleString("pt-PT")}/h de investigação${off ? " · 🚨 fechada pela PJI" : ""}${pz ? ` · ⏸️ parada até às ${new Date(b.pz).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}` : ""}<br><small>${lkCount(c) ? `🔗 ${lkCount(c)} túne${lkCount(c) > 1 ? "is" : "l"} · ` : ""}${dogCv(c) ? `🐕 ${esc(dogCv(c).nm)} · ` : ""}${(RIT[b.rt] || RIT.nor)[0]} ${(RIT[b.rt] || RIT.nor)[1]}${chefeF(b.ch).c ? ` · 👤 ${esc(chefeF(b.ch).c.nm)}` : " · 👤 Sem chefe"}</small>` : `🕳️ Cave vazia. ${((n) => (n === 1 ? "1 operação disponível" : n + " operações disponíveis"))(Object.keys(OPT).filter((k) => opHave(k) && (!OPT[k].z || OPT[k].z.includes(c.pl))).length)} com as tuas cartas.`}${zo.length ? `<br><small>📍 Só aqui: ${zo.map(esc).join(", ")}</small>` : ""}</p>
     <div class="cvs">${sl.map((x, s) => `<button class="cvsl ${x ? "on" : ""} ${CVP && CVP.b === c.i && CVP.s === s ? "sel" : ""}" data-cvp="${c.i}:${s}">${x ? `<em>${x.lk.ic}</em><span><b>${esc(x.nm)}</b><small>${esc(x.role)}</small></span>` : `<em>➕</em><span><b>Melhoria ${s + 1}</b><small>Escolher carta</small></span>`}</button>`).join("")}</div>
     ${CVP && CVP.b === c.i ? cvPick(c, CVP.s) : ""}
-    <div class="ngb"><button class="bb ${op ? "" : "buy"}" data-gop="${c.i}">${op ? "🛠️ Gerir operação" : "☠️ Montar operação"}</button></div></div>`;
+    <div class="ngb"><button class="bb ${op ? "" : "buy"}" data-gop="${c.i}">${op ? "🛠️ Gerir operação" : "☠️ Montar operação"}</button><button class="bb w2in" data-w2cave="${c.i}">🕳️ Descer à cave</button></div></div>`;
       })
       .join("")}</div>`;
     morph(el, h);

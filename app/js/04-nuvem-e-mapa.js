@@ -587,7 +587,7 @@
       p = Math.floor(pend(c));
     if (s === "own") {
       const o = Math.floor(opPend(c));
-      return `<div class="bact"><button class="bb col" data-col="${c.i}" ${p < 1 ? "disabled" : ""}>💶 ${eur(p)}</button>${o >= 1 ? `<button class="bb" data-vdgo="${c.i}">🚐 ${eur(o)}</button>` : ""}<button class="bb" data-gerir="${c.i}">⚙️ Gerir</button></div>`;
+      return `<div class="bact"><button class="bb col" data-col="${c.i}" ${p < 1 ? "disabled" : ""}>💶 ${eur(p)}</button>${o >= 1 ? `<button class="bb" data-vdgo="${c.i}">🚐 ${eur(o)}</button>` : ""}<button class="bb" data-gerir="${c.i}">⚙️ Gerir</button><button class="bb w2in" data-w2biz="${c.i}">🚪 Entrar</button></div>`;
     }
     if (s === "nocard") return `<button class="bb" disabled>🎴 Precisas da carta</button>`;
     if (s === "req") return `<button class="bb" disabled>🔒 Só depois do Golpe Final</button>`;

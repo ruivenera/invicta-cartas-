@@ -7,7 +7,8 @@ VET = {"st": {"v13": 1, "v12": 1, "dogs": 1, "kit": 1, "att": 20, "rep": 400}}
 
 
 def test_comeco_so_com_tres_pacotes_e_premios_espacados(app):
-    app.page.clock.set_fixed_time(datetime.datetime(2026, 12, 9, 10, 0))
+    # o mesmo dia em que a app já abriu (a primeira abertura grava o dia em que se começou)
+    app.page.clock.set_fixed_time(datetime.datetime.now().replace(hour=12, minute=0, second=0, microsecond=0))
     app.open()
     # sem cartas oferecidas: nem a Sónia, nem o Pituco, nem o Rolly
     assert app.ev("['Sónia Soares','Pituco','Rolly'].filter(n=>{const c=D.find(x=>x.nm===n);return c&&cnt[c.i]}).length") == 0

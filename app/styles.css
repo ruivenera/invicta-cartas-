@@ -15192,3 +15192,336 @@ select,
 .pkc.x strong {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
+/* ===== Invicta 16.0: salas 2D dos negócios e caves ===== */
+dialog.w2d {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #07080e;
+  color: #eef0f7;
+  overscroll-behavior: contain;
+}
+dialog.w2d::backdrop {
+  background: #07080e;
+}
+.w2 {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background:
+    radial-gradient(120% 70% at 50% 40%, #1b2036 0%, #0b0d17 70%),
+    #07080e;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.w2h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(10, 12, 24, 0.96), rgba(10, 12, 24, 0.75));
+  border-bottom: 1px solid rgba(255, 214, 90, 0.18);
+  z-index: 2;
+}
+.w2x {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  padding-bottom: 3px;
+}
+.w2t {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.w2t b {
+  font: 800 15px/1.2 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w2t small {
+  color: #a9b0c6;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w2m {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font: 800 12px/1.2 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.w2m span:last-child {
+  color: #ffcf7a;
+}
+.w2c {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px 0 calc(186px + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+#w2Cv {
+  display: block;
+  outline: none;
+  touch-action: none;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 18px 50px rgba(0, 0, 0, 0.6);
+}
+.w2f {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.w2f.on {
+  opacity: 1;
+}
+.w2p {
+  position: absolute;
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  min-height: 120px;
+  padding: 12px 12px 10px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(28, 32, 52, 0.97), rgba(18, 21, 36, 0.97));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+  max-height: 46vh;
+  overflow-y: auto;
+  z-index: 2;
+}
+.w2f {
+  bottom: 0;
+}
+.w2ph {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 30px;
+}
+.w2ph b {
+  display: block;
+  font: 800 15px/1.2 Inter, system-ui, sans-serif;
+}
+.w2ph small {
+  display: block;
+  color: #a9b0c6;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w2ph > div {
+  min-width: 0;
+}
+.w2pe {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bc, #444) 60%, #111);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.w2pc {
+  width: 46px;
+  height: 56px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #222;
+}
+.w2pc svg,
+.w2pc img,
+.w2pi svg,
+.w2pi img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.w2st {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+.w2st {
+  flex-wrap: nowrap;
+}
+.w2st span {
+  flex: 0 0 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  color: #c9cee0;
+  white-space: nowrap;
+}
+.w2st b {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.w2pt {
+  margin: 0 30px 4px 0;
+  font: 800 15px/1.3 Inter, system-ui, sans-serif;
+}
+.w2hint {
+  margin: 4px 0 8px;
+  color: #b9bfd3;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.w2hint b {
+  color: #ffe7a6;
+}
+.w2pb {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.w2pb .bb {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 6px;
+  font-size: 13.5px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.w2pb .bb.col {
+  background: linear-gradient(180deg, #2bb673, #1f8a57);
+  border-color: transparent;
+}
+.w2pb .bb:disabled {
+  opacity: 0.45;
+}
+.w2pb .w2eu {
+  flex: 0 0 46px;
+  font-size: 18px;
+}
+.w2pk {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+}
+.w2pl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.w2pi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.w2pi > svg,
+.w2pi > img,
+.w2pi > i {
+  width: 56px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #222;
+}
+.w2pi > i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  outline: 1px dashed rgba(255, 255, 255, 0.2);
+}
+.w2pi small {
+  font-size: 10.5px;
+  line-height: 1.2;
+  text-align: center;
+  color: #c9cee0;
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w2pi.on > svg,
+.w2pi.on > img {
+  outline: 2px solid #ffd65a;
+}
+.w2eul {
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.bb.w2in {
+  background: linear-gradient(180deg, #3b3f8f, #2a2d6b);
+  color: #fff;
+  border-color: transparent;
+}
+.hrow2 .hx {
+  flex: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w2f {
+    transition: none;
+  }
+}
+#dW2 .toasts {
+  top: calc(58px + env(safe-area-inset-top));
+  width: min(92vw, 420px);
+}
+#dW2 .toast {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  border-radius: 12px;
+  background: rgba(24, 32, 58, 0.92);
+}
+#dW2 .toast:not(:last-child) {
+  display: none;
+}
+.w2st span:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
