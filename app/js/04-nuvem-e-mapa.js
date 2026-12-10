@@ -109,6 +109,7 @@
   });
   if (/workers\.dev$/.test(location.hostname)) bkEnsure();
   const save = () => {
+    ecoTrack();
     znInv();
     try {
       localStorage.setItem(
@@ -212,7 +213,7 @@
     WG = { Comum: 0, Rara: 30, Épica: 16, Lendária: 8, Mítica: 6, Secreta: 0 };
   function draw(gold) {
     const w = gold && gold !== true ? gold : gold ? WG : W,
-      wf = (c) => (c.hx || c.ed || !relOk(c) || (DRAWZ && znOf(c) !== DRAWZ) ? 0 : w[c.r]),
+      wf = (c) => (c.hx || c.ed || !relOk(c) || (DRAWZ && znOf(c) !== DRAWZ) ? 0 : w[c.r] * fsW(c)),
       tot = D.reduce((a, c) => a + wf(c), 0);
     let x = Math.random() * tot;
     for (const c of D) {
@@ -225,6 +226,12 @@
     const legend = gold === "legend";
     gold = gold === true || legend;
     const got = !gold && ST.sp > 0 ? spDraw() : [draw(gold), draw(gold), legend ? draw(WL) : draw(gold)];
+    let pHit = "";
+    try {
+      pHit = ptyApply(got, gold);
+    } catch (e) {
+      errLog("ptyApply: " + e.message, e.stack);
+    }
     packs++;
     const isNew = got.map((c) => {
         const n = !cnt[c.i];
@@ -255,6 +262,7 @@
     famMuCards(got, isNew, shy);
     gullMaybe();
     if (legend) $("pT").textContent = "🌟 Pacote Lendário";
+    ptyLine(pHit);
     if (!$("dPack").open) $("dPack").showModal();
   }
   document.addEventListener("click", (e) => {
@@ -1666,6 +1674,11 @@
   }
   function ach() {
     fbCheck();
+    try {
+      setPrizeChk();
+    } catch (e) {
+      errLog("setPrizeChk: " + e.message, e.stack);
+    }
     try {
       znCheck();
     } catch (e) {}

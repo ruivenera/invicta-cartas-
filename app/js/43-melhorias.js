@@ -6,7 +6,7 @@
   /* vibração: Android com navigator.vibrate; iPhone (iOS 18+) com o toque de um interruptor nativo */
   function hapt(k) {
     try {
-      if (ST.noHapt) return;
+      if (ST.noHapt || (CFG && CFG.hp === false)) return;
       if (navigator.vibrate) {
         navigator.vibrate(k === "forte" ? [18, 40, 28] : k === "medio" ? 16 : 8);
         return;

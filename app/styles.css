@@ -15829,3 +15829,590 @@ textarea {
   color: #ffd1d1;
   font-weight: 700;
 }
+/* ===== Invicta 16.3: quem volta, garantias, acessibilidade, contas, festas, música e cenários ===== */
+.pkpity {
+  display: block;
+  margin: 6px 0 2px;
+  color: var(--mut);
+  font-size: 12px;
+  line-height: 1.35;
+}
+#pkPity {
+  text-align: center;
+  color: #c9cee0;
+  margin: 8px 6px 0;
+}
+#pkPity.hit {
+  color: #ffd166;
+  font-weight: 800;
+}
+.vkd .dv {
+  padding: 14px;
+}
+.vkd::backdrop {
+  background: rgba(6, 8, 20, 0.72);
+}
+.vk {
+  width: min(100%, 440px);
+  padding: 18px 16px 16px;
+  border-radius: 22px;
+  background: #10142c;
+  color: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.vkh {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.vkh em {
+  font-style: normal;
+  font-size: 34px;
+}
+.vkh h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.vkh small {
+  color: #b9bfd3;
+  font-size: 13px;
+}
+.vkl {
+  list-style: none;
+  margin: 14px 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 52vh;
+  overflow: auto;
+}
+.vki {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: inherit;
+}
+.vki em {
+  font-style: normal;
+  font-size: 22px;
+  flex: none;
+}
+.vki span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.vki b {
+  font-size: 14px;
+}
+.vki small {
+  color: #b9bfd3;
+  font-size: 12px;
+}
+.vki i {
+  font-style: normal;
+  color: #ffd166;
+  font-size: 20px;
+}
+.vkb {
+  display: flex;
+  gap: 8px;
+}
+.vkb .bb {
+  flex: 1;
+  min-height: 46px;
+}
+.vkb .bb:not(.col) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.ecot {
+  grid-template-columns: repeat(2, 1fr);
+}
+.ecot .cfgb {
+  min-height: 40px;
+  align-items: center;
+}
+.ecos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 14px;
+}
+.ecos .pos {
+  color: #1b7f4e;
+}
+.ecos .neg {
+  color: #c0392b;
+}
+:root[data-theme="dark"] .ecos .pos {
+  color: #7dffb5;
+}
+:root[data-theme="dark"] .ecos .neg {
+  color: #ff8a8a;
+}
+.ech {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+.ecol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ecol li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.ecol li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ecol i {
+  height: 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--mut) 18%, transparent);
+  overflow: hidden;
+}
+.ecol s {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+.ecol s.pos {
+  background: linear-gradient(90deg, #2bb673, #7dffb5);
+}
+.ecol s.neg {
+  background: linear-gradient(90deg, #e63946, #ff8a8a);
+}
+.ecol b {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.vol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+.vol span {
+  color: var(--ink);
+  font-weight: 600;
+}
+.vol input {
+  width: 100%;
+  accent-color: var(--rio);
+  height: 28px;
+}
+.vol b {
+  font-size: 12px;
+  color: var(--mut);
+  justify-self: end;
+  margin-top: -6px;
+}
+/* símbolos nas raridades */
+:root.rsym .r-Comum .rb::before {
+  content: "● ";
+}
+:root.rsym .r-Rara .rb::before {
+  content: "◆ ";
+}
+:root.rsym .r-Épica .rb::before {
+  content: "▲ ";
+}
+:root.rsym .r-Lendária .rb::before {
+  content: "★ ";
+}
+:root.rsym .r-Mítica .rb::before {
+  content: "✦ ";
+}
+:root.rsym .r-Secreta .rb::before {
+  content: "? ";
+}
+/* coleções */
+.setn {
+  margin: 0 0 4px;
+  color: var(--mut);
+  font-size: 13px;
+}
+button.set {
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.set.near {
+  border-color: #f4a261;
+}
+.setd .setbar {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--mut) 20%, transparent);
+  overflow: hidden;
+  margin: 4px 0 12px;
+}
+.setd .setbar s {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2bb673, #7dffb5);
+}
+.setg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 56vh;
+  overflow: auto;
+  padding: 2px;
+}
+.setg .card {
+  width: 100%;
+  font-size: 9px;
+}
+/* festas */
+.fsc {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: #fff;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 0;
+  background: linear-gradient(135deg, #1d3557, #3a2a63);
+  box-shadow: var(--sh);
+}
+.fsc.fs-sjoao {
+  background: linear-gradient(135deg, #e63946, #f4a261);
+}
+.fsc.fs-natal {
+  background: linear-gradient(135deg, #14532d, #b91c1c);
+}
+.fsc.fs-carnaval {
+  background: linear-gradient(135deg, #7b2cbf, #f4c20d);
+}
+.fsc.fs-queima {
+  background: linear-gradient(135deg, #111827, #1d3557);
+}
+.fsc.fs-serralves {
+  background: linear-gradient(135deg, #2f7d32, #ff9ec7);
+}
+.fsc.fs-vinho {
+  background: linear-gradient(135deg, #5b1f4a, #a33557);
+}
+.fsc.fs-ano {
+  background: linear-gradient(135deg, #0b1026, #d4af37);
+}
+.fsh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fsh em {
+  font-style: normal;
+  font-size: 30px;
+}
+.fsh > div,
+.fsh > span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.fsh small {
+  font-size: 12px;
+  opacity: 0.9;
+}
+.fsh b {
+  font-size: 18px;
+}
+.fsh i {
+  font-style: normal;
+  font-size: 22px;
+}
+.fsb {
+  border: 0;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  border-radius: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 20px;
+}
+.fsx {
+  display: block;
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.95;
+}
+.fst,
+.fsok {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.fsg {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fsg li {
+  font-size: 13px;
+}
+.fsg i {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  margin-top: 3px;
+}
+.fsg s {
+  display: block;
+  height: 100%;
+  background: #ffd166;
+}
+.fsl {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.fsl i {
+  font-style: normal;
+  color: var(--mut);
+}
+.fsll {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 58vh;
+  overflow: auto;
+}
+.fsll > li {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  position: relative;
+}
+.fsll > li.on {
+  border-color: #f4a261;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #f4a261 30%, transparent);
+}
+.fsll em {
+  font-style: normal;
+  font-size: 26px;
+}
+.fsll div {
+  flex: 1;
+  min-width: 0;
+}
+.fsll b {
+  font-size: 15px;
+}
+.fsll small {
+  display: block;
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.fsll p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.fsll .fsg li {
+  color: var(--ink);
+}
+.fsll .fsg i {
+  background: color-mix(in srgb, var(--mut) 20%, transparent);
+}
+.fsgt {
+  color: var(--mut);
+}
+.fstr {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-style: normal;
+  font-size: 18px;
+}
+.fstrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fstrl span {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+/* entradas dos cenários 2D */
+.w2in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  min-height: 56px;
+  border-radius: 16px;
+  border: 0;
+  font: inherit;
+  color: #fff;
+  background: linear-gradient(135deg, #1d2540, #3a2a63);
+  box-shadow: var(--sh);
+}
+.w2in em {
+  font-style: normal;
+  font-size: 26px;
+}
+.w2in span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.w2in b {
+  font-size: 15.5px;
+}
+.w2in small {
+  font-size: 12.5px;
+  color: #c9cee0;
+}
+.w2in i {
+  font-style: normal;
+  font-size: 22px;
+  color: #ffd166;
+}
+.w2bsr .bb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 17px;
+  line-height: 1.1;
+}
+.w2bsr .bb small {
+  font-size: 9.5px;
+  color: #ffd166;
+  letter-spacing: 1px;
+}
+.w2fx {
+  margin: 2px 0 6px;
+  padding: 0;
+  list-style: none;
+  color: #e6e9f5;
+  font-size: 13px;
+}
+.w2warn {
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(230, 57, 70, 0.25);
+  color: #ffd1d1;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.w2qgs {
+  margin: 2px 0 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #ffe7a6;
+}
+.w2qgs b {
+  color: #ffd166;
+  margin-left: 6px;
+}
+.w2qgs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.w2susb {
+  flex: 1;
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.w2susb s {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ffd166, #f4a261);
+  transition: width 0.15s linear;
+}
+.w2susb.hot s {
+  background: linear-gradient(90deg, #f4a261, #e63946);
+}
+.fsd,
+.setd {
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 18px 14px 14px;
+  width: min(100%, 520px);
+  align-items: stretch;
+  gap: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.fsd .hti,
+.setd .hti {
+  margin: 0;
+}
+.fsd .hp,
+.setd .hp {
+  margin: 0;
+  color: var(--mut);
+  font-size: 13.5px;
+}
+.fsd .dact,
+.setd .dact {
+  justify-content: center;
+}
+.pkc .pkpity {
+  color: rgba(255, 255, 255, 0.86);
+}

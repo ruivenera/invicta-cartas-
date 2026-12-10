@@ -561,6 +561,9 @@
   function pbUI() {
     if (!$("openBtn")) return;
     pbDay();
+    try {
+      ptyShop();
+    } catch (e) {}
     const n = PB.n,
       g = PB.g;
     $("openBtn").innerHTML = n ? `🎴 Abrir pacote <b class="pkn">${n}</b>` : "🎴 Ganhar pacotes";

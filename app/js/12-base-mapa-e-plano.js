@@ -207,7 +207,7 @@
   function baseUI() {
     const el = $("baseBox");
     if (!el) return;
-    el.innerHTML = `${dfCard()}${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
+    el.innerHTML = `${dfCard()}<button class="w2in" data-w2go="base"><em>🚪</em><span><b>Entrar na base</b><small>Anda pelas salas, vê o cão e a Velha Guarda e melhora tudo lá dentro</small></span><i aria-hidden="true">›</i></button>${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
   }
   function baseUp(k) {
     const v = (BS.lv || {})[k] || 0;

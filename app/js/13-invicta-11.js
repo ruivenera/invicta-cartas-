@@ -143,6 +143,11 @@
       fd = fp.filter((x) => x[3]()).length;
     $("cfgFpN").textContent = FP.done ? "🧭 Primeiros passos concluídos." : `🧭 Primeiros passos: ${fd} de ${fp.length}. Prémio no fim: 1 Pacote Dourado e 2 000 €.`;
     $("cfgV").textContent = `Invicta ${APPV} · Temporada 1 · ${D.length} cartas`;
+    try {
+      cfg163();
+    } catch (e) {
+      errLog("cfg163: " + e.message, e.stack);
+    }
     diagUI();
     cfgBkUI();
   }

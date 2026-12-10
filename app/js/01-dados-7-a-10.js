@@ -2685,7 +2685,7 @@
       id: "queima",
       e: "🎓",
       n: "Queima das Fitas",
-      on: (d) => d.getMonth() === 4 && d.getDate() <= 10,
+      on: (d) => fsIs("queima", d),
       v: 5,
       z: ["Parque da Cidade", "Baixa", "Paranhos"],
       x: "Capas negras por todo o lado",
@@ -2722,6 +2722,10 @@
       x: "O centro comercial a abarrotar",
     },
     { id: "hallo", e: "🎃", n: "Halloween", on: (d) => d.getMonth() === 9 && d.getDate() === 31, v: 3, x: "Toda a gente de máscara" },
+    /* Invicta 16.3: as datas vêm do calendário de festas */
+    { id: "carnaval", e: "🎭", n: "Carnaval", on: (d) => fsIs("carnaval", d), v: 5, x: "Toda a gente mascarada" },
+    { id: "serralves", e: "🌳", n: "Serralves em Festa", on: (d) => fsIs("serralves", d), v: 4, z: ["Boavista", "Foz", "Parque da Cidade"], x: "Multidões no parque" },
+    { id: "vinho", e: "🍷", n: "Dia do Vinho do Porto", on: (d) => fsIs("vinho", d), v: 5, z: ["Gaia", "Ribeira"], x: "Provas nas caves de Gaia" },
   ];
   const WXT = {
     sol: ["☀️", "Sol"],

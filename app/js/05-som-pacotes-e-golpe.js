@@ -61,7 +61,7 @@
     o.frequency.setValueAtTime(f, t0);
     g.gain.setValueAtTime(v || 0.07, t0);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-    o.connect(g).connect(a.destination);
+    o.connect(g).connect(fxOut(a));
     o.start(t0);
     o.stop(t0 + d + 0.03);
   }
@@ -78,7 +78,7 @@
     fl.frequency.value = 1800;
     s.buffer = b;
     g.gain.value = v || 0.12;
-    s.connect(fl).connect(g).connect(a.destination);
+    s.connect(fl).connect(g).connect(fxOut(a));
     s.start();
   }
   const SFX = {
@@ -1292,7 +1292,7 @@
     if (!k || !cnt[c.i] || euros < k.eur) return false;
     return po ? POUP[c.r] > 0 && PO >= poCost(c) : (cnt[c.i] || 0) - 1 >= k.dup;
   };
-  const bInc = (c) => Math.round(c.bz.inc * ECO_INC * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * znInc(c) * bzStaffMult(c) * w2ObMult(c));
+  const bInc = (c) => Math.round(c.bz.inc * ECO_INC * (1 + 0.2 * (lvl(c) - 1)) * mgrMult(c) * znInc(c) * bzStaffMult(c) * w2ObMult(c) * fsInc(c));
   function upgUI(c) {
     const l = lvl(c),
       k = upCost(c);

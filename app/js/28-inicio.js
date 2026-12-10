@@ -95,6 +95,9 @@
     return L.sort((a, b) => b.pr - a.pr).slice(0, 4);
   }
   function nowUI() {
+    try {
+      fsUI();
+    } catch (e) {}
     const el = $("nowBox");
     if (!el) return;
     const L = nowList();

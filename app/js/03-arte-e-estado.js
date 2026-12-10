@@ -995,6 +995,17 @@
     ["nts", "🎄", "Natal na Invicta", (c) => c.f === "NT", "+2% em todos os golpes, para sempre"],
     ["t1s", "🏆", "Tesouro da Invicta", (c) => c.t1 && c.cap, "+3% em todos os golpes, para sempre"],
     ["hv", "🔫", "Arsenal pesado", (c) => ["Espingarda G3 da Tropa", "Pistola Glok 17", "Caçadeira do Avô", "Pistola de Bolso"].includes(c.nm), "+2% em todos os golpes"],
+    /* Invicta 16.3: mais coleções, cada uma com +1% nos golpes e um prémio quando a completas */
+    ["hwd", "🎬", "Hollywood na Invicta", (c) => c.f === "H", "+1% em todos os golpes", 1],
+    ["her", "🦸", "Heróis da Invicta", (c) => c.f === "S", "+1% em todos os golpes", 1],
+    ["nox", "🪩", "Noite da Invicta", (c) => c.f === "N", "+1% em todos os golpes", 1],
+    ["aca", "🎓", "Académicos", (c) => c.f === "U", "+1% em todos os golpes", 1],
+    ["crv", "🐦‍⬛", "Os Corvos", (c) => c.f === "R", "+1% em todos os golpes", 1],
+    ["alf", "🚋", "Os Alfacinhas", (c) => c.f === "lx", "+1% em todos os golpes", 1],
+    ["cpp", "🍷", "A Confraria das Pipas", (c) => c.f === "CP", "+1% em todos os golpes", 1],
+    ["lob", "🐺", "Os Lobos da Lota", (c) => c.f === "LL", "+1% em todos os golpes", 1],
+    ["lei", "🚓", "Lei & Ordem", (c) => c.f === "L", "+2% em todos os golpes", 2],
+    ["sjj", "🎆", "Noite de São João", (c) => /São João|Manjeric|Sardinha Assada/.test(c.nm) && !c.ed && !c.hx, "+1% em todos os golpes", 1],
   ];
   const setOn = (k) => {
     const s = SETS.find((x) => x[0] === k);

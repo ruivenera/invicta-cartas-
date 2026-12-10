@@ -51,14 +51,16 @@
       const N = ngL()[i];
       if (!N) return;
       if (!ngKnown(N)) return toast(`❔ Ainda não conheces o negociante de ${N.z}. Compra um negócio lá ou junta 3 cartas desta zona.`);
-    } else {
+    } else if (k === "qg") {
+      if (!gqOf(i) || !qgKnown(i)) return toast("🏴 Ainda não sabes onde fica este QG.");
+    } else if (k === "biz" || k === "cave") {
       const c = D[i];
       if (!c || c.kind !== "brand") return;
       if (!biz[i]) return toast(`O ${c.nm} ainda não é teu.`);
       if (k === "cave" && !hasCave(c)) k = "biz";
     }
     const d = w2Dlg();
-    ["dBiz", "dNeg"].forEach((id) => {
+    ["dBiz", "dNeg", "dQG"].forEach((id) => {
       if ($(id) && $(id).open) {
         W2noAg = Date.now() + 400;
         $(id).close();
@@ -108,6 +110,9 @@
       W2.S = null;
     }
     try {
+      muScene(null);
+    } catch (e) {}
+    try {
       hud();
       if (typeof zone === "function") zone();
     } catch (e) {}
@@ -131,6 +136,9 @@
     }, 240);
   }
   function w2Mk(k, i, de) {
+    if (k === "base") return w2Base(de);
+    if (k === "qg") return w2Qg(i, de);
+    if (k === "esq") return w2Esq(de);
     return k === "cave" ? w2Cave(i, de) : k === "neg" ? w2Neg(i, de) : w2Biz(i, de);
   }
   function w2Load(k, i, de) {
@@ -148,6 +156,9 @@
     w2Money();
     w2Size();
     w2Home();
+    try {
+      muScene(S);
+    } catch (e) {}
   }
   /* depois de uma janela de gestão fechar, volta a montar a sala sem tirar a personagem do sítio */
   function w2Again() {
@@ -157,8 +168,8 @@
       px = Math.round(me.x),
       py = Math.round(me.y),
       d0 = me.d;
-    if (S.k !== "neg" && !biz[S.i]) return w2Close();
-    const N = w2Mk(S.k, S.k === "neg" ? S.ng : S.i, "fica");
+    if ((S.k === "biz" || S.k === "cave") && !biz[S.i]) return w2Close();
+    const N = w2Mk(S.k, S.k === "neg" ? S.ng : S.k === "qg" ? S.gk : S.i, "fica");
     if (px >= 0 && py >= 0 && px < N.W && py < N.H && !N.blk[py * N.W + px]) {
       N.me.x = px;
       N.me.y = py;
@@ -831,6 +842,9 @@
       x.fillRect(bx - 3, W2WT + fh, 3, W2BB);
       x.fillRect(bx + bw, W2WT + fh, 3, W2BB);
     }
+    try {
+      fsDeco(x, S);
+    } catch (e) {}
     S.bg = cv;
   }
   function w2BackWall(x, X, w, wl, wb, q) {
@@ -1315,7 +1329,7 @@
     for (const ch of S.ch) if (!ch.hid) L.push(ch);
     L.sort((a, b) => (a.k ? (a.y + 0.62) * W2T : (a.y + a.h + (a.zk || 0)) * W2T) - (b.k ? (b.y + 0.62) * W2T : (b.y + b.h + (b.zk || 0)) * W2T));
     for (const e of L) {
-      if (e.k) w2Pers(x, e, t);
+      if (e.k) (e.drw ? e.drw(x, e, t) : w2Pers(x, e, t));
       else if (e.an) e.dr(x, e, t);
       else {
         if (!e.spr) w2Spr(e);

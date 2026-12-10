@@ -31,7 +31,7 @@
     return ({ Comum: 1, Rara: 2, Épica: 3, Lendária: 4, Mítica: 4 }[f.r] || 1) + (PORTO.includes(f.nm) ? 1 : 0) + (setOn("pf") ? 2 : 0);
   }
   function setB() {
-    return (setOn("vf") ? 3 : 0) + (setOn("pl") ? 2 : 0) + (setOn("hv") ? 2 : 0) + (setOn("vgs") ? 3 : 0) + (setOn("nts") ? 2 : 0) + (setOn("t1s") ? 3 : 0);
+    return (setOn("vf") ? 3 : 0) + (setOn("pl") ? 2 : 0) + (setOn("hv") ? 2 : 0) + (setOn("vgs") ? 3 : 0) + (setOn("nts") ? 2 : 0) + (setOn("t1s") ? 3 : 0) + SETS.reduce((a, s) => a + (typeof s[5] === "number" && setOn(s[0]) ? s[5] : 0), 0);
   }
   function insKnow() {
     const b = D.find((c) => c.nm === "Brás Cardoso");
@@ -497,11 +497,13 @@
   }
   /* --- coleções com bónus --- */
   function setsHTML() {
-    return `<h3 class="hq">🧩 Coleções com bónus</h3><div class="sets">${SETS.map(([k, e, n, f, d]) => {
+    const P = ST.setp || {};
+    return `<h3 class="hq">🧩 Coleções com bónus</h3><p class="setn">Toca numa coleção para veres as cartas que faltam. Cada coleção completa dá 1 Pacote Dourado e 2 000 €.</p><div class="sets">${SETS.map(([k, e, n, f, d]) => {
       const l = D.filter(f),
         h = l.filter((c) => cnt[c.i]).length,
-        ok = l.length && h === l.length;
-      return `<div class="set ${ok ? "on" : ""}"><b>${e} ${esc(n)}</b><small>${h}/${l.length} · ${esc(d)}</small><i><s style="width:${l.length ? Math.round((h / l.length) * 100) : 0}%"></s></i></div>`;
+        ok = l.length && h === l.length,
+        near = !ok && l.length && h / l.length >= 0.75;
+      return `<button class="set ${ok ? "on" : ""} ${near ? "near" : ""}" data-setk="${k}"><b>${e} ${esc(n)}</b><small>${h}/${l.length} · ${esc(d)}${ok && P[k] ? " · 🏅" : near ? ` · faltam ${l.length - h}` : ""}</small><i><s style="width:${l.length ? Math.round((h / l.length) * 100) : 0}%"></s></i></button>`;
     }).join("")}</div>`;
   }
   /* --- eventos --- */
