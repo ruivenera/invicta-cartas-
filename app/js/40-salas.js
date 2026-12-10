@@ -898,6 +898,7 @@
       gin: ["Hoje é dia de pernas.", "Mais uma série e vou embora.", "Quem é que deixou os pesos no chão?"],
       escr: ["Tenho marcação às três.", "Posso falar com o responsável?", "Isto aqui é chique, hã?"],
       fora: ["Que dia bonito!", "Alguém trouxe as bifanas?", "Isto é que é vida."],
+      neg: ["Isto caiu de algum camião?", "Tens disto em tamanho maior?", "O patrão está?", "Pago em notas pequenas.", "Não vi nada. Não estive aqui.", "Há desconto para amigos?"],
       obra: ["Mercadoria pronta, chefe.", "Cuidado, que a PJ anda a rondar.", "A carrinha está pronta quando quiseres.", "Mais uma caixa e fechamos o turno.", "Lá em cima ninguém sabe disto."],
     }[k];
   }
@@ -939,7 +940,10 @@
       if (s.reg && S.regCh) {
         c.wt = 2.5;
         setTimeout(() => {
-          if (W2 && W2.S === S && S.regCh) w2Say(S.regCh, `São ${2 + Math.floor(Math.random() * 18)} €, obrigado!`, 2);
+          if (!W2 || W2.S !== S || !S.regCh) return;
+          w2Say(S.regCh, S.k === "neg" ? w2Rnd(["Volta amanhã, que há mais.", "Isto não saiu daqui, entendido?", "Paga em notas pequenas."]) : `São ${2 + Math.floor(Math.random() * 18)} €, obrigado!`, 2);
+          const o = S.objs.find((q) => q.id === "caixa" || q.id === "balanca");
+          if (o) w2Coins(w2X(o.x) + 16, w2Y(o.y) - 16, 3);
         }, 700);
       }
     };
@@ -1336,6 +1340,7 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
           return w2Info(o);
         }
         collect(c.i);
+        hapt("forte");
         const px = w2X(o.x) + 16,
           py = w2Y(o.y) - 20;
         w2Pop(px, py, "+" + eur(p));
@@ -1389,6 +1394,7 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
         e0 = euros;
       launder(c.i);
       if (euros > e0) {
+        hapt("medio");
         const o = S.objs.find((q) => q.id === "cofre");
         w2Pop(w2X(o.x) + 16, w2Y(o.y) - 24, "+" + eur(euros - e0), "#7CFC9A");
         w2Pop(w2X(o.x) + 16, w2Y(o.y) - 8, "−" + eur(Math.floor(s0 - sujo)) + " sujos", "#ffb3b3");

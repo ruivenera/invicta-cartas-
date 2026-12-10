@@ -124,6 +124,7 @@
       pk: packs || 0,
       own: famBits(),
       dup: famDup().slice(0, 400),
+      wl: wlList().slice(0, 20),
       wk: famWk(),
       v: APPV,
       top: Object.entries(US)

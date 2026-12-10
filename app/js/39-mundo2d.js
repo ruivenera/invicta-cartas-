@@ -21,7 +21,7 @@
     d.id = "dW2";
     d.className = "w2d";
     d.setAttribute("aria-label", "Sala do negócio");
-    d.innerHTML = `<div class="w2"><header class="w2h"><button class="w2x" data-w2a="sair" aria-label="Sair da sala">‹</button><div class="w2t"><b id="w2Ti"></b><small id="w2Su"></small></div><div class="w2m"><span id="w2E"></span><span id="w2S"></span></div></header><div class="w2c" id="w2C"><canvas id="w2Cv" aria-label="Sala desenhada. Toca para andar."></canvas><div class="w2f" id="w2F"></div></div><section class="w2p" id="w2P" aria-live="polite"></section></div>`;
+    d.innerHTML = `<div class="w2"><header class="w2h"><button class="w2x" data-w2a="sair" aria-label="Sair da sala">‹</button><div class="w2t"><b id="w2Ti"></b><small id="w2Su"></small></div><button class="w2x w2tr" data-w2a="troca" aria-label="Ir para outro negócio">⇄</button><div class="w2m"><span id="w2E"></span><span id="w2S"></span></div></header><div class="w2c" id="w2C"><canvas id="w2Cv" aria-label="Sala desenhada. Toca para andar."></canvas><div class="w2f" id="w2F"></div></div><section class="w2p" id="w2P" aria-live="polite"></section></div>`;
     document.body.appendChild(d);
     d.addEventListener("cancel", (e) => {
       e.preventDefault();
@@ -44,17 +44,26 @@
       });
     return d;
   }
-  /* abre uma sala: k = "biz" ou "cave"; de = por onde se entra (porta, alcapao, escada, tunel:i) */
+  /* abre uma sala: k = "biz", "cave" ou "neg" (loja de um negociante, i = índice do negociante);
+     de = por onde se entra (porta, alcapao, escada, tunel:i) */
   function w2Open(k, i, de) {
-    const c = D[i];
-    if (!c || c.kind !== "brand") return;
-    if (!biz[i]) return toast(`O ${c.nm} ainda não é teu.`);
-    if (k === "cave" && !hasCave(c)) k = "biz";
-    const d = w2Dlg();
-    if ($("dBiz") && $("dBiz").open) {
-      W2noAg = Date.now() + 400;
-      $("dBiz").close();
+    if (k === "neg") {
+      const N = ngL()[i];
+      if (!N) return;
+      if (!ngKnown(N)) return toast(`❔ Ainda não conheces o negociante de ${N.z}. Compra um negócio lá ou junta 3 cartas desta zona.`);
+    } else {
+      const c = D[i];
+      if (!c || c.kind !== "brand") return;
+      if (!biz[i]) return toast(`O ${c.nm} ainda não é teu.`);
+      if (k === "cave" && !hasCave(c)) k = "biz";
     }
+    const d = w2Dlg();
+    ["dBiz", "dNeg"].forEach((id) => {
+      if ($(id) && $(id).open) {
+        W2noAg = Date.now() + 400;
+        $(id).close();
+      }
+    });
     if (!d.open) {
       try {
         d.showModal();
@@ -121,8 +130,11 @@
       });
     }, 240);
   }
+  function w2Mk(k, i, de) {
+    return k === "cave" ? w2Cave(i, de) : k === "neg" ? w2Neg(i, de) : w2Biz(i, de);
+  }
   function w2Load(k, i, de) {
-    const S = k === "cave" ? w2Cave(i, de) : w2Biz(i, de);
+    const S = w2Mk(k, i, de);
     W2.S = S;
     W2.k0 = 0;
     W2.pops = [];
@@ -145,8 +157,8 @@
       px = Math.round(me.x),
       py = Math.round(me.y),
       d0 = me.d;
-    if (!biz[S.i]) return w2Close();
-    const N = S.k === "cave" ? w2Cave(S.i, "fica") : w2Biz(S.i, "fica");
+    if (S.k !== "neg" && !biz[S.i]) return w2Close();
+    const N = w2Mk(S.k, S.k === "neg" ? S.ng : S.i, "fica");
     if (px >= 0 && py >= 0 && px < N.W && py < N.H && !N.blk[py * N.W + px]) {
       N.me.x = px;
       N.me.y = py;
@@ -327,7 +339,7 @@
   /* ---------- pessoas ---------- */
   function w2LookC(c) {
     const L = c.lk || {};
-    return { sk: L.sk || SK[L.s] || SK[1], hc: L.hc || "#2a1a10", o: L.o || "#38507a", h: L.h || "short", b: L.b || "", fem: FEM.has(c.nm), p: L.pol === "army" ? "#3b4320" : "" };
+    return { sk: L.sk || SK[L.s] || SK[1], hc: L.hc || "#2a1a10", o: L.o || "#38507a", h: L.h || "short", b: L.b || "", fem: FEM.has(c.nm), p: L.pol === "army" ? "#3b4320" : "", a: L.a || [], t: L.t || "", tc: L.tc || "" };
   }
   function w2LookR(sd) {
     let s = (sd * 9301 + 49297) % 233280;
@@ -593,6 +605,8 @@
     if (a === "casa") return w2Home();
     if (W2.busy) return;
     sfx("click");
+    if (a === "troca") return w2TrocaPan();
+    if (a.startsWith("troca:")) return w2Troca(+a.slice(6));
     try {
       if (W2.S.btn) W2.S.btn(a, b);
     } catch (er) {
@@ -762,6 +776,25 @@
         x.fillRect(X, Y, 2, W2BB);
         x.fillRect(X, Y, W2T, 3);
         x.fillRect(X, Y + W2BB - 3, W2T, 3);
+      }
+    }
+    /* luz do dia a entrar pelas montras */
+    if (S.fach && !S.nt) {
+      for (let q = 0; q < S.W; q++) {
+        if (S.door && S.door.includes(q)) continue;
+        const X = w2X(q),
+          Y = W2WT + fh,
+          g4 = x.createLinearGradient(0, Y, 0, Y - 70);
+        g4.addColorStop(0, "rgba(255,246,214,.16)");
+        g4.addColorStop(1, "rgba(255,246,214,0)");
+        x.fillStyle = g4;
+        x.beginPath();
+        x.moveTo(X + 3, Y);
+        x.lineTo(X + W2T - 3, Y);
+        x.lineTo(X + W2T + 10, Y - 70);
+        x.lineTo(X + 14, Y - 70);
+        x.closePath();
+        x.fill();
       }
     }
     if (S.door) {
@@ -1469,6 +1502,27 @@
       x.closePath();
       x.fill();
     }
+    const AC = L.a || [];
+    if (d !== 3 && (AC.includes("chain") || AC.includes("silver") || AC.includes("rolex"))) {
+      x.strokeStyle = AC.includes("silver") ? "#d9dde2" : "#e2b84a";
+      x.lineWidth = 1.1;
+      x.beginPath();
+      x.arc(side ? fl * 1 : 0, -19, 3.6, Math.PI * 0.15, Math.PI * 0.85);
+      x.stroke();
+    }
+    if (d === 0 && (AC.includes("badge") || AC.includes("emblem"))) {
+      x.fillStyle = "#e2b84a";
+      x.beginPath();
+      x.arc(-3.6, -15.5, 1.5, 0, Math.PI * 2);
+      x.fill();
+    }
+    if (d === 0 && AC.includes("steth")) {
+      x.strokeStyle = "#9aa3ad";
+      x.lineWidth = 0.9;
+      x.beginPath();
+      x.arc(0, -17, 3.4, 0.1, Math.PI - 0.1);
+      x.stroke();
+    }
     /* braços */
     x.fillStyle = ac;
     if (!side) {
@@ -1577,6 +1631,35 @@
         x.ellipse(hx + fl * 3.2, hy + 0.8, 1, 1.4, 0, 0, Math.PI * 2);
         x.fill();
       }
+      if (AC.includes("shades") || AC.includes("mask")) {
+        x.fillStyle = AC.includes("mask") ? "#1b1b22" : "#111318";
+        if (side) x.fillRect(hx + fl * 1.2 - 1.6, hy - 0.4, 4.2, 2.4);
+        else {
+          x.fillRect(hx - 5.2, hy - 0.2, 4.2, 2.6);
+          x.fillRect(hx + 1, hy - 0.2, 4.2, 2.6);
+          x.fillRect(hx - 1, hy + 0.2, 2, 0.9);
+        }
+        x.fillStyle = "rgba(255,255,255,.35)";
+        if (!side) x.fillRect(hx - 4.6, hy + 0.2, 1.4, 0.8);
+      } else if (AC.includes("glasses")) {
+        x.strokeStyle = "#2b2f3a";
+        x.lineWidth = 0.8;
+        x.beginPath();
+        if (side) x.arc(hx + fl * 3.1, hy + 0.8, 1.9, 0, Math.PI * 2);
+        else {
+          x.arc(hx - 2.6, hy + 0.8, 2, 0, Math.PI * 2);
+          x.moveTo(hx + 4.6, hy + 0.8);
+          x.arc(hx + 2.6, hy + 0.8, 2, 0, Math.PI * 2);
+        }
+        x.stroke();
+      }
+      if (!side && (AC.includes("hoops") || AC.includes("pearl") || AC.includes("pstud") || AC.includes("stud"))) {
+        x.fillStyle = AC.includes("pearl") ? "#f4f1ea" : "#e2b84a";
+        x.beginPath();
+        x.arc(hx - 7.3, hy + 3.2, AC.includes("hoops") ? 1.4 : 0.9, 0, Math.PI * 2);
+        x.arc(hx + 7.3, hy + 3.2, AC.includes("hoops") ? 1.4 : 0.9, 0, Math.PI * 2);
+        x.fill();
+      }
       if (L.b) {
         x.fillStyle = shade(hc, 0.95);
         x.globalAlpha = L.b === "stub" || L.b === "trim" ? 0.5 : 0.92;
@@ -1591,5 +1674,59 @@
         x.globalAlpha = 1;
       }
     }
+    if (L.t) w2Chapeu(x, L.t, L.tc || "#2b2f3a", hx, hy, d, fl, side);
+    if ((L.a || []).includes("flor") && d !== 3) {
+      x.fillStyle = "#e63946";
+      x.beginPath();
+      x.arc(hx + (side ? -fl * 4 : 5), hy - 5, 1.8, 0, Math.PI * 2);
+      x.fill();
+    }
     x.restore();
+  }
+  function w2Chapeu(x, t, c, hx, hy, d, fl, side) {
+    const bx = side ? fl * 4.5 : 0,
+      by = d === 3 ? -1.5 : 2.5;
+    if (t === "chef") {
+      x.fillStyle = "#f8f8f6";
+      w2RR(x, hx - 6, hy - 15, 12, 9, 4);
+      x.fill();
+      x.fillRect(hx - 7, hy - 7.5, 14, 3);
+      return;
+    }
+    if (t === "santa") {
+      x.fillStyle = "#c1121f";
+      x.beginPath();
+      x.moveTo(hx - 7.5, hy - 5);
+      x.quadraticCurveTo(hx, hy - 16, hx + 8 * (side ? -fl : 1), hy - 9);
+      x.lineTo(hx + 7.5, hy - 5);
+      x.fill();
+      x.fillStyle = "#fff";
+      x.fillRect(hx - 8, hy - 6, 16, 2.6);
+      x.beginPath();
+      x.arc(hx + 8 * (side ? -fl : 1), hy - 9, 1.8, 0, Math.PI * 2);
+      x.fill();
+      return;
+    }
+    if (t === "band" || t === "wrap") {
+      x.fillStyle = c;
+      x.fillRect(hx - 7.9, hy - 4.6, 15.8, t === "wrap" ? 5 : 2.4);
+      return;
+    }
+    x.fillStyle = c;
+    x.beginPath();
+    if (t === "beanie") x.ellipse(hx, hy - 5, 8.3, 6.2, 0, Math.PI, 0);
+    else if (t === "beret") x.ellipse(hx + (side ? 0 : 1.5), hy - 6.5, 8.8, 3.6, -0.15, 0, Math.PI * 2);
+    else x.ellipse(hx, hy - 4.6, 8.2, 5.2, 0, Math.PI, 0);
+    x.fill();
+    if (t === "cap" || t === "kepi" || t === "capt" || t === "flat") {
+      x.fillStyle = shade(c, 0.78);
+      if (d === 0) x.fillRect(hx - 6.5, hy - 5 + by - 2.5, 13, 2.4);
+      else if (side) x.fillRect(hx + bx - 1, hy - 5.2, 7 * fl, 2.2);
+      if (t === "capt" || t === "kepi") {
+        x.fillStyle = t === "capt" ? "#f4f1ea" : c;
+        x.fillRect(hx - 7.5, hy - 10.5, 15, 3.5);
+        x.fillStyle = "#e2b84a";
+        if (d === 0) x.fillRect(hx - 1.2, hy - 9.5, 2.4, 2);
+      }
+    }
   }

@@ -225,7 +225,7 @@
     box.innerHTML = `<div class="famd fpf"><div class="fph"><span class="famav">${esc(m.av || "🙂")}</span><div><h2 class="hti">${esc(m.nm)}${me ? " (tu)" : ""}${m.pid === j.dono ? " 👑" : ""}</h2><small>${esc(rk ? rk[1] : "Carteirista")} · nível ${+p.lv || 1} · ${me ? "agora" : famAgo(m.t)}</small></div></div>
   <div class="fpgb"><div class="fpbt"><b>🎴 ${n}/${N}</b><span>cartas na coleção · ${pc}%</span></div><i><s style="width:${pc}%"></s></i></div>
   <div class="fpst">${stat("🎯", "golpes ganhos", (+p.gw || 0) + (p.ga ? `/${+p.ga}` : ""))}${stat("⭐", "estrelas nos golpes", +p.gs || 0)}${stat("📈", "reputação", (+p.rep || 0).toLocaleString("pt-PT"))}${stat("🎴", "pacotes abertos", +p.pk || 0)}${stat("🏪", "negócios", +p.nb || 0)}${stat("⚔️", "duelos", `${dw}V ${dlo}D`)}${stat("🔁", "repetidas", (p.dup || []).length)}${stat("✨", "XP da temporada", +p.xp || 0)}</div>
-  <h3 class="hq">🎯 Cartas mais usadas</h3>${
+  ${wlFamHTML(p, me)}<h3 class="hq">🎯 Cartas mais usadas</h3>${
     top.length
       ? `<div class="fptop">${top
           .map(([i, u]) => {

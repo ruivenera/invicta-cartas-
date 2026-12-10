@@ -187,13 +187,15 @@
     if (!$("foil") || PK.torn) return;
     PK.torn = 1;
     sfx("tear");
+    hapt("medio");
+    pkOrd();
     $("foil").classList.add("torn");
     setTimeout(
       () => {
         $("pack").innerHTML = PK.got
           .map(
             (c, k) =>
-              `<div class="slot"><div class="f3" data-k="${k}" role="button" tabindex="0" aria-label="Revelar carta ${k + 1}"><div class="f3i"><div class="f3b">${cardBack()}</div><div class="f3f">${front(c)}</div></div></div><span class="new" id="nw${k}"></span></div>`,
+              `<div class="slot ${pkPrev(c)}"><div class="f3" data-k="${k}" role="button" tabindex="0" aria-label="Revelar carta ${k + 1}"><div class="f3i"><div class="f3b">${cardBack()}</div><div class="f3f">${front(c)}</div></div></div><span class="new" id="nw${k}"></span></div>`,
           )
           .join("");
         $("revAll").hidden = false;
@@ -208,7 +210,14 @@
       b = document.querySelector(`.f3[data-k="${k}"]`);
     b.classList.add("on", "fx-" + c.r);
     b.closest(".slot").classList.add("fx-" + c.r);
-    $("nw" + k).textContent = (PK.shy && PK.shy[k] ? "✨ Brilhante! " : "") + (PK.isNew[k] ? "🆕 Nova!" : "Repetida");
+    const wl = wlHas(c.i);
+    $("nw" + k).textContent = (PK.shy && PK.shy[k] ? "✨ Brilhante! " : "") + (wl ? "⭐ Da tua lista! " : "") + (PK.isNew[k] ? "🆕 Nova!" : "Repetida");
+    if (wl) {
+      ST.wl = (ST.wl || []).filter((x) => x !== c.i);
+      confetti(false);
+    }
+    b.closest(".slot").classList.remove("pv-e", "pv-l", "pv-m");
+    hapt(c.r === "Mítica" || c.r === "Lendária" ? "forte" : c.r === "Épica" ? "medio" : "leve");
     if (PK.shy && PK.shy[k]) {
       b.closest(".slot").classList.add("shy");
       confetti(false);
@@ -337,7 +346,13 @@
       note("O primeiro prémio diário chega amanhã: 1 Pacote Dourado. A partir daí há dinheiro todos os dias e um pacote grátis de 3 em 3 dias.");
       return;
     }
-    DY.s = DY.d === yest() ? (DY.s || 0) + 1 : 1;
+    let salvo = false;
+    if (DY.d === yest()) DY.s = (DY.s || 0) + 1;
+    else if (DY.d === dyAnte() && dyGrace()) {
+      DY.s = (DY.s || 0) + 1;
+      DY.gr = today();
+      salvo = true;
+    } else DY.s = 1;
     DY.d = today();
     const v = 250 * Math.min(DY.s, 7);
     euros += v;
@@ -362,9 +377,9 @@
     hud();
     dailyBtn();
     todayUI();
-    note(pk ? `Dia ${DY.s} seguido: o pacote grátis (3 cartas) e +${eur(v)}. O próximo pacote chega daqui a 3 dias.` : `Dia ${DY.s} seguido: +${eur(v)}. O próximo pacote grátis chega daqui a ${dyPackLeft()} ${dyPackLeft() === 1 ? "dia" : "dias"}.`);
     sfx("coin");
     if (pk) useNormal();
+    dyShow(v, pk, salvo);
   }
   /* ---------- golpe jogável: seis fases, minijogos e animação ---------- */
   const APP = {

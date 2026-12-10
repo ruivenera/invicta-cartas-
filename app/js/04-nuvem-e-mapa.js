@@ -199,6 +199,7 @@
     }
     cur = i;
     favBtn(i);
+    wlBtn(i);
     $("favB").hidden = $("phB").hidden = !cnt[i];
     $("phX").hidden = !PH.has(i);
     $("upg").innerHTML = cnt[i] ? upgUI(c) : "";

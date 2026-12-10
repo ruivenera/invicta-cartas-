@@ -20,7 +20,7 @@
     return D.filter((c) => inCat(c) && afOk(c) && (!q || nq9(cnt[c.i] ? c.nm + " " + c.nk + " " + c.role : c.role).includes(q)));
   }
   function ownOk(c) {
-    return OWN === "have" ? !!cnt[c.i] : OWN === "miss" ? !cnt[c.i] : OWN === "shiny" ? !!(SH[c.i] && cnt[c.i]) : true;
+    return OWN === "have" ? !!cnt[c.i] : OWN === "miss" ? !cnt[c.i] : OWN === "shiny" ? !!(SH[c.i] && cnt[c.i]) : OWN === "want" ? wlHas(c.i) && !cnt[c.i] : true;
   }
   function ownUI() {
     const el = $("own");
@@ -31,12 +31,14 @@
         have: l.filter((c) => cnt[c.i]).length,
         miss: l.filter((c) => !cnt[c.i]).length,
         shiny: l.filter((c) => SH[c.i] && cnt[c.i]).length,
+        want: l.filter((c) => wlHas(c.i) && !cnt[c.i]).length,
       };
     el.innerHTML = [
       ["all", "📚 Todas"],
       ["have", "✅ Tenho"],
       ["miss", "❔ Faltam"],
       ["shiny", "✨ Brilhantes"],
+      ["want", "⭐ Desejos"],
     ]
       .map(([k, t]) => `<button data-own="${k}" aria-pressed="${OWN === k}"><span>${t}</span><b>${n[k]}</b></button>`)
       .join("");

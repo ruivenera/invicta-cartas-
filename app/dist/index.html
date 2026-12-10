@@ -241,7 +241,7 @@ body.army .armyb {
   flex-basis: 100%;
 }
 .pfc2 {
-  background: var(--pc) !important;
+  background: color-mix(in srgb, var(--pc) 72%, #000) !important;
   color: #fff !important;
   border-color: transparent !important;
   font-weight: 700;
@@ -4253,7 +4253,7 @@ body {
   height: 28px;
   padding: 0 7px;
   border-radius: 14px;
-  background: var(--rio);
+  background: #1f6f8b;
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -4918,9 +4918,9 @@ body {
   border-color: #18203a;
 }
 .bb.col {
-  background: #2bb673;
+  background: #1b7f4e;
   color: #fff;
-  border-color: #2bb673;
+  border-color: #1b7f4e;
 }
 .bb:disabled {
   opacity: 0.5;
@@ -5416,7 +5416,7 @@ body {
   gap: 12px;
 }
 .gp.lock {
-  opacity: 0.55;
+  opacity: 0.8;
 }
 .gp.done {
   border-color: #2bb673;
@@ -15550,6 +15550,214 @@ dialog.w2d::backdrop {
   flex: 1 1 auto;
   min-width: 0;
 }
+/* ===== Invicta 16.1: melhorias em toda a app ===== */
+/* desfocar o ecrã inteiro por trás das janelas pesa muito no iPhone: fica só escurecido */
+dialog::backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(8, 10, 22, 0.86);
+}
+.hpt {
+  position: fixed;
+  left: -100px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+/* prémio diário */
+.dyb {
+  max-width: 420px;
+  text-align: center;
+  background: linear-gradient(180deg, #1d2440, #121730);
+  color: #eef0f7;
+  border: 1px solid rgba(255, 214, 90, 0.35);
+}
+.dyb .hti {
+  margin: 2px 0 4px;
+  color: #fff;
+}
+.dyk {
+  margin: 0;
+  color: #ffd65a;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.dyv {
+  margin: 0 0 12px;
+  font: 900 26px/1.2 Inter, system-ui, sans-serif;
+  color: #7cfc9a;
+}
+.dycal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 0 0 12px;
+}
+.dyt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 2px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dyt small {
+  font-size: 9.5px;
+  color: #a9b0c6;
+}
+.dyt b {
+  font-size: 17px;
+}
+.dyt span {
+  font-size: 9px;
+  color: #c9cee0;
+  white-space: nowrap;
+}
+.dyt.ok {
+  background: rgba(43, 182, 115, 0.18);
+  border-color: rgba(43, 182, 115, 0.5);
+}
+.dyt.ok b {
+  color: #7cfc9a;
+}
+.dyt.hoje {
+  background: linear-gradient(180deg, #ffd65a, #e0a816);
+  border-color: #ffd65a;
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(255, 196, 40, 0.35);
+}
+.dyt.hoje small,
+.dyt.hoje span {
+  color: #3a2a00;
+}
+.dysv {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(47, 143, 176, 0.2);
+  font-size: 13px;
+}
+.dynx {
+  margin: 0 0 14px;
+  color: #c9cee0;
+  font-size: 13px;
+}
+/* trocar de negócio dentro das salas */
+.w2tr {
+  font-size: 18px;
+}
+.w2tl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+.w2ti {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #eef0f7;
+  text-align: left;
+}
+.w2ti .w2pe {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+.w2ti b {
+  display: block;
+  font-size: 14px;
+}
+.w2ti small {
+  color: #a9b0c6;
+  font-size: 12px;
+}
+.w2ti.on {
+  border-color: #ffd65a;
+}
+/* pacotes: as cartas raras brilham antes de virar */
+.slot.pv-e .f3:not(.on),
+.slot.pv-l .f3:not(.on),
+.slot.pv-m .f3:not(.on) {
+  animation: pvGlow 1.4s ease-in-out infinite;
+  border-radius: 14px;
+}
+.slot.pv-e .f3:not(.on) {
+  --pv: rgba(170, 90, 255, 0.85);
+}
+.slot.pv-l .f3:not(.on) {
+  --pv: rgba(255, 200, 60, 0.95);
+}
+.slot.pv-m .f3:not(.on) {
+  --pv: rgba(255, 80, 200, 0.95);
+  animation: pvGlow 1.1s ease-in-out infinite, pvHue 2.4s linear infinite;
+}
+@keyframes pvGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px 2px var(--pv);
+  }
+  50% {
+    box-shadow: 0 0 26px 8px var(--pv);
+  }
+}
+@keyframes pvHue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot.pv-e .f3:not(.on),
+  .slot.pv-l .f3:not(.on),
+  .slot.pv-m .f3:not(.on) {
+    animation: none;
+    box-shadow: 0 0 16px 5px var(--pv);
+  }
+}
+/* lista de desejos */
+.wlf .fpc.wlok {
+  outline: 2px solid #2bb673;
+  border-radius: 12px;
+}
+#wlB {
+  white-space: nowrap;
+}
+.ng2d {
+  margin-left: 4px;
+}
+.dyb {
+  border-radius: 22px;
+  padding: 20px 16px 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.dyb .pri {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffd65a, #e0a816);
+  color: #2a1d00;
+  font: 800 17px/1 Inter, system-ui, sans-serif;
+}
+.dyb .pri:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+/* o iPhone não faz zoom ao escrever em campos com letra de 16 px ou mais */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
 
 </style>
 </head>
@@ -15617,7 +15825,9 @@ dialog.w2d::backdrop {
   </div>
   <ol class="how">
     <li><em>🆕</em><div><strong>Começar do zero</strong><span>Quem começa recebe só 3 pacotes de iniciante: sai sempre uma pessoa e um equipamento, o que chega para o primeiro golpe. Não há cartas oferecidas, nem cães, nem negócio. O primeiro negócio que te sair num pacote fica teu sem pagar e abre as 🕳️ caves. No dia seguinte ao começo recebes 1 Pacote Dourado.</span></div></li>
-    <li><em>🚪</em><div><strong>Entrar nos negócios</strong><span>Nos teus negócios há um botão 🚪 Entrar (no 🗺️ Mapa, em 💼 Negócios e na janela de gestão). Entras na sala desenhada a 2D e tocas no chão para andar. Cada tipo de negócio tem a sua planta: o café tem fabrico e despensa, a tasca tem cozinha com passe, o bar tem palco e WC, o banco tem cofre-forte, a estação tem torniquetes e o metro a passar. Tocas na caixa registadora para recolher, no cofre para lavar dinheiro, na secretária para gerir e no alçapão para desceres à cave. O pessoal das cartas que tens está a trabalhar ao balcão e os clientes entram e saem. Na cave estão as máquinas da operação, as caixas da mercadoria, a carrinha e os túneis, por onde passas de uma cave para outra. No botão 🎭 escolhes com que carta andas.</span></div></li>
+    <li><em>🚪</em><div><strong>Entrar nos negócios</strong><span>Nos teus negócios há um botão 🚪 Entrar (no 🗺️ Mapa, em 💼 Negócios e na janela de gestão). Entras na sala desenhada a 2D e tocas no chão para andar. Cada tipo de negócio tem a sua planta: o café tem fabrico e despensa, a tasca tem cozinha com passe, o bar tem palco e WC, o banco tem cofre-forte, a estação tem torniquetes e o metro a passar. Tocas na caixa registadora para recolher, no cofre para lavar dinheiro, na secretária para gerir e no alçapão para desceres à cave. O pessoal das cartas que tens está a trabalhar ao balcão e os clientes entram e saem. Na cave estão as máquinas da operação, as caixas da mercadoria, a carrinha e os túneis, por onde passas de uma cave para outra. No botão 🎭 escolhes com que carta andas e no ⇄ saltas para outro negócio teu sem sair. As lojas dos negociantes também se visitam: no mapa, toca num negociante e em 🚪 Entrar na loja. Ele está ao balcão; a balança serve para vender, o quadro mostra os preços de hoje e a porta das traseiras as melhorias.</span></div></li>
+    <li><em>⭐</em><div><strong>Lista de desejos</strong><span>Numa carta que te falta, toca em ☆ Quero esta (até 20). No álbum há o filtro ⭐ Desejos, e a família vê a tua lista no teu perfil, com aviso de quem tem repetidas dessas cartas. Quando uma sai num pacote, aparece ⭐ Da tua lista!</span></div></li>
+    <li><em>🎁</em><div><strong>Prémio diário</strong><span>Cada dia seguido dá mais dinheiro (até 1 750 € ao 7.º dia), com um calendário da semana. Se falhares um dia, a série fica guardada uma vez por semana. Nos pacotes, as cartas raras brilham antes de virar e a melhor fica sempre para o fim.</span></div></li>
     <li><em>🤝</em><div><strong>Loja do negociante</strong><span>Toca num negociante (no 🗺️ Mapa ou em 💼 Negócios › 🚐 Vendas) para entrares na loja dele: vês quem está atrás do balcão, quanto paga hoje por cada coisa (★ adora, ☆ gosta, 🚫 não quer), o teu stock, o mercado da cidade e as melhorias (jantar, armazém, porta das traseiras e exclusividade) que sobem a confiança e os lucros. Os preços mudam um pouco todos os dias.</span></div></li>
     <li><em>👊</em><div><strong>Duelos: ataque, defesa e esquiva</strong><span>Em cada round uma carta ataca e a outra responde. Quem ataca escolhe 🧠 Truque, 👊 Força ou 🗣️ Conversa. Quem defende escolhe 🛡️ defender no mesmo atributo ou 💨 esquivar-se em Condução. Em empate ganha quem defende. O equipamento aparece no ecrã quando entra em jogo: a arma na Força, a ferramenta no Truque, o carro na esquiva e a comida ou o luxo onde dão pontos.</span></div></li>
     <li><em>🏴</em><div><strong>QG das gangues</strong><span>Os Corvos (Armazém de Campanhã), a Confraria das Pipas (Caves da Confraria, em Gaia) e os Lobos da Lota (Frigorífico de Leixões) têm um QG com quatro defesas. Descobres onde fica com 3 vitórias contra a gangue. Antes de entrar podes sabotar defesas com dinheiro sujo (ou com um informador, se tiveres 3 cartas da gangue). O assalto tem 5 rounds com o chefe lá dentro: se ganhares, levas o cofre, a escritura de um negócio deles e às vezes alguém muda de lado.</span></div></li>
@@ -15918,7 +16128,7 @@ dialog.w2d::backdrop {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.0.1";
+  const APPV = "16.1";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -24444,6 +24654,7 @@ dialog.w2d::backdrop {
     }
     cur = i;
     favBtn(i);
+    wlBtn(i);
     $("favB").hidden = $("phB").hidden = !cnt[i];
     $("phX").hidden = !PH.has(i);
     $("upg").innerHTML = cnt[i] ? upgUI(c) : "";
@@ -26223,13 +26434,15 @@ dialog.w2d::backdrop {
     if (!$("foil") || PK.torn) return;
     PK.torn = 1;
     sfx("tear");
+    hapt("medio");
+    pkOrd();
     $("foil").classList.add("torn");
     setTimeout(
       () => {
         $("pack").innerHTML = PK.got
           .map(
             (c, k) =>
-              `<div class="slot"><div class="f3" data-k="${k}" role="button" tabindex="0" aria-label="Revelar carta ${k + 1}"><div class="f3i"><div class="f3b">${cardBack()}</div><div class="f3f">${front(c)}</div></div></div><span class="new" id="nw${k}"></span></div>`,
+              `<div class="slot ${pkPrev(c)}"><div class="f3" data-k="${k}" role="button" tabindex="0" aria-label="Revelar carta ${k + 1}"><div class="f3i"><div class="f3b">${cardBack()}</div><div class="f3f">${front(c)}</div></div></div><span class="new" id="nw${k}"></span></div>`,
           )
           .join("");
         $("revAll").hidden = false;
@@ -26244,7 +26457,14 @@ dialog.w2d::backdrop {
       b = document.querySelector(`.f3[data-k="${k}"]`);
     b.classList.add("on", "fx-" + c.r);
     b.closest(".slot").classList.add("fx-" + c.r);
-    $("nw" + k).textContent = (PK.shy && PK.shy[k] ? "✨ Brilhante! " : "") + (PK.isNew[k] ? "🆕 Nova!" : "Repetida");
+    const wl = wlHas(c.i);
+    $("nw" + k).textContent = (PK.shy && PK.shy[k] ? "✨ Brilhante! " : "") + (wl ? "⭐ Da tua lista! " : "") + (PK.isNew[k] ? "🆕 Nova!" : "Repetida");
+    if (wl) {
+      ST.wl = (ST.wl || []).filter((x) => x !== c.i);
+      confetti(false);
+    }
+    b.closest(".slot").classList.remove("pv-e", "pv-l", "pv-m");
+    hapt(c.r === "Mítica" || c.r === "Lendária" ? "forte" : c.r === "Épica" ? "medio" : "leve");
     if (PK.shy && PK.shy[k]) {
       b.closest(".slot").classList.add("shy");
       confetti(false);
@@ -26373,7 +26593,13 @@ dialog.w2d::backdrop {
       note("O primeiro prémio diário chega amanhã: 1 Pacote Dourado. A partir daí há dinheiro todos os dias e um pacote grátis de 3 em 3 dias.");
       return;
     }
-    DY.s = DY.d === yest() ? (DY.s || 0) + 1 : 1;
+    let salvo = false;
+    if (DY.d === yest()) DY.s = (DY.s || 0) + 1;
+    else if (DY.d === dyAnte() && dyGrace()) {
+      DY.s = (DY.s || 0) + 1;
+      DY.gr = today();
+      salvo = true;
+    } else DY.s = 1;
     DY.d = today();
     const v = 250 * Math.min(DY.s, 7);
     euros += v;
@@ -26398,9 +26624,9 @@ dialog.w2d::backdrop {
     hud();
     dailyBtn();
     todayUI();
-    note(pk ? `Dia ${DY.s} seguido: o pacote grátis (3 cartas) e +${eur(v)}. O próximo pacote chega daqui a 3 dias.` : `Dia ${DY.s} seguido: +${eur(v)}. O próximo pacote grátis chega daqui a ${dyPackLeft()} ${dyPackLeft() === 1 ? "dia" : "dias"}.`);
     sfx("coin");
     if (pk) useNormal();
+    dyShow(v, pk, salvo);
   }
   /* ---------- golpe jogável: seis fases, minijogos e animação ---------- */
   const APP = {
@@ -30824,7 +31050,7 @@ dialog.w2d::backdrop {
     return D.filter((c) => inCat(c) && afOk(c) && (!q || nq9(cnt[c.i] ? c.nm + " " + c.nk + " " + c.role : c.role).includes(q)));
   }
   function ownOk(c) {
-    return OWN === "have" ? !!cnt[c.i] : OWN === "miss" ? !cnt[c.i] : OWN === "shiny" ? !!(SH[c.i] && cnt[c.i]) : true;
+    return OWN === "have" ? !!cnt[c.i] : OWN === "miss" ? !cnt[c.i] : OWN === "shiny" ? !!(SH[c.i] && cnt[c.i]) : OWN === "want" ? wlHas(c.i) && !cnt[c.i] : true;
   }
   function ownUI() {
     const el = $("own");
@@ -30835,12 +31061,14 @@ dialog.w2d::backdrop {
         have: l.filter((c) => cnt[c.i]).length,
         miss: l.filter((c) => !cnt[c.i]).length,
         shiny: l.filter((c) => SH[c.i] && cnt[c.i]).length,
+        want: l.filter((c) => wlHas(c.i) && !cnt[c.i]).length,
       };
     el.innerHTML = [
       ["all", "📚 Todas"],
       ["have", "✅ Tenho"],
       ["miss", "❔ Faltam"],
       ["shiny", "✨ Brilhantes"],
+      ["want", "⭐ Desejos"],
     ]
       .map(([k, t]) => `<button data-own="${k}" aria-pressed="${OWN === k}"><span>${t}</span><b>${n[k]}</b></button>`)
       .join("");
@@ -37214,6 +37442,7 @@ dialog.w2d::backdrop {
       pk: packs || 0,
       own: famBits(),
       dup: famDup().slice(0, 400),
+      wl: wlList().slice(0, 20),
       wk: famWk(),
       v: APPV,
       top: Object.entries(US)
@@ -39840,7 +40069,7 @@ dialog.w2d::backdrop {
     if (!N) return "";
     if (!ngKnown(N)) return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>❔ Por conhecer</h3><p class="zd">Compra um negócio em ${esc(N.z)} ou junta 3 cartas desta zona para o conheceres.</p>`;
     const cav = stkCaves().filter((c) => stkOf(c) > 0);
-    return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>${N.e} ${esc(N.n)}</h3><p class="zd">“${esc(N.d)}”</p><ul class="bfacts"><li><span>❤️ Adora</span><b>${gc[N.lo][0]} ${esc(gc[N.lo][1])} · +45%</b></li><li><span>👍 Gosta</span><b>${gc[N.li][0]} ${esc(gc[N.li][1])} · +20%</b></li><li><span>🚫 Não quer</span><b>${gc[N.ha][0]} ${esc(gc[N.ha][1])} · −30%</b></li><li><span>🤝 Confiança</span><b>${ngTrust(N)}/10</b></li><li><span>💵 Compra hoje</span><b>até ${eur(ngCap(N))}</b></li></ul><button class="bb buy" data-ngopen="${N.k}">🏪 Entrar na loja</button><button class="bb" data-ngsel="${N.k}" ${cav.length ? "" : "disabled"}>🚐 ${cav.length ? "Mandar uma carrinha para aqui" : "Sem mercadoria nas caves"}</button>`;
+    return `<div class="pk">Negociante · ${esc(N.z)}</div><h3>${N.e} ${esc(N.n)}</h3><p class="zd">“${esc(N.d)}”</p><ul class="bfacts"><li><span>❤️ Adora</span><b>${gc[N.lo][0]} ${esc(gc[N.lo][1])} · +45%</b></li><li><span>👍 Gosta</span><b>${gc[N.li][0]} ${esc(gc[N.li][1])} · +20%</b></li><li><span>🚫 Não quer</span><b>${gc[N.ha][0]} ${esc(gc[N.ha][1])} · −30%</b></li><li><span>🤝 Confiança</span><b>${ngTrust(N)}/10</b></li><li><span>💵 Compra hoje</span><b>até ${eur(ngCap(N))}</b></li></ul><button class="bb buy" data-w2neg="${N.k}">🚪 Entrar na loja</button><button class="bb" data-ngopen="${N.k}">📋 Preços e vendas</button><button class="bb" data-ngsel="${N.k}" ${cav.length ? "" : "disabled"}>🚐 ${cav.length ? "Mandar uma carrinha para aqui" : "Sem mercadoria nas caves"}</button>`;
   }
   function vdOpen(a, n) {
     if (a != null) VDW.a = a;
@@ -41492,7 +41721,7 @@ dialog.w2d::backdrop {
     box.innerHTML = `<div class="famd fpf"><div class="fph"><span class="famav">${esc(m.av || "🙂")}</span><div><h2 class="hti">${esc(m.nm)}${me ? " (tu)" : ""}${m.pid === j.dono ? " 👑" : ""}</h2><small>${esc(rk ? rk[1] : "Carteirista")} · nível ${+p.lv || 1} · ${me ? "agora" : famAgo(m.t)}</small></div></div>
   <div class="fpgb"><div class="fpbt"><b>🎴 ${n}/${N}</b><span>cartas na coleção · ${pc}%</span></div><i><s style="width:${pc}%"></s></i></div>
   <div class="fpst">${stat("🎯", "golpes ganhos", (+p.gw || 0) + (p.ga ? `/${+p.ga}` : ""))}${stat("⭐", "estrelas nos golpes", +p.gs || 0)}${stat("📈", "reputação", (+p.rep || 0).toLocaleString("pt-PT"))}${stat("🎴", "pacotes abertos", +p.pk || 0)}${stat("🏪", "negócios", +p.nb || 0)}${stat("⚔️", "duelos", `${dw}V ${dlo}D`)}${stat("🔁", "repetidas", (p.dup || []).length)}${stat("✨", "XP da temporada", +p.xp || 0)}</div>
-  <h3 class="hq">🎯 Cartas mais usadas</h3>${
+  ${wlFamHTML(p, me)}<h3 class="hq">🎯 Cartas mais usadas</h3>${
     top.length
       ? `<div class="fptop">${top
           .map(([i, u]) => {
@@ -41743,7 +41972,7 @@ dialog.w2d::backdrop {
         .map(([k, e, n, d, p, need, done]) => `<div class="ngr ${done ? "dn2" : ""}"><span class="ngri">${e}</span><span class="ngrn"><b>${n}</b><small>${d}${need && t < need ? ` · precisa de confiança ${need}` : ""}</small></span><span class="ngrp"><b>${done ? "✅" : eur(p)}</b><small>${done ? (k === "jd" ? "volta amanhã" : "já tens") : "limpo"}</small></span>${done ? "" : `<button class="ngsell" data-ngup="${k}" ${t < need || euros < p ? "disabled" : ""}>Comprar</button>`}</div>`)
         .join("")}</div>`;
     }
-    box.innerHTML = `<div class="ngtop"><button class="ngbk" data-ngclose aria-label="Voltar">←</button><div class="ngtt"><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${S0(N)}</small></div><div class="ngtr"><small>🤝 Confiança</small><b>Nível ${t}</b><i><s style="width:${t * 10}%"></s></i></div></div><div class="ngmn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(sujo)}</span><span>🚐 ${vanMax() - vanRoad()}/${vanMax()} livres</span></div>${ngScene(N)}<div class="ngbd">${body}</div><nav class="ngtabs">${tabs
+    box.innerHTML = `<div class="ngtop"><button class="ngbk" data-ngclose aria-label="Voltar">←</button>${W2 && W2.on ? "" : `<button class="ngbk ng2d" data-w2neg="${N.k}" aria-label="Entrar na loja em 2D">🚪</button>`}<div class="ngtt"><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${S0(N)}</small></div><div class="ngtr"><small>🤝 Confiança</small><b>Nível ${t}</b><i><s style="width:${t * 10}%"></s></i></div></div><div class="ngmn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(sujo)}</span><span>🚐 ${vanMax() - vanRoad()}/${vanMax()} livres</span></div>${ngScene(N)}<div class="ngbd">${body}</div><nav class="ngtabs">${tabs
       .map(([k, e, n, d]) => `<button class="${NGP.tab === k ? "on" : ""}" data-ngtab="${k}"><em>${e}</em><b>${n}</b><small>${d}</small></button>`)
       .join("")}</nav>`;
   }
@@ -42710,7 +42939,7 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
     d.id = "dW2";
     d.className = "w2d";
     d.setAttribute("aria-label", "Sala do negócio");
-    d.innerHTML = `<div class="w2"><header class="w2h"><button class="w2x" data-w2a="sair" aria-label="Sair da sala">‹</button><div class="w2t"><b id="w2Ti"></b><small id="w2Su"></small></div><div class="w2m"><span id="w2E"></span><span id="w2S"></span></div></header><div class="w2c" id="w2C"><canvas id="w2Cv" aria-label="Sala desenhada. Toca para andar."></canvas><div class="w2f" id="w2F"></div></div><section class="w2p" id="w2P" aria-live="polite"></section></div>`;
+    d.innerHTML = `<div class="w2"><header class="w2h"><button class="w2x" data-w2a="sair" aria-label="Sair da sala">‹</button><div class="w2t"><b id="w2Ti"></b><small id="w2Su"></small></div><button class="w2x w2tr" data-w2a="troca" aria-label="Ir para outro negócio">⇄</button><div class="w2m"><span id="w2E"></span><span id="w2S"></span></div></header><div class="w2c" id="w2C"><canvas id="w2Cv" aria-label="Sala desenhada. Toca para andar."></canvas><div class="w2f" id="w2F"></div></div><section class="w2p" id="w2P" aria-live="polite"></section></div>`;
     document.body.appendChild(d);
     d.addEventListener("cancel", (e) => {
       e.preventDefault();
@@ -42733,17 +42962,26 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       });
     return d;
   }
-  /* abre uma sala: k = "biz" ou "cave"; de = por onde se entra (porta, alcapao, escada, tunel:i) */
+  /* abre uma sala: k = "biz", "cave" ou "neg" (loja de um negociante, i = índice do negociante);
+     de = por onde se entra (porta, alcapao, escada, tunel:i) */
   function w2Open(k, i, de) {
-    const c = D[i];
-    if (!c || c.kind !== "brand") return;
-    if (!biz[i]) return toast(`O ${c.nm} ainda não é teu.`);
-    if (k === "cave" && !hasCave(c)) k = "biz";
-    const d = w2Dlg();
-    if ($("dBiz") && $("dBiz").open) {
-      W2noAg = Date.now() + 400;
-      $("dBiz").close();
+    if (k === "neg") {
+      const N = ngL()[i];
+      if (!N) return;
+      if (!ngKnown(N)) return toast(`❔ Ainda não conheces o negociante de ${N.z}. Compra um negócio lá ou junta 3 cartas desta zona.`);
+    } else {
+      const c = D[i];
+      if (!c || c.kind !== "brand") return;
+      if (!biz[i]) return toast(`O ${c.nm} ainda não é teu.`);
+      if (k === "cave" && !hasCave(c)) k = "biz";
     }
+    const d = w2Dlg();
+    ["dBiz", "dNeg"].forEach((id) => {
+      if ($(id) && $(id).open) {
+        W2noAg = Date.now() + 400;
+        $(id).close();
+      }
+    });
     if (!d.open) {
       try {
         d.showModal();
@@ -42810,8 +43048,11 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       });
     }, 240);
   }
+  function w2Mk(k, i, de) {
+    return k === "cave" ? w2Cave(i, de) : k === "neg" ? w2Neg(i, de) : w2Biz(i, de);
+  }
   function w2Load(k, i, de) {
-    const S = k === "cave" ? w2Cave(i, de) : w2Biz(i, de);
+    const S = w2Mk(k, i, de);
     W2.S = S;
     W2.k0 = 0;
     W2.pops = [];
@@ -42834,8 +43075,8 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       px = Math.round(me.x),
       py = Math.round(me.y),
       d0 = me.d;
-    if (!biz[S.i]) return w2Close();
-    const N = S.k === "cave" ? w2Cave(S.i, "fica") : w2Biz(S.i, "fica");
+    if (S.k !== "neg" && !biz[S.i]) return w2Close();
+    const N = w2Mk(S.k, S.k === "neg" ? S.ng : S.i, "fica");
     if (px >= 0 && py >= 0 && px < N.W && py < N.H && !N.blk[py * N.W + px]) {
       N.me.x = px;
       N.me.y = py;
@@ -43016,7 +43257,7 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
   /* ---------- pessoas ---------- */
   function w2LookC(c) {
     const L = c.lk || {};
-    return { sk: L.sk || SK[L.s] || SK[1], hc: L.hc || "#2a1a10", o: L.o || "#38507a", h: L.h || "short", b: L.b || "", fem: FEM.has(c.nm), p: L.pol === "army" ? "#3b4320" : "" };
+    return { sk: L.sk || SK[L.s] || SK[1], hc: L.hc || "#2a1a10", o: L.o || "#38507a", h: L.h || "short", b: L.b || "", fem: FEM.has(c.nm), p: L.pol === "army" ? "#3b4320" : "", a: L.a || [], t: L.t || "", tc: L.tc || "" };
   }
   function w2LookR(sd) {
     let s = (sd * 9301 + 49297) % 233280;
@@ -43282,6 +43523,8 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
     if (a === "casa") return w2Home();
     if (W2.busy) return;
     sfx("click");
+    if (a === "troca") return w2TrocaPan();
+    if (a.startsWith("troca:")) return w2Troca(+a.slice(6));
     try {
       if (W2.S.btn) W2.S.btn(a, b);
     } catch (er) {
@@ -43451,6 +43694,25 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
         x.fillRect(X, Y, 2, W2BB);
         x.fillRect(X, Y, W2T, 3);
         x.fillRect(X, Y + W2BB - 3, W2T, 3);
+      }
+    }
+    /* luz do dia a entrar pelas montras */
+    if (S.fach && !S.nt) {
+      for (let q = 0; q < S.W; q++) {
+        if (S.door && S.door.includes(q)) continue;
+        const X = w2X(q),
+          Y = W2WT + fh,
+          g4 = x.createLinearGradient(0, Y, 0, Y - 70);
+        g4.addColorStop(0, "rgba(255,246,214,.16)");
+        g4.addColorStop(1, "rgba(255,246,214,0)");
+        x.fillStyle = g4;
+        x.beginPath();
+        x.moveTo(X + 3, Y);
+        x.lineTo(X + W2T - 3, Y);
+        x.lineTo(X + W2T + 10, Y - 70);
+        x.lineTo(X + 14, Y - 70);
+        x.closePath();
+        x.fill();
       }
     }
     if (S.door) {
@@ -44158,6 +44420,27 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       x.closePath();
       x.fill();
     }
+    const AC = L.a || [];
+    if (d !== 3 && (AC.includes("chain") || AC.includes("silver") || AC.includes("rolex"))) {
+      x.strokeStyle = AC.includes("silver") ? "#d9dde2" : "#e2b84a";
+      x.lineWidth = 1.1;
+      x.beginPath();
+      x.arc(side ? fl * 1 : 0, -19, 3.6, Math.PI * 0.15, Math.PI * 0.85);
+      x.stroke();
+    }
+    if (d === 0 && (AC.includes("badge") || AC.includes("emblem"))) {
+      x.fillStyle = "#e2b84a";
+      x.beginPath();
+      x.arc(-3.6, -15.5, 1.5, 0, Math.PI * 2);
+      x.fill();
+    }
+    if (d === 0 && AC.includes("steth")) {
+      x.strokeStyle = "#9aa3ad";
+      x.lineWidth = 0.9;
+      x.beginPath();
+      x.arc(0, -17, 3.4, 0.1, Math.PI - 0.1);
+      x.stroke();
+    }
     /* braços */
     x.fillStyle = ac;
     if (!side) {
@@ -44266,6 +44549,35 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
         x.ellipse(hx + fl * 3.2, hy + 0.8, 1, 1.4, 0, 0, Math.PI * 2);
         x.fill();
       }
+      if (AC.includes("shades") || AC.includes("mask")) {
+        x.fillStyle = AC.includes("mask") ? "#1b1b22" : "#111318";
+        if (side) x.fillRect(hx + fl * 1.2 - 1.6, hy - 0.4, 4.2, 2.4);
+        else {
+          x.fillRect(hx - 5.2, hy - 0.2, 4.2, 2.6);
+          x.fillRect(hx + 1, hy - 0.2, 4.2, 2.6);
+          x.fillRect(hx - 1, hy + 0.2, 2, 0.9);
+        }
+        x.fillStyle = "rgba(255,255,255,.35)";
+        if (!side) x.fillRect(hx - 4.6, hy + 0.2, 1.4, 0.8);
+      } else if (AC.includes("glasses")) {
+        x.strokeStyle = "#2b2f3a";
+        x.lineWidth = 0.8;
+        x.beginPath();
+        if (side) x.arc(hx + fl * 3.1, hy + 0.8, 1.9, 0, Math.PI * 2);
+        else {
+          x.arc(hx - 2.6, hy + 0.8, 2, 0, Math.PI * 2);
+          x.moveTo(hx + 4.6, hy + 0.8);
+          x.arc(hx + 2.6, hy + 0.8, 2, 0, Math.PI * 2);
+        }
+        x.stroke();
+      }
+      if (!side && (AC.includes("hoops") || AC.includes("pearl") || AC.includes("pstud") || AC.includes("stud"))) {
+        x.fillStyle = AC.includes("pearl") ? "#f4f1ea" : "#e2b84a";
+        x.beginPath();
+        x.arc(hx - 7.3, hy + 3.2, AC.includes("hoops") ? 1.4 : 0.9, 0, Math.PI * 2);
+        x.arc(hx + 7.3, hy + 3.2, AC.includes("hoops") ? 1.4 : 0.9, 0, Math.PI * 2);
+        x.fill();
+      }
       if (L.b) {
         x.fillStyle = shade(hc, 0.95);
         x.globalAlpha = L.b === "stub" || L.b === "trim" ? 0.5 : 0.92;
@@ -44280,7 +44592,61 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
         x.globalAlpha = 1;
       }
     }
+    if (L.t) w2Chapeu(x, L.t, L.tc || "#2b2f3a", hx, hy, d, fl, side);
+    if ((L.a || []).includes("flor") && d !== 3) {
+      x.fillStyle = "#e63946";
+      x.beginPath();
+      x.arc(hx + (side ? -fl * 4 : 5), hy - 5, 1.8, 0, Math.PI * 2);
+      x.fill();
+    }
     x.restore();
+  }
+  function w2Chapeu(x, t, c, hx, hy, d, fl, side) {
+    const bx = side ? fl * 4.5 : 0,
+      by = d === 3 ? -1.5 : 2.5;
+    if (t === "chef") {
+      x.fillStyle = "#f8f8f6";
+      w2RR(x, hx - 6, hy - 15, 12, 9, 4);
+      x.fill();
+      x.fillRect(hx - 7, hy - 7.5, 14, 3);
+      return;
+    }
+    if (t === "santa") {
+      x.fillStyle = "#c1121f";
+      x.beginPath();
+      x.moveTo(hx - 7.5, hy - 5);
+      x.quadraticCurveTo(hx, hy - 16, hx + 8 * (side ? -fl : 1), hy - 9);
+      x.lineTo(hx + 7.5, hy - 5);
+      x.fill();
+      x.fillStyle = "#fff";
+      x.fillRect(hx - 8, hy - 6, 16, 2.6);
+      x.beginPath();
+      x.arc(hx + 8 * (side ? -fl : 1), hy - 9, 1.8, 0, Math.PI * 2);
+      x.fill();
+      return;
+    }
+    if (t === "band" || t === "wrap") {
+      x.fillStyle = c;
+      x.fillRect(hx - 7.9, hy - 4.6, 15.8, t === "wrap" ? 5 : 2.4);
+      return;
+    }
+    x.fillStyle = c;
+    x.beginPath();
+    if (t === "beanie") x.ellipse(hx, hy - 5, 8.3, 6.2, 0, Math.PI, 0);
+    else if (t === "beret") x.ellipse(hx + (side ? 0 : 1.5), hy - 6.5, 8.8, 3.6, -0.15, 0, Math.PI * 2);
+    else x.ellipse(hx, hy - 4.6, 8.2, 5.2, 0, Math.PI, 0);
+    x.fill();
+    if (t === "cap" || t === "kepi" || t === "capt" || t === "flat") {
+      x.fillStyle = shade(c, 0.78);
+      if (d === 0) x.fillRect(hx - 6.5, hy - 5 + by - 2.5, 13, 2.4);
+      else if (side) x.fillRect(hx + bx - 1, hy - 5.2, 7 * fl, 2.2);
+      if (t === "capt" || t === "kepi") {
+        x.fillStyle = t === "capt" ? "#f4f1ea" : c;
+        x.fillRect(hx - 7.5, hy - 10.5, 15, 3.5);
+        x.fillStyle = "#e2b84a";
+        if (d === 0) x.fillRect(hx - 1.2, hy - 9.5, 2.4, 2);
+      }
+    }
   }
   /* ================= Invicta 16.0: mundo 2D — salas dos negócios e caves ================= */
   /* Cada negócio tem uma sala desenhada pelo tipo (café, tasca, bar, loja, caves de vinho, oficina, estação, ginásio, escritório).
@@ -45182,6 +45548,7 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       gin: ["Hoje é dia de pernas.", "Mais uma série e vou embora.", "Quem é que deixou os pesos no chão?"],
       escr: ["Tenho marcação às três.", "Posso falar com o responsável?", "Isto aqui é chique, hã?"],
       fora: ["Que dia bonito!", "Alguém trouxe as bifanas?", "Isto é que é vida."],
+      neg: ["Isto caiu de algum camião?", "Tens disto em tamanho maior?", "O patrão está?", "Pago em notas pequenas.", "Não vi nada. Não estive aqui.", "Há desconto para amigos?"],
       obra: ["Mercadoria pronta, chefe.", "Cuidado, que a PJ anda a rondar.", "A carrinha está pronta quando quiseres.", "Mais uma caixa e fechamos o turno.", "Lá em cima ninguém sabe disto."],
     }[k];
   }
@@ -45223,7 +45590,10 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       if (s.reg && S.regCh) {
         c.wt = 2.5;
         setTimeout(() => {
-          if (W2 && W2.S === S && S.regCh) w2Say(S.regCh, `São ${2 + Math.floor(Math.random() * 18)} €, obrigado!`, 2);
+          if (!W2 || W2.S !== S || !S.regCh) return;
+          w2Say(S.regCh, S.k === "neg" ? w2Rnd(["Volta amanhã, que há mais.", "Isto não saiu daqui, entendido?", "Paga em notas pequenas."]) : `São ${2 + Math.floor(Math.random() * 18)} €, obrigado!`, 2);
+          const o = S.objs.find((q) => q.id === "caixa" || q.id === "balanca");
+          if (o) w2Coins(w2X(o.x) + 16, w2Y(o.y) - 16, 3);
         }, 700);
       }
     };
@@ -45620,6 +45990,7 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
           return w2Info(o);
         }
         collect(c.i);
+        hapt("forte");
         const px = w2X(o.x) + 16,
           py = w2Y(o.y) - 20;
         w2Pop(px, py, "+" + eur(p));
@@ -45673,6 +46044,7 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Toca no chão para andar e nas coisas p
         e0 = euros;
       launder(c.i);
       if (euros > e0) {
+        hapt("medio");
         const o = S.objs.find((q) => q.id === "cofre");
         w2Pop(w2X(o.x) + 16, w2Y(o.y) - 24, "+" + eur(euros - e0), "#7CFC9A");
         w2Pop(w2X(o.x) + 16, w2Y(o.y) - 8, "−" + eur(Math.floor(s0 - sujo)) + " sujos", "#ffb3b3");
@@ -47636,6 +48008,424 @@ ${(ST.w2n || 0) < 4 || !op ? `<p class="w2hint">${op ? "A mercadoria junta-se na
       x.arc(cx + Math.cos(a + q * 2.1) * 3.5, cy + Math.sin(a + q * 2.1) * 3.5, 1.4, 0, Math.PI * 2);
       x.fill();
     }
+  }
+  /* ================= Invicta 16.1: as lojas dos negociantes em 2D ================= */
+  /* Cada negociante tem a sua loja, desenhada pelo que mais gosta de comprar: armazém do porto, mercearia e adega,
+     boutique de contrafação, loja de eletrónica, sala de jogo ou clube. Ele está ao balcão, há um guarda-costas,
+     clientes esquisitos, o quadro dos preços de hoje, a porta das traseiras e o cais da carrinha.
+     Falar com ele, usar a balança, o quadro ou a porta abre a loja dele (vender, stock, mercado e melhorias). */
+  function w2NegTema(cat) {
+    return (
+      {
+        carga: { fl: "cimento", f1: "#8f9298", f2: "#83868c", wl: "#5f6b78", wb: "#e0b028", dark: 0.18, nm: "Armazém" },
+        comes: { fl: "madeira", f1: "#a0714a", f2: "#8c5f3d", wl: "#f2ead8", wb: "azul", dark: 0.14, nm: "Mercearia" },
+        moda: { fl: "mosaico", f1: "#efe9df", f2: "#e2dacd", wl: "#e9e3d6", wb: "madeira", dark: 0.06, nm: "Boutique" },
+        tech: { fl: "borracha", f1: "#30353f", f2: "#2b3039", wl: "#2b3a52", wb: "#1d2738", dark: 0.22, nm: "Eletrónica" },
+        jogo: { fl: "alcatifa", f1: "#1f4a33", f2: "#1b412d", wl: "#2a3a2a", wb: "madeira", dark: 0.38, nm: "Sala de jogo" },
+        noite: { fl: "escuro", f1: "#2a2340", f2: "#211b34", wl: "#2e2346", wb: "#160f24", dark: 0.46, nm: "Clube" },
+      }[cat] || { fl: "cimento", f1: "#8f9298", f2: "#83868c", wl: "#5f6b78", wb: "", dark: 0.15, nm: "Loja" }
+    );
+  }
+  function w2NegRota(k) {
+    return OB.rt.filter((r) => r.n === k).sort((a, b) => a.t + a.d - (b.t + b.d))[0] || null;
+  }
+  function w2Neg(k, de) {
+    const N = ngL()[k],
+      c = ngCard(N),
+      S = w2New("neg", c, 12),
+      gc = gdCats(),
+      cat = N.lo,
+      th = (S.th = Object.assign({}, w2NegTema(cat))),
+      A = (o) => w2Add(S, Object.assign({ ac: "deco" }, o)),
+      spot = (x, y, d) => w2Spot(S, x, y, d, false),
+      I = { carga: ["📦", "⚙️", "🛢️"], comes: ["🍷", "🧀", "🍖"], moda: ["👜", "⌚", "👟"], tech: ["📱", "💻", "🎧"], jogo: ["🃏", "🎲", "🪙"], noite: ["🍾", "🍸", "💿"] }[cat] || ["📦"];
+    S.ng = k;
+    S.N = N;
+    S.kd = "neg";
+    S.ti = `${N.e} ${N.n}`;
+    S.su = `📍 ${N.z} · ${th.nm}`;
+    S.door = [4, 5];
+    S.fach = true;
+    S.opOn = true;
+    if (S.nt && cat !== "noite" && cat !== "jogo") th.dark = Math.min(0.42, th.dark + 0.16);
+    w2Mat(S);
+    /* armazém das traseiras (com a porta das traseiras) */
+    w2FZ(S, 0, 0, 3, 2, "cimento", "#8a857c", "#807b73");
+    w2WZ(S, 0, 3, "#6b6258", "");
+    w2WV(S, 4, 0, 2);
+    w2WH(S, 3, 0, 3, { gap: [3], lb: "PRIVADO" });
+    A({ x: 0, y: 0, w: 2, h: 1, hz: 34, dr: w2dPrat, c1: "#6b5a48", ic: [gc[N.lo][0], gc[N.li][0], "📦"], it: [gc[N.lo][0], gc[N.li][0]], nm: "Estante da mercadoria", fala: "Tudo com etiqueta. Nada com fatura." });
+    A({ x: 2, y: 0, hz: 20, dr: w2dCx, c1: "#c8a165", c2: "#9a7444", ic: [gc[N.lo][0]], nm: "Caixotes", fala: "Chegou hoje. Ninguém viu nada." });
+    A({ id: "tras", x: 0, y: 2, hz: 30, dr: w2dCx, c1: "#4b5563", c2: "#374151", ic: ["🚪"], fd: "painel", ac: "ngu", nm: "Porta das traseiras", at: [[1, 2], [0, 1]], bd: () => "🤝" });
+    A({ x: 2, y: 2, hz: 22, dr: w2dCofre, nm: "Cofre do negociante", fala: "Este cofre não é meu. Melhor não mexer." });
+    /* escritório com o quadro dos preços */
+    w2FZ(S, 7, 0, 9, 2, "alcatifa", "#5b2a35", "#532630");
+    w2WZ(S, 7, 9, "#7a5a3c", "madeira");
+    w2WV(S, 7, 0, 2, { g: 1 });
+    w2WH(S, 3, 7, 9, { gap: [7], g: 1, lb: "ESCRITÓRIO" });
+    A({ x: 8, y: 1, w: 2, h: 1, hz: 14, dr: w2dSecr, ic: "📒", nm: "Livro de contas", fala: "Contas à moda antiga. A lápis." });
+    A({ x: 9, y: 0, hz: 22, dr: w2dCofre, nm: "Cofre", fala: "Quem tem cofre tem segredos." });
+    S.wall.push({ t: "janela", x: 8, w: 1, n: S.nt });
+    /* o quadro dos preços de hoje, na parede do meio */
+    const L = Object.keys(gc)
+      .sort((a, b) => ngMult(N, b) - ngMult(N, a))
+      .slice(0, 4)
+      .map((q) => `${gc[q][0]} ${gc[q][1].split(" ")[0].slice(0, 8).toUpperCase().padEnd(9)}${ngMult(N, q) >= 1 ? "+" : ""}${Math.round((ngMult(N, q) - 1) * 100)}%`);
+    S.wall.push({ t: "painel", x: 4, w: 3, L });
+    A({ id: "precos", x: 4, y: 0, w: 3, h: 1, st: true, hz: 50, tp: 0, dr: () => {}, ac: "ngm", nm: "Quadro dos preços", at: [[5, 0], [4, 0], [6, 0], [5, 1]] });
+    /* balcão com a balança e o negociante atrás */
+    A({ id: "bal", x: 2, y: 4, w: 5, h: 1, hz: 17, dr: w2dCx, c1: cat === "moda" ? "#f4f1ea" : cat === "tech" ? "#c9d2dc" : "#7a5230", c2: cat === "moda" ? "#8a6a44" : cat === "tech" ? "#3a4150" : "#4b2e19", fd: "painel", ic: ["", "", I[1], "", I[2]], nm: "Balcão", fala: "Aqui negoceia-se olhos nos olhos." });
+    A({ id: "balanca", x: 3, y: 4, hz: 10, oz: 17, tp: 26, so: false, zk: 0.4, dr: w2dBalanca, ac: "ngv", nm: "Balança", at: [[3, 5], [2, 5], [4, 5]], bd: () => (Object.values(ngStock()).some((v) => v >= 1) ? "💰" : "") });
+    /* cais da carrinha */
+    w2FZ(S, 7, 7, 9, 11, "cimento", "#8f9298", "#83868c");
+    A({ x: 7, y: 7, w: 3, h: 5, st: true, dr: (x, o) => w2dBaia(x, o), ac: "" });
+    const rt = w2NegRota(k);
+    if (rt) A({ id: "van", x: 7, y: 9, w: 3, h: 2, hz: 18, tp: 8, dr: w2dVan, ac: "ngvan", nm: "Carrinha a descarregar", bd: () => "🚐 " + w2NegEta(k) });
+    else A({ id: "van", x: 7, y: 9, w: 3, h: 2, st: true, dr: (x, o) => w2dLinha(x, Object.assign({}, o, { y: 10.6, h: 0.2 })), ac: "ngvan", nm: "Cais da carrinha", at: [[6, 9], [6, 10], [8, 8]], bd: () => "🚐" });
+    A({ x: 9, y: 7, hz: 24, dr: w2dPipa, c1: "#2a5a8a", nm: "Bidão", fala: "Gasóleo para a carrinha." });
+    /* a loja de cada um */
+    if (cat === "carga") {
+      [0, 1].forEach((x) => A({ x, y: 6 + x * 2, w: 2, h: 1, hz: 26, dr: w2dCx, c1: "#c8a165", c2: "#9a7444", ic: ["📦", "📦"], nm: "Paletes", fala: "Contentor de Roterdão. Ou de Leixões. Tanto faz." }));
+      A({ x: 3, y: 8, w: 2, h: 2, dr: w2dCarro, c1: "#f4c20d", lb: "EMPILHADOR", nm: "Empilhador", fala: "Só conduz quem tem carta. Ou quem tem lata." });
+      A({ x: 0, y: 10, w: 2, h: 1, hz: 34, dr: w2dPrat, c1: "#5f6b78", ic: ["⚙️", "🔩", "🛞"], nm: "Estante de peças", fala: "Peças de carros que ainda andam por aí." });
+    } else if (cat === "comes") {
+      [6, 7, 8].forEach((y) => A({ x: 0, y, hz: 26, dr: w2dPipa, lb: y === 7 ? "TINTO" : "", nm: "Pipa", fala: "Vinho que nunca viu um selo." }));
+      A({ x: 2, y: 7, w: 2, h: 1, hz: 16, dr: w2dCx, c1: "rgba(210,235,255,.5)", c2: "#7a5230", fd: "vid", ic2: ["🧀", "🍖", "🐟"], ic: ["🧀", "🍖"], nm: "Vitrine dos queijos", fala: "Queijo da Serra a sério. Ou parecido." });
+      A({ x: 2, y: 10, w: 3, h: 1, hz: 13, tp: 34, dr: w2dBanca, c1: "#2a9d8f", ic: ["🍊", "🥖", "🍷"], nm: "Banca", fala: "Fruta da época. A época é sempre." });
+      S.wall.push({ t: "prateleira", x: 1, w: 2, gar: 1 });
+    } else if (cat === "moda") {
+      [0, 2].forEach((x) => A({ x, y: 6, w: 1, h: 3, hz: 30, dr: w2dPrat, c1: "#e9edf1", c2: "#a7b3c0", ic: ["👕", "👗", "🧥"], it: ["👜", "👟"], nm: "Arara", fala: "Marcas italianas feitas em Felgueiras." }));
+      A({ x: 4, y: 7, hz: 30, dr: w2dCx, c1: "#e9e3d6", c2: "#c8a165", ic: ["🧥"], isz: 16, icy: -8, ins: 8, nm: "Manequim", fala: "Este casaco tem 7 bolsos secretos." });
+      A({ x: 0, y: 10, w: 3, h: 1, hz: 18, dr: w2dCx, c1: "rgba(210,235,255,.55)", c2: "#3a2a5e", fd: "vid", ic2: ["⌚", "👜", "🕶️"], ic: ["⌚", "🕶️"], nm: "Vitrine dos relógios", fala: "Rolex a 50 euros. Trabalha que é uma maravilha." });
+      S.wall.push({ t: "espelho", x: 1, w: 2 });
+    } else if (cat === "tech") {
+      [
+        [0, 6],
+        [3, 7],
+        [0, 9],
+      ].forEach(([x, y]) => A({ x, y, w: 2, h: 1, hz: 14, dr: w2dCx, c1: "#e9edf1", c2: "#5d7a96", ic: ["📱", "💻"], nm: "Mesa de telemóveis", fala: "Desbloqueado. Não perguntes de quem era." }));
+      A({ x: 4, y: 10, hz: 16, dr: w2dCx, c1: "#3a4150", c2: "#262a33", ic: ["🔧", "📟"], nm: "Bancada de reparações", fala: "Troco o ecrã em dez minutos. E o IMEI em cinco." });
+      S.wall.push({ t: "painel", x: 0, w: 3, L: ["  IPHONE 17  250€", "  PLAYSTATION 99€", "  CARTÕES   ???"] });
+    } else if (cat === "jogo") {
+      A({ x: 0, y: 6, w: 2, h: 1, hz: 14, an: true, dr: w2dMaq, cat: "jogo", nm: "Roleta", fala: "Tudo no vermelho! Outra vez!" });
+      A({ x: 2, y: 9, w: 3, h: 1, hz: 14, dr: w2dCx, c1: "#1f6b45", c2: "#5b3a1e", ic: ["🃏", "🪙", "♠️"], nm: "Mesa de póquer", fala: "Ninguém se levanta antes de amanhecer." });
+      [6, 7].forEach((y) => A({ x: 0, y: y + 2, hz: 30, tp: 6, an: true, dr: w2dSlot, nm: "Slot machine", fala: "Esta paga. Às vezes." }));
+      [2, 3, 4].forEach((x) => spot(x, 10, 3));
+    } else {
+      w2Add(S, { x: 0, y: 6, w: 1, h: 3, hz: 9, dr: w2dSofa, c1: "#6a1b9a", ac: "deco", nm: "Sofá", fala: "Aqui senta-se quem paga." });
+      A({ x: 2, y: 8, w: 2, h: 2, fl: true, an: true, so: false, dr: w2dPista, nm: "Pista", fala: "A música nunca para." });
+      A({ x: 0, y: 10, w: 3, h: 1, hz: 17, dr: w2dCx, c1: "#1a1426", c2: "#3a1d52", fd: "painel", ic: ["🍸", "🍾", "🥃"], nm: "Bar", fala: "Duas garrafas para a mesa do canto." });
+      S.wall.push({ t: "neon", x: 0, w: 3, s: N.n.split(" ")[0].toUpperCase(), c: "#ff3fa4" });
+      S.disco = 1;
+    }
+    [
+      [1, 5, 3],
+      [5, 6, 3],
+      [6, 8, 2],
+      [3, 6, 0],
+      [5, 9, 1],
+    ].forEach(([x, y, d]) => spot(x, y, d));
+    w2Spot(S, 3, 5, 3, false);
+    S.sp[S.sp.length - 1].reg = true;
+    [
+      [1, 1],
+      [5, 1],
+      [8, 1],
+      [2, 6],
+      [5, 7],
+      [8, 9],
+      [2, 9],
+    ].forEach(([x, y]) => w2Lamp(S, x, y, th.dark > 0.3 ? 95 : 120, cat === "noite" ? "255,90,200" : cat === "jogo" ? "255,200,90" : "255,214,140"));
+    /* pessoas: o negociante ao balcão, o guarda-costas e os clientes */
+    const ng = w2Ch({ k: "ng", x: 4, y: 3, d: 0, hx: 4, hy: 3, hd: 0, lk: w2LookC(c), nm: N.n, ro: "Negociante · " + N.z, c, sp: 1.2, ai: w2AiStaff, zone: [2, 3, 6, 3], at: [[4, 5], [3, 5], [5, 5]] });
+    S.ch.push(ng);
+    S.regCh = ng;
+    S.ngCh = ng;
+    S.ch.push(w2Ch({ k: "seg", x: 7, y: 4, d: 1, hx: 7, hy: 4, hd: 1, lk: { sk: SK[(k * 3) % SK.length], hc: "#111", o: "#1b1b22", h: "buzz", b: "trim", fem: false, p: "#111", a: ["shades"] }, nm: "Guarda-costas", ro: "Não sorri. Nunca.", ai: w2AiStaff }));
+    if (ngTrust(N) >= 4) S.ch.push(w2Ch({ k: "staff", x: 1, y: 1, d: 3, hx: 1, hy: 1, hd: 3, lk: w2LookR(k * 17 + 5), nm: "Ajudante", ro: "Arruma a mercadoria", ai: w2AiStaff, zone: [0, 1, 3, 2] }));
+    S.cliN = Math.min(4, 1 + Math.floor(ngTrust(N) / 3));
+    for (let q = 0; q < S.cliN - 1; q++) w2NovoCli(S, true);
+    S.cliT = 2;
+    let me;
+    if (de === "fica") me = w2Me(4, 7);
+    else {
+      me = w2Me(4.5, S.H + 0.6);
+      me.p = [
+        [5, S.H - 1],
+        [4, 7],
+      ];
+      me.d = 3;
+    }
+    S.me = me;
+    S.ch.push(me);
+    S.tick = () => {
+      const vis = S.ch.filter((h) => h.k === "cli" && !h.out).length;
+      if (vis < S.cliN && W2.t > S.cliT) {
+        S.cliT = W2.t + 5 + Math.random() * 7;
+        w2NovoCli(S, false);
+      }
+    };
+    S.glow = (x, t) => w2GlowStd(S, x, t);
+    S.home = () => w2HomeNeg(S);
+    S.info = (o) => w2InfoNeg(S, o);
+    S.act = (o) => w2ActNeg(S, o);
+    S.btn = (a) => w2BtnNeg(S, a);
+    S.live = (q) => (q === "eta" ? w2NegEta(k) : q === "cap" ? eur(ngCap(N)) : null);
+    return S;
+  }
+  function w2NegEta(k) {
+    const r = w2NegRota(k);
+    if (!r) return "";
+    const m = Math.max(0, Math.ceil((r.t + r.d - Date.now()) / 6e4));
+    return m ? `${m} min` : "a chegar";
+  }
+  function w2dBalanca(x, o) {
+    const X = w2X(o.x) + 5,
+      Y = w2Y(o.y) - (o.oz || 0) + 6;
+    w2Box(x, X, Y, 22, 13, 6, "#c9ced6", "#8d96a3", 2);
+    x.fillStyle = "#e9edf1";
+    x.beginPath();
+    x.ellipse(X + 11, Y - 8, 10, 4, 0, 0, Math.PI * 2);
+    x.fill();
+    x.strokeStyle = "#8d96a3";
+    x.lineWidth = 1;
+    x.stroke();
+    x.fillStyle = "#0d1f14";
+    x.fillRect(X + 6, Y - 3, 10, 4);
+    w2Tx(x, "0,00", X + 11, Y - 1, 3.5, "#7CFC9A", 700);
+    w2Em(x, "💰", X + 11, Y - 10, 8);
+  }
+  function w2NegTab(S, t) {
+    ngOpen(S.ng);
+    if (!$("dNeg") || !$("dNeg").open) return;
+    NGP.tab = t;
+    ngUI();
+    $("dNeg").addEventListener("close", () => setTimeout(w2Again, 30), { once: true });
+  }
+  function w2HomeNeg(S) {
+    const N = S.N,
+      gc = gdCats(),
+      t = ngTrust(N);
+    return `<div class="w2ph"><span class="w2pc">${pic(ngCard(N))}</span><div><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${esc(w2NegTema(N.lo).nm)} · 🤝 ${t}/10</small></div></div>
+<div class="w2st"><span>❤️ ${gc[N.lo][0]} 👍 ${gc[N.li][0]} 🚫 ${gc[N.ha][0]}</span><span>💵 Compra hoje <b data-w2v="cap">${eur(ngCap(N))}</b></span>${w2NegRota(S.ng) ? `<span>🚐 <b data-w2v="eta">${w2NegEta(S.ng)}</b></span>` : ""}</div>
+${(ST.w2n || 0) < 4 ? `<p class="w2hint">Fala com ele ao balcão. A <b>balança</b> é para vender, o <b>quadro</b> mostra os preços e a <b>porta das traseiras</b> as melhorias.</p>` : ""}
+<div class="w2pb"><button class="bb col" data-w2a="ir:balanca">💰 Vender</button><button class="bb" data-w2a="ir:precos">📈 Preços</button><button class="bb" data-w2a="ir:tras">🤝 Melhorias</button><button class="bb" data-w2a="ir:van">🚐</button><button class="bb w2eu" data-w2a="eu" aria-label="Trocar de personagem">🎭</button></div>`;
+  }
+  function w2InfoNeg(S, o) {
+    const N = S.N;
+    if (o.k === "ng")
+      return `<div class="w2ph"><span class="w2pc">${pic(ngCard(N))}</span><div><b>${esc(N.n)}</b><small>“${esc(ngQuote(N))}”</small></div></div><div class="w2pb"><button class="bb col" data-w2a="ng:v">💰 Vender</button><button class="bb" data-w2a="ng:s">📦 Stock</button><button class="bb" data-w2a="ng:m">📈 Mercado</button><button class="bb" data-w2a="ng:u">🤝 Melhorias</button></div>`;
+    if (o.k) return w2InfoCh(o);
+    if (o.ac === "ngvan") {
+      const r = w2NegRota(S.ng);
+      return `<p class="w2pt">🚐 Cais da carrinha</p><p class="w2hint">${r ? `Uma carrinha tua vem a caminho com ${eur(r.raw)} em mercadoria. Chega daqui a <b data-w2v="eta">${w2NegEta(S.ng)}</b>.` : "Manda uma carrinha de uma das tuas caves com a mercadoria que ele quer."}</p><div class="w2pb"><button class="bb col" data-w2a="ngsend">🚐 Mandar uma carrinha</button><button class="bb" data-w2a="ng:s">📦 O meu stock</button></div>`;
+    }
+    const tx = { ngv: ["💰 Balança", "Pesa a mercadoria e paga em dinheiro sujo."], ngm: ["📈 Quadro dos preços", "Quanto paga hoje por cada coisa, e quem paga mais na cidade."], ngu: ["🤝 Porta das traseiras", "Jantares, armazém, porta das traseiras e exclusividade: tudo para ganhar a confiança dele."] }[o.ac];
+    if (tx) return `<p class="w2pt">${tx[0]}</p><p class="w2hint">${tx[1]}</p>`;
+    return `<p class="w2pt">${esc(o.nm || "")}</p>`;
+  }
+  function w2ActNeg(S, o) {
+    const N = S.N,
+      me = S.me;
+    if (o.k === "ng") {
+      w2Say(o, ngQuote(N), 3);
+      hapt("leve");
+      return w2Info(o);
+    }
+    if (o.k) {
+      const L = o.k === "seg" ? ["Mãos onde eu as veja.", "O patrão está ocupado. Para ti não."] : w2Lines("neg");
+      w2Say(o, w2Rnd(L), 2.6);
+      return w2Info(o);
+    }
+    if (o.ac === "ngv") return w2NegTab(S, "v");
+    if (o.ac === "ngm") return w2NegTab(S, "m");
+    if (o.ac === "ngu") return w2NegTab(S, "u");
+    if (o.ac === "ngvan") return w2Info(o);
+    if (o.fala) w2Say(me, o.fala, 2.6);
+    return w2Info(o);
+  }
+  function w2BtnNeg(S, a) {
+    if (a.startsWith("ir:")) {
+      const o = S.objs.find((q) => q.id === a.slice(3));
+      if (o) w2Pick(o);
+      return;
+    }
+    if (a === "eu") return w2EuPan();
+    if (a.startsWith("eu:")) return w2EuSet(+a.slice(3));
+    if (a.startsWith("ng:")) return w2NegTab(S, a.slice(3));
+    if (a === "ngsend") {
+      const k = S.ng;
+      w2Close();
+      return vdOpen(null, k);
+    }
+  }
+  /* entradas: painel do negociante no mapa e a janela da loja */
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest("[data-w2neg]");
+    if (!t) return;
+    e.preventDefault();
+    try {
+      w2Open("neg", +t.dataset.w2neg, "porta");
+    } catch (er) {
+      errLog("w2Neg: " + er.message, er.stack);
+      toast("Não deu para entrar agora. Tenta outra vez.");
+      try {
+        w2Close();
+      } catch (e2) {}
+    }
+  });
+  /* ================= Invicta 16.1: melhorias em toda a app ================= */
+  /* Vibração ao toque, prémio diário com calendário e série protegida, lista de desejos (também na família),
+     pacotes com antecipação (as cartas raras brilham antes de virar e a melhor fica para o fim)
+     e trocar de negócio sem sair das salas. Só funções e var neste módulo. */
+  var HPT = null;
+  /* vibração: Android com navigator.vibrate; iPhone (iOS 18+) com o toque de um interruptor nativo */
+  function hapt(k) {
+    try {
+      if (ST.noHapt) return;
+      if (navigator.vibrate) {
+        navigator.vibrate(k === "forte" ? [18, 40, 28] : k === "medio" ? 16 : 8);
+        return;
+      }
+      const host = [...document.querySelectorAll("dialog[open]")].pop() || document.body;
+      if (!HPT) {
+        HPT = document.createElement("label");
+        HPT.setAttribute("aria-hidden", "true");
+        HPT.className = "hpt";
+        HPT.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+      }
+      if (HPT.parentNode !== host) host.appendChild(HPT);
+      HPT.click();
+      if (k === "forte") setTimeout(() => HPT && HPT.click(), 110);
+    } catch (e) {}
+  }
+  /* ---------- prémio diário: calendário de 7 dias ---------- */
+  function dyAnte() {
+    const d = new Date();
+    d.setDate(d.getDate() - 2);
+    return dkey(d);
+  }
+  /* falhar um dia não apaga a série, uma vez por semana */
+  function dyGrace() {
+    if (!DY.gr) return true;
+    return (new Date(today()) - new Date(DY.gr)) / 864e5 >= 7;
+  }
+  function dyShow(v, pk, salvo) {
+    try {
+      let d = $("dDay");
+      if (!d) {
+        d = document.createElement("dialog");
+        d.id = "dDay";
+        d.className = "dyd";
+        d.innerHTML = `<div class="dv"><div class="dbox dyb" id="dyBox"></div></div>`;
+        document.body.appendChild(d);
+        d.addEventListener("click", (e) => {
+          if (e.target.closest("[data-dyok]") || e.target.classList.contains("dv")) d.close();
+        });
+      }
+      const s = DY.s || 1,
+        p0 = Math.floor((s - 1) / 7) * 7,
+        left = dyPackLeft();
+      let h = `<p class="dyk">🎁 Prémio diário</p><h2 class="hti">Dia ${s} seguido</h2><p class="dyv">+${eur(v)}${pk ? " · 🎴 pacote grátis" : ""}</p><div class="dycal">`;
+      for (let q = 0; q < 7; q++) {
+        const n = p0 + q + 1,
+          val = 250 * Math.min(n, 7),
+          st = n < s ? "ok" : n === s ? "hoje" : "",
+          pkDay = n === s ? pk : n > s && (n - s) % 3 === left % 3 && n - s >= left;
+        h += `<div class="dyt ${st}"><small>Dia ${n}</small><b>${st === "ok" ? "✓" : st === "hoje" ? "💶" : pkDay ? "🎴" : "💶"}</b><span>${eur(val)}</span></div>`;
+      }
+      h += `</div>`;
+      if (salvo) h += `<p class="dysv">🛟 Falhaste um dia, mas a série ficou guardada. Isto só acontece uma vez por semana.</p>`;
+      h += `<p class="dynx">Amanhã: <b>+${eur(250 * Math.min(s + 1, 7))}</b>${left > 0 ? ` · pacote grátis daqui a ${left} ${left === 1 ? "dia" : "dias"}` : ""}. A série vai até 1 750 € por dia.</p><button class="pri" data-dyok>Recolher</button>`;
+      $("dyBox").innerHTML = h;
+      const open = () => {
+        if (!d.open) d.showModal();
+        hapt("medio");
+      };
+      if ($("dPack") && $("dPack").open) $("dPack").addEventListener("close", () => setTimeout(open, 150), { once: true });
+      else open();
+    } catch (e) {
+      errLog("dyShow: " + e.message, e.stack);
+    }
+  }
+  /* ---------- lista de desejos ---------- */
+  function wlList() {
+    ST.wl = (ST.wl || []).filter((i) => D[i] && !cnt[i]);
+    return ST.wl;
+  }
+  function wlHas(i) {
+    return (ST.wl || []).includes(i);
+  }
+  function wlToggle(i) {
+    const L = wlList(),
+      k = L.indexOf(i);
+    if (k > -1) L.splice(k, 1);
+    else {
+      if (L.length >= 20) return toast("⭐ A lista de desejos tem no máximo 20 cartas.");
+      L.push(i);
+      hapt("leve");
+    }
+    save();
+    wlBtn(i);
+    try {
+      ownUI();
+    } catch (e) {}
+    toast(k > -1 ? "Saiu da lista de desejos." : "⭐ Na lista de desejos. A família vê-a no teu perfil.");
+  }
+  function wlBtn(i) {
+    let b = $("wlB");
+    const fav = $("favB");
+    if (!b && fav) {
+      b = document.createElement("button");
+      b.id = "wlB";
+      b.className = "sec";
+      fav.parentNode.insertBefore(b, fav);
+      b.addEventListener("click", () => cur != null && wlToggle(cur));
+    }
+    if (!b) return;
+    const c = D[i];
+    b.hidden = !!cnt[i] || !c || c.kind === "sec";
+    b.textContent = wlHas(i) ? "⭐ Na lista de desejos" : "☆ Quero esta";
+  }
+  /* cartas da lista de quem está na família que tu tens repetidas */
+  function wlFamHTML(p, me) {
+    const L = (Array.isArray(p.wl) ? p.wl : []).filter((i) => D[i]).slice(0, 20);
+    if (!L.length) return me ? `<h3 class="hq">⭐ Lista de desejos</h3><p class="famnote">Ainda não tens cartas na lista. Numa carta que te falta, toca em ☆ Quero esta.</p>` : "";
+    return `<h3 class="hq">⭐ Lista de desejos</h3><div class="fptop wlf">${L.map((i) => {
+      const c = D[i],
+        k = !!cnt[i],
+        dup = !me && (cnt[i] || 0) >= 2;
+      return `<div class="fpc ${k ? "" : "hidc"} ${dup ? "wlok" : ""}"><span class="im">${pic(c)}</span><b>${k ? esc(c.nm) : "Carta por descobrir"}</b><small>${esc(c.r)}${dup ? " · 🔁 tens repetida" : ""}</small></div>`;
+    }).join("")}</div>${!me && L.some((i) => (cnt[i] || 0) >= 2) ? `<p class="famnote">🔁 Tens repetidas de cartas que esta pessoa quer. Combinem uma troca.</p>` : ""}`;
+  }
+  /* ---------- pacotes: a melhor carta fica para o fim e as raras brilham antes de virar ---------- */
+  function pkOrd() {
+    if (!PK || !PK.got || PK.ord) return;
+    const RO = { Comum: 0, Rara: 1, Épica: 2, Lendária: 3, Mítica: 4, Secreta: 5 },
+      ix = PK.got.map((c, k) => k).sort((a, b) => (RO[PK.got[a].r] || 0) - (RO[PK.got[b].r] || 0) || a - b);
+    PK.got = ix.map((k) => PK.got[k]);
+    if (PK.isNew) PK.isNew = ix.map((k) => PK.isNew[k]);
+    if (PK.shy) PK.shy = ix.map((k) => PK.shy[k]);
+    PK.ord = 1;
+  }
+  function pkPrev(c) {
+    return { Épica: "pv-e", Lendária: "pv-l", Mítica: "pv-m", Secreta: "pv-m" }[c.r] || "";
+  }
+  /* ---------- trocar de negócio sem sair das salas ---------- */
+  function w2TrocaPan() {
+    const S = W2.S,
+      L = BIZ.filter((c) => biz[c.i]).sort((a, b) => bInc(b) - bInc(a));
+    w2Pan(
+      `<p class="w2pt">⇄ Os teus negócios</p><div class="w2tl">${L.map((c) => {
+        const p = Math.floor(pend(c));
+        return `<button class="w2ti ${S.k !== "neg" && S.i === c.i ? "on" : ""}" data-w2a="troca:${c.i}"><span class="w2pe" style="--bc:${c.lk.col}">${c.lk.em}</span><span><b>${esc(c.nm)}</b><small>${p >= 1 ? "💶 " + eur(p) + " na caixa" : eur(bInc(c)) + "/h"}${hasCave(c) && BX[c.i] && BX[c.i].op ? " · 🕳️" : ""}</small></span></button>`;
+      }).join("")}</div><button class="w2pk" data-w2a="casa" aria-label="Fechar">✕</button>`,
+    );
+  }
+  function w2Troca(i) {
+    if (!biz[i]) return;
+    sfx("flip");
+    w2Fade(() => w2Load("biz", i, "porta"));
   }
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
