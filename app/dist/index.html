@@ -16313,7 +16313,7 @@ button.set {
   font-size: 13px;
 }
 /* entradas dos cenários 2D */
-.w2in {
+.w2gob {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -16329,24 +16329,24 @@ button.set {
   background: linear-gradient(135deg, #1d2540, #3a2a63);
   box-shadow: var(--sh);
 }
-.w2in em {
+.w2gob em {
   font-style: normal;
   font-size: 26px;
 }
-.w2in span {
+.w2gob span {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
 }
-.w2in b {
+.w2gob b {
   font-size: 15.5px;
 }
-.w2in small {
+.w2gob small {
   font-size: 12.5px;
   color: #c9cee0;
 }
-.w2in i {
+.w2gob i {
   font-style: normal;
   font-size: 22px;
   color: #ffd166;
@@ -16372,7 +16372,7 @@ button.set {
   color: #e6e9f5;
   font-size: 13px;
 }
-.w2warn {
+.w2alr {
   margin: 4px 0 8px;
   padding: 8px 10px;
   border-radius: 12px;
@@ -16440,6 +16440,627 @@ button.set {
 }
 .pkc .pkpity {
   color: rgba(255, 255, 255, 0.86);
+}
+/* ===== Invicta 16.4: o mapa novo ===== */
+.mtools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 10px;
+  position: relative;
+}
+.mqs {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh);
+}
+.mqs input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 16px Inter, sans-serif;
+  height: 44px;
+}
+.mqs input::-webkit-search-cancel-button {
+  display: none;
+}
+.mqs button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: color-mix(in srgb, var(--mut) 16%, transparent);
+  color: var(--ink);
+}
+.mqres {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54px;
+  z-index: 260;
+  max-height: 52vh;
+  overflow: auto;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  padding: 6px;
+}
+.mqr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.mqr:active,
+.mqr:focus-visible {
+  background: color-mix(in srgb, var(--rio) 14%, transparent);
+}
+.mqr em {
+  font-style: normal;
+  font-size: 22px;
+  width: 30px;
+  text-align: center;
+}
+.mqr span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mqr b {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mqr small {
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.mqr0 {
+  margin: 8px 10px;
+  color: var(--mut);
+  font-size: 13.5px;
+}
+.mtools .lys {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.mtools .lys::-webkit-scrollbar {
+  display: none;
+}
+.mtools .lys button {
+  flex: none;
+  white-space: nowrap;
+}
+.lys button[aria-pressed="true"] {
+  background: #18203a;
+  color: #fff;
+  border-color: #18203a;
+}
+/* marcadores */
+.mqsh {
+  fill: rgba(10, 14, 30, 0.28);
+  stroke: none;
+}
+.bm rect,
+.gm circle {
+  filter: none;
+}
+.bm rect.mqsh,
+.gm circle.mqsh {
+  fill: rgba(10, 14, 30, 0.28);
+  stroke: none;
+}
+.bm.nmine:not(.gq) rect:not(.mqsh) {
+  fill: #fffdf6;
+  stroke-dasharray: 5 3;
+}
+.bm.s-poor.nmine,
+.bm.s-req.nmine {
+  opacity: 0.78;
+}
+.mcl {
+  cursor: pointer;
+  outline: none;
+}
+.mcl > circle:not(.mqsh) {
+  fill: #fff;
+  stroke: #18203a;
+  stroke-width: 3;
+}
+.mcl.cash > circle:not(.mqsh) {
+  stroke: #2bb673;
+}
+.mcl g circle {
+  fill: #18203a;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.mcl g text {
+  fill: #fff;
+  font: 800 11px Inter, sans-serif;
+}
+.mqatk {
+  fill: none;
+  stroke: #e63946;
+  stroke-width: 3;
+  animation: mqpulse 1.3s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes mqpulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.mqx {
+  cursor: pointer;
+  outline: none;
+}
+.mqx rect:not(.mqsh) {
+  fill: #18203a;
+  stroke: #ffd166;
+  stroke-width: 3;
+}
+.mqx.on rect:not(.mqsh) {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.mqx.fest rect:not(.mqsh) {
+  fill: #fff;
+  stroke: #ff7ab6;
+}
+.mqglow {
+  fill: rgba(255, 209, 102, 0.35);
+  animation: mqpulse 2.2s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mqimpt {
+  fill: #fff;
+  font: 800 10px Inter, sans-serif;
+}
+#mqNight {
+  fill: #081032;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.map.mqnight #mqNight {
+  opacity: 0.44;
+}
+.map.mqdusk #mqNight {
+  fill: #3a1d4a;
+  opacity: 0.16;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mqatk,
+  .mqglow {
+    animation: none;
+  }
+}
+/* tempo por cima do mapa */
+.mg {
+  position: relative;
+}
+.mqfx {
+  display: none;
+}
+.mqfx.rain,
+.mqfx.fog,
+.mqfx.snow {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: min(86vh, 980px);
+  pointer-events: none;
+  border-radius: 20px;
+  z-index: 2;
+  overflow: hidden;
+}
+.mqfx.rain {
+  background: repeating-linear-gradient(105deg, rgba(220, 235, 255, 0.16) 0 1px, transparent 1px 14px);
+  background-size: 200px 200px;
+  animation: mqrain 0.7s linear infinite;
+}
+.mqfx.rain.light {
+  opacity: 0.55;
+}
+.mqfx.storm {
+  animation:
+    mqrain 0.5s linear infinite,
+    mqflash 7s steps(1) infinite;
+}
+@keyframes mqrain {
+  to {
+    background-position: -40px 200px;
+  }
+}
+@keyframes mqflash {
+  0%,
+  96% {
+    box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0);
+  }
+  97% {
+    box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0.22);
+  }
+}
+.mqfx.fog {
+  background:
+    radial-gradient(60% 30% at 20% 30%, rgba(240, 244, 250, 0.45), transparent 70%),
+    radial-gradient(50% 25% at 80% 70%, rgba(240, 244, 250, 0.4), transparent 70%);
+  animation: mqfog 18s ease-in-out infinite alternate;
+}
+@keyframes mqfog {
+  to {
+    transform: translateX(-12%);
+  }
+}
+.mqfx.snow {
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(2px 2px at 80px 120px, #fff, transparent), radial-gradient(1.5px 1.5px at 150px 60px, #fff, transparent);
+  background-size: 180px 180px;
+  animation: mqrain 4s linear infinite;
+}
+@media (max-width: 860px) {
+  .mqfx.rain,
+  .mqfx.fog,
+  .mqfx.snow {
+    height: 74vh;
+  }
+}
+html.lite .mqfx,
+:root.lite .mqfx {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mqfx {
+    animation: none !important;
+  }
+}
+/* resumo do mapa */
+.mqst {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.mqst span {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.mqst b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.mqst small {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.mqcol {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 10px;
+}
+.mqal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mqali {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #e63946 35%, var(--line));
+  background: color-mix(in srgb, #e63946 7%, var(--panel));
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+}
+.mqali em {
+  font-style: normal;
+  font-size: 20px;
+}
+.mqali span {
+  flex: 1;
+  min-width: 0;
+}
+.mqali i {
+  font-style: normal;
+  color: var(--mut);
+}
+.mqqk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.mqqk .bb {
+  flex: 1 1 auto;
+  min-height: 42px;
+}
+.mqqk .bb[aria-pressed="true"] {
+  background: #18203a;
+  color: #fff;
+}
+.mqleg summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.mqleg ul {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+}
+.mqleg small {
+  color: var(--mut);
+}
+.lgi {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 7px;
+  font-style: normal;
+  font-size: 13px;
+  vertical-align: middle;
+  background: #fff3c4;
+  border: 2px solid #d4a017;
+}
+.lgi.buy {
+  background: #fffdf6;
+  border: 2px dashed #8a7f6a;
+}
+.lgi.cl {
+  border-radius: 50%;
+  background: #18203a;
+  color: #fff;
+  border: 2px solid #fff;
+  font-weight: 800;
+  font-size: 11px;
+}
+.lgi.go {
+  border-radius: 50%;
+  background: #e63946;
+  border-color: #fff;
+}
+.lgi.ng {
+  background: #fff;
+  border-color: #2a9d8f;
+}
+.lgi.atk {
+  border-radius: 50%;
+  background: transparent;
+  border-color: #e63946;
+  color: #e63946;
+  font-weight: 900;
+}
+.lgi.imp {
+  border-radius: 50%;
+  background: rgba(242, 201, 76, 0.35);
+  border-color: #f2c94c;
+}
+.mqtip {
+  font-size: 13px;
+}
+/* folha de detalhes: fora do ecrã inteiro é só um bloco */
+.mqgrab {
+  display: none;
+}
+/* ===== mapa em ecrã inteiro ===== */
+.mapfs .tabs {
+  z-index: 262;
+}
+.mapfs .mg {
+  position: fixed !important;
+  inset: 0 0 var(--tabh, 62px) 0 !important;
+  z-index: 250;
+  margin: 0;
+  display: block;
+  background: #2a6f95;
+}
+.mapfs .mapbox {
+  height: 100% !important;
+  padding: 0 !important;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+.mapfs .mtools {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 255;
+  margin: 0;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 10px;
+  background: linear-gradient(180deg, rgba(16, 20, 44, 0.78), rgba(16, 20, 44, 0));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mapfs .mtools .lys button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: transparent;
+  color: #18203a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.mapfs .mtools .lys button[aria-pressed="true"] {
+  background: #18203a;
+  color: #fff;
+}
+.mapfs .mqs {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: transparent;
+  color: #18203a;
+}
+.mapfs .mqs input {
+  color: #18203a;
+}
+.mapfs .mqres {
+  top: calc(env(safe-area-inset-top) + 62px);
+  left: 10px;
+  right: 10px;
+  background: #fffdf6;
+  color: #18203a;
+}
+.mapfs .mqr {
+  color: #18203a;
+}
+.mapfs .zm {
+  position: fixed;
+  right: 10px;
+  top: calc(env(safe-area-inset-top) + 112px);
+  z-index: 254;
+  flex-direction: column;
+  gap: 8px;
+}
+.mapfs .zm span {
+  display: none;
+}
+.mapfs .zm button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #18203a;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+.mapfs .mqfx.rain,
+.mapfs .mqfx.fog,
+.mapfs .mqfx.snow {
+  height: 100%;
+  border-radius: 0;
+}
+.mapfs .mqsh2 {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--tabh, 62px);
+  z-index: 253;
+  display: flex;
+  flex-direction: column;
+  height: 132px;
+  max-height: calc(100dvh - var(--tabh, 62px) - 60px);
+  background: var(--bg);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 30px -8px rgba(0, 0, 0, 0.45);
+  transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mapfs .mqsh2.drag {
+  transition: none;
+}
+.mapfs .mqgrab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  height: 26px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+}
+.mapfs .mqgrab i {
+  display: block;
+  width: 44px;
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--mut) 55%, transparent);
+}
+.mapfs .mqsh2 #mpanel {
+  position: static !important;
+  max-height: none !important;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+  background: transparent;
+}
+.mapfs .mqsh2 #mpanel h3 {
+  font-size: 22px;
+}
+.mapfs .mqsh2[data-st="min"] #mpanel {
+  overflow: hidden;
+}
+.mapfs .legend,
+.mapfs .rtbox {
+  display: none;
+}
+.mapfs #mpanel .bp > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+.mapfs #mpanel .bp > div:last-child > h3 {
+  order: 0;
+}
+.mapfs #mpanel .bp > div:last-child > .zd {
+  order: 1;
+}
+.mapfs #mpanel .bp > div:last-child > .bact,
+.mapfs #mpanel .bp > div:last-child > button.bb {
+  order: 2;
+  margin: 4px 0 10px;
+}
+.mapfs #mpanel .bp > div:last-child > * {
+  order: 3;
+}
+.mqst b {
+  font-size: 15px;
+  white-space: nowrap;
 }
 
 </style>
@@ -16510,6 +17131,7 @@ button.set {
     <li><em>🆕</em><div><strong>Começar do zero</strong><span>Quem começa recebe só 3 pacotes de iniciante: sai sempre uma pessoa e um equipamento, o que chega para o primeiro golpe. Não há cartas oferecidas, nem cães, nem negócio. O primeiro negócio que te sair num pacote fica teu sem pagar e abre as 🕳️ caves. No dia seguinte ao começo recebes 1 Pacote Dourado.</span></div></li>
     <li><em>🚪</em><div><strong>Entrar nos negócios</strong><span>Nos teus negócios há um botão 🚪 Entrar (no 🗺️ Mapa, em 💼 Negócios e na janela de gestão). Entras na sala desenhada a 2D e tocas no chão para andar. Cada tipo de negócio tem a sua planta: o café tem fabrico e despensa, a tasca tem cozinha com passe, o bar tem palco e WC, o banco tem cofre-forte, a estação tem torniquetes e o metro a passar. Tocas na caixa registadora para recolher, no cofre para lavar dinheiro, na secretária para gerir e no alçapão para desceres à cave. O pessoal das cartas que tens está a trabalhar ao balcão e os clientes entram e saem. Na cave estão as máquinas da operação, as caixas da mercadoria, a carrinha e os túneis, por onde passas de uma cave para outra. No botão 🎭 escolhes com que carta andas e no ⇄ saltas para outro negócio teu sem sair. As lojas dos negociantes também se visitam: no mapa, toca num negociante e em 🚪 Entrar na loja. Ele está ao balcão; a balança serve para vender, o quadro mostra os preços de hoje e a porta das traseiras as melhorias.</span></div></li>
     <li><em>🔨</em><div><strong>Obras e acontecimentos nos negócios</strong><span>Dentro de cada negócio há o cone das 🔨 Obras: equipamento (+6% por nível), sala maior (+4% e mais clientes), decoração (+4%, tapete, quadros e luzes) e segurança (câmaras, +1 na defesa contra os gangues e menos assaltos; no nível 3 há sempre um segurança). Às vezes aparece alguém: o fiscal da ASAE (mostras a papelada, pagas a coima ou arriscas um envelope), um carteirista que foge com dinheiro da caixa (toca nele para o apanhar), um cliente desordeiro (põe-no na rua) ou um crítico (ofereces o melhor da casa e o negócio rende +20% durante 12 h). Nas caves, as máquinas encravam e produzem a metade até as arranjares, e com a investigação alta pode haver susto de rusga: tocas 3 vezes nas caixas para esconder a mercadoria a tempo. Com os negociantes podes 💬 regatear a próxima entrega, uma vez por dia; se pedires demais, perdes confiança.</span></div></li>
+    <li><em>🗺️</em><div><strong>O mapa</strong><span>No telemóvel o mapa abre em ecrã inteiro. Em 🔍 procuras zonas, negócios, negociantes, golpes e locais. Os números juntam vários sítios que estão perto: toca para aproximar. A folha de baixo arrasta-se (pouco, meio ou cheia) e, sem nada escolhido, mostra o resumo do império, os alertas e o botão 💶 Recolher tudo. 🎯 mostra todos os teus negócios, 👑 Império pinta cada bairro pela medalha e pelos negócios que tens lá, e a base, a esquadra e a festa do momento aparecem no mapa. À noite o mapa escurece e, com chuva ou nevoeiro, vê-se o tempo. O ✕ volta ao mapa normal.</span></div></li>
     <li><em>🐺</em><div><strong>Base, QG e esquadra em 2D</strong><span>No 🗺️ Mapa › Base toca em 🚪 Entrar na base: as sete salas estão desenhadas pelo nível e melhoras cada uma lá dentro. No QG de uma gangue que já descobriste podes 🕵️ entrar às escondidas: foge das lanternas, das câmaras e dos cães e sabota as defesas sem pagar (2 segundos em cada). Se o olho encher, és apanhado e só voltas a tentar daqui a 6 h; as sabotagens já feitas ficam. No Modo Lei há a 🚓 esquadra, com os teus agentes, a central dos casos e as celas.</span></div></li>
     <li><em>🎯</em><div><strong>Garantias nos pacotes</strong><span>Nunca passas de 8 pacotes sem uma Épica ou melhor, de 30 sem uma Lendária nem de 150 sem uma Mítica. Enquanto te faltarem Lendárias ou Míticas, não te sai repetida dessa raridade. O contador está na loja e em cada pacote.</span></div></li>
     <li><em>📅</em><div><strong>Festas do Porto</strong><span>Carnaval, Queima das Fitas, Serralves em Festa, São João, Dia do Vinho do Porto, Natal e Passagem de Ano, com as datas de cada ano. Aparecem no 📅 Hoje uma semana antes. Durante a festa alguns negócios rendem mais, as cartas da festa saem 3 vezes mais, as salas ficam decoradas e há um objetivo com 1 Pacote Dourado, 3 000 € e um troféu.</span></div></li>
@@ -16610,8 +17232,8 @@ button.set {
 <nav class="gsub msub" data-view="mapa" aria-label="Mapa"><div class="wrap gsw g2"><button data-mss="mapa" aria-pressed="true"><span>🗺️</span>Mapa</button><button data-mss="base" aria-pressed="false"><span>🏠</span>Base</button></div></nav>
 <section class="world" id="mapaSec" data-view="mapa" data-mp="mapa"><div class="wrap">
   <h2>🗺️ Mapa da Invicta</h2>
-  <p class="lede">Arrasta para explorar. Aproxima com dois dedos, com dois toques ou com o + e o −. Toca numa zona, num negócio ou num golpe para veres os detalhes.</p>
-  <div class="mtools"><div class="lys"><button data-sat aria-pressed="false">🛰️ Satélite</button><button data-ly="z" aria-pressed="true">📍 Zonas</button><button data-ly="b" aria-pressed="true">🏪 Negócios</button><button data-ly="g" aria-pressed="true">🎯 Golpes</button><button data-ly="p" aria-pressed="false">🚓 Polícia</button><button data-ly="n" aria-pressed="true">🤝 Negociantes</button><button data-ly="l" aria-pressed="true">🏛️ Locais</button></div><div class="zm"><button id="zout" aria-label="Afastar">−</button><span id="zv">100%</span><button id="zin" aria-label="Aproximar">+</button><button id="zfs" aria-label="Mapa em ecrã inteiro" aria-pressed="false">⛶</button></div></div>
+  <p class="lede">Arrasta para explorar e aproxima com dois dedos. Procura em 🔍, toca num sítio para veres os detalhes e num número para aproximar. O ⛶ abre o mapa em ecrã inteiro.</p>
+  <div class="mtools"><div class="mqs"><span aria-hidden="true">🔍</span><input id="mqQ" type="search" placeholder="Procurar sítio, negócio, negociante…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Procurar no mapa"><button id="mqQx" type="button" aria-label="Limpar a pesquisa" hidden>✕</button></div><div class="mqres" id="mqRes" role="listbox" aria-label="Resultados" hidden></div><div class="lys"><button data-ly="b" aria-pressed="true">🏪 Negócios</button><button data-ly="g" aria-pressed="true">🎯 Golpes</button><button data-ly="n" aria-pressed="true">🤝 Negociantes</button><button data-ly="imp" aria-pressed="false">👑 Império</button><button data-ly="p" aria-pressed="false">🚓 Polícia</button><button data-ly="z" aria-pressed="true">📍 Zonas</button><button data-ly="l" aria-pressed="true">🏛️ Locais</button><button data-sat aria-pressed="false">🛰️ Satélite</button></div><div class="zm"><button id="zout" aria-label="Afastar">−</button><span id="zv">100%</span><button id="zin" aria-label="Aproximar">+</button><button id="zfit" aria-label="Ver os meus negócios">🎯</button><button id="zfs" aria-label="Mapa em ecrã inteiro" aria-pressed="false">⛶</button></div></div>
   <div class="mg">
     <div class="mapbox" id="mbox"><svg class="map" id="msvg" viewBox="-150 -1050 1300 2700" role="img" aria-label="Mapa interativo do Grande Porto, da Póvoa de Varzim a Esmoriz">
       <defs>
@@ -16690,7 +17312,7 @@ button.set {
     </svg></div>
     <div class="zp" id="mpanel" aria-live="polite"></div>
   </div>
-  <div class="legend"><span><i class="lg z"></i> Zona</span><span><i class="lg b"></i> Negócio por comprar</span><span><i class="lg bo"></i> Negócio teu</span><span><i class="lg bn"></i> Falta a carta</span><span><i class="lg g"></i> Golpe disponível</span><span><i class="lg gd"></i> Golpe concluído</span></div>
+  <div class="legend"><span><i class="lg z"></i> Zona</span><span><i class="lg bo"></i> Negócio teu</span><span><i class="lg b"></i> Tens a carta, podes comprar</span><span><i class="lgi cl">3</i> Vários sítios juntos (toca para aproximar)</span><span><i class="lg g"></i> Golpe disponível</span><span><i class="lg gd"></i> Golpe concluído</span></div>
   <div class="rtbox" id="rtBox"></div>
   
 </div></section>
@@ -16820,7 +17442,7 @@ button.set {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.3";
+  const APPV = "16.4";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -25776,18 +26398,7 @@ button.set {
       k = (1300 / w).toFixed(3);
     let s = "";
     if (layers.p) s += Z.map(([n, x, y]) => `<circle class="ph ${ZPOL[n] || "psi"}" cx="${x}" cy="${y}" r="74"/>`).join("");
-    if (layers.b)
-      s += BIZ.map((c) => {
-        /* só se vêem os teus, os que já encontraste (com ?) e os das gangues (com o emblema delas) */
-        const st = bstate(c),
-          on = sel.t === "b" && sel.v === c.i,
-          G = gqOwner(c),
-          mine = st === "own";
-        if (!mine && !G && !cnt[c.i]) return "";
-        const ic = mine ? c.lk.em : G ? G.e : "❓",
-          col = G && !mine ? G.col : c.lk.col;
-        return `<g class="bm s-${st} ${G && !mine ? "gq" : ""} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(mine || cnt[c.i] ? c.nm : G ? "Negócio de " + G.n : "Negócio")}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${col}"/><text y="5.5" text-anchor="middle" font-size="14">${ic}</text>${mine && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
-      }).join("");
+    s += mqPins(+k);
     const LB = mpLabels(+k);
     if (layers.z)
       s += Z.map(([n, x, y, sd]) => {
@@ -25809,18 +26420,14 @@ button.set {
         }
         return `<g class="pin ${on ? "on" : ""} ${LB.has(n) || on ? "" : "nl"}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
       }).join("");
-    if (layers.g)
-      s += GO.map((g, gk) => {
-        const p = GPOS[g.id],
-          lk = !unlocked(gk),
-          dn = !!done[g.id],
-          on = sel.t === "g" && sel.v === gk;
-        return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${lk ? "Golpe por desbloquear" : esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "❓" : dn ? "✓" : "🎯"}</text></g>`;
-      }).join("");
-    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k);
+    $("mk").innerHTML = mqImp(+k) + eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k) + mqLive(+k);
   }
   function panel() {
     let h = "";
+    if (sel.t === "ov" || sel.t === "x") {
+      $("mpanel").innerHTML = sel.t === "ov" ? mqOverview() : mqXPanel(sel.v);
+      return;
+    }
     if (sel.t === "n") {
       $("mpanel").innerHTML = ngPanel(sel.v);
       return;
@@ -25863,14 +26470,15 @@ button.set {
     if (t === "z") zSel = v;
     markers();
     panel();
-    if (innerWidth < 860) $("mpanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (document.body.classList.contains("mapfs")) mqSel(t, v);
+    else if (innerWidth < 860) $("mpanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function zone() {
     markers();
     panel();
     bizList();
   }
-  function setZoom(z, cx, cy) {
+  function setZoom(z, cx, cy, q) {
     const box = $("mbox"),
       svg = $("msvg");
     const r0 = svg.getBoundingClientRect();
@@ -25884,7 +26492,10 @@ button.set {
     box.scrollLeft = fx * r.width - box.clientWidth / 2;
     box.scrollTop = fy * r.height - box.clientHeight / 2;
     $("zv").textContent = Math.round(zoom * 100) + "%";
-    markers();
+    if (!q) {
+      markers();
+      mqCamSave();
+    }
   }
   function bizList() {
     $("bizInc").textContent =
@@ -33157,7 +33768,7 @@ button.set {
       el.innerHTML = `<div class="oplock"><em>🔒</em><div><strong>Modo Lei bloqueado</strong><p>Junta 3 cartas de agentes da PSI, da GNI ou da PJI para desbloquear. Tens ${lc.length} de 3.</p><div class="rvbar"><i style="width:${Math.min(100, (lc.length / 3) * 100)}%"></i></div><small>Saem nos pacotes e no mercado negro. Vê quem te falta em 👮 Efetivos.</small></div></div>`;
       return;
     }
-    let h = `<button class="w2in" data-w2go="esq"><em>🚓</em><span><b>Entrar na esquadra</b><small>Os teus agentes, a central de ocorrências e as celas</small></span><i aria-hidden="true">›</i></button><div class="oprk"><span class="opbadge">🎖️</span><div><small>O teu posto</small><strong>${LRANK[rk][1]}</strong><div class="rvbar"><i style="width:${nx ? Math.round((((LE.xp || 0) - LRANK[rk][0]) / (nx[0] - LRANK[rk][0])) * 100) : 100}%"></i></div><small>${LE.xp || 0} pontos de serviço${nx ? ` · faltam ${nx[0] - (LE.xp || 0)} para ${nx[1]}` : " · posto máximo"} · ✅ ${LE.ok || 0} casos fechados</small></div></div>`;
+    let h = `<button class="w2gob" data-w2go="esq"><em>🚓</em><span><b>Entrar na esquadra</b><small>Os teus agentes, a central de ocorrências e as celas</small></span><i aria-hidden="true">›</i></button><div class="oprk"><span class="opbadge">🎖️</span><div><small>O teu posto</small><strong>${LRANK[rk][1]}</strong><div class="rvbar"><i style="width:${nx ? Math.round((((LE.xp || 0) - LRANK[rk][0]) / (nx[0] - LRANK[rk][0])) * 100) : 100}%"></i></div><small>${LE.xp || 0} pontos de serviço${nx ? ` · faltam ${nx[0] - (LE.xp || 0)} para ${nx[1]}` : " · posto máximo"} · ✅ ${LE.ok || 0} casos fechados</small></div></div>`;
     const c = LE.c;
     if (!c) {
       h +=
@@ -33527,7 +34138,7 @@ button.set {
   function baseUI() {
     const el = $("baseBox");
     if (!el) return;
-    el.innerHTML = `${dfCard()}<button class="w2in" data-w2go="base"><em>🚪</em><span><b>Entrar na base</b><small>Anda pelas salas, vê o cão e a Velha Guarda e melhora tudo lá dentro</small></span><i aria-hidden="true">›</i></button>${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
+    el.innerHTML = `${dfCard()}<button class="w2gob" data-w2go="base"><em>🚪</em><span><b>Entrar na base</b><small>Anda pelas salas, vê o cão e a Velha Guarda e melhora tudo lá dentro</small></span><i aria-hidden="true">›</i></button>${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
   }
   function baseUp(k) {
     const v = (BS.lv || {})[k] || 0;
@@ -33562,11 +34173,15 @@ button.set {
       rtUI();
       markers();
     }
+    if (MSUB === "base" && document.body.classList.contains("mapfs")) mpFull(false);
     if (MSUB !== "base")
       requestAnimationFrame(() => {
+        mqAuto();
         if (!route.map) {
           route.map = 1;
-          setZoom(innerWidth < 860 ? 3.2 : 2, 560, 500);
+          const c = mqCamGet();
+          if (c) setZoom(c.z, c.x, c.y);
+          else setZoom(innerWidth < 860 ? 3.2 : 2, 560, 500);
         } else markers();
       });
   }
@@ -33622,14 +34237,17 @@ button.set {
             if (!raf)
               raf = requestAnimationFrame(() => {
                 raf = 0;
-                if (pin) setZoom((pin.z * d) / pin.d, pin.c[0], pin.c[1]);
+                if (pin) setZoom((pin.z * d) / pin.d, pin.c[0], pin.c[1], true);
               });
           }
         },
         { passive: false },
       );
       box.addEventListener("touchend", (e) => {
-        if (e.touches.length < 2) pin = null;
+        if (e.touches.length < 2 && pin) {
+          pin = null;
+          setZoom(zoom);
+        }
         if (e.touches.length === 0 && e.changedTouches.length === 1) {
           const t = e.changedTouches[0],
             n = Date.now();
@@ -40799,6 +41417,8 @@ button.set {
       .map((N) => {
         const kn = ngKnown(N),
           on = sel.t === "n" && sel.v === N.k;
+        /* Invicta 16.4: os que ainda não conheces só aparecem bem perto */
+        if (!kn && !on && zoom < 4.5) return "";
         return `<g class="ngm ${kn ? "" : "lk"} ${on ? "on" : ""}" data-n="${N.k}" transform="translate(${N.x} ${N.y}) scale(${(kn ? k * 0.85 : k * 0.6).toFixed(3)})" tabindex="0" role="button" aria-label="Negociante ${esc(kn ? N.n : N.z)}"><path d="M-13 -11h26v18h-9l-4 6-4-6h-9z"/><text y="3" text-anchor="middle" font-size="12">${kn ? N.e : "❔"}</text></g>`;
       })
       .join("");
@@ -42223,6 +42843,7 @@ button.set {
   /* mapa em ecrã inteiro */
   function mpFull(on) {
     document.body.classList.toggle("mapfs", on);
+    mqFsSet(on);
     const b = $("zfs");
     if (b) {
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -42231,7 +42852,13 @@ button.set {
     }
     requestAnimationFrame(() => setZoom(zoom));
   }
-  if ($("zfs")) $("zfs").addEventListener("click", () => mpFull(!document.body.classList.contains("mapfs")));
+  if ($("zfs"))
+    $("zfs").addEventListener("click", () => {
+      const on = !document.body.classList.contains("mapfs");
+      CFG.mpc = on ? 0 : 1;
+      cfgSave();
+      mpFull(on);
+    });
   window.addEventListener("hashchange", () => {
     if (document.body.classList.contains("mapfs") && location.hash.slice(1) !== "mapa") mpFull(false);
   });
@@ -42905,7 +43532,7 @@ button.set {
       boss = rvBoss(k),
       on = Q.df.filter(([key]) => qgOn(k, key)).length,
       w = gqS().w[k] || 0;
-    box.innerHTML = `<div class="qgd" style="--gc:${G.col}"><div class="qgtop"><button class="ngbk" data-qgclose aria-label="Voltar">←</button><div><b>🏴 QG ${rvDe(G.n)}</b><small>${esc(Q.n)} · ${esc(Q.z)}</small></div><span class="qglv">Defesas nível ${lv}</span></div>${qgArt(k)}<p class="qgdesc">${esc(Q.d)}</p>${kn ? `<button class="w2in" data-w2go="qg:${k}"><em>🕵️</em><span><b>Entrar às escondidas</b><small>Sabota as defesas sem pagar. Se te virem, só voltas daqui a 6 h.</small></span><i aria-hidden="true">›</i></button>` : ""}${
+    box.innerHTML = `<div class="qgd" style="--gc:${G.col}"><div class="qgtop"><button class="ngbk" data-qgclose aria-label="Voltar">←</button><div><b>🏴 QG ${rvDe(G.n)}</b><small>${esc(Q.n)} · ${esc(Q.z)}</small></div><span class="qglv">Defesas nível ${lv}</span></div>${qgArt(k)}<p class="qgdesc">${esc(Q.d)}</p>${kn ? `<button class="w2gob" data-w2go="qg:${k}"><em>🕵️</em><span><b>Entrar às escondidas</b><small>Sabota as defesas sem pagar. Se te virem, só voltas daqui a 6 h.</small></span><i aria-hidden="true">›</i></button>` : ""}${
       kn
         ? ""
         : `<div class="qglock">🔒 Ainda não sabes onde fica. Ganha 3 ataques contra ${rvLow(G.n)} (carrinhas, caixas ou caves) para o descobrires. Já tens ${Math.min(3, w)} de 3.</div>`
@@ -51467,7 +52094,7 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Fala com ele ao balcão. A <b>balança<
       tot = Object.values(Lv).reduce((a, v) => a + (v || 0), 0),
       ks = Object.keys(BROOM);
     return `<div class="w2ph"><span class="w2pe" style="--bc:#c9a15a">🐺</span><div><b>Base da Família Venera</b><small>⭐ ${tot}/${ks.length * 3} · 🛡️ Defesa +${dfBaseLv()} · 💵 ${eur(Math.floor(sujo))} sujos</small></div></div>
-${S.alarm ? `<p class="w2warn">🚨 Os Corvos estão cá dentro! Faltam <b data-w2v="def">${dfLeft()}</b> para defenderes a base.</p><div class="w2pb"><button class="bb col" data-w2a="defesa">🛡️ Defender agora</button></div>` : ""}
+${S.alarm ? `<p class="w2alr">🚨 Os Corvos estão cá dentro! Faltam <b data-w2v="def">${dfLeft()}</b> para defenderes a base.</p><div class="w2pb"><button class="bb col" data-w2a="defesa">🛡️ Defender agora</button></div>` : ""}
 ${(ST.w2n || 0) < 6 && !S.alarm ? `<p class="w2hint">Cada sala mostra o nível (★). Toca numa sala para veres o que dá e para a <b>melhorares</b> aqui mesmo.</p>` : ""}
 <div class="w2pb w2bsr">${ks.map((k) => `<button class="bb ${w2BsCan(k) ? "col" : ""}" data-w2a="ir:bs-${k}" aria-label="${esc(BROOM[k][1])}">${BROOM[k][0]}<small>${"★".repeat(w2BsLv(k))}${"☆".repeat(3 - w2BsLv(k))}</small></button>`).join("")}</div>
 <div class="w2pb"><button class="bb" data-w2a="plano">🗺️ Planeamento</button><button class="bb" data-w2a="ecra">📋 Ecrã da base</button></div>`;
@@ -51826,7 +52453,7 @@ ${(ST.w2n || 0) < 6 && !S.alarm ? `<p class="w2hint">Cada sala mostra o nível (
     ST.qgsp = ST.qgsp && typeof ST.qgsp === "object" ? ST.qgsp : {};
     ST.qgsp[k] = Date.now() + 6 * 36e5;
     save();
-    w2Pan(`<p class="w2warn">🚨 Foste visto! Os guardas põem-te na rua.</p>`);
+    w2Pan(`<p class="w2alr">🚨 Foste visto! Os guardas põem-te na rua.</p>`);
     setTimeout(() => {
       W2.busy = 0;
       w2Close();
@@ -52090,6 +52717,586 @@ ${(ST.w2n || 0) < 6 ? `<p class="w2hint">Na <b>central de ocorrências</b> abres
     e.preventDefault();
     sfx("click");
     w2Go(t.dataset.w2go);
+  });
+  /* ================= Invicta 16.4: o mapa novo ================= */
+  /* No telemóvel o mapa abre em ecrã inteiro, com a barra de baixo à vista, uma folha de detalhes que se arrasta
+     (três alturas: espreitar, meio e cheia), pesquisa, grupos de marcadores com número quando estão uns em cima
+     dos outros, negócios com o ícone verdadeiro, a camada do império, os alertas a piscar, a base, a esquadra e a
+     festa do momento no mapa, voar até cada sítio, lembrar onde se estava, dia e noite e o tempo. Só funções e var
+     sem valor inicial neste módulo: o mapa é desenhado antes de ele correr. */
+  var MQ;
+
+  /* ---------- marcadores: negócios e golpes, agrupados quando se tocam ---------- */
+  function mqBizPin(c, k, st, G, mine, on) {
+    const ic = mine || !G ? c.lk.em : G.e,
+      col = G && !mine ? G.col : c.lk.col,
+      cash = mine && pend(c) >= 1,
+      shop = !mine && !G && st === "buy",
+      atk = (RV.a && RV.a.b === c.i) || (gqS().ra && gqS().ra.on && gqS().ra.b === c.i);
+    return `<g class="bm s-${st} ${G && !mine ? "gq" : ""} ${mine ? "" : "nmine"} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(mine || cnt[c.i] ? c.nm : G ? "Negócio de " + G.n : "Negócio")}">${atk ? `<circle class="mqatk" r="20"/>` : ""}<rect class="mqsh" x="-12" y="-10" width="26" height="26" rx="8"/><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${col}"/><text y="5.5" text-anchor="middle" font-size="14">${ic}</text>${cash ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}${shop ? `<g transform="translate(12 -12)"><circle r="7" fill="#1d5fa8" stroke="#fff" stroke-width="1.6"/><text y="3" text-anchor="middle" font-size="8">🛒</text></g>` : ""}${mine && opOn(c) ? `<text x="-12" y="-8" font-size="9">☠️</text>` : ""}</g>`;
+  }
+  function mqGoPin(g, gk, k, on) {
+    const lk = !unlocked(gk),
+      dn = !!done[g.id],
+      p = GPOS[g.id];
+    return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${lk ? "Golpe por desbloquear" : esc(g.n)}"><circle class="mqsh" cx="1" cy="3" r="14"/><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "❓" : dn ? "✓" : "🎯"}</text></g>`;
+  }
+  function mqPins(k) {
+    const it = [];
+    if (layers.b)
+      BIZ.forEach((c) => {
+        const st = bstate(c),
+          G = gqOwner(c),
+          mine = st === "own";
+        if (!mine && !G && !cnt[c.i]) return;
+        const on = sel.t === "b" && sel.v === c.i;
+        it.push({ x: c.bz.x, y: c.bz.y, on, p: mine ? (pend(c) >= 1 ? 9 : 8) : G ? 5 : st === "buy" ? 6 : 4, e: mine || !G ? c.lk.em : G.e, cash: mine && pend(c) >= 1, h: () => mqBizPin(c, k, st, G, mine, on) });
+      });
+    const nxl = GO.map((g, gk) => gk)
+      .filter((gk) => !unlocked(gk))
+      .slice(0, 2);
+    if (layers.g)
+      GO.forEach((g, gk) => {
+        const p = GPOS[g.id];
+        if (!p) return;
+        const on = sel.t === "g" && sel.v === gk,
+          lk = !unlocked(gk),
+          dn = !!done[g.id];
+        /* dos golpes por desbloquear só se veem os dois próximos; os outros aparecem bem perto */
+        if (lk && !on && zoom < 5 && !nxl.includes(gk)) return;
+        it.push({ x: p[0], y: p[1], on, p: lk ? 2 : dn ? 3 : 7, e: lk ? "❓" : dn ? "✓" : "🎯", h: () => mqGoPin(g, gk, k, on) });
+      });
+    return mqCluster(it, k);
+  }
+  function mqCluster(it, k) {
+    const R = 32 * k,
+      out = [],
+      C = [];
+    if (zoom >= 6.5) return it.map((q) => q.h()).join("");
+    it.sort((a, b) => b.p - a.p);
+    for (const q of it) {
+      if (q.on) {
+        out.push(q.h());
+        continue;
+      }
+      let best = null,
+        bd = R;
+      for (const c of C) {
+        const d = Math.hypot(c.x - q.x, c.y - q.y);
+        if (d < bd) {
+          bd = d;
+          best = c;
+        }
+      }
+      if (best) {
+        best.L.push(q);
+        best.cx += q.x;
+        best.cy += q.y;
+      } else C.push({ x: q.x, y: q.y, cx: q.x, cy: q.y, L: [q] });
+    }
+    for (const c of C) {
+      if (c.L.length === 1) {
+        out.push(c.L[0].h());
+        continue;
+      }
+      const n = c.L.length,
+        x = c.cx / n,
+        y = c.cy / n,
+        em = [...new Set(c.L.map((q) => q.e))].slice(0, 2),
+        cash = c.L.some((q) => q.cash);
+      out.push(
+        `<g class="mcl ${cash ? "cash" : ""}" data-cl="${x.toFixed(1)},${y.toFixed(1)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})" tabindex="0" role="button" aria-label="${n} sítios aqui. Toca para aproximar."><circle class="mqsh" cx="1" cy="3" r="18"/><circle r="18"/><text y="${em.length > 1 ? 1 : 5}" x="${em.length > 1 ? -5 : 0}" text-anchor="middle" font-size="13">${em[0]}</text>${em[1] ? `<text y="9" x="6" text-anchor="middle" font-size="11">${em[1]}</text>` : ""}<g transform="translate(14 -14)"><circle r="9.5"/><text y="3.8" text-anchor="middle">${n}</text></g></g>`,
+      );
+    }
+    return out.join("");
+  }
+
+  /* ---------- camada do império: cada bairro pela medalha e pelos negócios que tens lá ---------- */
+  function mqImpZ(z) {
+    const bs = BIZ.filter((c) => c.pl === z),
+      ow = bs.filter((c) => biz[c.i]).length;
+    let t = 0;
+    try {
+      t = znTier(z);
+    } catch (e) {}
+    return { bs: bs.length, ow, t };
+  }
+  function mqImp(k) {
+    if (!layers.imp) return "";
+    return Z.map(([n, x, y]) => {
+      const s = mqImpZ(n),
+        col = ["#9aa0ad", "#cd7f32", "#c7ced8", "#f2c94c"][s.t],
+        op = 0.1 + (s.bs ? (s.ow / s.bs) * 0.4 : 0) + s.t * 0.05;
+      return `<g class="mqimp"><circle cx="${x}" cy="${y}" r="${(62 * Math.max(0.8, Math.min(1.4, k))).toFixed(1)}" fill="${col}" fill-opacity="${op.toFixed(2)}" stroke="${col}" stroke-opacity=".8" stroke-width="${(2.5 * k).toFixed(1)}"/>${s.ow || s.t ? `<g transform="translate(${x} ${y + 34 * k}) scale(${k})"><rect x="-24" y="-9" width="48" height="18" rx="9" fill="#18203a" fill-opacity=".82"/><text y="4" text-anchor="middle" class="mqimpt">${["", "🥉", "🥈", "👑"][s.t]}${s.bs ? ` ${s.ow}/${s.bs}` : ""}</text></g>` : ""}</g>`;
+    }).join("");
+  }
+
+  /* ---------- no mapa: a base, a esquadra, a festa e os alertas ---------- */
+  function mqSpots() {
+    const L = [],
+      zp = (n, dx, dy) => {
+        const z = Z.find((q) => q[0] === n);
+        return z ? [z[1] + (dx || 0), z[2] + (dy || 0)] : null;
+      };
+    try {
+      if (ulOk("base")) L.push({ v: "bs", e: "🐺", n: "Base da Família Venera", p: zp("Campanhã", 26, 30), al: dfBaseOn() });
+    } catch (e) {}
+    try {
+      if (leiOn()) L.push({ v: "es", e: "🚓", n: "Esquadra Central", p: zp("Baixa", -24, 28) });
+    } catch (e) {}
+    try {
+      const f = fsNow();
+      if (f) {
+        const at = { sjoao: ["Ribeira", 0, -30], queima: ["Parque da Cidade", 0, -30], serralves: ["Boavista", -110, 20], natal: ["Baixa", 14, -34], carnaval: ["Baixa", -40, -30], vinho: ["Gaia", 0, -30], ano: ["Ribeira", 30, 20] }[f.k] || ["Baixa", 0, -30];
+        L.push({ v: "fs", e: f.e, n: f.n, p: zp(at[0], at[1], at[2]), fs: 1 });
+      }
+    } catch (e) {}
+    return L.filter((q) => q.p);
+  }
+  function mqLive(k) {
+    return mqSpots()
+      .map((q) => {
+        const on = sel.t === "x" && sel.v === q.v;
+        return `<g class="mqx ${q.fs ? "fest" : ""} ${on ? "on" : ""}" data-mqx="${q.v}" transform="translate(${q.p[0]} ${q.p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${esc(q.n)}">${q.al ? `<circle class="mqatk" r="24"/>` : ""}${q.fs ? `<circle class="mqglow" r="22"/>` : ""}<rect class="mqsh" x="-14" y="-11" width="30" height="30" rx="10"/><rect x="-15" y="-15" width="30" height="30" rx="10"/><text y="6" text-anchor="middle" font-size="17">${q.e}</text></g>`;
+      })
+      .join("");
+  }
+  function mqXPanel(v) {
+    const q = mqSpots().find((s) => s.v === v);
+    if (!q) return mqOverview();
+    if (v === "bs") {
+      const Lv = BS.lv || {},
+        tot = Object.values(Lv).reduce((a, x) => a + (x || 0), 0);
+      return `<div class="pk">Esconderijo · Campanhã</div><h3>🐺 Base da Família Venera</h3><p class="zd">${dfBaseOn() ? `🚨 Os Corvos estão a atacar! Faltam ${dfLeft()}.` : `⭐ ${tot} de ${Object.keys(BROOM).length * 3} estrelas nas salas · 🛡️ Defesa +${dfBaseLv()}`}</p><div class="bact">${dfBaseOn() ? `<button class="bb col" data-mqa="def">🛡️ Defender agora</button>` : ""}<button class="bb ${dfBaseOn() ? "" : "col"}" data-w2go="base">🚪 Entrar na base</button><button class="bb" data-mqa="base">📋 Ecrã da base</button></div>`;
+    }
+    if (v === "es") {
+      const rk = leiRank();
+      return `<div class="pk">Modo Lei · Baixa</div><h3>🚓 Esquadra Central</h3><p class="zd">${esc(LRANK[rk][1])} · ✅ ${LE.ok || 0} casos fechados · 📂 ${Math.max(0, 3 - (LE.n || 0))} casos por abrir hoje</p><div class="bact"><button class="bb col" data-w2go="esq">🚪 Entrar na esquadra</button><button class="bb" data-mqa="lei">📂 Casos</button></div>`;
+    }
+    if (v === "fs") {
+      const f = fsNow();
+      if (!f) return mqOverview();
+      const S = fsS(f);
+      return `<div class="pk">Festa a decorrer</div><h3>${f.e} ${esc(f.n)}</h3><p class="zd">${esc(fsRange(f))} · ${esc(f.fx)}</p>${S.ok ? `<p class="zd">🏅 Objetivo cumprido.</p>` : fsGoalHTML(f)}<div class="bact"><button class="bb" data-fs="cal">📅 Calendário das festas</button></div>`;
+    }
+    return mqOverview();
+  }
+
+  /* ---------- o resumo (quando não há nada escolhido) ---------- */
+  function mqAlerts() {
+    const L = [];
+    try {
+      if (dfBaseOn()) L.push(["🚨", `Os Corvos estão a atacar a base · faltam ${dfLeft()}`, 'data-mqx="bs"']);
+      if (RV.a) L.push([rvG().e, `${rvG().n} no ${D[RV.a.b].nm} · faltam ${rvLeft()}`, `data-mqb="${RV.a.b}"`]);
+      const gr = gqS().ra;
+      if (gr && gr.on) L.push([gqOf(gr.g).e, `Vingança no ${D[gr.b].nm} · faltam ${obLeft(gr.end)}`, `data-mqb="${gr.b}"`]);
+      const jm = BIZ.filter((c) => biz[c.i] && cvJam(c));
+      if (jm.length) L.push(["🔧", `${jm.length} ${jm.length === 1 ? "máquina encravada" : "máquinas encravadas"} · ${jm[0].nm}`, `data-mqb="${jm[0].i}"`]);
+      const f = fsNow();
+      if (f) L.push([f.e, `${f.n} a decorrer`, 'data-mqx="fs"']);
+      if (OB.rt && OB.rt.length) L.push(["🚐", `${OB.rt.length} ${OB.rt.length === 1 ? "carrinha na estrada" : "carrinhas na estrada"}`, 'data-mqa="vd"']);
+    } catch (e) {}
+    return L;
+  }
+  function mqOverview() {
+    const own = BIZ.filter((c) => biz[c.i]),
+      kn = BIZ.filter((c) => !biz[c.i] && cnt[c.i]),
+      pc = Math.floor(pendAll()),
+      tiers = [0, 0, 0, 0],
+      al = mqAlerts();
+    Z.forEach((z) => {
+      try {
+        tiers[znTier(z[0])]++;
+      } catch (e) {}
+    });
+    return `<div class="pk">Mapa da Invicta</div><h3>🗺️ O teu império</h3>
+<div class="mqst"><span><b>${own.length}</b><small>negócios teus</small></span><span><b>${eur(incAll())}</b><small>por hora</small></span><span><b>👑${tiers[3]} 🥈${tiers[2]} 🥉${tiers[1]}</b><small>medalhas de bairro</small></span></div>
+${pc >= 1 ? `<button class="bb col mqcol" data-mqa="col">💶 Recolher tudo · ${eur(pc)}</button>` : ""}
+${al.length ? `<div class="mqal">${al.map(([e, t, at]) => `<button class="mqali" ${at}><em>${e}</em><span>${esc(t)}</span><i aria-hidden="true">›</i></button>`).join("")}</div>` : ""}
+<div class="mqqk"><button class="bb" data-mqa="fit">🎯 Os meus</button>${kn.length ? `<button class="bb" data-mqa="buy">🛒 À venda (${kn.length})</button>` : ""}<button class="bb" data-mqa="imp" aria-pressed="${!!layers.imp}">👑 Império</button>${mqSpots().some((s) => s.v === "bs") ? `<button class="bb" data-mqx="bs">🐺 Base</button>` : ""}</div>
+<details class="mqleg"><summary>Legenda</summary><ul>
+<li><i class="lgi own">🏪</i>Negócio teu <small>(ponto verde: dinheiro na caixa · ☠️ cave a produzir)</small></li>
+<li><i class="lgi buy">🛍️</i>Tens a carta, podes comprar <small>(🛒 se chega o dinheiro)</small></li>
+<li><i class="lgi cl">3</i>Vários sítios juntos: toca para aproximar</li>
+<li><i class="lgi go">🎯</i>Golpe disponível <small>· ✓ feito · ❓ por desbloquear</small></li>
+<li><i class="lgi ng">🤝</i>Negociante · <i class="lgi atk">!</i> sob ataque</li>
+<li><i class="lgi imp">👑</i>Império: cor do bairro pela medalha e pelos negócios que tens lá</li>
+</ul></details>
+<p class="zd mqtip">Toca num sítio para veres o que há lá. Escreve em 🔍 para encontrar qualquer coisa.</p>`;
+  }
+
+  /* ---------- pesquisa ---------- */
+  function mqNorm(s) {
+    return String(s || "")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase();
+  }
+  function mqIndex() {
+    const L = [];
+    Z.forEach((z) => L.push({ t: "z", v: z[0], e: z[4], n: z[0], s: "Zona", x: z[1], y: z[2] }));
+    BIZ.forEach((c) => {
+      if (biz[c.i] || cnt[c.i]) L.push({ t: "b", v: c.i, e: c.lk.em, n: c.nm, s: `${biz[c.i] ? "✅ Teu" : "Negócio por comprar"} · ${c.pl}`, x: c.bz.x, y: c.bz.y });
+    });
+    try {
+      ngL().forEach((N) => {
+        if (ngKnown(N)) L.push({ t: "n", v: N.k, e: N.e, n: N.n, s: `Negociante · ${N.z}`, x: N.x, y: N.y });
+      });
+    } catch (e) {}
+    GO.forEach((g, gk) => {
+      const p = GPOS[g.id];
+      if (p && unlocked(gk)) L.push({ t: "g", v: gk, e: g.e, n: g.n, s: `Golpe · ${g.pl}${done[g.id] ? " · ✓" : ""}`, x: p[0], y: p[1] });
+    });
+    try {
+      POI.forEach(([e, n, x, y]) => L.push({ t: "poi", v: n, e, n, s: "Local", x, y }));
+    } catch (e) {}
+    mqSpots().forEach((q) => L.push({ t: "x", v: q.v, e: q.e, n: q.n, s: q.fs ? "Festa" : "Sítio", x: q.p[0], y: q.p[1] }));
+    return L;
+  }
+  function mqFind(q) {
+    const n = mqNorm(q).trim();
+    if (!n) return [];
+    return mqIndex()
+      .map((it) => {
+        const a = mqNorm(it.n),
+          i = a.indexOf(n),
+          s = i === 0 ? 0 : i > 0 ? (a[i - 1] === " " ? 1 : 2) : mqNorm(it.s).includes(n) ? 3 : -1;
+        return [s, it];
+      })
+      .filter(([s]) => s >= 0)
+      .sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length)
+      .slice(0, 8)
+      .map((x) => x[1]);
+  }
+  function mqResUI() {
+    const el = $("mqRes"),
+      inp = $("mqQ");
+    if (!el || !inp) return;
+    const q = inp.value,
+      L = mqFind(q);
+    $("mqQx").hidden = !q;
+    MQ.res = L;
+    if (!q.trim()) {
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    el.hidden = false;
+    el.innerHTML = L.length
+      ? L.map((it, k) => `<button class="mqr" role="option" data-mqr="${k}"><em>${it.e}</em><span><b>${esc(it.n)}</b><small>${esc(it.s)}</small></span></button>`).join("")
+      : `<p class="mqr0">Nada com esse nome. Os negócios e os negociantes só aparecem depois de os conheceres.</p>`;
+  }
+  function mqGo(it) {
+    if (!it) return;
+    $("mqRes").hidden = true;
+    $("mqQ").value = "";
+    $("mqQx").hidden = true;
+    $("mqQ").blur();
+    if (it.t === "z" || it.t === "b" || it.t === "g" || it.t === "n" || it.t === "x") select(it.t, it.v);
+    mqFly(Math.max(zoom, 4.2), it.x, it.y);
+    if (it.t === "poi") toast(`${it.e} ${it.n}`);
+  }
+
+  /* ---------- câmara ---------- */
+  function mqCenter() {
+    const box = $("mbox"),
+      r = $("msvg").getBoundingClientRect();
+    return [((box.scrollLeft + box.clientWidth / 2) / r.width) * 1300 - 150, ((box.scrollTop + box.clientHeight / 2) / r.height) * 2700 - 1050];
+  }
+  /* o centro visível fica por cima da folha de detalhes */
+  function mqOff(z) {
+    if (!document.body.classList.contains("mapfs")) return 0;
+    const box = $("mbox"),
+      st = MQ && MQ.sh ? MQ.sh.dataset.st : "",
+      sh = st ? mqDet()[st] : 0,
+      top = 110;
+    return ((sh - top) / 2) * (1300 / (box.clientWidth * z));
+  }
+  function mqFly(z1, x1, y1, ms) {
+    z1 = Math.max(1, Math.min(8, z1));
+    const y2 = y1 + mqOff(z1),
+      [x0, y0] = mqCenter(),
+      z0 = zoom,
+      d = RM ? 0 : ms || 420,
+      t0 = performance.now();
+    if (MQ) MQ.fly = (MQ.fly || 0) + 1;
+    const id = MQ ? MQ.fly : 0;
+    if (!d) return setZoom(z1, x1, y2);
+    const step = (t) => {
+      if (MQ && MQ.fly !== id) return;
+      const p = Math.min(1, (t - t0) / d),
+        e = 1 - Math.pow(1 - p, 3);
+      if (p >= 1) return setZoom(z1, x1, y2);
+      setZoom(z0 * Math.pow(z1 / z0, e), x0 + (x1 - x0) * e, y0 + (y2 - y0) * e, true);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function mqFit() {
+    const L = BIZ.filter((c) => biz[c.i]).map((c) => [c.bz.x, c.bz.y]);
+    if (!L.length) return mqFly(3.2, 560, 500);
+    const xs = L.map((p) => p[0]),
+      ys = L.map((p) => p[1]),
+      x0 = Math.min(...xs),
+      x1 = Math.max(...xs),
+      y0 = Math.min(...ys),
+      y1 = Math.max(...ys),
+      box = $("mbox"),
+      vw = box.clientWidth,
+      vh = box.clientHeight - (document.body.classList.contains("mapfs") && MQ.sh ? MQ.sh.getBoundingClientRect().height + 110 : 0),
+      zw = (vw * 1300) / (vw * Math.max(80, x1 - x0 + 120)),
+      zh = ((Math.max(200, vh) / vw) * 1300) / Math.max(80, y1 - y0 + 120);
+    mqFly(Math.max(1.2, Math.min(5.5, zw, zh)), (x0 + x1) / 2, (y0 + y1) / 2);
+  }
+  function mqCamSave() {
+    try {
+      if (!$("mbox") || document.body.dataset.v !== "mapa") return;
+      const [x, y] = mqCenter();
+      sessionStorage.setItem("invictaCam", JSON.stringify({ z: +zoom.toFixed(2), x: Math.round(x), y: Math.round(y) }));
+    } catch (e) {}
+  }
+  function mqCamGet() {
+    try {
+      const c = JSON.parse(sessionStorage.getItem("invictaCam") || "null");
+      return c && c.z ? c : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* ---------- ecrã inteiro e a folha de detalhes ---------- */
+  function mqAuto() {
+    mqInit();
+    if (innerWidth >= 860 || CFG.mpc === 1 || MSUB !== "mapa") return;
+    if (!document.body.classList.contains("mapfs")) mpFull(true);
+  }
+  function mqFsSet(on) {
+    mqInit();
+    try {
+      document.documentElement.style.setProperty("--tabh", ($("tabs") ? $("tabs").offsetHeight : 62) + "px");
+    } catch (e) {}
+    if (on) {
+      if (!MQ.opened) {
+        MQ.opened = 1;
+        sel = { t: "ov", v: null };
+        panel();
+      }
+      mqSheet(sel.t === "ov" ? "min" : "mid");
+    } else {
+      MQ.sh.style.height = "";
+      MQ.sh.dataset.st = "";
+    }
+    mqFx();
+  }
+  function mqDet() {
+    const H = $("mapaSec") ? innerHeight - ($("tabs") ? $("tabs").offsetHeight : 62) : innerHeight;
+    return { min: 132, mid: Math.round(H * 0.46), max: Math.round(H - 118) };
+  }
+  function mqSheet(st) {
+    if (!MQ || !MQ.sh) return;
+    const D2 = mqDet();
+    MQ.sh.dataset.st = st;
+    MQ.sh.style.height = D2[st] + "px";
+  }
+  function mqSel(t, v) {
+    if (!MQ || !MQ.sh) return;
+    if (MQ.sh.dataset.st === "min" || !MQ.sh.dataset.st) mqSheet("mid");
+    const p = mqPos(t, v);
+    if (p) mqFly(Math.max(zoom, 2.6), p[0], p[1], 360);
+    MQ.sh.querySelector("#mpanel").scrollTop = 0;
+  }
+  function mqPos(t, v) {
+    try {
+      if (t === "b") return [D[v].bz.x, D[v].bz.y];
+      if (t === "g") return GPOS[GO[v].id];
+      if (t === "z") {
+        const z = Z.find((q) => q[0] === v);
+        return z ? [z[1], z[2]] : null;
+      }
+      if (t === "n") {
+        const N = ngL()[v];
+        return N ? [N.x, N.y] : null;
+      }
+      if (t === "x") {
+        const q = mqSpots().find((s) => s.v === v);
+        return q ? q.p : null;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function mqDrag(e) {
+    const sh = MQ.sh,
+      y0 = e.clientY,
+      h0 = sh.getBoundingClientRect().height,
+      t0 = performance.now();
+    let moved = false;
+    sh.classList.add("drag");
+    const mv = (ev) => {
+        const dy = y0 - ev.clientY;
+        if (Math.abs(dy) > 4) moved = true;
+        const D2 = mqDet();
+        sh.style.height = Math.max(D2.min - 30, Math.min(D2.max + 20, h0 + dy)) + "px";
+      },
+      up = (ev) => {
+        window.removeEventListener("pointermove", mv);
+        window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
+        sh.classList.remove("drag");
+        const D2 = mqDet(),
+          h = sh.getBoundingClientRect().height,
+          v = (y0 - ev.clientY) / Math.max(1, performance.now() - t0);
+        if (!moved) {
+          const o = { min: "mid", mid: "max", max: "min" }[sh.dataset.st || "min"];
+          return mqSheet(o);
+        }
+        let st = Object.keys(D2).reduce((a, k) => (Math.abs(D2[k] - h) < Math.abs(D2[a] - h) ? k : a), "min");
+        if (v > 0.6) st = h < D2.mid ? "mid" : "max";
+        else if (v < -0.6) st = h > D2.mid ? "mid" : "min";
+        mqSheet(st);
+      };
+    window.addEventListener("pointermove", mv);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  }
+
+  /* ---------- dia, noite e tempo ---------- */
+  function mqFx() {
+    if (!MQ) return;
+    const h = new Date().getHours(),
+      nt = h >= 20 || h < 7,
+      dusk = h === 19 || h === 7,
+      svg = $("msvg");
+    if (svg) {
+      svg.classList.toggle("mqnight", nt && !SAT);
+      svg.classList.toggle("mqdusk", dusk && !SAT);
+    }
+    let ty = "";
+    try {
+      ty = wxNow().ty || "";
+    } catch (e) {}
+    const fx = MQ.fx;
+    if (fx) fx.className = `mqfx ${["chuva", "chuvisco", "trovoada"].includes(ty) ? "rain" : ""} ${ty === "chuvisco" ? "light" : ""} ${ty === "nevoeiro" ? "fog" : ""} ${ty === "trovoada" ? "storm" : ""} ${ty === "neve" ? "snow" : ""}`;
+  }
+
+  /* ---------- montar uma vez ---------- */
+  function mqInit() {
+    if (MQ) return MQ;
+    MQ = { res: [], fly: 0 };
+    const mp = $("mpanel"),
+      mg = mp && mp.parentElement;
+    if (mp && mg) {
+      const sh = document.createElement("div");
+      sh.className = "mqsh2";
+      sh.id = "mqSh";
+      sh.innerHTML = `<button class="mqgrab" type="button" aria-label="Mostrar mais ou menos detalhes"><i></i></button>`;
+      mg.insertBefore(sh, mp);
+      sh.appendChild(mp);
+      MQ.sh = sh;
+      sh.querySelector(".mqgrab").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        mqDrag(e);
+      });
+    }
+    const mk = $("mk");
+    if (mk && !$("mqNight")) mk.insertAdjacentHTML("beforebegin", `<rect id="mqNight" x="-150" y="-1050" width="1300" height="2700" pointer-events="none"/>`);
+    const box = $("mbox");
+    if (box && box.parentElement) {
+      const fx = document.createElement("div");
+      fx.className = "mqfx";
+      fx.setAttribute("aria-hidden", "true");
+      box.parentElement.insertBefore(fx, box.nextSibling);
+      MQ.fx = fx;
+      let st = 0;
+      box.addEventListener(
+        "scroll",
+        () => {
+          clearTimeout(st);
+          st = setTimeout(mqCamSave, 300);
+        },
+        { passive: true },
+      );
+    }
+    const q = $("mqQ");
+    if (q) {
+      q.addEventListener("input", mqResUI);
+      q.addEventListener("focus", mqResUI);
+      q.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && MQ.res && MQ.res[0]) {
+          e.preventDefault();
+          mqGo(MQ.res[0]);
+        } else if (e.key === "Escape") {
+          q.value = "";
+          mqResUI();
+          q.blur();
+        }
+      });
+    }
+    if ($("mqQx"))
+      $("mqQx").addEventListener("click", () => {
+        q.value = "";
+        mqResUI();
+        q.focus();
+      });
+    if ($("zfit")) $("zfit").addEventListener("click", mqFit);
+    setInterval(mqFx, 5 * 6e4);
+    mqFx();
+    return MQ;
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const r = t.closest("[data-mqr]");
+    if (r) return mqGo(MQ.res[+r.dataset.mqr]);
+    if (MQ && $("mqRes") && !$("mqRes").hidden && !t.closest(".mqs,.mqres")) $("mqRes").hidden = true;
+    const cl = t.closest("#mk .mcl[data-cl]");
+    if (cl) {
+      const [x, y] = cl.dataset.cl.split(",").map(Number);
+      sfx("click");
+      return mqFly(Math.min(8, Math.max(zoom * 2, 3)), x, y);
+    }
+    const x = t.closest("[data-mqx]");
+    if (x) {
+      sfx("click");
+      return select("x", x.dataset.mqx);
+    }
+    const mb = t.closest("[data-mqb]");
+    if (mb) {
+      sfx("click");
+      return select("b", +mb.dataset.mqb);
+    }
+    const a = t.closest("[data-mqa]");
+    if (!a) return;
+    const k = a.dataset.mqa;
+    sfx("click");
+    if (k === "fit") mqFit();
+    else if (k === "col") {
+      collect();
+      panel();
+    }
+    else if (k === "imp") {
+      layers.imp = !layers.imp;
+      const b = document.querySelector('[data-ly="imp"]');
+      if (b) b.setAttribute("aria-pressed", !!layers.imp);
+      markers();
+      panel();
+    } else if (k === "buy") {
+      NSUB = "venda";
+      go("negocios");
+    } else if (k === "def") dfStart("base");
+    else if (k === "base") msSet("base");
+    else if (k === "lei") {
+      go("policia");
+      setTimeout(() => psSet("ops"), 60);
+    } else if (k === "vd") {
+      NSUB = "vendas";
+      go("negocios");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("#mk .mcl, #mk .mqx")) {
+      e.preventDefault();
+      e.target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    }
   });
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {

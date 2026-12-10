@@ -16288,7 +16288,7 @@ button.set {
   font-size: 13px;
 }
 /* entradas dos cenários 2D */
-.w2in {
+.w2gob {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -16304,24 +16304,24 @@ button.set {
   background: linear-gradient(135deg, #1d2540, #3a2a63);
   box-shadow: var(--sh);
 }
-.w2in em {
+.w2gob em {
   font-style: normal;
   font-size: 26px;
 }
-.w2in span {
+.w2gob span {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
 }
-.w2in b {
+.w2gob b {
   font-size: 15.5px;
 }
-.w2in small {
+.w2gob small {
   font-size: 12.5px;
   color: #c9cee0;
 }
-.w2in i {
+.w2gob i {
   font-style: normal;
   font-size: 22px;
   color: #ffd166;
@@ -16347,7 +16347,7 @@ button.set {
   color: #e6e9f5;
   font-size: 13px;
 }
-.w2warn {
+.w2alr {
   margin: 4px 0 8px;
   padding: 8px 10px;
   border-radius: 12px;
@@ -16415,4 +16415,625 @@ button.set {
 }
 .pkc .pkpity {
   color: rgba(255, 255, 255, 0.86);
+}
+/* ===== Invicta 16.4: o mapa novo ===== */
+.mtools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 10px;
+  position: relative;
+}
+.mqs {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh);
+}
+.mqs input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 16px Inter, sans-serif;
+  height: 44px;
+}
+.mqs input::-webkit-search-cancel-button {
+  display: none;
+}
+.mqs button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: color-mix(in srgb, var(--mut) 16%, transparent);
+  color: var(--ink);
+}
+.mqres {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54px;
+  z-index: 260;
+  max-height: 52vh;
+  overflow: auto;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  padding: 6px;
+}
+.mqr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.mqr:active,
+.mqr:focus-visible {
+  background: color-mix(in srgb, var(--rio) 14%, transparent);
+}
+.mqr em {
+  font-style: normal;
+  font-size: 22px;
+  width: 30px;
+  text-align: center;
+}
+.mqr span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mqr b {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mqr small {
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.mqr0 {
+  margin: 8px 10px;
+  color: var(--mut);
+  font-size: 13.5px;
+}
+.mtools .lys {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.mtools .lys::-webkit-scrollbar {
+  display: none;
+}
+.mtools .lys button {
+  flex: none;
+  white-space: nowrap;
+}
+.lys button[aria-pressed="true"] {
+  background: #18203a;
+  color: #fff;
+  border-color: #18203a;
+}
+/* marcadores */
+.mqsh {
+  fill: rgba(10, 14, 30, 0.28);
+  stroke: none;
+}
+.bm rect,
+.gm circle {
+  filter: none;
+}
+.bm rect.mqsh,
+.gm circle.mqsh {
+  fill: rgba(10, 14, 30, 0.28);
+  stroke: none;
+}
+.bm.nmine:not(.gq) rect:not(.mqsh) {
+  fill: #fffdf6;
+  stroke-dasharray: 5 3;
+}
+.bm.s-poor.nmine,
+.bm.s-req.nmine {
+  opacity: 0.78;
+}
+.mcl {
+  cursor: pointer;
+  outline: none;
+}
+.mcl > circle:not(.mqsh) {
+  fill: #fff;
+  stroke: #18203a;
+  stroke-width: 3;
+}
+.mcl.cash > circle:not(.mqsh) {
+  stroke: #2bb673;
+}
+.mcl g circle {
+  fill: #18203a;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.mcl g text {
+  fill: #fff;
+  font: 800 11px Inter, sans-serif;
+}
+.mqatk {
+  fill: none;
+  stroke: #e63946;
+  stroke-width: 3;
+  animation: mqpulse 1.3s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes mqpulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.mqx {
+  cursor: pointer;
+  outline: none;
+}
+.mqx rect:not(.mqsh) {
+  fill: #18203a;
+  stroke: #ffd166;
+  stroke-width: 3;
+}
+.mqx.on rect:not(.mqsh) {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.mqx.fest rect:not(.mqsh) {
+  fill: #fff;
+  stroke: #ff7ab6;
+}
+.mqglow {
+  fill: rgba(255, 209, 102, 0.35);
+  animation: mqpulse 2.2s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mqimpt {
+  fill: #fff;
+  font: 800 10px Inter, sans-serif;
+}
+#mqNight {
+  fill: #081032;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.map.mqnight #mqNight {
+  opacity: 0.44;
+}
+.map.mqdusk #mqNight {
+  fill: #3a1d4a;
+  opacity: 0.16;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mqatk,
+  .mqglow {
+    animation: none;
+  }
+}
+/* tempo por cima do mapa */
+.mg {
+  position: relative;
+}
+.mqfx {
+  display: none;
+}
+.mqfx.rain,
+.mqfx.fog,
+.mqfx.snow {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: min(86vh, 980px);
+  pointer-events: none;
+  border-radius: 20px;
+  z-index: 2;
+  overflow: hidden;
+}
+.mqfx.rain {
+  background: repeating-linear-gradient(105deg, rgba(220, 235, 255, 0.16) 0 1px, transparent 1px 14px);
+  background-size: 200px 200px;
+  animation: mqrain 0.7s linear infinite;
+}
+.mqfx.rain.light {
+  opacity: 0.55;
+}
+.mqfx.storm {
+  animation:
+    mqrain 0.5s linear infinite,
+    mqflash 7s steps(1) infinite;
+}
+@keyframes mqrain {
+  to {
+    background-position: -40px 200px;
+  }
+}
+@keyframes mqflash {
+  0%,
+  96% {
+    box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0);
+  }
+  97% {
+    box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0.22);
+  }
+}
+.mqfx.fog {
+  background:
+    radial-gradient(60% 30% at 20% 30%, rgba(240, 244, 250, 0.45), transparent 70%),
+    radial-gradient(50% 25% at 80% 70%, rgba(240, 244, 250, 0.4), transparent 70%);
+  animation: mqfog 18s ease-in-out infinite alternate;
+}
+@keyframes mqfog {
+  to {
+    transform: translateX(-12%);
+  }
+}
+.mqfx.snow {
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(2px 2px at 80px 120px, #fff, transparent), radial-gradient(1.5px 1.5px at 150px 60px, #fff, transparent);
+  background-size: 180px 180px;
+  animation: mqrain 4s linear infinite;
+}
+@media (max-width: 860px) {
+  .mqfx.rain,
+  .mqfx.fog,
+  .mqfx.snow {
+    height: 74vh;
+  }
+}
+html.lite .mqfx,
+:root.lite .mqfx {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mqfx {
+    animation: none !important;
+  }
+}
+/* resumo do mapa */
+.mqst {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.mqst span {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.mqst b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.mqst small {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.mqcol {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 10px;
+}
+.mqal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mqali {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #e63946 35%, var(--line));
+  background: color-mix(in srgb, #e63946 7%, var(--panel));
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+}
+.mqali em {
+  font-style: normal;
+  font-size: 20px;
+}
+.mqali span {
+  flex: 1;
+  min-width: 0;
+}
+.mqali i {
+  font-style: normal;
+  color: var(--mut);
+}
+.mqqk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.mqqk .bb {
+  flex: 1 1 auto;
+  min-height: 42px;
+}
+.mqqk .bb[aria-pressed="true"] {
+  background: #18203a;
+  color: #fff;
+}
+.mqleg summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.mqleg ul {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+}
+.mqleg small {
+  color: var(--mut);
+}
+.lgi {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 7px;
+  font-style: normal;
+  font-size: 13px;
+  vertical-align: middle;
+  background: #fff3c4;
+  border: 2px solid #d4a017;
+}
+.lgi.buy {
+  background: #fffdf6;
+  border: 2px dashed #8a7f6a;
+}
+.lgi.cl {
+  border-radius: 50%;
+  background: #18203a;
+  color: #fff;
+  border: 2px solid #fff;
+  font-weight: 800;
+  font-size: 11px;
+}
+.lgi.go {
+  border-radius: 50%;
+  background: #e63946;
+  border-color: #fff;
+}
+.lgi.ng {
+  background: #fff;
+  border-color: #2a9d8f;
+}
+.lgi.atk {
+  border-radius: 50%;
+  background: transparent;
+  border-color: #e63946;
+  color: #e63946;
+  font-weight: 900;
+}
+.lgi.imp {
+  border-radius: 50%;
+  background: rgba(242, 201, 76, 0.35);
+  border-color: #f2c94c;
+}
+.mqtip {
+  font-size: 13px;
+}
+/* folha de detalhes: fora do ecrã inteiro é só um bloco */
+.mqgrab {
+  display: none;
+}
+/* ===== mapa em ecrã inteiro ===== */
+.mapfs .tabs {
+  z-index: 262;
+}
+.mapfs .mg {
+  position: fixed !important;
+  inset: 0 0 var(--tabh, 62px) 0 !important;
+  z-index: 250;
+  margin: 0;
+  display: block;
+  background: #2a6f95;
+}
+.mapfs .mapbox {
+  height: 100% !important;
+  padding: 0 !important;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+.mapfs .mtools {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 255;
+  margin: 0;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 10px;
+  background: linear-gradient(180deg, rgba(16, 20, 44, 0.78), rgba(16, 20, 44, 0));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mapfs .mtools .lys button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: transparent;
+  color: #18203a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.mapfs .mtools .lys button[aria-pressed="true"] {
+  background: #18203a;
+  color: #fff;
+}
+.mapfs .mqs {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: transparent;
+  color: #18203a;
+}
+.mapfs .mqs input {
+  color: #18203a;
+}
+.mapfs .mqres {
+  top: calc(env(safe-area-inset-top) + 62px);
+  left: 10px;
+  right: 10px;
+  background: #fffdf6;
+  color: #18203a;
+}
+.mapfs .mqr {
+  color: #18203a;
+}
+.mapfs .zm {
+  position: fixed;
+  right: 10px;
+  top: calc(env(safe-area-inset-top) + 112px);
+  z-index: 254;
+  flex-direction: column;
+  gap: 8px;
+}
+.mapfs .zm span {
+  display: none;
+}
+.mapfs .zm button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #18203a;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+.mapfs .mqfx.rain,
+.mapfs .mqfx.fog,
+.mapfs .mqfx.snow {
+  height: 100%;
+  border-radius: 0;
+}
+.mapfs .mqsh2 {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--tabh, 62px);
+  z-index: 253;
+  display: flex;
+  flex-direction: column;
+  height: 132px;
+  max-height: calc(100dvh - var(--tabh, 62px) - 60px);
+  background: var(--bg);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 30px -8px rgba(0, 0, 0, 0.45);
+  transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mapfs .mqsh2.drag {
+  transition: none;
+}
+.mapfs .mqgrab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  height: 26px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+}
+.mapfs .mqgrab i {
+  display: block;
+  width: 44px;
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--mut) 55%, transparent);
+}
+.mapfs .mqsh2 #mpanel {
+  position: static !important;
+  max-height: none !important;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+  background: transparent;
+}
+.mapfs .mqsh2 #mpanel h3 {
+  font-size: 22px;
+}
+.mapfs .mqsh2[data-st="min"] #mpanel {
+  overflow: hidden;
+}
+.mapfs .legend,
+.mapfs .rtbox {
+  display: none;
+}
+.mapfs #mpanel .bp > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+.mapfs #mpanel .bp > div:last-child > h3 {
+  order: 0;
+}
+.mapfs #mpanel .bp > div:last-child > .zd {
+  order: 1;
+}
+.mapfs #mpanel .bp > div:last-child > .bact,
+.mapfs #mpanel .bp > div:last-child > button.bb {
+  order: 2;
+  margin: 4px 0 10px;
+}
+.mapfs #mpanel .bp > div:last-child > * {
+  order: 3;
+}
+.mqst b {
+  font-size: 15px;
+  white-space: nowrap;
 }

@@ -256,7 +256,7 @@
       tot = Object.values(Lv).reduce((a, v) => a + (v || 0), 0),
       ks = Object.keys(BROOM);
     return `<div class="w2ph"><span class="w2pe" style="--bc:#c9a15a">🐺</span><div><b>Base da Família Venera</b><small>⭐ ${tot}/${ks.length * 3} · 🛡️ Defesa +${dfBaseLv()} · 💵 ${eur(Math.floor(sujo))} sujos</small></div></div>
-${S.alarm ? `<p class="w2warn">🚨 Os Corvos estão cá dentro! Faltam <b data-w2v="def">${dfLeft()}</b> para defenderes a base.</p><div class="w2pb"><button class="bb col" data-w2a="defesa">🛡️ Defender agora</button></div>` : ""}
+${S.alarm ? `<p class="w2alr">🚨 Os Corvos estão cá dentro! Faltam <b data-w2v="def">${dfLeft()}</b> para defenderes a base.</p><div class="w2pb"><button class="bb col" data-w2a="defesa">🛡️ Defender agora</button></div>` : ""}
 ${(ST.w2n || 0) < 6 && !S.alarm ? `<p class="w2hint">Cada sala mostra o nível (★). Toca numa sala para veres o que dá e para a <b>melhorares</b> aqui mesmo.</p>` : ""}
 <div class="w2pb w2bsr">${ks.map((k) => `<button class="bb ${w2BsCan(k) ? "col" : ""}" data-w2a="ir:bs-${k}" aria-label="${esc(BROOM[k][1])}">${BROOM[k][0]}<small>${"★".repeat(w2BsLv(k))}${"☆".repeat(3 - w2BsLv(k))}</small></button>`).join("")}</div>
 <div class="w2pb"><button class="bb" data-w2a="plano">🗺️ Planeamento</button><button class="bb" data-w2a="ecra">📋 Ecrã da base</button></div>`;
@@ -615,7 +615,7 @@ ${(ST.w2n || 0) < 6 && !S.alarm ? `<p class="w2hint">Cada sala mostra o nível (
     ST.qgsp = ST.qgsp && typeof ST.qgsp === "object" ? ST.qgsp : {};
     ST.qgsp[k] = Date.now() + 6 * 36e5;
     save();
-    w2Pan(`<p class="w2warn">🚨 Foste visto! Os guardas põem-te na rua.</p>`);
+    w2Pan(`<p class="w2alr">🚨 Foste visto! Os guardas põem-te na rua.</p>`);
     setTimeout(() => {
       W2.busy = 0;
       w2Close();

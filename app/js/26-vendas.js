@@ -509,6 +509,8 @@
       .map((N) => {
         const kn = ngKnown(N),
           on = sel.t === "n" && sel.v === N.k;
+        /* Invicta 16.4: os que ainda não conheces só aparecem bem perto */
+        if (!kn && !on && zoom < 4.5) return "";
         return `<g class="ngm ${kn ? "" : "lk"} ${on ? "on" : ""}" data-n="${N.k}" transform="translate(${N.x} ${N.y}) scale(${(kn ? k * 0.85 : k * 0.6).toFixed(3)})" tabindex="0" role="button" aria-label="Negociante ${esc(kn ? N.n : N.z)}"><path d="M-13 -11h26v18h-9l-4 6-4-6h-9z"/><text y="3" text-anchor="middle" font-size="12">${kn ? N.e : "❔"}</text></g>`;
       })
       .join("");

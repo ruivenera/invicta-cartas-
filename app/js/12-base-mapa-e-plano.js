@@ -207,7 +207,7 @@
   function baseUI() {
     const el = $("baseBox");
     if (!el) return;
-    el.innerHTML = `${dfCard()}<button class="w2in" data-w2go="base"><em>🚪</em><span><b>Entrar na base</b><small>Anda pelas salas, vê o cão e a Velha Guarda e melhora tudo lá dentro</small></span><i aria-hidden="true">›</i></button>${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
+    el.innerHTML = `${dfCard()}<button class="w2gob" data-w2go="base"><em>🚪</em><span><b>Entrar na base</b><small>Anda pelas salas, vê o cão e a Velha Guarda e melhora tudo lá dentro</small></span><i aria-hidden="true">›</i></button>${base2HTML()}<div class="bs2def"><h3 class="hq">🛡️ Defesa da base</h3><p class="hbase">Os Corvos atacam a base de vez em quando, em 5 rounds carta a carta. Cada sala dá até +2 aos defensores (comando na Astúcia, arsenal no Músculo, garagem na Condução, rádio na Lábia) e o cofre protege o dinheiro sujo. O nível 1 de cada sala só custa dinheiro; os níveis 2 e 3 precisam da carta da sala, que sai nos pacotes.</p></div><div class="dogbox">${dogPanel()}</div><div class="dogbox">${catPanel()}</div>`;
   }
   function baseUp(k) {
     const v = (BS.lv || {})[k] || 0;
@@ -242,11 +242,15 @@
       rtUI();
       markers();
     }
+    if (MSUB === "base" && document.body.classList.contains("mapfs")) mpFull(false);
     if (MSUB !== "base")
       requestAnimationFrame(() => {
+        mqAuto();
         if (!route.map) {
           route.map = 1;
-          setZoom(innerWidth < 860 ? 3.2 : 2, 560, 500);
+          const c = mqCamGet();
+          if (c) setZoom(c.z, c.x, c.y);
+          else setZoom(innerWidth < 860 ? 3.2 : 2, 560, 500);
         } else markers();
       });
   }
@@ -302,14 +306,17 @@
             if (!raf)
               raf = requestAnimationFrame(() => {
                 raf = 0;
-                if (pin) setZoom((pin.z * d) / pin.d, pin.c[0], pin.c[1]);
+                if (pin) setZoom((pin.z * d) / pin.d, pin.c[0], pin.c[1], true);
               });
           }
         },
         { passive: false },
       );
       box.addEventListener("touchend", (e) => {
-        if (e.touches.length < 2) pin = null;
+        if (e.touches.length < 2 && pin) {
+          pin = null;
+          setZoom(zoom);
+        }
         if (e.touches.length === 0 && e.changedTouches.length === 1) {
           const t = e.changedTouches[0],
             n = Date.now();

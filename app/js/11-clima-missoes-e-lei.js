@@ -693,7 +693,7 @@
       el.innerHTML = `<div class="oplock"><em>🔒</em><div><strong>Modo Lei bloqueado</strong><p>Junta 3 cartas de agentes da PSI, da GNI ou da PJI para desbloquear. Tens ${lc.length} de 3.</p><div class="rvbar"><i style="width:${Math.min(100, (lc.length / 3) * 100)}%"></i></div><small>Saem nos pacotes e no mercado negro. Vê quem te falta em 👮 Efetivos.</small></div></div>`;
       return;
     }
-    let h = `<button class="w2in" data-w2go="esq"><em>🚓</em><span><b>Entrar na esquadra</b><small>Os teus agentes, a central de ocorrências e as celas</small></span><i aria-hidden="true">›</i></button><div class="oprk"><span class="opbadge">🎖️</span><div><small>O teu posto</small><strong>${LRANK[rk][1]}</strong><div class="rvbar"><i style="width:${nx ? Math.round((((LE.xp || 0) - LRANK[rk][0]) / (nx[0] - LRANK[rk][0])) * 100) : 100}%"></i></div><small>${LE.xp || 0} pontos de serviço${nx ? ` · faltam ${nx[0] - (LE.xp || 0)} para ${nx[1]}` : " · posto máximo"} · ✅ ${LE.ok || 0} casos fechados</small></div></div>`;
+    let h = `<button class="w2gob" data-w2go="esq"><em>🚓</em><span><b>Entrar na esquadra</b><small>Os teus agentes, a central de ocorrências e as celas</small></span><i aria-hidden="true">›</i></button><div class="oprk"><span class="opbadge">🎖️</span><div><small>O teu posto</small><strong>${LRANK[rk][1]}</strong><div class="rvbar"><i style="width:${nx ? Math.round((((LE.xp || 0) - LRANK[rk][0]) / (nx[0] - LRANK[rk][0])) * 100) : 100}%"></i></div><small>${LE.xp || 0} pontos de serviço${nx ? ` · faltam ${nx[0] - (LE.xp || 0)} para ${nx[1]}` : " · posto máximo"} · ✅ ${LE.ok || 0} casos fechados</small></div></div>`;
     const c = LE.c;
     if (!c) {
       h +=

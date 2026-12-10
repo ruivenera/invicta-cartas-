@@ -105,7 +105,7 @@
       boss = rvBoss(k),
       on = Q.df.filter(([key]) => qgOn(k, key)).length,
       w = gqS().w[k] || 0;
-    box.innerHTML = `<div class="qgd" style="--gc:${G.col}"><div class="qgtop"><button class="ngbk" data-qgclose aria-label="Voltar">←</button><div><b>🏴 QG ${rvDe(G.n)}</b><small>${esc(Q.n)} · ${esc(Q.z)}</small></div><span class="qglv">Defesas nível ${lv}</span></div>${qgArt(k)}<p class="qgdesc">${esc(Q.d)}</p>${kn ? `<button class="w2in" data-w2go="qg:${k}"><em>🕵️</em><span><b>Entrar às escondidas</b><small>Sabota as defesas sem pagar. Se te virem, só voltas daqui a 6 h.</small></span><i aria-hidden="true">›</i></button>` : ""}${
+    box.innerHTML = `<div class="qgd" style="--gc:${G.col}"><div class="qgtop"><button class="ngbk" data-qgclose aria-label="Voltar">←</button><div><b>🏴 QG ${rvDe(G.n)}</b><small>${esc(Q.n)} · ${esc(Q.z)}</small></div><span class="qglv">Defesas nível ${lv}</span></div>${qgArt(k)}<p class="qgdesc">${esc(Q.d)}</p>${kn ? `<button class="w2gob" data-w2go="qg:${k}"><em>🕵️</em><span><b>Entrar às escondidas</b><small>Sabota as defesas sem pagar. Se te virem, só voltas daqui a 6 h.</small></span><i aria-hidden="true">›</i></button>` : ""}${
       kn
         ? ""
         : `<div class="qglock">🔒 Ainda não sabes onde fica. Ganha 3 ataques contra ${rvLow(G.n)} (carrinhas, caixas ou caves) para o descobrires. Já tens ${Math.min(3, w)} de 3.</div>`

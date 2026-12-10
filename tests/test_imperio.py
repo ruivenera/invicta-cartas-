@@ -52,6 +52,9 @@ def test_carrinha_vende_a_um_negociante(app):
     app.page.wait_for_timeout(200)
     app.ev("msSet('mapa')")
     app.page.wait_for_timeout(300)
+    # 16.4: os negociantes que ainda não conheces só aparecem bem perto
+    assert app.ev("document.querySelectorAll('#mk .ngm').length") == app.ev("ngL().filter(n=>ngKnown(n)||(sel.t==='n'&&sel.v===n.k)).length")
+    app.ev("setZoom(5)")
     assert app.ev("document.querySelectorAll('#mk .ngm').length") == app.ev("ngL().length")
     assert app.errors == []
 

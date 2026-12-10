@@ -70,13 +70,16 @@ def test_esmoriz(app):
 
 
 def test_ecra_inteiro(app):
+    """16.4: no telemóvel o mapa abre em ecrã inteiro; o ✕ volta ao mapa normal e a escolha fica guardada."""
     abrir_mapa(app)
-    app.page.click("#zfs")
+    app.page.wait_for_timeout(200)
     assert app.ev("document.body.classList.contains('mapfs')")
     assert app.ev("getComputedStyle(document.querySelector('.mg')).position") == "fixed"
     app.page.click("#zfs")
     assert not app.ev("document.body.classList.contains('mapfs')")
+    assert app.ev("CFG.mpc") == 1
     app.page.click("#zfs")
+    assert app.ev("document.body.classList.contains('mapfs')")
     app.ev("location.hash='inicio'")
     app.page.wait_for_timeout(200)
     assert not app.ev("document.body.classList.contains('mapfs')")

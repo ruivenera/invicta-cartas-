@@ -383,6 +383,7 @@
   /* mapa em ecrã inteiro */
   function mpFull(on) {
     document.body.classList.toggle("mapfs", on);
+    mqFsSet(on);
     const b = $("zfs");
     if (b) {
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -391,7 +392,13 @@
     }
     requestAnimationFrame(() => setZoom(zoom));
   }
-  if ($("zfs")) $("zfs").addEventListener("click", () => mpFull(!document.body.classList.contains("mapfs")));
+  if ($("zfs"))
+    $("zfs").addEventListener("click", () => {
+      const on = !document.body.classList.contains("mapfs");
+      CFG.mpc = on ? 0 : 1;
+      cfgSave();
+      mpFull(on);
+    });
   window.addEventListener("hashchange", () => {
     if (document.body.classList.contains("mapfs") && location.hash.slice(1) !== "mapa") mpFull(false);
   });

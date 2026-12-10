@@ -614,18 +614,7 @@
       k = (1300 / w).toFixed(3);
     let s = "";
     if (layers.p) s += Z.map(([n, x, y]) => `<circle class="ph ${ZPOL[n] || "psi"}" cx="${x}" cy="${y}" r="74"/>`).join("");
-    if (layers.b)
-      s += BIZ.map((c) => {
-        /* só se vêem os teus, os que já encontraste (com ?) e os das gangues (com o emblema delas) */
-        const st = bstate(c),
-          on = sel.t === "b" && sel.v === c.i,
-          G = gqOwner(c),
-          mine = st === "own";
-        if (!mine && !G && !cnt[c.i]) return "";
-        const ic = mine ? c.lk.em : G ? G.e : "❓",
-          col = G && !mine ? G.col : c.lk.col;
-        return `<g class="bm s-${st} ${G && !mine ? "gq" : ""} ${on ? "on" : ""}" data-b="${c.i}" transform="translate(${c.bz.x} ${c.bz.y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(mine || cnt[c.i] ? c.nm : G ? "Negócio de " + G.n : "Negócio")}"><rect x="-13" y="-13" width="26" height="26" rx="8" style="--bc:${col}"/><text y="5.5" text-anchor="middle" font-size="14">${ic}</text>${mine && pend(c) >= 1 ? `<circle cx="11" cy="-11" r="5.5" fill="#2bb673" stroke="#fff" stroke-width="2"/>` : ""}</g>`;
-      }).join("");
+    s += mqPins(+k);
     const LB = mpLabels(+k);
     if (layers.z)
       s += Z.map(([n, x, y, sd]) => {
@@ -647,18 +636,14 @@
         }
         return `<g class="pin ${on ? "on" : ""} ${LB.has(n) || on ? "" : "nl"}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
       }).join("");
-    if (layers.g)
-      s += GO.map((g, gk) => {
-        const p = GPOS[g.id],
-          lk = !unlocked(gk),
-          dn = !!done[g.id],
-          on = sel.t === "g" && sel.v === gk;
-        return `<g class="gm ${lk ? "lock" : dn ? "done" : "open"} ${on ? "on" : ""}" data-gk="${gk}" transform="translate(${p[0]} ${p[1]}) scale(${k})" tabindex="0" role="button" aria-label="${lk ? "Golpe por desbloquear" : esc(g.n)}"><circle r="14"/><text y="5" text-anchor="middle" font-size="14">${lk ? "❓" : dn ? "✓" : "🎯"}</text></g>`;
-      }).join("");
-    $("mk").innerHTML = eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k);
+    $("mk").innerHTML = mqImp(+k) + eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k) + mqLive(+k);
   }
   function panel() {
     let h = "";
+    if (sel.t === "ov" || sel.t === "x") {
+      $("mpanel").innerHTML = sel.t === "ov" ? mqOverview() : mqXPanel(sel.v);
+      return;
+    }
     if (sel.t === "n") {
       $("mpanel").innerHTML = ngPanel(sel.v);
       return;
@@ -701,14 +686,15 @@
     if (t === "z") zSel = v;
     markers();
     panel();
-    if (innerWidth < 860) $("mpanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (document.body.classList.contains("mapfs")) mqSel(t, v);
+    else if (innerWidth < 860) $("mpanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function zone() {
     markers();
     panel();
     bizList();
   }
-  function setZoom(z, cx, cy) {
+  function setZoom(z, cx, cy, q) {
     const box = $("mbox"),
       svg = $("msvg");
     const r0 = svg.getBoundingClientRect();
@@ -722,7 +708,10 @@
     box.scrollLeft = fx * r.width - box.clientWidth / 2;
     box.scrollTop = fy * r.height - box.clientHeight / 2;
     $("zv").textContent = Math.round(zoom * 100) + "%";
-    markers();
+    if (!q) {
+      markers();
+      mqCamSave();
+    }
   }
   function bizList() {
     $("bizInc").textContent =
