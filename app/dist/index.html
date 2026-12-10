@@ -15918,7 +15918,7 @@ dialog.w2d::backdrop {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.0";
+  const APPV = "16.0.1";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -42905,6 +42905,8 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
     W.t += dt;
     try {
       w2Step(dt);
+      /* o passo pode ter fechado a sala (sair pela porta) */
+      if (!W.on || !W.S) return;
       if (!($("dBiz") && $("dBiz").open)) w2Draw();
     } catch (e) {
       w2Fail(e);
@@ -43074,6 +43076,7 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
           const f = ch.arr;
           ch.arr = null;
           f(ch);
+          if (!W.on || W.S !== S) return;
         }
       } else {
         ch.mv = false;
@@ -43937,8 +43940,9 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
   }
   function w2Draw() {
     const W = W2,
-      S = W.S,
-      x = W.cx,
+      S = W && W.S;
+    if (!S || !W.on) return;
+    const x = W.cx,
       k = W.k,
       t = W.t;
     if (!S.bg) w2Bg();

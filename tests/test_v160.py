@@ -135,6 +135,23 @@ def test_sair_fecha_a_sala_para_o_desenho_e_devolve_os_avisos(app):
     assert app.errors == []
 
 
+def test_sair_pela_porta_a_pe_nao_da_erro(app):
+    a, b = _abre(app)
+    app.ev("localStorage.removeItem('invictaErros')")
+    app.ev(f"w2Open('biz',{a})")
+    app.page.wait_for_timeout(1500)
+    app.ev("w2Pick(W2.S.objs.find(o=>o.id==='tap'))")
+    app.page.wait_for_timeout(3000)
+    assert not app.ev("$('dW2').open")
+    assert "mundo2d" not in (app.ev("localStorage.getItem('invictaErros')") or "")
+    # e voltar a entrar a seguir também funciona
+    app.ev(f"w2Open('biz',{a})")
+    app.page.wait_for_timeout(500)
+    assert app.ev("W2.on && W2.S.k==='biz'")
+    assert "mundo2d" not in (app.ev("localStorage.getItem('invictaErros')") or "")
+    assert app.errors == []
+
+
 def test_escolher_com_que_carta_se_anda(app):
     a, b = _abre(app)
     app.ev(f"w2Open('biz',{a})")

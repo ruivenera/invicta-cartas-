@@ -216,6 +216,8 @@
     W.t += dt;
     try {
       w2Step(dt);
+      /* o passo pode ter fechado a sala (sair pela porta) */
+      if (!W.on || !W.S) return;
       if (!($("dBiz") && $("dBiz").open)) w2Draw();
     } catch (e) {
       w2Fail(e);
@@ -385,6 +387,7 @@
           const f = ch.arr;
           ch.arr = null;
           f(ch);
+          if (!W.on || W.S !== S) return;
         }
       } else {
         ch.mv = false;
@@ -1248,8 +1251,9 @@
   }
   function w2Draw() {
     const W = W2,
-      S = W.S,
-      x = W.cx,
+      S = W && W.S;
+    if (!S || !W.on) return;
+    const x = W.cx,
       k = W.k,
       t = W.t;
     if (!S.bg) w2Bg();
