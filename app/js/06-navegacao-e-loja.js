@@ -42,6 +42,11 @@
   }
   /* ---------- painel inicial ---------- */
   function dash() {
+    try {
+      hxUI();
+    } catch (e) {
+      errLog("hxUI: " + e.message, e.stack);
+    }
     todayUI();
     misUI();
     const k = GO.findIndex((g, i) => unlocked(i) && !done[g.id]),

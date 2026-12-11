@@ -37,33 +37,37 @@
 
 
 
-<header class="hero" data-view="inicio">
-  <svg class="skyline" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#141a3a" d="M0 110V70h40V52l14-12 14 12v18h30V60l12-10 12 10v10h26V44l16-14 16 14v26h20V20h8V6h6v14h8v50h30V58l14-12 14 12v12h34V64h20V48l18-16 18 16v22h40V60h30V40l12-12 12 12v30h44V66h26V52l14-12 14 12v18h400c40-50 120-50 160 0h60V60h30v50Z"/></svg>
-  <div class="hutil"><button class="hic" id="cfgBtn" aria-label="Definições">⚙️<i class="cfgdot" id="cfgDot" hidden></i></button><button class="hic" id="phoneBtn" aria-label="Telemóvel">📱</button><button class="hic" id="sndBtn" aria-pressed="true" aria-label="Som">🔊</button></div>
-  <div class="wrap">
-    <div>
-      <div class="brand">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#141a3a" stroke="#ffd38a" stroke-width="3"/><path d="M12 44C16 24 48 24 52 44" fill="none" stroke="#ffd38a" stroke-width="3.2"/><path d="M10 44h44M18 44v-8M24 44v-12M32 44v-14M40 44v-12M46 44v-8" stroke="#ffd38a" stroke-width="2"/><path d="M32 10l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8Z" fill="#ff5d7a"/><path d="M12 50q20 6 40 0" stroke="#2f8fb0" stroke-width="3" fill="none"/></svg>
-        <span>Invicta · Cartas Colecionáveis<br>Série 1 · Porto</span>
+<header class="hx" id="hxTop" data-view="inicio">
+  <div id="hxDefs"></div>
+  <div class="hxw0">
+    <div class="hxtop">
+      <button class="hxme" data-hx="golpes" aria-label="A tua ficha"><span class="hxav" id="hxAv"></span><span class="hxid"><b>Rui Venera</b><span class="hxlv"><em id="hxLv">Nv. 1</em><small id="hxRk"></small></span><span class="hxwt" id="hW">☆☆☆☆☆</span></span></button>
+      <div class="hxmo">
+        <span class="hxcur" title="Dinheiro limpo"><em class="hxcoin">€</em><b id="hE">0 €</b></span>
+        <span class="hxcur sj" title="Dinheiro sujo"><em class="hxnote">€</em><b id="hS">0 €</b></span>
+        <div class="hutil hxut"><button class="hic" id="cfgBtn" aria-label="Definições">⚙️<i class="cfgdot" id="cfgDot" hidden></i></button><button class="hic" id="phoneBtn" aria-label="Telemóvel">📱</button><button class="hic" id="sndBtn" aria-pressed="true" aria-label="Som">🔊</button></div>
       </div>
-      <h1>Os fora‑da‑lei da Invicta 🌉</h1>
-      <p>Coleciona, equipa a tua equipa e faz golpes do Bolhão a Espinho num Porto de paródia. As cartas mais raras são a Família Venera ✨.</p>
-      <div class="hst">
-        <div class="pill"><b><span id="hN">0</span>/<span id="hT">0</span></b><small>cartas</small></div>
-        <div class="pill"><b id="hE">0 €</b><small>💶 limpo</small></div><div class="pill sj"><b id="hS">0 €</b><small>💵 sujo</small></div>
-        <div class="pill"><b id="hW" style="color:#ffd38a;letter-spacing:.04em">☆☆☆☆☆</b><small>procurado</small></div>
-        
-        <div class="pill"><b id="hInc">0 €/h</b><small>🏪 negócios</small></div>
-        <button class="pill pbtn" id="hCol"><b id="hPend">0 €</b><small>💶 tocar para recolher</small></button>
-      </div>
-      <div class="hbtn">
-        <button class="open main" id="openBtn">🎴 Abrir pacote</button>
-        <button class="open gold" id="goldBtn">🏆 Dourado · 2 500 €</button>
-        <button class="open alt" id="dayBtn">🎁 Prémio diário</button>
-      </div>
-      <p id="msg" role="status" style="min-height:1.5em;font-weight:600;color:#ffe1bd;margin-top:10px"></p>
     </div>
-    <div class="fan" id="fan"></div>
+    <div class="hxlogo"><span id="hxEmb"></span><div class="hxwm"><span id="hxL1"></span><h1>INVICTA</h1><span id="hxL2"></span></div><p>Cartas colecionáveis · Porto</p></div>
+  </div>
+  <div class="hxskyb" id="hxSkyB"></div>
+  <div class="hxw0 hxbody">
+    <div id="hxSea"></div>
+    <div class="hbtn hxpacks">
+      <button class="open main" id="openBtn">🎴 Abrir pacote</button>
+      <button class="open gold" id="goldBtn">🏆 Dourado · 2 500 €</button>
+      <button class="open alt" id="dayBtn">🎁 Prémio diário</button>
+    </div>
+    <p id="msg" role="status" class="hxmsg"></p>
+    <button class="hxc hxex" data-hx="mapa"><span class="hxmap" id="hxMap"></span><span class="hxet"><b>Explorar o Porto</b><small>Negócios, golpes, gangues e festas por toda a cidade.</small></span><span class="hxplay"><i>▶</i>Jogar</span></button>
+    <div class="hxg">
+      <div id="hxMis"></div>
+      <div class="hxc hxco" data-hx="colecao" role="button" tabindex="0"><span class="hxch"><em>🎴</em><b>A minha coleção</b><i>›</i></span><span class="hxfan"><span class="fan" id="fan"></span></span><span class="hxcn"><b id="hN">0</b> / <span id="hT">0</span></span><span class="hxpr"><i class="hxbar thin"><s id="hxCp"></s></i><small id="hxCpt">0%</small></span></div>
+    </div>
+    <div class="hxg">
+      <div class="hxc hxim"><button class="hxch" data-hx="negocios"><em>🏪</em><b>O meu império</b><i>›</i></button><span class="hxir"><em>🪙</em><span><small>Rendimento</small><b class="hxgr" id="hInc">0 €/h</b></span></span><span class="hxir"><em>💼</em><span><small>Negócios teus</small><b id="hxNb">0</b></span></span><button class="hxcol" id="hCol"><b id="hPend">0 €</b><small>tocar para recolher</small></button></div>
+      <div id="hxEv"></div>
+    </div>
   </div>
 </header>
 
