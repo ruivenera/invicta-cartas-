@@ -122,7 +122,7 @@
       if (ulOk("base")) L.push({ v: "bs", e: "🐺", n: "Base da Família Venera", p: zp("Campanhã", 26, 30), al: dfBaseOn() });
     } catch (e) {}
     try {
-      if (leiOn()) L.push({ v: "es", e: "🚓", n: "Esquadra Central", p: zp("Baixa", -24, 28) });
+      L.push(...fqSpots());
     } catch (e) {}
     try {
       const f = fsNow();
@@ -149,6 +149,7 @@
         tot = Object.values(Lv).reduce((a, x) => a + (x || 0), 0);
       return `<div class="pk">Esconderijo · Campanhã</div><h3>🐺 Base da Família Venera</h3><p class="zd">${dfBaseOn() ? `🚨 Os Corvos estão a atacar! Faltam ${dfLeft()}.` : `⭐ ${tot} de ${Object.keys(BROOM).length * 3} estrelas nas salas · 🛡️ Defesa +${dfBaseLv()}`}</p><div class="bact">${dfBaseOn() ? `<button class="bb col" data-mqa="def">🛡️ Defender agora</button>` : ""}<button class="bb ${dfBaseOn() ? "" : "col"}" data-w2go="base">🚪 Entrar na base</button><button class="bb" data-mqa="base">📋 Ecrã da base</button></div>`;
     }
+    if (v.startsWith("fq:")) return fqPanel(v.slice(3));
     if (v === "es") {
       const rk = leiRank();
       return `<div class="pk">Modo Lei · Baixa</div><h3>🚓 Esquadra Central</h3><p class="zd">${esc(LRANK[rk][1])} · ✅ ${LE.ok || 0} casos fechados · 📂 ${Math.max(0, 3 - (LE.n || 0))} casos por abrir hoje</p><div class="bact"><button class="bb col" data-w2go="esq">🚪 Entrar na esquadra</button><button class="bb" data-mqa="lei">📂 Casos</button></div>`;

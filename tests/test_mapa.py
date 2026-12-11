@@ -26,18 +26,10 @@ def test_negocios_afastados_e_em_terra(app):
 
 def test_estradas_ligam_todas_as_zonas_e_ha_ruas(app):
     abrir_mapa(app)
-    r = app.ev(
-        """(()=>{const {P,E}=mpEdges();const par=P.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));E.forEach(([a,b])=>par[f(a)]=f(b));
-        return [P.length,new Set(P.map((_,i)=>f(i))).size,E.length]})()"""
-    )
-    assert r[1] == 1 and r[2] >= r[0] - 1
-    assert app.ev("document.querySelectorAll('#mpRd path').length") >= 2
-    # 15.6: as ruas são só as que levam aos negócios: cada negócio fica ligado ao centro da sua zona
-    assert app.ev("document.querySelectorAll('#mpSt clipPath').length") == 0
-    segs = app.ev("($('mpSt').querySelector('path').getAttribute('d').match(/M/g)||[]).length")
-    zonas = app.ev("Z.filter(z=>BIZ.some(c=>c.pl===z[0])).length")
-    assert segs == app.ev("BIZ.filter(c=>Z.some(z=>z[0]===c.pl)).length")
-    assert zonas > 20
+    # 16.5: as estradas são as do Grande Porto (autoestradas, nacionais, avenidas) e cada cidade tem as suas ruas
+    assert app.ev("document.querySelectorAll('#rdMain path').length") >= 10
+    assert app.ev("document.querySelectorAll('#mpSt .rd-st').length") == 2
+    assert app.ev("rdData().stm.split('M').length") > 200
     # nada de quadrículas por cima da cidade e as ruas vêem-se sempre
     assert app.ev("getComputedStyle(document.querySelector('#msvg rect[fill=\"url(#ub)\"]')).display") == "none"
     app.ev("setZoom(1)")

@@ -381,6 +381,22 @@
     });
     return s;
   }
+  /* 16.5: o emblema da gangue fica na orla do território, mas sempre em terra (nunca no rio nem no mar) */
+  function gqBadge(z) {
+    const R = 79,
+      pins = BIZ.map((c) => [c.bz.x, c.bz.y])
+        .concat(Object.values(GPOS), POI.map((p) => [p[2], p[3]]), Z.map((q) => [q[1], q[2]])),
+      dry = (x, y) => x >= mpCoast(y) + 14 && x < 1130 && mpRivers().every(([px, py, hw]) => Math.hypot(px - x, py - y) >= Math.min(hw, 24) + 6);
+    let fb = null;
+    for (const a of [-45, -135, 45, 135, -90, 0, 180, 90, -20, -70, -110, -160, 20, 70, 110, 160]) {
+      const x = Math.round(z[1] + R * Math.cos((a * Math.PI) / 180)),
+        y = Math.round(z[2] + R * Math.sin((a * Math.PI) / 180));
+      if (!dry(x, y)) continue;
+      if (pins.every(([px, py]) => Math.hypot(px - x, py - y) >= 22)) return [x, y];
+      fb = fb || [x, y];
+    }
+    return fb || [z[1] + 56, z[2] - 56];
+  }
   /* território de cada gangue: um círculo fixo da cor dela em cada zona */
   function gqTerrSVG(k) {
     let s = "";
@@ -388,7 +404,7 @@
       G.z.forEach((zn) => {
         const z = Z.find((x) => x[0] === zn);
         if (!z) return;
-        s += `<circle class="gqz" cx="${z[1]}" cy="${z[2]}" r="78" fill="${G.col}" fill-opacity=".07" stroke="${G.col}" stroke-opacity=".55" stroke-width="${(3 * k).toFixed(1)}"/><g transform="translate(${z[1] + 56} ${z[2] - 56}) scale(${k})"><circle r="11" fill="${G.col}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12">${G.e}</text></g>`;
+        s += `<circle class="gqz" cx="${z[1]}" cy="${z[2]}" r="78" fill="${G.col}" fill-opacity=".07" stroke="${G.col}" stroke-opacity=".55" stroke-width="${(3 * k).toFixed(1)}"/><g class="gqbd" transform="translate(${gqBadge(z).join(" ")}) scale(${k})"><circle r="11" fill="${G.col}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12">${G.e}</text></g>`;
       }),
     );
     return s;

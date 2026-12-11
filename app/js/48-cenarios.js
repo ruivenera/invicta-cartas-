@@ -730,14 +730,13 @@ ${(ST.qgsb || 0) < 2 ? `<p class="w2hint">Anda pelas sombras, longe das lanterna
   function w2Esq(de) {
     const S = w2New("esq", { i: -4, nm: "Esquadra", lk: { em: "🚓", col: "#3d4fb5" } }, 12),
       A = (o) => w2Add(S, Object.assign({ ac: "deco" }, o)),
-      ag = leiCards()
-        .slice()
-        .sort((a, b) => ({ Lendária: 0, Épica: 1, Rara: 2, Comum: 3 })[a.r] - ({ Lendária: 0, Épica: 1, Rara: 2, Comum: 3 })[b.r]),
+      ag = fqHave("psi"),
       rk = leiRank();
     S.kd = "esq";
     S.th = { fl: "mosaico", f1: "#d9dde3", f2: "#ccd1d8", wl: "#dfe6ee", wb: "#3d4fb5", dark: 0.06 };
-    S.ti = "🚓 Esquadra Central";
-    S.su = `📍 Baixa · ${LRANK[rk][1]}`;
+    S.fq = "psi";
+    S.ti = "🚓 Esquadra da PSI";
+    S.su = leiOn() ? `📍 Aliados · ${LRANK[rk][1]}` : `📍 Aliados · ${ag.length} de ${fqCards("psi").length} cartas`;
     S.door = [4, 5];
     S.fach = true;
     w2Mat(S);
@@ -771,6 +770,15 @@ ${(ST.qgsb || 0) < 2 ? `<p class="w2hint">Anda pelas sombras, longe das lanterna
     ag.slice(0, 4).forEach((c, q) => {
       const [x, y] = ds[q];
       S.ch.push(w2Ch({ k: "ag", x: x + (q % 2 ? 0 : 1), y: y + 1, d: 3, hx: x + (q % 2 ? 0 : 1), hy: y + 1, hd: 3, lk: w2LookC(c), nm: c.nm, ro: c.role, c, sp: 1.3, ai: w2AiStaff, zone: [x, y + 1, x + 1, y + 1] }));
+    });
+    /* os restantes agentes da PSI: no gabinete, na central e à porta das celas */
+    [
+      [1, 2, 3, [0, 2, 2, 2]],
+      [5, 1, 3, [3, 1, 6, 1]],
+      [6, 9, 0, [5, 9, 6, 10]],
+    ].forEach(([x, y, d, z], q) => {
+      const c = ag[4 + q];
+      if (c) S.ch.push(w2Ch({ k: "ag", x, y, d, hx: x, hy: y, hd: d, lk: w2LookC(c), nm: c.nm, ro: c.role, c, sp: 1.2, ai: w2AiStaff, zone: z }));
     });
     /* celas */
     w2WV(S, 7, 8, 11);
@@ -813,6 +821,11 @@ ${(ST.qgsb || 0) < 2 ? `<p class="w2hint">Anda pelas sombras, longe das lanterna
     return S;
   }
   function w2HomeEsq(S) {
+    /* 16.5: sem Modo Lei, a esquadra mostra só quem lá trabalha (as cartas da PSI) */
+    if (!leiOn()) return w2HomeFq(S) + `<p class="w2hint">Com 3 cartas da polícia (PSI, GNI ou PJI) abres o Modo Lei e os casos da central.</p>`;
+    return w2HomeEsq0(S) + `<p class="w2pt">🚓 Cartas da PSI · ${fqHave("psi").length} de ${fqCards("psi").length}</p>${fqListHTML("psi", 1)}`;
+  }
+  function w2HomeEsq0(S) {
     const rk = leiRank(),
       nx = LRANK[rk + 1],
       left = Math.max(0, 3 - (LE.n || 0));
@@ -822,9 +835,10 @@ ${(ST.w2n || 0) < 6 ? `<p class="w2hint">Na <b>central de ocorrências</b> abres
 <div class="w2pb"><button class="bb col" data-w2a="casos">${LE.c ? "🚨 Continuar o caso" : "📂 Abrir um caso"}</button></div><div class="w2pb w2pb2"><button class="bb" data-w2a="efet">👮 Efetivos</button><button class="bb" data-w2a="piq">🚨 Piquete</button></div>`;
   }
   function w2InfoEsq(S, o) {
-    if (o.k === "ag") return `<div class="w2ph"><span class="w2pc">${pic(o.c)}</span><div><b>${esc(o.nm)}</b><small>👮 ${esc(POLF[forceOf(o.c)] ? POLF[forceOf(o.c)].e + " " + POLF[forceOf(o.c)].n : "")} · ${esc(agTxt(o.c))}</small></div></div>`;
+    if (o.k === "ag") return fqInfoCard(o);
     if (o.k === "pr") return `<div class="w2ph"><span class="w2pe">⛓️</span><div><b>Detido</b><small>${esc(o.ro)}. Tens ${LE.ok || 0} casos fechados.</small></div></div>`;
     if (o.k) return w2InfoCh(o);
+    if (o.ac === "cases" && !leiOn()) return `<p class="w2pt">📂 Central de ocorrências</p><p class="w2hint">Os casos abrem-se no Modo Lei: junta 3 cartas da polícia.</p>`;
     if (o.ac === "cases") return `<p class="w2pt">📂 Central de ocorrências</p><p class="w2hint">${LE.c ? `Caso em curso: ${esc(LE.c.cr)} em ${esc(LE.c.pl)}.` : `Hoje ainda há ${Math.max(0, 3 - (LE.n || 0))} de 3 casos para abrir.`}</p><div class="w2pb"><button class="bb col" data-w2a="casos">${LE.c ? "🚨 Continuar" : "📂 Abrir um caso"}</button></div>`;
     if (o.ac === "provas") return `<p class="w2pt">🧾 Sala de provas</p><p class="w2hint">✅ ${LE.ok || 0} casos fechados · ❌ ${LE.fail || 0} que escaparam.</p>`;
     if (o.ac === "rank") return `<p class="w2pt">🎖️ ${esc(LRANK[leiRank()][1])}</p><p class="w2hint">Fecha casos para subires de posto. Os postos novos dão estilos de carta (Patrulha, Néon).</p>`;
@@ -866,6 +880,7 @@ ${(ST.w2n || 0) < 6 ? `<p class="w2hint">Na <b>central de ocorrências</b> abres
         const b = document.querySelector("[data-opnew]");
         if (b && !LE.c) b.click();
       });
+    if (a.startsWith("carta:")) return fqView(+a.slice(6));
     if (a === "efet") return ps("efetivos");
     if (a === "piq") return ps("piquete");
     if (a === "eu") return w2EuPan();

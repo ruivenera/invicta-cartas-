@@ -121,12 +121,13 @@ def test_base_esquadra_e_festa_no_mapa(app):
     _mapa(app)
     app.ev("ST.ul=Object.assign(ST.ul||{},{base:1});D.filter(c=>leiAg(c)).slice(0,3).forEach(c=>cnt[c.i]=1);FSX='sjoao';BS.lv={cmd:1};markers()")
     vs = app.ev("[...document.querySelectorAll('#mk .mqx')].map(g=>g.dataset.mqx)")
-    assert "es" in vs and "fs" in vs
+    # 16.5: a esquadra passou a ser um dos quatro sítios das forças
+    assert "fq:psi" in vs and "fs" in vs
     if app.ev("ulOk('base')"):
         assert "bs" in vs
         app.ev("select('x','bs')")
         assert "Entrar na base" in app.ev("$('mpanel').textContent")
-    app.ev("select('x','es')")
+    app.ev("select('x','fq:psi')")
     assert "Entrar na esquadra" in app.ev("$('mpanel').textContent")
     app.ev("select('x','fs')")
     assert "São João" in app.ev("$('mpanel').textContent")

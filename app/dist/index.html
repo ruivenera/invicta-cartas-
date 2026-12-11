@@ -17062,6 +17062,300 @@ html.lite .mqfx,
   font-size: 15px;
   white-space: nowrap;
 }
+/* ================= Invicta 16.5: estradas como num mapa a sério ================= */
+/* larguras em píxeis do ecrã (não crescem com o mapa), contorno + enchimento, cores de mapa de estrada */
+.map .rdc {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.map .rdurb {
+  fill: #e3dccd;
+  stroke: #d8cfbd;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.map .rd-st {
+  stroke: #fffdf8;
+  stroke-width: 1.2;
+}
+.map .rd-stc {
+  stroke: #d3c9b6;
+  stroke-width: 2.4;
+}
+.map .rdmin {
+  display: none;
+}
+.map.z3 .rdmin {
+  display: inline;
+}
+.map:not(.z2) .rd-stc,
+.map:not(.z2) .rd-st {
+  stroke-width: 0.7;
+}
+.map:not(.z2) .rd-stc {
+  display: none;
+}
+.map.z3 .rd-st {
+  stroke-width: 2.2;
+}
+.map.z3 .rd-stc {
+  stroke-width: 3.8;
+}
+.map.z5 .rd-st {
+  stroke-width: 3.4;
+}
+.map.z5 .rd-stc {
+  stroke-width: 5.4;
+}
+/* avenidas */
+.map .rd-prc {
+  stroke: #c9bea8;
+  stroke-width: 3.6;
+}
+.map .rd-pr {
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+.map.z2 .rd-prc {
+  stroke-width: 5;
+}
+.map.z2 .rd-pr {
+  stroke-width: 3.4;
+}
+.map.z3 .rd-prc {
+  stroke-width: 7;
+}
+.map.z3 .rd-pr {
+  stroke-width: 5;
+}
+.map.z5 .rd-prc {
+  stroke-width: 10;
+}
+.map.z5 .rd-pr {
+  stroke-width: 7.5;
+}
+/* nacionais */
+.map .rd-trc {
+  stroke: #d6a43a;
+  stroke-width: 4;
+}
+.map .rd-tr {
+  stroke: #fde49a;
+  stroke-width: 2.6;
+}
+.map.z2 .rd-trc {
+  stroke-width: 5.6;
+}
+.map.z2 .rd-tr {
+  stroke-width: 3.8;
+}
+.map.z3 .rd-trc {
+  stroke-width: 8;
+}
+.map.z3 .rd-tr {
+  stroke-width: 5.8;
+}
+.map.z5 .rd-trc {
+  stroke-width: 11;
+}
+.map.z5 .rd-tr {
+  stroke-width: 8.4;
+}
+/* autoestradas */
+.map .rd-mwc {
+  stroke: #c9701a;
+  stroke-width: 5;
+}
+.map .rd-mw {
+  stroke: #f7a43a;
+  stroke-width: 3.3;
+}
+.map.z2 .rd-mwc {
+  stroke-width: 7;
+}
+.map.z2 .rd-mw {
+  stroke-width: 4.8;
+}
+.map.z3 .rd-mwc {
+  stroke-width: 10;
+}
+.map.z3 .rd-mw {
+  stroke-width: 7.2;
+}
+.map.z5 .rd-mwc {
+  stroke-width: 14;
+}
+.map.z5 .rd-mw {
+  stroke-width: 10.5;
+}
+/* pontes: contorno escuro por cima do rio */
+.map .rd-bc {
+  stroke: #5f5a52;
+  stroke-linecap: butt;
+}
+.map .rd-bcpr {
+  stroke-width: 4.6;
+}
+.map .rd-bctr {
+  stroke-width: 5;
+}
+.map .rd-bcmw {
+  stroke-width: 6;
+}
+.map .rd-bcrail {
+  stroke-width: 4;
+}
+.map.z2 .rd-bcpr {
+  stroke-width: 6;
+}
+.map.z2 .rd-bctr {
+  stroke-width: 6.6;
+}
+.map.z2 .rd-bcmw {
+  stroke-width: 8;
+}
+.map.z3 .rd-bcpr {
+  stroke-width: 8;
+}
+.map.z3 .rd-bctr {
+  stroke-width: 9;
+}
+.map.z3 .rd-bcmw {
+  stroke-width: 11.5;
+}
+.map.z5 .rd-bcpr {
+  stroke-width: 11.5;
+}
+.map.z5 .rd-bctr {
+  stroke-width: 12.5;
+}
+.map.z5 .rd-bcmw {
+  stroke-width: 16;
+}
+/* comboio: cinzento com travessas; metro às cores das linhas, só de perto */
+.map .rd-railc {
+  stroke: #7c808a;
+  stroke-width: 2.6;
+  stroke-linecap: butt;
+}
+.map .rd-rail {
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: butt;
+}
+.map .rd-bcrail + .rd-rail {
+  stroke: #7c808a;
+  stroke-width: 2.4;
+  stroke-dasharray: none;
+}
+.map:not(.z2) .rd-rail {
+  display: none;
+}
+.map:not(.z2) .rd-railc {
+  stroke-width: 1.6;
+}
+.map .rd-metro {
+  stroke-width: 2.2;
+  stroke-dasharray: 1 0;
+  opacity: 0.9;
+  display: none;
+}
+.map.z3 .rd-metro {
+  display: inline;
+}
+.map.z5 .rd-metro {
+  stroke-width: 3.2;
+}
+/* nomes ao longo das estradas e placas */
+.map .rdl text {
+  font: 700 9.5px system-ui, -apple-system, sans-serif;
+  fill: #5d564b;
+  stroke: #fffdf6;
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.map .rdl-mw text {
+  fill: #8a4a0c;
+}
+.map .rdl-tr text {
+  fill: #7a5a12;
+}
+.map .rdsh {
+  pointer-events: none;
+}
+.map .rdsh rect {
+  fill: #1f5fae;
+  stroke: #fff;
+  stroke-width: 1.5px;
+}
+.map .rdsh text {
+  font: 800 10px system-ui, -apple-system, sans-serif;
+  fill: #fff;
+}
+.map .rdsh.tr rect {
+  fill: #fff;
+  stroke: #3b3b3b;
+}
+.map .rdsh.tr text {
+  fill: #222;
+}
+/* modo satélite: estradas mais discretas, sem manchas */
+.map.sat .rdurb {
+  display: none;
+}
+.map.sat .rd-pr,
+.map.sat .rd-st {
+  stroke: #e6e2d8;
+  opacity: 0.75;
+}
+.map.sat .rd-prc,
+.map.sat .rd-stc {
+  display: none;
+}
+/* 16.5: a Barrinha é uma lagoa (sem ondas: o mar fica na costa) */
+.map .lagoal {
+  font-size: 8px;
+  font-style: italic;
+  font-weight: 700;
+  fill: #2f7fa3;
+  stroke: #e8f5fa;
+  stroke-width: 2.5px;
+  paint-order: stroke;
+}
+.map.sat .lagoa {
+  fill: #2f6f86;
+}
+/* 16.5: os quatro sítios das forças */
+.fqpl {
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+}
+.fqpl .w2pi > svg,
+.fqpl .w2pi > img,
+.fqpl .w2pi > i {
+  width: 48px;
+  height: 58px;
+}
+.fqpl .w2pi small {
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+}
+.rf .fqgo {
+  margin: 8px 0 4px;
+}
+#mpanel .fqpl .w2pi small {
+  color: inherit;
+  opacity: 0.8;
+}
+#mpanel .fqpl .w2pi > i {
+  background: #d9d2c3;
+  color: #6b6152;
+}
 
 </style>
 </head>
@@ -17131,6 +17425,7 @@ html.lite .mqfx,
     <li><em>🆕</em><div><strong>Começar do zero</strong><span>Quem começa recebe só 3 pacotes de iniciante: sai sempre uma pessoa e um equipamento, o que chega para o primeiro golpe. Não há cartas oferecidas, nem cães, nem negócio. O primeiro negócio que te sair num pacote fica teu sem pagar e abre as 🕳️ caves. No dia seguinte ao começo recebes 1 Pacote Dourado.</span></div></li>
     <li><em>🚪</em><div><strong>Entrar nos negócios</strong><span>Nos teus negócios há um botão 🚪 Entrar (no 🗺️ Mapa, em 💼 Negócios e na janela de gestão). Entras na sala desenhada a 2D e tocas no chão para andar. Cada tipo de negócio tem a sua planta: o café tem fabrico e despensa, a tasca tem cozinha com passe, o bar tem palco e WC, o banco tem cofre-forte, a estação tem torniquetes e o metro a passar. Tocas na caixa registadora para recolher, no cofre para lavar dinheiro, na secretária para gerir e no alçapão para desceres à cave. O pessoal das cartas que tens está a trabalhar ao balcão e os clientes entram e saem. Na cave estão as máquinas da operação, as caixas da mercadoria, a carrinha e os túneis, por onde passas de uma cave para outra. No botão 🎭 escolhes com que carta andas e no ⇄ saltas para outro negócio teu sem sair. As lojas dos negociantes também se visitam: no mapa, toca num negociante e em 🚪 Entrar na loja. Ele está ao balcão; a balança serve para vender, o quadro mostra os preços de hoje e a porta das traseiras as melhorias.</span></div></li>
     <li><em>🔨</em><div><strong>Obras e acontecimentos nos negócios</strong><span>Dentro de cada negócio há o cone das 🔨 Obras: equipamento (+6% por nível), sala maior (+4% e mais clientes), decoração (+4%, tapete, quadros e luzes) e segurança (câmaras, +1 na defesa contra os gangues e menos assaltos; no nível 3 há sempre um segurança). Às vezes aparece alguém: o fiscal da ASAE (mostras a papelada, pagas a coima ou arriscas um envelope), um carteirista que foge com dinheiro da caixa (toca nele para o apanhar), um cliente desordeiro (põe-no na rua) ou um crítico (ofereces o melhor da casa e o negócio rende +20% durante 12 h). Nas caves, as máquinas encravam e produzem a metade até as arranjares, e com a investigação alta pode haver susto de rusga: tocas 3 vezes nas caixas para esconder a mercadoria a tempo. Com os negociantes podes 💬 regatear a próxima entrega, uma vez por dia; se pedires demais, perdes confiança.</span></div></li>
+    <li><em>🚓</em><div><strong>Os sítios das forças</strong><span>No mapa estão a Esquadra da PSI (Aliados), o Posto da GNI (Valongo), a Secção da PJI (Bolhão) e o Quartel do Exército (Serra do Pilar). Toca num deles e em 🚪 Entrar: lá dentro andam as cartas dessa força que já descobriste. Toca numa pessoa para veres a carta. Também se entra pela Polícia, em Efetivos.</span></div></li>
     <li><em>🗺️</em><div><strong>O mapa</strong><span>No telemóvel o mapa abre em ecrã inteiro. Em 🔍 procuras zonas, negócios, negociantes, golpes e locais. Os números juntam vários sítios que estão perto: toca para aproximar. A folha de baixo arrasta-se (pouco, meio ou cheia) e, sem nada escolhido, mostra o resumo do império, os alertas e o botão 💶 Recolher tudo. 🎯 mostra todos os teus negócios, 👑 Império pinta cada bairro pela medalha e pelos negócios que tens lá, e a base, a esquadra e a festa do momento aparecem no mapa. À noite o mapa escurece e, com chuva ou nevoeiro, vê-se o tempo. O ✕ volta ao mapa normal.</span></div></li>
     <li><em>🐺</em><div><strong>Base, QG e esquadra em 2D</strong><span>No 🗺️ Mapa › Base toca em 🚪 Entrar na base: as sete salas estão desenhadas pelo nível e melhoras cada uma lá dentro. No QG de uma gangue que já descobriste podes 🕵️ entrar às escondidas: foge das lanternas, das câmaras e dos cães e sabota as defesas sem pagar (2 segundos em cada). Se o olho encher, és apanhado e só voltas a tentar daqui a 6 h; as sabotagens já feitas ficam. No Modo Lei há a 🚓 esquadra, com os teus agentes, a central dos casos e as celas.</span></div></li>
     <li><em>🎯</em><div><strong>Garantias nos pacotes</strong><span>Nunca passas de 8 pacotes sem uma Épica ou melhor, de 30 sem uma Lendária nem de 150 sem uma Mítica. Enquanto te faltarem Lendárias ou Míticas, não te sai repetida dessa raridade. O contador está na loja e em cada pacote.</span></div></li>
@@ -17165,7 +17460,7 @@ html.lite .mqfx,
     <li><em>🚐</em><div><strong>Mercadoria, carrinhas e negociantes</strong><span>As caves produzem mercadoria (até 24 horas). Em 💼 Negócios › 🚐 Vendas, ou em ⚙️ Gerir, mandas uma carrinha a um negociante: há um em cada zona do Porto, marcado 🤝 no mapa. Cada um adora uma coisa (+45%), gosta de outra (+20%) e não quer uma terceira (−30%), e paga mais a cada entrega. Também podes vender à porta, por 60%. O piquete pode mandar parar a carrinha.</span></div></li>
     <li><em>📋</em><div><strong>Gerir cada negócio</strong><span>Em ⚙️ Gerir: recolher o limpo, lavar o sujo, escolher o gerente, montar a operação da cave, vender a mercadoria, contratar seguranças por 3 dias (+2 na defesa e perdas a metade) e subornar o fiscal (−10% de investigação, uma vez por dia em cada negócio).</span></div></li>
     <li><em>⛏️</em><div><strong>Túneis</strong><span>Em ⚙️ Gerir, cada negócio pode escavar até 3 túneis para outros negócios teus. Demoram algumas horas e aparecem no mapa a castanho. Uma carrinha leva a mercadoria das caves ligadas de uma vez, com menos risco, as caves ligadas rendem mais e na defesa ganhas o trunfo ⛏️ Reforço.</span></div></li>
-    <li><em>🗺️</em><div><strong>O mapa</strong><span>O mapa abre mais perto e aproxima até 800%. Todas as zonas estão ligadas por estradas e, ao aproximar, aparecem as ruas de cada cidade e os nomes das avenidas do Porto. O botão ⛶ abre o mapa em ecrã inteiro. Vai de Vila do Conde e da Póvoa até Esmoriz, com a Barrinha, a praia e o acampamento.</span></div></li>
+    <li><em>🗺️</em><div><strong>O mapa</strong><span>O mapa abre mais perto e aproxima até 800%. As estradas são as do Grande Porto, como num mapa a sério: autoestradas a laranja com as placas (VCI, A28, A3, A4, A41, A1, A29), nacionais a amarelo, avenidas a branco, pontes sobre o Douro, o comboio e, de perto, as linhas do metro. Ao aproximar aparecem as ruas e os quarteirões de cada cidade e os nomes das avenidas. O botão ⛶ abre o mapa em ecrã inteiro. Vai de Vila do Conde e da Póvoa até Esmoriz, com a Barrinha, a praia e o acampamento.</span></div></li>
     <li><em>🗡️</em><div><strong>Gangues do Porto</strong><span>Os Corvos (Campanhã, Gondomar, Rio Tinto, Valongo e o Dragoeiro), a Confraria das Pipas (Gaia, Ribeira, Afurada e Avintes) e os Lobos da Lota (Matosinhos, Leixões, Leça, Póvoa e Vila do Conde) têm 10 cartas cada. Os negócios dessas zonas que não são teus são deles. Em 🎯 Golpes › ⚔️ Rivais ou no 🗺️ Mapa podes emboscar as carrinhas deles (3 rounds), assaltar a caixa (3 rounds, às vezes ganhas a carta do negócio) ou a cave (5 rounds). Há no máximo 4 ataques por dia. Cada vitória deixa-os furiosos: à terceira, vingam-se num negócio teu.</span></div></li>
     <li><em>🛡️</em><div><strong>Defesa carta a carta</strong><span>Quando uma gangue ataca um negócio (3 rounds) ou os Corvos atacam a base (5 rounds), defendes como num duelo: escolhes a carta e a estatística e usas trunfos. Em empate ganha quem defende. O contra-ataque ao esconderijo deles também é assim. As salas da base dão pontos aos defensores.</span></div></li>
     <li><em>⭐</em><div><strong>Estrelas nos golpes</strong><span>Cada golpe dá até 3 estrelas: 1 por o fazer, 2 sem erros e sem pressa, 3 limpo e com pouco alerta. As estrelas juntas dão pacotes e dinheiro. Repetir o mesmo golpe fica 3% mais difícil de cada vez (até −12%), porque a polícia já conhece o sítio.</span></div></li>
@@ -17266,39 +17561,19 @@ html.lite .mqfx,
       <path d="M330 200C280 214 220 232 150 246" stroke="#3f9fc0" stroke-width="8" fill="none" stroke-linecap="round"/>
       <g stroke="#cdbf9c" stroke-width="7" fill="none" stroke-linecap="round"><path d="M138 232Q110 220 86 226"/><path d="M142 262Q112 274 90 266"/></g>
       <g fill="#c9c0ae"><rect x="150" y="238" width="38" height="7" rx="2"/><rect x="150" y="250" width="30" height="7" rx="2"/></g>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <g stroke="#9c5a12" stroke-width="8"><path d="M300 720C298 690 298 660 304 640C316 600 330 570 340 550C370 500 400 470 440 450C500 425 560 418 640 420C700 424 760 452 790 500C805 530 806 570 800 610C792 650 770 690 740 708C680 735 600 742 520 742C440 742 360 738 300 720"/><path d="M340 550C320 480 300 400 270 320C250 250 230 160 232 0"/><path d="M760 710C740 800 735 900 740 1000"/></g>
-        <g stroke="#f2a541" stroke-width="5"><path d="M300 720C298 690 298 660 304 640C316 600 330 570 340 550C370 500 400 470 440 450C500 425 560 418 640 420C700 424 760 452 790 500C805 530 806 570 800 610C792 650 770 690 740 708C680 735 600 742 520 742C440 742 360 738 300 720"/><path d="M340 550C320 480 300 400 270 320C250 250 230 160 232 0"/><path d="M760 710C740 800 735 900 740 1000"/></g>
-        <g stroke="#fff" stroke-width="3.2"><path d="M128 480C200 488 300 480 440 452"/><path d="M118 470C200 420 330 360 520 330C640 316 760 330 880 400"/><path d="M104 560C112 480 122 400 132 300"/><path d="M560 520L575 600L578 640L585 700"/><path d="M638 600L640 630"/><path d="M688 588L692 620"/></g>
-        <path d="M560 300L560 500L576 610L582 700L592 860" stroke="#f2c94c" stroke-width="3" stroke-dasharray="2 6"/>
-        <path d="M596 640L640 682" stroke="#8e1b3a" stroke-width="2" stroke-dasharray="4 3"/>
-      </g>
       <path d="M1150 600C1090 590 1040 548 980 548C940 548 920 556 900 560" stroke="#8fd0de" stroke-width="48" fill="none" stroke-linecap="round" opacity=".6"/><path d="M1150 600C1090 590 1040 548 980 548C940 548 920 556 900 560" stroke="#3f9fc0" stroke-width="34" fill="none" stroke-linecap="round"/>
-      <path d="M720 300C780 320 840 360 880 430C900 470 910 520 905 556" stroke="#3f9fc0" stroke-width="5" fill="none" opacity=".8"/>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <g stroke="#9c5a12" stroke-width="8"><path d="M232 0C236 -120 244 -240 250 -350C254 -520 262 -760 270 -1050"/><path d="M640 420C648 300 640 100 632 -100C628 -200 634 -280 640 -350"/><path d="M790 500C850 450 950 380 1150 250"/><path d="M740 1000C748 1120 754 1240 760 1350C764 1450 768 1550 772 1650"/><path d="M120 820C200 830 260 860 300 900C340 960 360 1100 380 1350"/></g>
-        <g stroke="#f2a541" stroke-width="5"><path d="M232 0C236 -120 244 -240 250 -350C254 -520 262 -760 270 -1050"/><path d="M640 420C648 300 640 100 632 -100C628 -200 634 -280 640 -350"/><path d="M790 500C850 450 950 380 1150 250"/><path d="M740 1000C748 1120 754 1240 760 1350C764 1450 768 1550 772 1650"/><path d="M120 820C200 830 260 860 300 900C340 960 360 1100 380 1350"/></g>
-        <g stroke="#fff" stroke-width="3.2"><path d="M800 610C860 600 940 560 1020 520C1080 500 1120 480 1150 470"/><path d="M880 400C940 330 1020 260 1080 200"/><path d="M640 -100C560 -120 480 -140 400 -150"/><path d="M640 -100C720 -110 820 -100 900 -60"/><path d="M128 1000C200 1040 260 1120 300 1200"/></g>
-        <path d="M560 300C530 160 470 20 400 -170" stroke="#8e44ad" stroke-width="3" stroke-dasharray="2 6"/>
-      </g>
+      <path d="M720 300C780 320 840 360 880 430C900 470 910 520 905 556" stroke="#3f9fc0" stroke-width="5" fill="none" opacity=".8"/><path d="M194 -652C240 -642 300 -664 360 -654C420 -644 480 -664 560 -656C640 -650 700 -672 780 -662" stroke="#3f9fc0" stroke-width="10" fill="none" stroke-linecap="round"/><g id="rdMain" class="rdm" clip-path="url(#lc)" fill="none"></g>
       <g transform="rotate(-18 380 -200)"><rect x="250" y="-214" width="270" height="24" rx="4" fill="#7d828f"/><path d="M262 -202h246" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/><rect x="320" y="-180" width="120" height="22" rx="4" fill="#c9ced8"/></g>
       <g fill="#c9c0ae"><rect x="560" y="-120" width="26" height="16" rx="2"/><rect x="600" y="-170" width="26" height="16" rx="2"/><rect x="700" y="-150" width="26" height="16" rx="2"/><rect x="720" y="-90" width="26" height="16" rx="2"/><rect x="660" y="-210" width="26" height="16" rx="2"/></g>
       <g fill="#fff" stroke="#8a5a2b" stroke-width="1.5"><path d="M168 676h16l-4 6h-8Z"/><path d="M188 686h16l-4 6h-8Z"/><path d="M206 678h16l-4 6h-8Z"/></g>
-      <g transform="translate(640 -60)"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A3</text></g>
-      <g transform="translate(980 365)"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A4</text></g>
-      <g transform="translate(752 1160)"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A1</text></g>
-      <g transform="translate(246 -250)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A28</text></g>
-      <text class="mi" x="1060" y="150" text-anchor="middle" style="fill:#3f5a2a;stroke:#d9ecc8">Serra de Valongo</text>
+      
       <text class="mi" x="900" y="1120" text-anchor="middle" style="fill:#3f5a2a;stroke:#d9ecc8">Parque Biológico</text>
       <text class="mi" x="560" y="-300" text-anchor="middle">Lavoura da Maia</text>
-      <g fill="none" stroke-linecap="round"><path d="M302 618V668M578 596V646" stroke="#8a8f9c" stroke-width="7"/><path d="M302 618V668M578 596V646" stroke="#efe9dc" stroke-width="3.6"/></g>
       <g><rect x="532" y="506" width="7" height="22" fill="#7a6a58"/><path d="M531 506l4.5-10 4.5 10Z" fill="#7a6a58"/></g>
       <path d="M392 458l14-6 10 12-8 12-16-4Z" fill="#f4f1ea" stroke="#9b958a"/>
       <ellipse cx="780" cy="412" rx="20" ry="14" fill="#fff" stroke="#1f4e9c" stroke-width="3"/>
       <rect x="708" y="494" width="26" height="10" rx="2" fill="#9b958a"/>
       <g transform="translate(100 612)"><rect x="-3" y="-12" width="6" height="14" fill="#fff"/><path d="M-4-12h8l-4-6Z" fill="#d9653b"/></g>
-      <g transform="translate(300 645)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">VCI</text></g>
-      <g transform="translate(262 300)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4">A28</text></g>
       
       
       <text class="mi" x="450" y="820" text-anchor="middle">Vila Nova de Gaia</text>
@@ -17307,8 +17582,7 @@ html.lite .mqfx,
       <text class="sea" transform="translate(-60 500) rotate(-90)" text-anchor="middle" style="font-size:26px">Oceano Atlântico</text>
       <g transform="translate(-80 -980)"><circle r="32" fill="#18203a" opacity=".55"/><path d="M0-26L8 0L0 26L-8 0Z" fill="#fff"/><path d="M0-26L8 0H-8Z" fill="#d9653b"/><text y="-34" text-anchor="middle" class="rd" style="font-size:13px">N</text></g>
       <g transform="translate(1020 1610)"><rect width="100" height="6" fill="#fff"/><rect width="50" height="6" fill="#18203a"/><text y="22" class="rd" style="font-size:11px;fill:#18203a">0</text><text x="100" y="22" class="rd" text-anchor="end" style="font-size:11px;fill:#18203a">2 km</text></g>
-      <path d="M194 -652C240 -642 300 -664 360 -654C420 -644 480 -664 560 -656C640 -650 700 -672 780 -662" stroke="#3f9fc0" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="url(#ub2)" opacity=".75"><path d="M200 -990C260 -1000 330 -980 340 -916C344 -866 300 -846 240 -852C210 -856 196 -906 200 -990Z"/><path d="M206 -760C260 -770 330 -748 336 -700C330 -672 290 -670 250 -676C214 -684 200 -712 206 -760Z"/></g><text class="mi" x="440" y="-960" text-anchor="middle">Póvoa de Varzim</text><text class="mi" x="440" y="-740" text-anchor="middle">Vila do Conde</text><text class="mi" x="560" y="-626" text-anchor="middle" style="font-style:italic;fill:#fff;stroke:#3f9fc0">Rio Ave</text><g transform="translate(262 -560)"><rect x="-15" y="-9" width="30" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A28</text></g>
-<g class="xrd" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#8a7f6a" stroke-width="7"/><path d="M128 470C180 430 250 392 330 372C420 352 520 300 620 290C700 286 760 320 790 380C810 430 812 520 800 600" stroke="#fff6d8" stroke-width="4"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300C214 1400 226 1520 240 1650M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#9c5a12" stroke-width="7"/><path d="M240 180C330 120 450 -20 600 -60C720 -90 860 -20 930 90C980 170 1000 300 1010 420C1015 520 980 600 940 680C900 780 860 880 780 960M430 770C400 860 330 960 280 1060C250 1130 230 1200 220 1300C214 1400 226 1520 240 1650M920 140C980 130 1060 110 1150 100M800 610C800 640 796 660 790 700" stroke="#e89b3a" stroke-width="4"/><path d="M196 170C204 60 212 -80 220 -240C226 -400 230 -560 232 -700C234 -800 226 -880 222 -940" stroke="#fff6d8" stroke-width="3"/></g><g transform="translate(760 -40)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(1000 330)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A41</text></g><g transform="translate(330 1000)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A29</text></g><g transform="translate(1080 112)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A42</text></g><g transform="translate(812 664)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1d5fa8" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#fff">A20</text></g><g transform="translate(214 -120)"><rect x="-16" y="-9" width="32" height="18" rx="4" fill="#fff" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#141414">N13</text></g><text class="mi" x="470" y="330" text-anchor="middle" style="font-size:15px">Circunvalação</text><g class="esm"><path d="M126 1366C150 1358 190 1360 212 1372C224 1386 210 1400 184 1402C162 1404 146 1398 138 1392L118 1394L120 1376Z" fill="#4ea3c4" stroke="#3f9fc0" stroke-width="2"/><path d="M150 1380q10-5 20 0t20 0" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/><text class="mi" x="184" y="1420" text-anchor="middle" style="font-size:12px;font-style:italic;fill:#fff;stroke:#3f9fc0">Barrinha</text><path d="M156 1514C176 1502 214 1506 230 1524C238 1548 222 1566 196 1568C172 1566 158 1546 156 1514Z" fill="#8fbf74"/><g fill="#5f8f4a"><circle cx="174" cy="1528" r="5"/><circle cx="190" cy="1540" r="5"/><circle cx="208" cy="1530" r="5"/><circle cx="182" cy="1552" r="5"/><circle cx="214" cy="1550" r="5"/></g><text class="mi" x="330" y="1610" text-anchor="middle">Esmoriz</text><g transform="translate(300 1500)"><rect x="-19" y="-9" width="38" height="18" rx="4" fill="#fff" stroke="#fff" stroke-width="1.5"/><text class="rd" text-anchor="middle" y="4.5" style="fill:#141414">N109</text></g></g><g id="mk"></g>
+      <g fill="url(#ub2)" opacity=".75"><path d="M200 -990C260 -1000 330 -980 340 -916C344 -866 300 -846 240 -852C210 -856 196 -906 200 -990Z"/><path d="M206 -760C260 -770 330 -748 336 -700C330 -672 290 -670 250 -676C214 -684 200 -712 206 -760Z"/></g><text class="mi" x="560" y="-626" text-anchor="middle" style="font-style:italic;fill:#fff;stroke:#3f9fc0">Rio Ave</text><g class="esm"><path class="lagoa" d="M156 1388C158 1376 174 1368 194 1368C212 1368 230 1374 232 1384C234 1394 222 1402 204 1403C188 1404 176 1400 168 1397C160 1395 155 1393 156 1388Z" fill="#9fd2e3" stroke="#74b7cf" stroke-width="1.5"/><text class="mi lagoal" x="194" y="1389" text-anchor="middle">Barrinha</text><path d="M156 1514C176 1502 214 1506 230 1524C238 1548 222 1566 196 1568C172 1566 158 1546 156 1514Z" fill="#8fbf74"/><g fill="#5f8f4a"><circle cx="174" cy="1528" r="5"/><circle cx="190" cy="1540" r="5"/><circle cx="208" cy="1530" r="5"/><circle cx="182" cy="1552" r="5"/><circle cx="214" cy="1550" r="5"/></g></g><g id="rdLab"></g><g id="mk"></g>
     </svg></div>
     <div class="zp" id="mpanel" aria-live="polite"></div>
   </div>
@@ -17442,7 +17716,7 @@ html.lite .mqfx,
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.4";
+  const APPV = "16.5";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -23899,24 +24173,24 @@ html.lite .mqfx,
     "🎪": "Bilhetes e barracas",
   };
   const POI = [
-    ["⛪", "Torre dos Clérigos", 536, 486],
-    ["🌉", "Ponte Luís I", 578, 632],
+    ["⛪", "Torre dos Clérigos", 506, 474],
+    ["🌉", "Ponte Luís I", 575, 621],
     ["🌉", "Ponte da Arrábida", 302, 654],
-    ["🌉", "Ponte do Infante", 640, 640],
-    ["🌉", "Ponte do Freixo", 800, 640],
-    ["🎼", "Casa da Música", 404, 436],
-    ["🏛️", "Aliados", 566, 470],
-    ["🌳", "Serralves", 270, 500],
+    ["🌉", "Ponte do Infante", 641, 613],
+    ["🌉", "Ponte do Freixo", 805, 567],
+    ["🎼", "Casa da Música", 404, 424],
+    ["🏛️", "Aliados", 578, 449],
+    ["🌳", "Serralves", 266, 507],
     ["🏰", "Castelo do Queijo", 130, 440],
     ["🗼", "Farol de Leça", 196, 164],
     ["🏥", "Hospital de São João", 612, 300],
-    ["⛪", "Serra do Pilar", 608, 668],
-    ["🚉", "São Bento", 574, 548],
-    ["🛒", "Mercado do Bolhão", 622, 452],
-    ["🏖️", "Praia de Matosinhos", 150, 360],
+    ["⛪", "Serra do Pilar", 624, 668],
+    ["🚉", "São Bento", 573, 552],
+    ["🛒", "Mercado do Bolhão", 661, 462],
+    ["🏖️", "Praia de Matosinhos", 149, 322],
     ["🏟️", "Estádio do Bessa", 340, 404],
     ["🏰", "Castelo da Feira", 820, 1160],
-    ["⚓", "Porto de Leixões", 120, 292],
+    ["⚓", "Porto de Leixões", 168, 228],
     ["🛫", "Sá Carneiro", 380, -250],
   ];
   const LUXI = {
@@ -24641,7 +24915,7 @@ html.lite .mqfx,
     const i = D.length;
     D.push({ i, no: String(i + 1).padStart(2, "0"), nm: "Caravana do Joost", nk: "Casa com Rodas", f: "car", kind: "car", r: "Rara", role: "Caravana", bio: "Uma caravana holandesa de 1998, branca e laranja, com cortinas aos quadrados. Anda devagar, mas cabe lá a equipa inteira e ninguém manda parar uma caravana de turistas.", st: [3, 8, 9, 9], br: "🚐 Caravana", lk: { body: "caravan", col: "#f4a300" } });
   }
-  POI.push(["🏖️", "Praia de Esmoriz", 146, 1500]);
+  POI.push(["🏖️", "Praia de Esmoriz", 157, 1494]);
   [
     [["Rita da Padaria", "Avó Glória do Pão de Ló"], "A padaria de Esmoriz", 3, "Glória: “Rita, o pão de ló está pronto.” Rita: “Então vai na caixa de baixo. A de cima é para a encomenda.”"],
     [["Zé dos Cachorros", "Fernanda das Tripas"], "As rulotes de Esmoriz", 3, "Fernanda: “Doce ou salgado?” Zé: “Primeiro o cachorro, depois a tripa. É a lei da praia.”"],
@@ -26345,8 +26619,8 @@ html.lite .mqfx,
   ];
   const GPOS = {
     g1: [606, 438],
-    g2: [566, 632],
-    g3: [92, 306],
+    g2: [600, 578],
+    g3: [172, 284],
     g4: [574, 668],
     g5: [296, 236],
     g6: [478, 546],
@@ -26420,6 +26694,7 @@ html.lite .mqfx,
         }
         return `<g class="pin ${on ? "on" : ""} ${LB.has(n) || on ? "" : "nl"}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
       }).join("");
+    if ($("rdLab")) $("rdLab").innerHTML = rdLabSVG(+k);
     $("mk").innerHTML = mqImp(+k) + eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k) + mqLive(+k);
   }
   function panel() {
@@ -26488,6 +26763,7 @@ html.lite .mqfx,
     svg.style.width = zoom * 100 + "%";
     svg.classList.toggle("z2", zoom >= 1.9);
     svg.classList.toggle("z3", zoom >= 3.2);
+    svg.classList.toggle("z5", zoom >= 5);
     const r = svg.getBoundingClientRect();
     box.scrollLeft = fx * r.width - box.clientWidth / 2;
     box.scrollTop = fy * r.height - box.clientHeight / 2;
@@ -26795,8 +27071,8 @@ html.lite .mqfx,
   Object.assign(GPOS, {
     g12: [586, 512],
     g13: [1046, 168],
-    g14: [110, 214],
-    g15: [626, 646],
+    g14: [152, 212],
+    g15: [642, 649],
     g16: [548, 560],
     g17: [430, 514],
     g18: [666, 926],
@@ -26998,7 +27274,7 @@ html.lite .mqfx,
     ["Baltar", 1104, 326, "l", "🏁", "Kartódromo, armazéns e estradas nacionais. Terreno da GNI."],
   );
   ZPOL["Baltar"] = "gni";
-  Object.assign(GPOS, { g23: [286, -918], g24: [206, -652], g25: [352, 302], g26: [238, 318], g27: [398, 252], g28: [1082, 362] });
+  Object.assign(GPOS, { g23: [286, -918], g24: [262, -674], g25: [352, 302], g26: [238, 318], g27: [398, 252], g28: [1082, 362] });
   GO.splice(
     GO.findIndex((g) => g.id === "g6"),
     0,
@@ -27093,7 +27369,7 @@ html.lite .mqfx,
   GO.find((g) => g.id === "g24").ag = "gni";
   /* ---------- Invicta 8.0: golpes novos ---------- */
   ZPOL["Paranhos"] = ZPOL["Paranhos"] || "psi";
-  Object.assign(GPOS, { g29: [528, 430], g30: [612, 304] });
+  Object.assign(GPOS, { g29: [528, 430], g30: [634, 320] });
   GO.splice(
     GO.findIndex((g) => g.id === "g6"),
     0,
@@ -31687,7 +31963,7 @@ html.lite .mqfx,
           l = D.filter((c) => !c.kind && forceOf(c) === k),
           v = D.filter((c) => c.kind === "car" && c.lk.law && (c.lk.liv || (c.lk.body === "apc" ? "army" : "pji")) === k),
           o = l.filter((c) => cnt[c.i]).length;
-        return `<div class="rf" style="--pc:${f.col}"><div class="pfh">${badge(k)}<div><strong>${f.n} · ${o}/${l.length}</strong><small>${esc(f.full)}</small></div></div><div class="rl2">${l.map((c) => `<button class="ri ${cnt[c.i] ? "" : "no"}" data-cv="${c.i}"><span class="im">${cnt[c.i] ? pic(c) : "?"}</span><small>${cnt[c.i] ? esc(c.nk) : "Por descobrir"}</small></button>`).join("")}</div><small class="rft">🚘 Frota</small><div class="rl2">${v.map((c) => `<button class="ri ${cnt[c.i] ? "" : "no"}" data-cv="${c.i}"><span class="im">${cnt[c.i] ? pic(c) : "?"}</span><small>${cnt[c.i] ? esc(c.nk) : "Por descobrir"}</small></button>`).join("")}</div></div>`;
+        return `<div class="rf" style="--pc:${f.col}"><div class="pfh">${badge(k)}<div><strong>${f.n} · ${o}/${l.length}</strong><small>${esc(f.full)}</small></div></div><button class="w2gob fqgo" data-w2go="fq:${k}"><em>${fqEmo(k)}</em><span><b>Entrar ${k === "psi" ? "na Esquadra da PSI" : k === "gni" ? "no Posto da GNI" : k === "pji" ? "na Secção da PJI" : "no Quartel do Exército"}</b><small>Lá dentro andam as cartas que já descobriste</small></span><i aria-hidden="true">›</i></button><div class="rl2">${l.map((c) => `<button class="ri ${cnt[c.i] ? "" : "no"}" data-cv="${c.i}"><span class="im">${cnt[c.i] ? pic(c) : "?"}</span><small>${cnt[c.i] ? esc(c.nk) : "Por descobrir"}</small></button>`).join("")}</div><small class="rft">🚘 Frota</small><div class="rl2">${v.map((c) => `<button class="ri ${cnt[c.i] ? "" : "no"}" data-cv="${c.i}"><span class="im">${cnt[c.i] ? pic(c) : "?"}</span><small>${cnt[c.i] ? esc(c.nk) : "Por descobrir"}</small></button>`).join("")}</div></div>`;
       })
       .join("");
   }
@@ -42359,6 +42635,22 @@ html.lite .mqfx,
     });
     return s;
   }
+  /* 16.5: o emblema da gangue fica na orla do território, mas sempre em terra (nunca no rio nem no mar) */
+  function gqBadge(z) {
+    const R = 79,
+      pins = BIZ.map((c) => [c.bz.x, c.bz.y])
+        .concat(Object.values(GPOS), POI.map((p) => [p[2], p[3]]), Z.map((q) => [q[1], q[2]])),
+      dry = (x, y) => x >= mpCoast(y) + 14 && x < 1130 && mpRivers().every(([px, py, hw]) => Math.hypot(px - x, py - y) >= Math.min(hw, 24) + 6);
+    let fb = null;
+    for (const a of [-45, -135, 45, 135, -90, 0, 180, 90, -20, -70, -110, -160, 20, 70, 110, 160]) {
+      const x = Math.round(z[1] + R * Math.cos((a * Math.PI) / 180)),
+        y = Math.round(z[2] + R * Math.sin((a * Math.PI) / 180));
+      if (!dry(x, y)) continue;
+      if (pins.every(([px, py]) => Math.hypot(px - x, py - y) >= 22)) return [x, y];
+      fb = fb || [x, y];
+    }
+    return fb || [z[1] + 56, z[2] - 56];
+  }
   /* território de cada gangue: um círculo fixo da cor dela em cada zona */
   function gqTerrSVG(k) {
     let s = "";
@@ -42366,7 +42658,7 @@ html.lite .mqfx,
       G.z.forEach((zn) => {
         const z = Z.find((x) => x[0] === zn);
         if (!z) return;
-        s += `<circle class="gqz" cx="${z[1]}" cy="${z[2]}" r="78" fill="${G.col}" fill-opacity=".07" stroke="${G.col}" stroke-opacity=".55" stroke-width="${(3 * k).toFixed(1)}"/><g transform="translate(${z[1] + 56} ${z[2] - 56}) scale(${k})"><circle r="11" fill="${G.col}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12">${G.e}</text></g>`;
+        s += `<circle class="gqz" cx="${z[1]}" cy="${z[2]}" r="78" fill="${G.col}" fill-opacity=".07" stroke="${G.col}" stroke-opacity=".55" stroke-width="${(3 * k).toFixed(1)}"/><g class="gqbd" transform="translate(${gqBadge(z).join(" ")}) scale(${k})"><circle r="11" fill="${G.col}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12">${G.e}</text></g>`;
       }),
     );
     return s;
@@ -42609,7 +42901,8 @@ html.lite .mqfx,
     });
     const F = Z.map((z) => [z[1], z[2], 34])
       .concat(Object.values(GPOS).map((p) => [p[0], p[1], 30]))
-      .concat(POI.map((p) => [p[2], p[3], 24]));
+      .concat(POI.map((p) => [p[2], p[3], 24]))
+      .concat(fqPosL().map((p) => [p[0], p[1], 30]));
     for (let it = 0; it < 150; it++) {
       const dry = it % 5 === 4 || it === 149;
       for (let a = 0; a < M.length; a++) {
@@ -42835,10 +43128,10 @@ html.lite .mqfx,
     const st = $("mpSt"),
       rd = $("mpRd"),
       key = Z.length;
-    if (!st || !rd || mpInit.k === key + ":3") return;
-    mpInit.k = key + ":3";
-    st.innerHTML = mpStreetsSVG();
-    rd.innerHTML = mpRoadsSVG();
+    if (!st || !rd || mpInit.k === key + ":5") return;
+    mpInit.k = key + ":5";
+    /* Invicta 16.5: estradas a sério em vez das linhas entre zonas */
+    rdInit();
   }
   /* mapa em ecrã inteiro */
   function mpFull(on) {
@@ -43731,9 +44024,9 @@ html.lite .mqfx,
       { k: "avt", e: "🏞️", n: "Parque Biológico de Avintes", z: "Avintes", d: "Trilhos no meio do mato, longe de tudo. Bom para esconder o que não se quer encontrado.", b: 4 },
       { k: "leca", e: "⛪", n: "Mosteiro de Leça do Balio", z: "Leça do Balio", d: "Os monges guardam segredos há oito séculos. A cripta guarda o resto.", b: 4 },
       { k: "cris", e: "🦚", n: "Jardins do Palácio de Cristal", z: "Palácio de Cristal", d: "Entre pavões e turistas, um banco de jardim é o melhor sítio para combinar um golpe.", b: 3 },
-      { k: "psi", e: "🚓", n: "Esquadra dos Aliados", z: "Baixa", d: "A PSI do Porto sai daqui. Com gente lá dentro, sabes antes deles por onde vão.", ag: "psi", b: 4 },
-      { k: "gni", e: "🪖", n: "Posto da GNI de Valongo", z: "Valongo", d: "A GNI das estradas e da serra. Com amigos no posto, as operações stop chegam tarde.", ag: "gni", b: 4 },
-      { k: "pji", e: "🕵️", n: "Sede da Judiciária", z: "Baixa", d: "Os quadros com as fotografias da Família estão aqui. Com um informador, sabes o que eles sabem.", ag: "pji", b: 4 },
+      { k: "psi", e: "🚓", n: "Esquadra da PSI", z: "Baixa", d: "A PSI do Porto sai daqui. Com gente lá dentro, sabes antes deles por onde vão.", ag: "psi", b: 4 },
+      { k: "gni", e: "🪖", n: "Posto da GNI", z: "Valongo", d: "A GNI das estradas e da serra. Com amigos no posto, as operações stop chegam tarde.", ag: "gni", b: 4 },
+      { k: "pji", e: "🕵️", n: "Secção da PJI", z: "Baixa", d: "Os quadros com as fotografias da Família estão aqui. Com um informador, sabes o que eles sabem.", ag: "pji", b: 4 },
       { k: "cus", e: "⛓️", n: "Prisão de Custoias", z: "Matosinhos", d: "Os guardas certos fazem a diferença quando alguém da Família lá vai parar.", ag: "cus", b: 3 },
       { k: "army", e: "🎖️", n: "Quartel do Exército", z: "Gaia", d: "Só saem quando a Invicta chega às seis estrelas. Mas saber quando é meio caminho.", ag: "army", b: 3 },
     ];
@@ -43816,7 +44109,7 @@ html.lite .mqfx,
     return pcL()
       .map((p) => {
         const z = Z.find((x) => x[0] === p.z);
-        if (!z || !pcStaff(p).length) return "";
+        if (!z || !pcStaff(p).length || fqIs(p.ag)) return "";
         const P = (mpLayout.pc && mpLayout.pc[p.k]) || [z[1] + 36, z[2] - 30],
           own = pcOwn(p),
           on = sel.t === "pc" && sel.v === p.k;
@@ -44429,6 +44722,7 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
     if (k === "base") return w2Base(de);
     if (k === "qg") return w2Qg(i, de);
     if (k === "esq") return w2Esq(de);
+    if (k === "fq") return i === "psi" ? w2Esq(de) : w2Fq(i, de);
     return k === "cave" ? w2Cave(i, de) : k === "neg" ? w2Neg(i, de) : w2Biz(i, de);
   }
   function w2Load(k, i, de) {
@@ -51458,7 +51752,7 @@ ${(ST.w2n || 0) < 4 ? `<p class="w2hint">Fala com ele ao balcão. A <b>balança<
       if (S.k === "cave") th = "cave";
       else if (S.k === "base") th = "base";
       else if (S.k === "qg") th = "qg";
-      else if (S.k === "esq") th = "esq";
+      else if (S.k === "esq" || S.k === "fq") th = "esq";
       else if (S.k === "neg") th = S.N && (S.N.lo === "noite" || S.N.lo === "jogo") ? "bar" : "lounge";
       else th = { cafe: "cafe", rest: "rest", bar: "bar", vinho: "cafe", loja: "lounge", garagem: "base", estacao: "lounge", gin: "bar", fora: "rua", escr: "lounge" }[S.kd] || "lounge";
     }
@@ -52568,14 +52862,13 @@ ${(ST.qgsb || 0) < 2 ? `<p class="w2hint">Anda pelas sombras, longe das lanterna
   function w2Esq(de) {
     const S = w2New("esq", { i: -4, nm: "Esquadra", lk: { em: "🚓", col: "#3d4fb5" } }, 12),
       A = (o) => w2Add(S, Object.assign({ ac: "deco" }, o)),
-      ag = leiCards()
-        .slice()
-        .sort((a, b) => ({ Lendária: 0, Épica: 1, Rara: 2, Comum: 3 })[a.r] - ({ Lendária: 0, Épica: 1, Rara: 2, Comum: 3 })[b.r]),
+      ag = fqHave("psi"),
       rk = leiRank();
     S.kd = "esq";
     S.th = { fl: "mosaico", f1: "#d9dde3", f2: "#ccd1d8", wl: "#dfe6ee", wb: "#3d4fb5", dark: 0.06 };
-    S.ti = "🚓 Esquadra Central";
-    S.su = `📍 Baixa · ${LRANK[rk][1]}`;
+    S.fq = "psi";
+    S.ti = "🚓 Esquadra da PSI";
+    S.su = leiOn() ? `📍 Aliados · ${LRANK[rk][1]}` : `📍 Aliados · ${ag.length} de ${fqCards("psi").length} cartas`;
     S.door = [4, 5];
     S.fach = true;
     w2Mat(S);
@@ -52609,6 +52902,15 @@ ${(ST.qgsb || 0) < 2 ? `<p class="w2hint">Anda pelas sombras, longe das lanterna
     ag.slice(0, 4).forEach((c, q) => {
       const [x, y] = ds[q];
       S.ch.push(w2Ch({ k: "ag", x: x + (q % 2 ? 0 : 1), y: y + 1, d: 3, hx: x + (q % 2 ? 0 : 1), hy: y + 1, hd: 3, lk: w2LookC(c), nm: c.nm, ro: c.role, c, sp: 1.3, ai: w2AiStaff, zone: [x, y + 1, x + 1, y + 1] }));
+    });
+    /* os restantes agentes da PSI: no gabinete, na central e à porta das celas */
+    [
+      [1, 2, 3, [0, 2, 2, 2]],
+      [5, 1, 3, [3, 1, 6, 1]],
+      [6, 9, 0, [5, 9, 6, 10]],
+    ].forEach(([x, y, d, z], q) => {
+      const c = ag[4 + q];
+      if (c) S.ch.push(w2Ch({ k: "ag", x, y, d, hx: x, hy: y, hd: d, lk: w2LookC(c), nm: c.nm, ro: c.role, c, sp: 1.2, ai: w2AiStaff, zone: z }));
     });
     /* celas */
     w2WV(S, 7, 8, 11);
@@ -52651,6 +52953,11 @@ ${(ST.qgsb || 0) < 2 ? `<p class="w2hint">Anda pelas sombras, longe das lanterna
     return S;
   }
   function w2HomeEsq(S) {
+    /* 16.5: sem Modo Lei, a esquadra mostra só quem lá trabalha (as cartas da PSI) */
+    if (!leiOn()) return w2HomeFq(S) + `<p class="w2hint">Com 3 cartas da polícia (PSI, GNI ou PJI) abres o Modo Lei e os casos da central.</p>`;
+    return w2HomeEsq0(S) + `<p class="w2pt">🚓 Cartas da PSI · ${fqHave("psi").length} de ${fqCards("psi").length}</p>${fqListHTML("psi", 1)}`;
+  }
+  function w2HomeEsq0(S) {
     const rk = leiRank(),
       nx = LRANK[rk + 1],
       left = Math.max(0, 3 - (LE.n || 0));
@@ -52660,9 +52967,10 @@ ${(ST.w2n || 0) < 6 ? `<p class="w2hint">Na <b>central de ocorrências</b> abres
 <div class="w2pb"><button class="bb col" data-w2a="casos">${LE.c ? "🚨 Continuar o caso" : "📂 Abrir um caso"}</button></div><div class="w2pb w2pb2"><button class="bb" data-w2a="efet">👮 Efetivos</button><button class="bb" data-w2a="piq">🚨 Piquete</button></div>`;
   }
   function w2InfoEsq(S, o) {
-    if (o.k === "ag") return `<div class="w2ph"><span class="w2pc">${pic(o.c)}</span><div><b>${esc(o.nm)}</b><small>👮 ${esc(POLF[forceOf(o.c)] ? POLF[forceOf(o.c)].e + " " + POLF[forceOf(o.c)].n : "")} · ${esc(agTxt(o.c))}</small></div></div>`;
+    if (o.k === "ag") return fqInfoCard(o);
     if (o.k === "pr") return `<div class="w2ph"><span class="w2pe">⛓️</span><div><b>Detido</b><small>${esc(o.ro)}. Tens ${LE.ok || 0} casos fechados.</small></div></div>`;
     if (o.k) return w2InfoCh(o);
+    if (o.ac === "cases" && !leiOn()) return `<p class="w2pt">📂 Central de ocorrências</p><p class="w2hint">Os casos abrem-se no Modo Lei: junta 3 cartas da polícia.</p>`;
     if (o.ac === "cases") return `<p class="w2pt">📂 Central de ocorrências</p><p class="w2hint">${LE.c ? `Caso em curso: ${esc(LE.c.cr)} em ${esc(LE.c.pl)}.` : `Hoje ainda há ${Math.max(0, 3 - (LE.n || 0))} de 3 casos para abrir.`}</p><div class="w2pb"><button class="bb col" data-w2a="casos">${LE.c ? "🚨 Continuar" : "📂 Abrir um caso"}</button></div>`;
     if (o.ac === "provas") return `<p class="w2pt">🧾 Sala de provas</p><p class="w2hint">✅ ${LE.ok || 0} casos fechados · ❌ ${LE.fail || 0} que escaparam.</p>`;
     if (o.ac === "rank") return `<p class="w2pt">🎖️ ${esc(LRANK[leiRank()][1])}</p><p class="w2hint">Fecha casos para subires de posto. Os postos novos dão estilos de carta (Patrulha, Néon).</p>`;
@@ -52704,6 +53012,7 @@ ${(ST.w2n || 0) < 6 ? `<p class="w2hint">Na <b>central de ocorrências</b> abres
         const b = document.querySelector("[data-opnew]");
         if (b && !LE.c) b.click();
       });
+    if (a.startsWith("carta:")) return fqView(+a.slice(6));
     if (a === "efet") return ps("efetivos");
     if (a === "piq") return ps("piquete");
     if (a === "eu") return w2EuPan();
@@ -52842,7 +53151,7 @@ ${(ST.w2n || 0) < 6 ? `<p class="w2hint">Na <b>central de ocorrências</b> abres
       if (ulOk("base")) L.push({ v: "bs", e: "🐺", n: "Base da Família Venera", p: zp("Campanhã", 26, 30), al: dfBaseOn() });
     } catch (e) {}
     try {
-      if (leiOn()) L.push({ v: "es", e: "🚓", n: "Esquadra Central", p: zp("Baixa", -24, 28) });
+      L.push(...fqSpots());
     } catch (e) {}
     try {
       const f = fsNow();
@@ -52869,6 +53178,7 @@ ${(ST.w2n || 0) < 6 ? `<p class="w2hint">Na <b>central de ocorrências</b> abres
         tot = Object.values(Lv).reduce((a, x) => a + (x || 0), 0);
       return `<div class="pk">Esconderijo · Campanhã</div><h3>🐺 Base da Família Venera</h3><p class="zd">${dfBaseOn() ? `🚨 Os Corvos estão a atacar! Faltam ${dfLeft()}.` : `⭐ ${tot} de ${Object.keys(BROOM).length * 3} estrelas nas salas · 🛡️ Defesa +${dfBaseLv()}`}</p><div class="bact">${dfBaseOn() ? `<button class="bb col" data-mqa="def">🛡️ Defender agora</button>` : ""}<button class="bb ${dfBaseOn() ? "" : "col"}" data-w2go="base">🚪 Entrar na base</button><button class="bb" data-mqa="base">📋 Ecrã da base</button></div>`;
     }
+    if (v.startsWith("fq:")) return fqPanel(v.slice(3));
     if (v === "es") {
       const rk = leiRank();
       return `<div class="pk">Modo Lei · Baixa</div><h3>🚓 Esquadra Central</h3><p class="zd">${esc(LRANK[rk][1])} · ✅ ${LE.ok || 0} casos fechados · 📂 ${Math.max(0, 3 - (LE.n || 0))} casos por abrir hoje</p><div class="bact"><button class="bb col" data-w2go="esq">🚪 Entrar na esquadra</button><button class="bb" data-mqa="lei">📂 Casos</button></div>`;
@@ -53298,6 +53608,405 @@ ${al.length ? `<div class="mqal">${al.map(([e, t, at]) => `<button class="mqali"
       e.target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     }
   });
+  /* ================= Invicta 16.5: estradas do mapa (gerado por tools/estradas.py, não editar à mão) ================= */
+  /* As estradas principais do Grande Porto, traçadas por pontos reais (nós, pontes e centros) e levadas para o mapa do
+     jogo com uma deformação suave que encaixa as zonas e as pontes do Douro. Ruas das cidades geradas à volta de cada zona. */
+  var RDD;
+  function rdData() {
+    return RDD || (RDD = {"mw":"M312.9 619.3L323 601.6L340.8 566.0L353.1 522.9L361.6 483.6L372.5 456.0L385.5 417.6L415 372.1L452 346.8L478.4 332.5L495.7 326.0L521.9 320.1L539.9 317.7L568 316.4L601.6 320.9L649.7 329.6L673 338.5L696.2 348.7L707.6 354.3L715.4 360.0L730.1 372.4L743.4 386.0L761.7 408.1L770 422.9L779.5 451.3L777.4 467.7L777.6 476.1L779.1 484.7L782 493.3L786.5 502.0L792.5 510.9L794.6 521.0L801.6 542.1M805.8 583.2L789.1 629.0L779.7 650.9L769 672.1L735.9 712.2L698.4 752.1L678.3 772.0L643.4 796.8L619.3 812.8L581.9 835.0L556.4 848.4L543.4 850.2L502.6 854.8L474 856.8L414.6 858.0L359.2 836.7L313.5 815.0L300.2 800.0L287.6 783.6L276.2 765.7L266.6 746.1L267.6 721.2L269.6 707.9L276.3 680.4L295.8 651.1M415 372.1L381.3 361.5L366.5 354.9L347.2 343.9L336.2 336.3L326.9 328.0L319.3 319.3L313.5 310.3L311.3 305.9L309.1 296.0L308.7 280.4L315.5 225.9L321.2 201.6M322.4 193.7L325.7 155.6L327 114.8L325.7 84.0L322.6 60.8L324.1 33.7L323.7 0.8L321 -37.6L311.8 -126.8L303.9 -216.9L302.4 -275.0L299.1 -330.1L289.4 -432.2L284.4 -474.6L275.5 -535.2L264.8 -622.2L257.4 -648.5M255.2 -657.6L251.3 -677.6L249.4 -695.5L248.3 -723.7L248.4 -763.6L260.8 -885.8L267 -961.3L268.9 -1016.1L269.7 -1075.6L269 -1153.6L265 -1334.5L257.8 -1525.3M568 316.4L573.3 304.0L574.5 298.9L563.1 292.6L558.2 287.3L555.9 281.6L551.4 276.0L547.9 269.2L545.2 255.9L545.4 244.4L547.7 230.0L556.1 201.8L565.6 177.8L578.1 149.7L647.6 20.9L680.4 -41.7L708.7 -99.0L742.8 -171.7L764.6 -223.1L781.6 -268.9L797.2 -318.0L810 -368.9L818.9 -414.7L825 -457.1L830.3 -513.5L840.4 -594.6L850.5 -702.8L860.8 -800.7L888.5 -1031.1L905.9 -1159.7L926.5 -1295.3M555.9 281.6L573.6 280.3L592.3 277.2L612.1 272.6L643.1 262.8L675.3 250.3L707.9 235.7L754.2 219.4L809 198.2L848.8 181.2L883.6 165.0L937.7 161.9L979.2 162.2L1003.9 164.6L1021.6 169.0L1040 176.2L1059.3 186.9L1071.1 180.7L1079.5 177.7L1086.4 177.3L1091.9 179.6L1095 182.8L1098.1 188.6L1101.1 203.8L1100.8 225.2L1095.4 283.0L1096.4 296.8L1100.1 306.1L1103.9 309.7L1110.2 313.0L1119.7 315.8L1130.7 317.5L1155.9 318.6L1190.4 316.8M226.8 208.0L254.7 197.7L281.1 186.3L305.4 173.6L320.4 164.4L334 154.6L352.1 139.0L414.5 73.8L449.2 42.6L454.4 38.5L468.9 31.6L493.2 23.8L512.2 21.6L525.6 22.8L537.8 26.8L552.3 36.5L555 70.9L558.9 85.4L562 91.3L565.9 96.3L576 103.3L582.1 105.6L595.7 108.2L619.1 108.4L636.1 106.7L662.9 102.0L689.7 102.0L727.3 98.5L784.7 88.3L847.4 72.9L874.4 81.8L939.2 100.5L971.9 111.2L1006.5 176.0L1035.5 240.4L1052.4 304.9L1078.7 387.2L1086 463.5M556.4 848.4L587.2 872.9L632.4 904.0L657.9 919.0L693.3 935.8L705.8 947.2L709.4 954.4L712.2 966.7L713.3 981.4L713.1 1003.2L701.8 1045.3L696.8 1073.9L696.1 1089.2L698.3 1103.4L701.3 1114.9L709.3 1134.1L728.2 1165.9L740.6 1179.3L750.1 1186.5L762.1 1193.6L784.7 1215.3L792.3 1226.7L799.1 1245.7L806.4 1281.7L812.3 1329.6L823.4 1447.6L832.7 1577.2L825.3 1854.9M313.5 815.0L274.7 888.7L346.7 959.8L355.5 968.9L362.2 977.6L373.4 994.7L381.2 1011.5L385 1025.5L386.3 1042.3L385.3 1050.9L378.8 1069.1L335.1 1159.3L325.9 1182.7L319.8 1203.6L316.2 1221.4L313.3 1244.5L306.3 1279.1L302.4 1309.4L299.6 1354.2L300.3 1399.5L307.5 1423.3L316.5 1440.7L328 1455.3L355.8 1483.7L365.7 1497.1L373.5 1510.2L380.6 1524.8L386.9 1540.9L398.1 1579.8L404.7 1611.6L409.7 1680.8L412.4 1766.8L412.9 1873.7","tr":"M133.9 443.7L180.2 459.4L187.6 460.3L194.8 459.4L201.6 456.8L213.6 450.5L225.2 441.9L242.7 426.3L284.9 384.3L310.9 360.1L331.9 343.2L354.6 328.2L385.5 312.7L408.7 304.6L440.1 298.5L456 296.8L480.5 296.0L577.3 308.5L682.5 327.1L801.2 354.7L838.6 370.9L876.3 391.8L911.9 442.9L904.3 470.2L897.7 500.0M198.9 283.1L176.4 266.4L151.3 251.1L155.7 242.1M162.4 234.5L220.1 189.8L232.7 176.1L243 161.8L259.3 132.2L271.4 102.1L277.1 73.7L280.5 45.5L282.4 17.5L283.2 -24.1L276.3 -100.7L270.8 -178.1L272.6 -302.9L271.6 -352.1L269.4 -399.1L260.9 -477.5L245.1 -582.1L236.6 -648.2M235.5 -657.3L233.9 -677.2L228.9 -702.5L225 -741.1L216 -906.6L221.9 -971.1L226.3 -1051.8L229.6 -1175.9L234.5 -1268.4L238.3 -1365.0L242.3 -1528.0M550.8 312.5L534 302.1L493.3 280.2L483.1 272.9L474.8 264.0L469.2 252.8L466.8 238.4L467.9 220.0L473.1 196.4L488.3 152.4L500.5 123.4L516.1 89.9L544.9 32.3L631.9 -135.0L706 -233.5L729.3 -267.0L753.3 -304.7L771.3 -338.2L789.4 -375.8L804.9 -412.1L818.2 -447.3L831.3 -486.4L839 -527.8L849.8 -597.7L862.8 -700.3L882.9 -830.1L904.7 -958.4L928.5 -1084.5M734.2 507.3L742.2 497.4L760.7 479.3L817.7 435.2L832.9 422.5L845.5 410.3L875.8 386.7L895 369.0L914.9 348.0L960.5 329.9L976.5 321.5L994.4 309.9L1006.9 298.3L1021 282.6L1030.9 269.0L1041.8 251.1L1059.4 226.7L1076.3 215.9L1086.5 210.6L1093.1 208.8L1099.3 209.8L1103.4 213.9L1105.9 222.1L1106.3 243.1L1100.1 303.5L1101.1 316.9L1102.8 322.4L1104.8 325.1L1108.8 328.3L1115.5 331.6L1134.5 336.1L1160 337.8L1194.9 336.7M313.5 815.0L268.6 846.4L227.8 870.5L221.2 900.7L212.8 928.0L237.5 967.4L251.9 996.5L253.9 1020.7L251.7 1044.7L246.6 1065.1L237.6 1089.2L190.6 1173.1L174.6 1205.8L167.7 1223.5L163.4 1237.6L162.9 1252.3L165.3 1299.3L173.5 1358.7L219.6 1364.0L230.5 1369.3L236.7 1374.6L240.2 1379.8L241.5 1385.0L240.9 1390.2L238.4 1395.3L233.7 1400.4L225.8 1405.4L211 1410.4L185.8 1415.2L192.7 1438.6L202.8 1466.4L209.8 1480.7L219.2 1493.8L232.5 1507.6L259 1531.1L271.5 1545.8L283 1562.1L293.3 1580.4L302.4 1600.8L310.5 1623.1L318.4 1650.1L319.1 1701.6L318.2 1760.3L311.5 1909.7M579.5 766.4L692.1 755.9L727.1 751.2L772.6 759.6L792.6 766.1L822.8 771.3L957.9 765.6L1017.4 759.4L1076.2 754.5L1123.9 751.9L1168 751.2L1233.7 753.3L1268.6 756.0L1308 761.5L1357.6 771.3M556.4 848.4L576 877.4L595.2 899.7L616.3 917.9L643.4 935.4L657.8 946.8L667.6 955.8L672.4 962.8L675.7 974.8L675.5 994.6L674.6 1002.0L663.2 1055.1L661.1 1072.9L660.6 1090.7L661.7 1105.8L663.8 1118.2L666.9 1130.1L671.2 1141.6L676.1 1162.6L680.3 1173.2L686.6 1184.7L692.8 1193.2L701.3 1201.9L715.8 1212.4L751.6 1230.3L762.9 1238.7L766.8 1244.0L771.1 1253.0L779.7 1280.2L787.1 1314.5L793.7 1355.1L800.7 1409.0L807.5 1473.0L794.7 1784.0M792.5 510.9L847.2 512.5L911.8 517.1L963.8 522.6L1012.1 530.5L1037.2 537.8L1042.6 540.8L1059.8 545.4L1076 554.4L1087.4 558.2L1093.2 561.7L1099 563.4L1105 566.7L1128.8 573.9M316.8 -82.0L359.2 -120.6L400 -150.0M911.9 442.9L944.6 446.7L971.4 451.6L992.5 457.3L1030 470.0L1051.6 484.1L1087.3 502.9","pr":"M439.4 463.0L400.4 475.0L349.1 485.9L315.2 490.6L246 498.4L205.1 505.3L191.8 506.0L179.4 503.4L171.1 497.9L166.8 493.6L157.9 481.8L133.9 443.7M562.7 601.1L533 606.2L480.8 620.7L447.9 627.4L433.4 628.8L400.1 628.8L334.3 623.1L320.5 622.8L289.2 625.2L221.8 634.0L184.6 635.9L117.2 629.5L102.5 617.4L106.9 577.8L122.2 516.8L127.4 488.4L133.9 443.7L146.9 393.8L154.5 354.4L193.5 280.7M562.7 601.1L644.7 588.2L659.2 584.5L672.2 579.9L692.8 570.5L708.4 561.8L721.6 556.0L728.3 551.8L735.5 549.1L744.3 544.2L756.5 539.9L764.2 535.1L773 526.3L792.5 510.9M572.8 653.5L555.2 653.8L543 655.8L528 659.6L492.9 672.0L422.6 700.6L390.4 709.7L375.5 712.2L346.6 713.9L313.2 717.5L296.1 718.0L261.5 717.0L227.3 714.0L196 710.0L174 696.2L144.4 673.9M144.4 672.8L125 698.5L110 721.6L106.9 728.8L115.1 821.7L118 865.6L121 870.8L125.7 875.9L150 900.0L165 932.1L175.8 958.6L177.2 978.6L176.9 994.2L175.4 1009.6L171.9 1028.6L177.1 1054.0L179 1082.2L177 1110.0L146.3 1199.3L139 1228.8L138.1 1242.5M569.8 593.0L570.5 625.1M439.4 463.0L473.5 463.2L503.3 460.7L539.8 450.2L550.4 456.2L556.5 462.0M561.1 451.5L553.9 472.2L551.2 484.8L551 500.4L568.5 574.0L570 602.3M607.9 509.6L625 498.3L632 492.5L638.2 486.1L668.9 449.5L685.3 434.8L704.3 421.6L744.2 402.3M616.6 417.2L630.3 397.0L652.3 367.9L680.2 335.5M573.3 651.3L578.5 710.9L579.7 740.9L579.5 766.4L569.3 808.5L556.4 848.4M607.9 509.6L617.3 545.0L635.7 596.1M642.8 637.4L627.2 686.3M439.4 463.0L494.3 345.2L487.1 328.7M336.9 487.8L301 514.8L276.3 531.0L251.7 545.7L214 565.4L119 611.6","bmw":"M801.6 542.1L804.3 555.2L805.8 583.2M295.8 651.1L312.9 619.3M321.2 201.6L322.4 193.7M257.4 -648.5L255.2 -657.6","btr":"M155.7 242.1L162.4 234.5M236.6 -648.2L235.5 -657.3","bpr":"M570.5 625.1L572.8 653.5M635.7 596.1L640.7 614.6L642.8 637.4","rail":"M722.1 520.0L714.5 528.7L709.1 537.9L692.6 574.2M672.8 623.9L662.5 646.2L635.3 711.1L600.5 748.2L564.7 780.9L539.9 800.0L514.6 817.0L476.7 838.8L452.1 850.9L428.1 861.3L393.4 874.0L360.5 883.6L319.7 892.8L251.8 939.5L220.1 962.4L198.9 995.0L171.9 1028.6L174.7 1050.9L174.8 1076.4L171.7 1101.7L166.3 1127.0L160.3 1194.1L159.2 1221.3L160.4 1262.8L162.7 1288.8L167 1320.8L173.9 1358.1L217.7 1363.4L229.5 1368.6L236.1 1373.9L239.8 1379.0L241.4 1384.2L241.1 1389.3L239 1394.3L234.8 1399.3L227.9 1404.3L215.7 1409.2L187.8 1414.0L198.7 1445.5L215.7 1484.2L228 1502.6L257.5 1536.9L271.4 1556.1L284.6 1580.1L296.5 1610.1L308.3 1652.4L319.1 1709.2L328.7 1746.4L337.2 1785.7L348.8 1851.4L359.5 1928.2M722.1 520.0L726.9 509.1L733.8 499.0L750.6 480.6L769.3 464.2L820.4 423.0L843.3 398.6L855.7 381.4L865.3 365.3L875.3 345.4L883 326.9L880.3 314.5L871.8 288.3L867.9 272.9L865.7 256.0L865.4 241.9L862.3 220.5L861.8 196.1L864.7 153.6L858.5 110.3L855.8 78.0L854.9 43.0L856.4 -3.6L863.9 -91.8L876.6 -207.8L888.1 -294.1L895 -371.4L897.6 -420.8L898.6 -473.5L898.1 -528.9L895.8 -592.8L906.5 -771.7L915 -884.1L925.6 -977.0L938.7 -1076.6L953.6 -1177.3L970.9 -1284.3M864.7 153.6L907.3 155.2L942.8 157.9L968.1 161.2L989.8 165.8L1008.6 176.1L1025.1 188.0L1039.7 201.7L1058.8 223.4L1073.6 215.1L1084.4 210.3L1091.6 208.7L1098.4 210.1L1101.5 212.4L1104.5 217.1L1106.4 223.3L1107.1 229.8L1105.9 243.7L1097.5 291.4L1097.7 302.4L1100.5 309.7L1105.2 313.6L1111.5 316.3L1129.5 319.4L1156.5 319.7L1190.4 316.8M722.1 520.0L712.8 526.4L688 549.7L681.6 553.2L674.8 553.4L667 551.6L657.9 547.3L622.5 524.5L589.7 507.2L571.5 500.7L555.5 498.5","railb":"M692.6 574.2L688.9 585.0L684.2 594.1L678 599.9L677.7 609.4L676.2 617.3L672.8 623.9","metro":[["A","#1d6ec8","M779.1 416.7L749.8 455.6L737.5 473.7L727.2 493.4L723.5 504.0L721.5 515.0L712.4 519.3L687.5 534.1L681.6 535.8L675.1 536.1L667.9 534.7L627.2 492.1L604 470.0L586.4 447.0L572 432.2L558.5 424.1L552 421.7L538.7 418.9L512.1 408.5L445.2 429.8L402.1 434.6L352.2 436.3L333.3 412.6L322 394.3L317.8 368.3L316 350.3L315.1 322.2L316.1 303.0L290.7 314.2L279.8 315.6L271.9 314.3L262.6 314.3L252.2 312.5L240.9 308.9L222 300.8L183.1 297.6"],["B","#e03a3e","M316.1 303.0L318.1 285.9L324 261.1L332.5 237.1L357.7 173.4L369 132.9L375.2 100.8L379.6 69.6L382.1 39.7L382.6 11.4L378.4 -6.2L373 -22.6L364.3 -43.2L354.5 -62.9L347.7 -131.8L344.2 -235.4L341.1 -285.8L335.2 -339.2L327.1 -389.4L312.4 -439.8L279.2 -535.3L244 -644.0L236.5 -671.5L230.3 -701.2L225 -738.8L211.6 -900.3"],["C","#5bb345","M316.1 303.0L334.5 262.5L353.8 231.2L389.7 181.8L467.9 83.9L634.5 -160.8L706.3 -259.2L727.7 -291.4L750 -327.9"],["D","#f5c400","M593.2 307.6L590.1 318.2L592.8 331.3L594 344.8L599.2 356.2L603.2 368.8L606.6 390.2L572 432.2L555.7 464.8L554.2 479.6L555.5 498.5L570.4 545.4L576.4 571.9L578 625.1L585.9 689.1L587.2 723.3L585.2 764.3L582.2 777.1L572.4 810.5L556.4 848.4"],["E","#8a4fa6","M382.6 11.4L402.9 -57.1L425.9 -125.9"],["F","#ef7d22","M779.1 416.7L802.9 409.7L833.8 398.8L876 374.6L914.9 348.0L969.8 332.2L989.8 339.4L1020.2 352.4"]],"lab":[[530.9,318.8,-7.5,"Via de Cintura Interna","mw"],[779.7,650.9,-65.0,"Via de Cintura Interna","mw"],[347.8,831.7,24.3,"Via de Cintura Interna","mw"],[424.3,301.1,-11.0,"Estrada da Circunvalação","tr"],[869.4,387.6,30.9,"Estrada da Circunvalação","tr"],[282.6,10.5,-88.0,"N13","tr"],[264.3,-450.1,83.2,"N13","tr"],[216.0,-906.6,-88.6,"N13","tr"],[555.6,11.6,-62.5,"N14","tr"],[784.5,-365.2,-64.9,"N14","tr"],[880.6,-815.6,-81.0,"N14","tr"],[1006.9,298.3,-45.2,"N15","tr"],[232.2,1099.6,-62.1,"N109","tr"],[197.1,1451.3,69.1,"N109","tr"],[925.0,766.9,-2.4,"N222","tr"],[671.2,1141.6,74.3,"N1","tr"],[804.3,1550.8,-87.6,"N1","tr"],[359.2,-120.6,-39.1,"Avenida do Aeroporto","tr"],[361.6,483.6,-10.7,"Avenida da Boavista","pr"],[215.0,503.7,-9.5,"Avenida da Boavista","pr"],[480.8,620.7,-14.1,"Marginal","pr"],[334.3,623.1,2.9,"Marginal","pr"],[184.6,635.9,1.0,"Marginal","pr"],[112.5,556.1,-75.3,"Marginal","pr"],[143.8,406.7,-76.0,"Marginal","pr"],[644.7,588.2,-12.3,"Avenida Gustavo Eiffel","pr"],[492.9,672.0,-21.6,"Marginal de Gaia","pr"],[346.6,713.9,-4.8,"Marginal de Gaia","pr"],[196.0,710.0,18.7,"Marginal de Gaia","pr"],[107.7,737.3,84.9,"Avenida da Beira-Mar","pr"],[135.2,885.7,44.8,"Avenida da Beira-Mar","pr"],[173.5,1021.0,-78.8,"Avenida da Beira-Mar","pr"],[158.2,1164.4,-70.0,"Avenida da Beira-Mar","pr"],[519.9,456.0,-17.4,"Rua da Boavista","pr"],[562.7,547.5,76.4,"Avenida dos Aliados","pr"],[661.9,457.2,-49.7,"Avenida Fernão de Magalhães","pr"],[648.2,373.2,-52.4,"Rua de Costa Cabral","pr"],[579.3,726.6,87.8,"Avenida da República","pr"],[471.4,394.3,-65.8,"Avenida da França","pr"],[264.0,538.6,-30.8,"Rua de Serralves","pr"]],"sh":[[359.1,496.3,"VCI","mw"],[761.7,408.1,"VCI","mw"],[594.5,827.9,"VCI","mw"],[310.0,300.9,"A28","mw"],[303.9,-216.9,"A28","mw"],[248.2,-731.3,"A28","mw"],[560.5,190.4,"A3","mw"],[781.6,-268.9,"A3","mw"],[858.6,-780.9,"A3","mw"],[686.1,245.7,"A4","mw"],[1096.7,262.5,"A4","mw"],[346.4,144.3,"A41","mw"],[765.7,92.1,"A41","mw"],[665.7,922.9,"A1","mw"],[816.9,1376.7,"A1","mw"],[309.8,923.8,"A29","mw"],[300.3,1399.5,"A29","mw"],[242.7,426.3,"N12","tr"],[655.2,322.0,"N12","tr"],[196.2,208.6,"N13","tr"],[271.8,-218.6,"N13","tr"],[233.9,-677.2,"N13","tr"],[466.8,238.4,"N14","tr"],[664.8,-178.1,"N14","tr"],[848.4,-587.9,"N14","tr"],[825.6,428.7,"N15","tr"],[1100.1,303.5,"N15","tr"],[224.6,886.6,"N109","tr"],[167.1,1315.5,"N109","tr"],[701.4,754.8,"N222","tr"],[636.4,931.2,"N1","tr"],[788.8,1324.4,"N1","tr"],[911.8,517.1,"N108","tr"],[1025.6,468.9,"N209","tr"]],"urb":"M615 500L620 509L626 520L630 532L629 545L625 556L618 566L611 577L602 587L590 593L577 592L563 585L552 575L543 567L535 563L527 560L518 559L509 557L499 553L490 547L480 542L467 535L455 526L448 514L448 500L456 487L467 477L478 469L486 462L494 456L503 451L511 447L520 444L527 439L534 432L542 421L552 410L565 402L578 402L590 408L600 417L608 426L616 436L621 447L622 459L619 472L615 483L613 492ZM672 470L678 480L680 490L678 501L674 510L669 520L663 529L654 535L643 537L630 534L620 529L611 524L604 523L597 524L589 526L580 528L571 527L562 525L552 522L541 518L530 513L522 504L521 492L525 480L533 470L540 462L545 454L550 448L554 441L559 436L564 430L569 424L573 416L577 405L584 394L593 385L604 383L615 387L625 393L633 400L640 407L647 415L650 424L651 434L651 443L652 450L656 456L663 462ZM627 596L631 605L629 613L624 620L617 625L609 629L603 633L596 636L589 636L583 636L576 635L571 635L566 638L560 642L552 647L544 650L535 649L529 645L523 639L518 633L513 626L511 619L513 610L517 602L522 596L526 591L528 586L528 580L527 573L527 566L529 559L533 553L538 547L543 540L549 534L557 531L566 533L574 539L579 547L584 553L588 558L592 562L596 566L600 570L604 574L608 579L613 583L620 589ZM652 700L646 709L641 716L638 724L639 734L642 747L642 762L638 775L628 784L617 789L605 793L593 796L580 796L568 791L558 781L551 769L547 757L542 749L535 745L526 741L516 737L507 730L499 722L494 711L488 700L482 687L480 673L484 660L496 651L511 647L525 645L537 643L546 641L554 638L563 635L571 633L580 630L590 627L601 622L615 616L630 614L644 617L653 627L657 641L658 655L659 667L659 679L657 690ZM509 492L503 505L492 516L481 524L471 531L463 537L454 542L445 546L437 549L429 552L422 558L414 567L404 578L391 587L378 590L366 585L355 576L347 566L339 557L334 546L332 534L334 521L338 510L342 500L342 492L339 483L333 473L328 461L328 448L332 437L338 426L346 416L354 406L365 399L379 398L392 403L404 413L413 423L421 429L429 432L437 434L447 436L456 440L465 445L474 451L486 458L498 467L507 478ZM804 520L805 531L801 541L792 549L780 554L769 556L761 559L755 563L750 568L745 575L738 580L731 585L722 589L712 593L701 598L689 600L678 597L670 588L667 575L666 563L666 552L665 543L665 535L665 527L666 520L667 513L666 505L664 496L660 484L658 471L662 460L670 452L681 448L692 447L702 447L712 447L722 450L730 456L737 464L742 471L748 475L755 477L765 477L776 478L787 483L794 490L798 500L802 510ZM695 330L689 342L682 352L675 361L667 369L658 374L647 377L637 379L629 381L623 386L617 395L610 405L600 415L588 419L576 418L565 414L554 409L544 403L535 395L532 383L533 369L537 356L541 346L541 338L539 330L535 321L531 312L530 301L532 291L534 279L537 267L542 254L550 244L563 240L577 243L590 250L600 258L609 263L617 267L625 271L632 275L639 279L647 283L656 287L668 291L682 296L693 305L698 317ZM193 598L183 607L175 614L170 620L167 627L164 635L161 643L156 650L151 658L144 667L137 677L128 687L116 692L104 690L94 682L86 671L80 661L74 652L70 644L66 636L64 628L63 620L60 613L54 606L45 598L36 588L31 575L33 563L39 554L48 546L57 539L66 533L77 530L88 530L99 535L108 540L116 543L123 542L132 539L142 535L153 533L164 535L174 540L182 547L191 554L199 563L203 575L201 587ZM512 575L516 581L521 589L524 597L523 606L519 613L513 618L507 623L500 627L493 630L484 628L476 624L470 619L465 615L460 613L454 613L447 614L440 614L433 612L427 608L421 603L414 598L408 592L405 584L407 575L412 567L420 562L427 557L433 553L436 549L440 545L444 541L448 537L453 533L457 528L463 521L470 514L479 510L487 511L494 517L499 524L503 532L507 538L509 545L510 552L510 558L509 564L509 570ZM238 334L233 340L231 346L231 352L231 360L230 368L227 375L223 383L218 390L213 399L205 407L196 411L186 409L177 402L170 393L165 386L160 380L155 374L151 369L147 364L143 359L139 354L132 348L124 342L116 334L111 324L113 314L118 306L126 300L134 294L141 289L149 286L158 285L166 287L174 289L180 289L186 286L193 281L202 276L211 273L221 274L229 278L236 284L243 290L249 298L252 307L250 317L245 326ZM260 192L257 198L253 202L249 206L245 210L244 215L244 222L243 230L241 238L236 244L229 247L221 247L214 247L207 247L200 244L194 239L191 232L189 224L188 218L186 214L182 211L176 208L171 204L167 198L164 192L162 185L161 178L160 170L162 162L168 156L176 154L185 154L193 155L199 155L204 155L209 153L214 153L219 152L225 152L231 151L239 149L248 148L256 150L262 155L264 163L264 171L263 179L261 186ZM352 318L345 325L339 331L334 336L330 340L326 344L322 348L318 351L314 355L310 361L305 368L300 376L292 382L283 383L276 379L269 373L264 367L259 362L255 355L253 348L253 340L254 334L254 328L252 323L248 318L242 311L238 304L238 296L240 288L244 281L249 275L254 269L261 265L270 264L278 268L286 272L292 277L297 278L303 278L309 278L315 278L322 279L328 282L335 285L343 288L351 294L356 301L356 310ZM379 262L380 268L379 274L379 280L377 286L373 291L367 293L360 293L353 292L348 291L344 291L340 293L336 295L332 296L327 297L322 297L316 297L309 298L302 296L296 292L294 286L295 279L297 272L299 267L301 262L302 258L305 254L307 250L309 247L311 243L311 237L312 231L314 224L318 218L324 216L330 216L336 217L342 219L347 221L351 225L355 230L356 236L357 241L359 244L362 247L367 249L372 252L377 257ZM839 412L840 420L837 427L830 433L823 437L817 440L811 443L806 445L800 447L794 447L790 448L785 450L780 454L774 460L766 464L758 465L751 462L746 457L741 451L737 445L734 438L734 431L736 424L740 417L743 412L745 407L744 402L742 396L741 389L741 382L744 376L748 370L753 364L758 359L765 355L772 354L780 358L786 365L791 371L795 376L799 379L803 381L808 384L813 387L817 391L822 395L828 399L834 405ZM508 246L507 253L503 260L496 264L488 267L482 269L477 271L475 275L472 281L469 287L464 291L458 295L452 297L445 300L437 302L429 301L422 297L419 290L417 281L417 273L417 266L416 261L414 256L413 251L412 246L411 241L410 235L408 228L405 219L405 210L409 203L416 199L425 198L432 199L439 199L446 200L452 202L457 206L462 210L466 213L471 214L477 214L485 213L493 214L500 218L504 224L506 232L507 239ZM967 325L964 333L957 339L950 344L943 347L938 351L936 356L934 363L932 372L927 379L921 384L913 387L905 390L896 392L887 392L879 388L873 380L871 370L870 360L869 353L866 347L863 342L860 337L857 331L854 325L852 318L849 310L845 300L844 290L848 281L856 276L866 274L876 274L884 274L892 275L899 276L905 278L911 280L916 283L922 283L930 282L939 280L950 280L959 284L965 291L967 299L968 308L968 317ZM1092 470L1093 478L1090 486L1083 492L1074 495L1065 497L1059 499L1055 502L1051 506L1047 511L1042 515L1036 518L1030 522L1023 525L1014 529L1005 530L997 528L991 520L989 511L988 502L988 494L987 488L987 482L987 476L988 470L989 465L988 459L986 452L983 443L982 433L985 425L991 419L999 417L1007 415L1015 415L1023 415L1030 417L1036 422L1041 428L1045 433L1049 436L1055 437L1063 437L1071 439L1078 442L1084 448L1087 455L1090 462ZM923 145L916 151L911 156L907 160L904 164L901 169L898 173L895 177L891 181L887 187L883 194L877 201L870 205L862 205L855 201L850 194L845 188L841 183L838 177L836 171L836 165L836 159L835 154L832 150L827 145L822 139L818 131L818 123L821 117L826 111L831 106L836 101L843 98L851 98L858 101L865 106L870 109L875 109L880 108L886 106L893 106L899 107L906 109L912 113L918 117L924 123L928 129L927 137ZM1112 230L1115 237L1116 245L1115 253L1110 259L1102 263L1094 264L1086 264L1080 264L1075 266L1070 268L1065 269L1060 270L1055 272L1048 273L1041 276L1032 278L1024 277L1017 273L1014 265L1013 257L1014 249L1014 242L1015 236L1017 230L1020 225L1024 220L1026 216L1027 211L1026 204L1026 196L1027 188L1032 181L1038 177L1046 176L1053 175L1060 175L1067 177L1073 181L1078 188L1080 195L1082 201L1085 205L1090 207L1096 209L1102 213L1107 218L1110 223ZM692 -150L691 -143L691 -136L691 -129L689 -122L687 -114L685 -105L682 -95L678 -84L671 -74L661 -70L650 -72L640 -78L631 -84L624 -90L617 -95L612 -101L607 -107L604 -114L600 -119L594 -123L585 -127L575 -133L566 -140L561 -150L562 -160L566 -170L571 -178L577 -187L583 -193L593 -197L603 -198L613 -197L621 -196L627 -197L633 -201L640 -208L648 -213L658 -216L667 -215L676 -213L686 -210L696 -206L704 -199L708 -189L706 -177L701 -166L696 -157ZM561 170L564 176L566 182L566 189L562 194L556 197L549 199L543 199L537 200L533 201L528 201L524 201L520 201L516 202L511 203L505 206L498 208L491 208L486 204L483 199L481 192L480 186L480 181L480 175L483 170L487 166L490 162L493 159L494 155L494 150L494 144L495 137L498 132L503 129L508 127L514 124L520 123L526 124L531 128L535 134L537 140L539 145L541 149L544 151L548 154L552 157L555 161L558 165ZM243 710L244 716L242 722L238 727L234 732L229 736L225 739L219 740L213 740L208 739L204 738L200 739L196 742L191 746L186 749L179 750L174 748L169 746L164 742L159 738L155 733L154 727L157 721L160 715L164 710L166 706L167 702L166 698L166 693L167 688L169 683L172 678L174 673L178 667L183 662L190 661L196 664L201 669L206 673L209 677L213 681L216 684L219 687L221 691L223 694L227 697L232 700L238 704ZM876 770L879 776L877 783L873 788L868 792L863 795L858 798L853 800L848 800L842 800L838 799L834 799L830 801L825 805L820 809L813 810L807 810L802 806L798 802L794 798L790 793L789 787L790 781L793 775L797 770L800 766L801 762L801 758L801 753L801 748L803 743L805 738L809 733L813 728L817 723L824 721L830 723L836 727L840 733L843 738L846 742L850 745L853 747L855 750L858 754L861 757L866 760L871 765ZM217 1240L223 1250L225 1260L221 1269L212 1276L201 1280L192 1282L183 1284L176 1286L170 1287L163 1288L156 1288L150 1289L143 1292L135 1296L125 1301L114 1303L104 1300L98 1292L94 1283L91 1274L89 1265L89 1256L91 1248L96 1240L102 1234L106 1228L107 1222L107 1215L105 1206L106 1196L109 1187L116 1180L123 1176L132 1171L140 1168L150 1167L159 1171L166 1179L171 1189L175 1197L179 1203L184 1206L190 1210L196 1213L202 1219L207 1225L212 1232ZM265 1462L268 1469L267 1476L263 1482L256 1486L250 1490L245 1493L239 1495L233 1496L228 1495L223 1495L218 1495L214 1497L209 1500L203 1505L195 1507L188 1506L183 1503L178 1498L174 1493L170 1487L168 1481L169 1474L173 1467L177 1462L181 1458L182 1454L182 1449L181 1443L181 1437L183 1431L186 1426L190 1421L195 1416L200 1411L207 1408L214 1409L220 1414L225 1421L229 1426L232 1431L235 1434L239 1437L242 1440L246 1444L249 1447L253 1451L259 1456ZM295 -932L291 -922L283 -914L272 -908L262 -904L256 -900L252 -894L249 -887L245 -878L240 -870L232 -864L224 -859L214 -854L203 -850L191 -848L181 -852L173 -861L169 -874L168 -886L166 -895L164 -903L162 -910L159 -917L157 -925L155 -932L153 -940L148 -950L143 -961L141 -974L144 -986L153 -993L165 -996L176 -998L187 -998L196 -998L205 -997L214 -992L221 -987L228 -983L234 -981L243 -982L254 -984L266 -984L277 -980L285 -973L289 -963L292 -953L294 -943ZM298 -684L299 -675L297 -665L293 -657L289 -649L284 -641L276 -636L266 -634L256 -636L247 -638L240 -640L234 -638L228 -635L221 -630L213 -627L204 -627L196 -628L187 -631L177 -633L168 -638L162 -646L161 -656L165 -667L170 -676L175 -684L178 -691L180 -697L182 -703L184 -709L187 -715L190 -722L192 -731L195 -741L200 -751L208 -758L218 -760L228 -756L237 -750L244 -745L251 -739L257 -733L261 -726L263 -719L265 -712L268 -707L274 -703L282 -699L291 -692ZM817 1244L819 1252L818 1260L813 1266L805 1270L796 1272L790 1274L785 1276L780 1278L775 1280L770 1282L765 1283L760 1286L754 1289L747 1294L738 1297L730 1296L724 1291L720 1284L718 1276L716 1269L715 1263L716 1256L718 1250L721 1244L724 1239L725 1235L724 1229L722 1222L721 1214L722 1206L726 1200L732 1196L739 1193L745 1190L753 1188L760 1190L767 1195L771 1201L775 1208L778 1212L782 1215L788 1216L793 1218L799 1222L804 1226L808 1231L812 1237ZM754 948L751 955L747 961L743 966L739 970L734 974L728 976L722 977L717 977L712 978L709 981L705 986L700 992L694 996L687 996L681 994L675 992L669 989L664 984L660 979L660 971L662 964L665 957L667 952L667 948L666 943L664 938L663 933L663 927L665 921L667 915L669 908L673 901L679 897L686 897L694 900L700 905L705 909L710 912L714 915L718 917L721 920L725 923L729 925L735 928L742 931L749 935L754 941ZM1135 326L1138 330L1141 336L1143 342L1142 348L1138 352L1133 355L1127 356L1122 357L1117 358L1112 357L1108 356L1104 354L1101 352L1097 352L1093 353L1087 355L1081 355L1076 354L1071 351L1069 346L1067 341L1065 336L1064 331L1065 326L1069 321L1074 318L1078 315L1081 313L1083 310L1084 306L1085 301L1087 297L1090 293L1094 290L1099 287L1104 284L1110 283L1115 284L1120 288L1122 294L1124 300L1125 305L1127 309L1129 312L1130 315L1132 319L1133 322ZM180 900L180 904L182 909L183 913L182 919L181 924L179 929L177 935L174 942L169 946L163 947L156 944L150 940L145 936L141 933L137 930L134 928L131 925L128 922L124 920L120 918L114 915L107 911L102 906L101 900L103 894L107 888L111 884L115 880L119 876L124 874L130 874L135 874L139 873L142 871L146 867L150 862L155 858L161 857L167 858L173 861L178 864L183 867L187 872L188 878L186 885L183 891L181 896ZM184 256L186 261L187 266L185 271L181 274L176 276L171 277L167 278L163 279L160 280L156 280L153 280L150 281L147 282L142 284L137 287L132 288L127 286L124 282L122 278L121 273L120 269L119 264L121 260L123 256L126 253L128 250L129 247L128 243L128 239L128 234L130 229L133 226L137 224L141 222L145 220L150 219L155 221L158 225L161 230L162 234L164 237L167 239L170 241L173 243L176 245L178 248L181 252Z","stM":"M557 422L562 422L572 422L579 419L583 413L596 424L604 439L606 453L607 468M557 422L565 434L569 443L571 456L571 468M557 422L548 418M534 436L533 445L531 455M616 462L607 468M607 468L607 483L603 494L601 505L599 517M607 468L599 473L587 474L578 471L571 468M571 468L565 478L559 490L556 502L552 511M571 468L560 463L551 460L541 456L531 455M531 455L527 464L521 473L516 484L510 493M531 455L521 457L509 458L496 457M475 474L469 483L465 495M610 509L599 517M599 517L603 525L605 536L612 541L622 547L607 556L593 557L582 558L567 554M599 517L586 519L577 520L565 515L552 511M552 511L554 521L556 533L561 545L567 554M552 511L542 504L532 499L522 495L510 493M510 493L509 505L508 518L512 530L517 545M510 493L499 493L488 493L475 494L465 495M465 495L465 508L464 521M465 495L455 493M567 554L575 565L583 574L589 583M567 554L553 551L540 546L529 547L517 545M517 545L504 545M530 482L541 482L551 480L561 476M575 525L586 520L597 512M555 453L557 465L561 476M561 476L570 470L575 463L580 455L586 448M561 476L566 487L575 495L585 504L597 512M597 512L607 501L613 491L619 478L622 467M597 512L610 518L624 523L636 527M654 521L659 505L662 488L664 473M575 428L578 439L586 448M586 448L589 440L597 434L606 425L616 418M586 448L592 457L601 462L612 465L622 467M622 467L628 457L633 445L639 438M622 467L633 468L646 469L654 471L664 473M664 473L674 477M598 390L606 400L610 409L616 418M616 418L629 413M616 418L623 424L632 429L640 431M550 543L560 545L571 547L568 556L568 564L571 575L574 583M530 574L535 583M601 576L594 579L584 583L574 583M574 583L579 591L581 601M574 583L565 583L555 579L545 579L535 583M535 583L540 590L543 596L546 604M590 637L576 641L563 645L548 649M548 649L558 660L560 670L562 684L562 696M548 649L532 648M617 645L619 662L619 678L615 689M510 654L514 664L513 675M643 695L631 692L615 689M615 689L610 703L603 714L600 724L597 735M615 689L601 692L589 692L574 694L562 696M562 696L555 707L551 721L551 737L552 750M562 696L548 693L536 686L524 682L513 675M513 675L507 686L500 702M513 675L501 665L489 661M597 735L608 734L618 736L629 744L637 752L640 759M597 735L600 747L604 760L617 769L627 777M597 735L585 740L575 746L564 747L552 750M552 750L557 767L566 781L582 791M497 487L479 490M485 518L482 504L479 490M479 490L462 494L444 498L426 501L408 506M479 490L475 477L472 463M448 441L429 444L412 448L394 452M418 547L415 533L412 519L408 506M408 506L390 510L372 513L355 517L337 520L339 534L342 547M408 506L405 492L401 479L397 465L394 452M394 452L376 456L358 459L341 462M394 452L391 439L389 424L386 410M402 565L384 568L365 572M678 566L685 558L692 544M675 520L683 529L692 544M692 544L701 532L709 519L723 512L737 508M692 544L703 555L716 559M666 488L675 472L694 461L714 452L723 465L730 478L733 492L737 508M737 508L753 506L770 509L782 512L798 509L798 522M737 508L745 520L752 530L767 537M540 270L549 271M544 257L549 271M549 271L557 271L563 272L574 272L588 272M549 271L550 283L552 297L548 307L543 318L554 322L568 323L584 324L595 326M543 364L559 370L575 377L590 382M572 247L581 259L588 272M588 272L603 271L619 273M588 272L594 286L599 300L600 313L595 326M595 326L612 330L625 335L640 337L652 341M595 326L595 340L590 357L589 371L590 382M590 382L603 389M590 382L591 398L595 412M663 306L657 324L652 341M652 341L667 345L677 352M652 341L646 357L642 374M126 683L117 683L108 684L100 683L105 672M117 632L130 632L140 628L150 628M150 628L156 615L159 606L166 600L168 592M150 628L164 625M109 618L110 606L111 590L115 579M115 579L118 566L120 550M115 579L128 581L143 586L155 587L168 592M168 592L174 585L178 576L181 567L189 559L174 549L157 542M168 592L184 593M498 566L484 562M484 562L487 578L491 590L497 603L501 615L494 613L486 613L481 620M484 562L470 568L458 572L450 584L445 597M484 562L479 550L477 538L474 526M458 609L450 602L445 597M445 597L438 607M445 597L438 588L432 579L429 572L421 563L416 576L413 586M162 380L171 364L178 350M217 387L226 371L214 366L202 361L190 355L178 350M143 331L155 337L167 343L178 350M178 350L186 335L194 320L202 305L209 290M140 310L148 295M198 283L209 290M209 290L217 275M209 290L221 295L232 301L244 308M195 222L199 209M167 177L176 191L187 204L199 209M199 209L207 196L212 185L223 175L232 165M199 209L217 209L229 210L241 212M224 153L232 165M232 165L238 152M232 165L243 170L255 177M285 373L300 372M269 357L266 338L263 320L261 302M322 333L319 315L317 297M247 305L261 302M261 302L259 285M261 302L275 301L289 299L303 298L317 297M317 297L330 295L344 292M319 280L321 259L321 238M321 238L325 217M321 238L337 240L353 242M777 370L781 384M781 384L791 393L805 402L817 412L830 429L815 432L799 436L784 442L763 443M781 384L765 392L754 397M745 428L754 437L763 443M763 443L766 454M763 443L746 443M440 290L454 278L463 259L463 243M425 272L437 264L452 254L463 243M463 243L455 231L446 215L441 203M463 243L479 237L491 239M856 318L871 312L886 314M881 282L885 297L886 314M886 314L898 317L914 326L929 328L946 328M886 314L887 329L882 346L883 363L881 380L896 381M932 301L938 313L946 328M946 328L960 318M946 328L950 339M990 463L1001 446L1012 433L1025 419L1029 432L1031 451L1039 463L1051 475M990 500L1007 512M1053 440L1051 458L1051 475M1051 475L1062 484M1051 475L1047 486L1049 503M844 100L839 113L837 128M837 128L852 134L864 141L882 140L892 130M837 128L830 138M891 110L892 130M892 130L905 119M892 130L894 149L891 168M1048 272L1057 259M1031 230L1043 248L1057 259M1057 259L1062 251L1076 248L1089 241L1105 233M1032 190L1055 188L1076 189M1100 222L1105 233M1105 233L1109 249M576 -145L589 -134M589 -134L601 -152L614 -170L628 -186L641 -201L653 -191L665 -181L679 -171L691 -160L677 -145L665 -129L652 -113L639 -98M589 -134L602 -126L614 -116L627 -107L639 -98M639 -98L652 -89L665 -79M501 190L513 177M496 172L513 177M513 177L515 166L512 146L501 134M513 177L525 182L541 192M236 709L223 706M217 730L221 717L223 706M223 706L214 701L206 699L199 692L191 688M187 739L177 729L168 718M162 724L168 718M168 718L175 710L179 702L184 693L191 688M191 688L186 680M191 688L198 678M805 768L819 768M812 735L817 751L819 768M819 768L837 761L850 757M819 768L827 785L827 802M150 1187L151 1204L151 1223L149 1241M149 1241L163 1241L178 1242L191 1243L205 1243L204 1263M149 1241L148 1258L148 1278M149 1241L136 1240M220 1436L206 1442L191 1450L201 1468L210 1487M197 -858L211 -859M226 -877L226 -894L226 -913L227 -930M185 -933L200 -932L213 -931L227 -930M227 -930L230 -949L232 -966M227 -930L242 -931L255 -930L270 -930L284 -929L285 -946M256 -664L242 -662L228 -663L211 -667L196 -674L194 -690L193 -705M256 -664L253 -679L248 -691L241 -705L225 -719M256 -664L270 -670L281 -675L295 -679M202 -712L216 -715L225 -719M225 -719L214 -727L200 -736M225 -719L238 -726L252 -735M732 1217L738 1227L748 1240L752 1253M796 1233L781 1237L763 1245L752 1253M752 1253L757 1268M752 1253L741 1266L726 1275M695 907L676 918L681 932L690 948L699 959L703 972M743 957L729 968L714 969L703 972M703 972L690 979L677 985M1088 303L1083 317L1078 333L1076 350M1109 298L1124 315L1131 327L1140 338M127 887L142 880L156 874L172 867L179 886M146 279L158 266L172 254","stm":"M560 412L565 410L579 419L588 432M560 412L572 422L581 433M560 412L551 414M562 422L572 433M548 418L555 430M596 424L588 432M588 432L595 446M588 432L581 433M581 433L588 448M581 433L572 433M572 433L579 448M572 433L565 434L555 430M555 430L561 442M548 427L552 438M595 446L599 459M595 446L588 448M588 448L590 460M588 448L579 448M579 448L579 461M579 448L569 443L561 442M561 442L561 453M561 442L552 438M552 438L554 448M552 438L543 436M543 436L543 448M543 436L534 436M606 453L614 445L616 462L616 474L607 483L597 485M599 459L599 473L597 485M599 459L590 460M590 460L579 461M579 461L578 471L576 483M571 456L561 453M561 453L554 448M554 448L551 460L546 469M543 448L541 456L538 467M543 448L533 445M523 446L521 457L517 464L510 473M587 474L584 486L576 483M560 463L557 474M509 458L505 465L494 467M496 457L494 467M597 485L592 499M576 483L565 478L557 474M557 474L546 469M546 469L543 480M546 469L538 467M538 467L531 475M538 467L527 464M494 467L487 473L482 484M603 494L592 499M592 499L582 499L578 509M559 490L569 495L567 505M543 480L550 485L545 494M543 480L538 489M543 480L531 475M531 475L525 485M531 475L521 473L510 473M510 473L506 482M510 473L498 472L494 483M611 499L610 509M589 508L586 519L590 531M578 509L577 520L577 531M578 509L567 505M567 505L565 515L565 526M567 505L556 502L545 494M545 494L542 504L542 516M545 494L538 489M538 489L525 485M525 485L522 495L522 507M525 485L516 484L506 482M506 482L499 493L498 503M506 482L494 483M494 483L482 484M482 484L475 494M482 484L469 483M532 499L530 510M488 493L485 506M455 493L455 506L465 508M590 531L603 525L614 520L618 526M590 531L593 539M590 531L577 531M577 531L565 526M565 526L569 538L579 542M554 521L542 516M542 516L542 529M530 510L531 524M530 510L522 507M522 507L521 518M522 507L509 505L498 503M498 503L498 518M498 503L485 506M485 506L475 507M618 526L626 534L612 541L600 548M618 526L605 536L593 539M593 539L600 548M593 539L579 542M579 542L586 550M556 533L542 529M542 529L547 539L561 545M542 529L531 524M531 524L537 534L540 546L548 558M521 518L523 532M521 518L508 518L498 518M498 518L501 534M498 518L486 519L475 522M475 522L477 535L490 535L501 534M475 522L464 521M600 548L586 550M586 550L593 557L603 565L618 560L607 556M586 550L573 547M523 532L529 547M523 532L512 530L501 534M501 534L504 545M582 558L588 564M553 551L560 562M588 564L598 574L583 574L567 572M588 564L575 565L560 562M560 562L548 558M548 558L535 557M567 572L573 581L589 583M567 572L555 571M528 507L540 506L553 506M551 517L565 516M541 482L539 468L548 467M553 506L546 493L556 491M553 506L563 501M553 506L565 516M565 516L575 510M548 467L549 456L555 453L561 448M548 467L551 480M556 491L566 487L575 480M556 491L563 501M563 501L575 495L584 489M563 501L575 510M575 510L585 504L593 497M557 465L566 459M610 518L620 504M636 527L641 514M561 448L567 443M561 448L566 459M566 459L570 470L575 480M575 480L582 473M575 480L584 489M584 489L590 481M584 489L593 497M593 497L601 488L605 476M593 497L607 501L620 504M620 504L625 492M620 504L630 509M630 509L636 497M630 509L641 514M641 514L649 500M641 514L654 521M567 443L571 435M567 443L569 452M569 452L574 445M569 452L575 463M582 473L585 464M582 473L590 481M590 481L596 471M625 492L629 479L633 468M625 492L636 497M636 497L642 482L653 485M649 500L653 485M649 500L659 505L667 511L671 493L674 477M571 435L575 428M571 435L574 445M574 445L578 439L582 431M574 445L580 455L585 464M585 464L592 457L598 447M585 464L596 471M596 471L601 462L607 454M596 471L605 476M605 476L612 465L616 457M605 476L619 478M653 485L654 471M653 485L662 488M646 469L649 456M582 431L579 420L585 413M582 431L590 424M582 431L589 440L598 447M598 447L604 439M607 454L613 444M607 454L616 457M616 457L624 447M628 457L639 454M585 413L594 408M585 413L590 424M590 424L597 434L604 439M604 439L613 432M604 439L613 444M613 444L624 447M624 447L631 436M624 447L633 445M587 396L598 390M594 408L606 400M594 408L599 415M599 415L610 409L622 403M599 415L606 425L613 432M613 432L623 424L636 419L643 423L632 429L622 437M616 393L622 403M622 403L629 413M560 545L557 556M578 556L568 556L557 556M557 556L558 566L562 574M568 564L577 565L588 564L589 572M539 573L537 563L548 563L549 573L555 579L558 587M589 572L594 579L598 589M589 572L580 574M580 574L584 583L587 592M580 574L571 575L562 574M562 574L565 583L569 589M539 573L545 579L548 587M539 573L530 574M601 576L604 586M604 586L608 597L616 593M604 586L598 589M598 589L587 592M587 592L579 591L569 589M569 589L571 598M569 589L558 587M558 587L563 597M558 587L548 587M548 587L553 596M548 587L540 590M534 599L528 606L522 600L530 593L534 599M581 601L571 598M571 598L563 597M563 597L553 596M553 596L556 604L546 604L539 606M553 596L543 596L534 599M643 630L648 650M576 641L586 653M563 645L570 657M532 648L542 657M648 650L650 666M648 650L632 646M632 646L634 663M632 646L617 645L600 648M600 648L605 664M600 648L586 653M586 653L588 667M586 653L570 657M570 657L558 660L542 657M542 657L548 668M542 657L531 654M531 654L537 663M531 654L517 649L523 658M650 666L650 682L634 679M650 666L634 663M634 663L619 662L605 664M605 664L588 667M588 667L591 680M577 669L576 682M560 670L548 668M548 668L552 681M548 668L537 663M537 663L538 676M537 663L523 658M523 658L524 669M634 679L631 692M634 679L619 678M604 677L591 680M591 680L589 692L584 707M591 680L576 682M576 682L574 694M562 684L552 681M552 681L548 693L544 705M552 681L538 676M538 676L524 669M524 669L524 682M524 669L514 664L503 655L501 665L493 680L507 686L517 692L532 701M643 695L637 708M601 692L596 705M536 686L532 701M637 708L629 717M637 708L622 701L615 715M610 703L596 705M596 705L584 707M584 707L578 717M584 707L569 708M569 708L567 721M569 708L555 707L544 705M544 705L540 719M544 705L532 701M532 701L526 716M629 717L622 725M629 717L615 715M615 715L611 724M615 715L603 714L589 717M589 717L588 727M589 717L578 717M578 717L573 731M578 717L567 721M567 721L563 734M567 721L551 721L540 719M540 719L526 716M526 716L522 730M526 716L514 709L511 723L522 730M500 702L489 694M634 734L629 744L628 753M622 725L618 736L619 745M622 725L611 724M611 724L600 724L588 727M588 727L585 740L590 751M588 727L573 731M573 731L575 746L577 760M563 734L564 747L569 763M563 734L551 737L537 735L522 730M608 734L609 746M640 759L628 753M628 753L634 761M628 753L619 745M619 745L625 757L615 754M619 745L609 746M609 746L615 754M609 746L600 747L590 751M590 751L595 764M577 760L586 770M577 760L569 763M569 763L576 775M569 763L557 767M615 754L604 760M595 764L608 775L600 781M595 764L586 770M586 770L576 775M576 775L590 787L582 791M576 775L566 781M634 766L625 764L617 769M458 481L475 477L493 474L497 487L499 500L482 504L464 507M485 518L468 521L450 525M472 463L454 467M464 507L447 511M464 507L462 494L458 481M458 481L440 485M458 481L454 467M454 467L436 471M454 467L451 454M451 454L433 458M451 454L448 441M450 525L452 539L435 544L418 547L400 550M450 525L432 529M450 525L447 511M447 511L430 516M447 511L444 498L440 485M440 485L422 489M440 485L436 471M436 471L419 476M436 471L433 458M433 458L415 461L397 465L379 470M433 458L429 444M432 529L415 533L397 537M432 529L430 516M430 516L412 519L394 523M430 516L426 501L422 489M422 489L405 492L386 497M422 489L419 476M419 476L401 479L383 482M412 448L409 434M409 434L391 439L373 442M409 434L407 421M389 424L370 428M400 550L382 555M400 550L397 537M397 537L379 541M397 537L394 523M394 523L376 527M394 523L390 510L386 497M386 497L369 499M386 497L383 482M383 482L365 486M383 482L379 470M379 470L362 472M379 470L376 456L373 442M373 442L355 445M373 442L370 428M370 428L353 431M370 428L368 414L351 417L353 431M386 581L384 568L382 555M382 555L363 557M382 555L379 541M379 541L361 544M379 541L376 527M376 527L358 531M376 527L372 513L369 499M369 499L351 503M369 499L365 486M365 486L347 490M365 486L362 472M362 472L344 476M362 472L358 459L355 445M355 445L338 448L341 462L344 476M355 445L353 431M365 572L363 557M363 557L361 544M361 544L342 547M361 544L358 531M358 531L339 534M355 517L351 503M351 503L347 490M347 490L344 476M672 557L678 542M678 542L671 533L675 520M678 542L685 558L697 566L703 555M683 529L693 519M716 559L723 549M675 496L685 508L693 519M693 519L702 508M693 519L701 532L710 541M710 541L717 530L729 538M710 541L723 549M723 549L729 538M675 472L663 469L680 452L694 461L701 471M688 484L701 471M702 508L696 494L712 484M702 508L709 519M729 538L742 533M729 538L743 543L752 538M701 471L712 484M712 484L716 500M716 500L733 492L750 494L748 478M716 500L723 512L729 524M729 524L745 520L757 522M729 524L742 533M742 533L752 538M752 538L767 537M730 478L748 478M752 530L768 532L778 536M748 478L768 479M753 506L757 522M757 522L774 524M774 524L770 509L768 495L784 496L782 512L786 526M774 524L786 526M774 524L779 535L793 536M786 526L798 522M540 270L542 283L550 283L561 285M542 292L534 303L548 307M552 297L560 298M561 285L557 271L551 259L559 261M561 285L569 284L563 272L559 261M561 285L560 298M560 298L572 298M560 298L560 309M560 309L572 309M560 309L554 322L552 333M546 342L544 351M544 351L558 358M544 351L543 364M543 390L544 376L558 382M559 261L567 260M572 298L583 299M572 298L572 309M572 309L584 313M572 309L568 323L564 334M564 334L581 338M564 334L563 346L558 358M558 358L574 365M558 358L559 370L558 382M558 382L576 389M562 398L579 403L576 389M567 260L560 249L572 247M567 260L581 259L593 259L603 271M567 260L574 272M583 299L583 286L594 286L610 285M583 299L599 300L614 300M584 313L600 313L612 313M584 313L584 324L581 338M581 338L577 352L574 365M574 365L575 377L576 389M576 389L591 398L605 404M590 357L603 359M589 371L605 373M610 285L627 286M610 285L614 300M614 300L630 302M614 300L612 313M612 313L629 316M612 313L612 330L608 344M608 344L623 348M608 344L603 359M603 359L618 365M619 273L627 286M627 286L641 288L644 302M627 286L630 302M630 302L644 302M630 302L629 316M629 316L642 319L640 337M629 316L625 335M623 348L634 353M623 348L618 365M618 365L615 381M644 302L663 306L677 308M634 353L646 357L658 362L667 345L672 326M634 353L629 371L642 374M657 324L672 326M677 308L691 314M677 308L672 326M672 326L686 330M108 684L111 671M117 683L120 671L129 671L126 683M117 632L119 621M140 628L142 618M164 625L170 615M109 618L119 621M119 621L122 607M119 621L131 619L142 618M142 618L156 615L170 615M170 615L174 606L159 606L147 608L153 598M122 607L125 594M122 607L136 606M111 590L125 594M125 594L128 581L128 571L118 566M125 594L138 596M138 596L143 586L144 574L147 565M138 596L153 598M153 598L166 600L177 602L184 593L188 590L174 585L160 578M155 587L160 578M160 578L163 571M106 546L120 550M133 559L136 547L152 553M147 565L152 553M147 565L163 571M163 571L168 559M163 571L178 576M191 582L197 575L181 567L168 559M152 553L157 542M152 553L168 559M168 559L174 549M513 599L504 593M510 585L501 581M490 538L505 539L506 555L494 550M507 607L504 593M504 593L491 590L483 589M504 593L501 581M501 581L487 578L476 578M501 581L498 566L494 550M494 550L479 550L466 556M490 538L477 538M490 538L490 524L474 526L456 531L462 542M483 589L487 601L481 604M483 589L473 592M483 589L476 578M476 578L466 581M476 578L470 568L466 556M466 556L452 564M466 556L462 542M462 542L449 554M486 613L481 604M481 604L472 608M481 604L473 592M473 592L465 601M473 592L466 581M466 581L457 593M466 581L458 572L452 564M452 564L444 576M452 564L449 554M449 554L440 564M481 620L472 608M472 608L465 601M465 601L458 609M465 601L457 593M457 593L450 602L442 613L438 607L433 599L438 588L444 576M457 593L450 584L444 576M444 576L440 564M440 564L432 579L428 592M440 564L433 556L429 572L423 582L416 576M416 593L413 586M162 380L174 386L186 391L197 397M136 346L147 352L158 359M158 359L167 343L175 329M158 359L171 364L182 370M182 370L190 355L197 340M182 370L194 376L206 381L214 366M143 331L151 316M155 337L163 322M202 361L209 346M140 310L151 316M151 316L159 301L148 295M151 316L163 322M163 322L171 308L179 292L190 299M163 322L175 329M175 329L182 313M175 329L186 335L197 340M197 340L205 326M209 346L217 331M209 346L222 351L229 337M182 313L190 299M182 313L194 320L205 326M205 326L213 310M205 326L217 331M217 331L229 337M229 337L237 322M190 299L198 283M190 299L202 305L213 310M213 310L221 295M213 310L224 316M224 316L232 301M224 316L237 322M237 322L244 308M225 221L210 220L217 209L222 199M225 221L229 210L234 203M225 221L235 220L241 212M167 177L180 163L185 180M176 191L185 180M187 204L195 190L207 196L222 199M185 180L199 166M222 199L226 190M222 199L234 203M234 203L240 195M199 166L212 156L216 167M199 166L205 176M205 176L216 167M205 176L212 185L226 190M226 190L235 179M240 195L247 188M240 195L252 200M216 167L224 153M216 167L223 175L235 179M235 179L243 170M235 179L247 188M247 188L255 177L259 161M238 152L247 155M285 373L282 354M300 372L296 353M269 357L282 354M282 354L279 337M282 354L296 353M296 353L293 336M296 353L310 352L307 334M266 338L279 337M279 337L277 318M279 337L293 336M293 336L290 317M293 336L307 334M307 334L305 316M307 334L322 333L335 332L333 314M263 320L277 318M277 318L275 301L273 283M277 318L290 317M290 317L289 299L288 282M290 317L305 316M305 316L303 298L300 280L288 282M305 316L319 315L333 314M333 314L330 295M347 311L344 292M247 305L246 287L259 285L273 283M273 283L288 282M335 281L319 280L302 279L305 258L321 259L337 260M335 281L337 260M335 281L351 283M351 283L353 262M351 283L368 285L368 263L353 262M337 260L337 240M337 260L353 262M353 262L353 242M768 358L763 380M777 370L763 380M763 380L765 392L780 403M763 380L747 379L754 397L763 412M791 393L801 383L816 394M780 403L791 410L805 420M780 403L763 412M763 412L748 414L761 426M816 394L829 406L817 412M816 394L805 402M761 426L779 419L788 424M761 426L772 430L788 424M805 420L815 432M805 420L788 424M788 424L799 436M754 437L739 435L746 443L747 450M432 295L440 290L456 287L467 274L454 278L442 283L448 269M428 288L437 275M437 275L422 280L425 272L417 261L431 251M437 275L448 269M448 269L452 254M463 259L475 256M475 256L479 237M475 256L488 257L491 239L488 219L471 221M431 251L422 243M431 251L442 240M442 240L433 227M442 240L455 231M422 243L412 230L422 216M422 243L433 227M433 227L422 216M422 216L441 203M852 301L869 297M869 297L863 281L881 282L897 289M869 297L885 297M869 297L871 312L870 327L887 329M897 367L883 363L871 363L871 348L882 346L899 351M897 289L909 295M897 289L900 305M900 305L912 310M900 305L898 317L897 337L899 351M899 351L897 367M897 367L896 381M901 281L912 285L920 302L909 295M909 295L912 310M912 310L924 315M913 341L913 354M913 354L935 356L933 341M913 354L918 367M924 315L938 313M924 315L929 328L933 341M933 341L950 339M932 301L943 291M943 291L954 284L964 296L950 306M943 291L950 306M950 306L960 318M992 431L1001 446L1007 466M1012 433L1016 448M990 463L999 482M1029 432L1016 448M1016 448L1025 467M1007 466L1019 479M1007 466L999 482M999 482L1013 495M999 482L990 500M1038 434L1043 443M1031 451L1025 467M1025 467L1034 478M1025 467L1019 479M1019 479L1035 493L1030 508L1013 495M1019 479L1013 495M1013 495L1007 512M1043 443L1051 458L1064 470M1043 443L1039 463L1034 478M1034 478L1047 486M1070 452L1064 470M1064 470L1062 484M844 100L862 106L856 119M839 113L856 119M830 138L844 145M856 119L871 124M852 134L844 145M844 145L858 152M844 145L838 156M871 124L885 122M871 124L864 141L858 152M858 152L875 154M858 152L853 167L845 181L870 189M885 122L891 110M885 122L882 140L875 154M875 154L894 149L907 139M870 189L873 173L891 168M870 189L869 203M905 119L907 139M907 139L924 130M1023 272L1036 258L1043 248L1058 236M1018 248L1031 230L1049 223M1032 190L1041 206M1041 206L1061 205M1041 206L1049 223M1049 223L1067 216M1049 223L1058 236M1058 236L1070 232L1067 216M1062 251L1073 264M1055 188L1061 205M1061 205L1080 201L1076 189M1067 216L1086 215L1086 227L1089 241M576 -145L589 -162M602 -126L614 -142M614 -116L626 -133M627 -107L639 -123M665 -79L677 -95M589 -162L576 -171L590 -189L602 -180L589 -162M589 -162L601 -152L614 -142M614 -142L627 -159M614 -142L626 -133M626 -133L639 -149M626 -133L639 -123M639 -123L652 -139M639 -123L652 -113L664 -104L677 -120L665 -129L652 -139M614 -170L627 -159M627 -159L640 -175M627 -159L639 -149M639 -149L653 -165M639 -149L652 -139M628 -186L640 -175M640 -175L653 -191L666 -207L679 -197M640 -175L653 -165M653 -165L665 -181L679 -197M653 -165L666 -155M666 -155L679 -171L692 -187L679 -197M666 -155L677 -145M531 167L525 182L511 196L501 190L487 187L496 172L499 161L495 149L512 146L532 150M541 192L553 173L531 167M515 166L531 167M531 167L532 150M532 150L525 128L501 134M231 723L228 735L217 730M231 723L221 717L209 715M231 723L236 709M208 726L209 715M209 715L199 710M209 715L214 701M218 690L211 688M187 739L194 730M194 730L183 719M194 730L195 718M195 718L187 712M195 718L199 710M199 710L193 701M206 699L211 688M211 688L203 684M169 739L162 724M177 729L183 719M183 719L175 710M187 712L179 702M187 712L193 701M193 701L184 693L179 685L172 693M193 701L199 692L203 684M203 684L198 678M805 768L806 787M806 787L827 785L838 780M806 787L807 802M812 735L834 733L832 749L817 751M827 802L840 796L849 791M837 761L838 780M838 780L853 772M850 757L853 772M853 772L868 775L861 794L849 791M853 772L849 791M137 1204L136 1186L150 1187L165 1186L165 1204M165 1204L179 1205L179 1224M165 1204L164 1223M165 1204L151 1204L137 1204M137 1204L136 1222L151 1223L164 1223M179 1224L192 1223L191 1243L190 1261M179 1224L178 1242L176 1261M179 1224L164 1223M164 1223L163 1241L163 1260M217 1263L204 1263L190 1261M190 1261L189 1279L175 1279M190 1261L176 1261M176 1261L175 1279M176 1261L163 1260M163 1260L161 1278L175 1279M163 1260L148 1258M215 1461L206 1442L197 1424L211 1416L220 1436L229 1454M229 1454L244 1447L252 1465L238 1472M229 1454L238 1472M229 1454L215 1461M215 1461L223 1480M215 1461L201 1468L186 1476L196 1496L210 1487L223 1480M238 1472L223 1480M197 -858L197 -877L198 -895M211 -859L211 -877M211 -877L212 -895M211 -877L226 -877L240 -877L239 -895M198 -895L183 -896L184 -915L185 -933L187 -952M198 -895L198 -914L200 -932L202 -950M198 -895L212 -895M212 -895L213 -913M226 -894L239 -895M239 -895L240 -913M213 -913L213 -931L216 -949M213 -913L226 -913L240 -913M240 -913L242 -931L243 -948M240 -913L254 -913M254 -913L255 -930L258 -948M254 -913L268 -913L270 -930L271 -947M187 -952L190 -970M187 -952L202 -950M202 -950L203 -968M202 -950L216 -949M216 -949L218 -968M216 -949L230 -949L243 -948M243 -948L246 -966M243 -948L258 -948M258 -948L260 -966M258 -948L271 -947M271 -947L274 -965L260 -966M271 -947L285 -946M190 -970L192 -989M190 -970L203 -968M203 -968L206 -986M203 -968L218 -968M218 -968L220 -985L206 -986M232 -966L246 -966M246 -966L260 -966M179 -990L192 -989M192 -989L206 -986M295 -679L294 -669L282 -664L281 -675L278 -686L267 -681M228 -663L223 -678M242 -662L239 -677M270 -670L267 -681M209 -684L207 -696M223 -678L219 -690M223 -678L239 -677M239 -677L235 -689M239 -677L253 -679L267 -681M267 -681L261 -695M193 -705L207 -696M207 -696L219 -690M219 -690L213 -704M235 -689L225 -701L213 -704M235 -689L248 -691L261 -695M261 -695L254 -711M199 -708L213 -704M241 -705L254 -711M254 -711L238 -726L222 -738L206 -747L200 -736M216 -715L201 -725L214 -727M732 1217L743 1199L756 1213M756 1213L768 1200L778 1219M756 1213L759 1228M756 1213L738 1227L726 1244L719 1256L723 1265L737 1252L748 1240L759 1228M778 1219L781 1237L782 1256M778 1219L759 1228M759 1228L763 1245L770 1260M796 1233L797 1251M741 1266L746 1279M797 1251L801 1264L788 1270L777 1276L770 1260M797 1251L782 1256M782 1256L770 1260M770 1260L757 1268L746 1279M746 1279L737 1286M695 907L698 921M698 921L704 936M698 921L681 932M704 936L719 930L723 947M704 936L713 953M690 948L675 960M675 960L686 969M675 960L667 973M723 947L737 933L743 957M723 947L713 953M713 953L714 969M713 953L699 959M686 969L690 979L696 992M686 969L671 981L677 985M1088 303L1102 312M1083 317L1099 325M1078 333L1086 338M1102 312L1114 326M1102 312L1099 325M1099 325L1103 339L1114 326M1099 325L1086 338M1086 338L1089 351M1124 315L1114 326M1114 326L1120 343L1131 327M156 874L165 892M142 880L150 899M127 887L136 906M179 886L165 892M165 892L175 911L161 918M165 892L150 899M150 899L161 918M150 899L136 906M136 906L146 925L161 918M136 906L121 913M149 256L158 266L169 276L182 264L172 254"});
+  }
+  /* ================= Invicta 16.5: o mapa com estradas a sério ================= */
+  /* Autoestradas, nacionais, avenidas e ruas com a hierarquia de um mapa a sério: contorno e enchimento, largura que
+     cresce com a aproximação (em píxeis do ecrã, não do mapa), pontes por cima do rio, comboio e metro, manchas
+     urbanas por baixo dos parques, nomes ao longo das avenidas e placas das autoestradas. Só funções aqui. */
+  function rdInit() {
+    if (rdInit.k) return;
+    const D2 = rdData(),
+      svg = $("msvg"),
+      st = $("mpSt"),
+      mn = $("rdMain");
+    if (!svg || !st || !mn) return;
+    rdInit.k = 1;
+    const base = svg.querySelector(':scope > g[clip-path="url(#lc)"]');
+    if (base) base.insertAdjacentHTML("afterbegin", `<path class="rdurb" d="${D2.urb}"/>`);
+    const P = (cls, d) => (d ? `<path class="rdc ${cls}" d="${d}"/>` : "");
+    st.innerHTML = P("rd-stc rdmin", D2.stm) + P("rd-stc", D2.stM) + P("rd-st rdmin", D2.stm) + P("rd-st", D2.stM);
+    if ($("mpRd")) $("mpRd").innerHTML = "";
+    mn.innerHTML =
+      P("rd-railc", D2.rail) +
+      P("rd-rail", D2.rail) +
+      P("rd-prc", D2.pr) +
+      P("rd-trc", D2.tr) +
+      P("rd-mwc", D2.mw) +
+      P("rd-pr", D2.pr) +
+      P("rd-tr", D2.tr) +
+      P("rd-mw", D2.mw) +
+      P("rd-bc rd-bcrail", D2.railb) +
+      P("rd-rail", D2.railb) +
+      P("rd-bc rd-bcpr", D2.bpr) +
+      P("rd-pr", D2.bpr) +
+      P("rd-bc rd-bctr", D2.btr) +
+      P("rd-tr", D2.btr) +
+      P("rd-bc rd-bcmw", D2.bmw) +
+      P("rd-mw", D2.bmw) +
+      D2.metro.map(([n, col, d]) => `<path class="rdc rd-metro" data-l="${n}" style="stroke:${col}" d="${d}"/>`).join("");
+  }
+  /* nomes e placas: de tamanho fixo no ecrã, como os marcadores */
+  function rdLabSVG(k) {
+    const D2 = rdData(),
+      z = zoom,
+      out = [],
+      put = [],
+      /* nada por cima do nome de uma zona nem de outra etiqueta de estrada */
+      free = (x, y, r) => Z.every((q) => Math.hypot(q[1] - x, q[2] - y) > 30 * k) && put.every(([a, b]) => Math.hypot(a - x, b - y) > r * k) && put.push([x, y]);
+    D2.sh.forEach(([x, y, ref, cls]) => {
+      if (cls === "tr" && z < 1.6) return;
+      if (!free(x, y, 46)) return;
+      const w = 9 + ref.length * 6.2;
+      out.push(`<g class="rdsh ${cls}" transform="translate(${x} ${y}) scale(${k})"><rect x="${(-w / 2).toFixed(1)}" y="-8" width="${w.toFixed(1)}" height="16" rx="4"/><text y="4" text-anchor="middle">${ref}</text></g>`);
+    });
+    D2.lab.forEach(([x, y, a, n, cls]) => {
+      if ((cls === "pr" && z < 3.2) || (cls === "tr" && z < 2.2) || (cls === "mw" && z < 2.2)) return;
+      if (!free(x, y, 70)) return;
+      out.push(`<g class="rdl rdl-${cls}" transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><text text-anchor="middle" dy="3.2">${esc(n)}</text></g>`);
+    });
+    return out.join("");
+  }
+  /* ================= Invicta 16.5: os quatro sítios das forças ================= */
+  /* Posto da GNI, Esquadra da PSI, Secção da PJI e Quartel do Exército: cada um tem o seu sítio no mapa e um interior
+     onde andam as cartas dessa força que já descobriste. Só funções aqui (o save() pode chamar antes de tudo carregar). */
+  function fqDefs() {
+    return {
+      psi: { n: "Esquadra da PSI", z: "Baixa", sub: "Aliados", p: [562, 424], d: "A PSI do Porto sai daqui: patrulhas, o atendimento ao público e as celas." },
+      gni: { n: "Posto da GNI", z: "Valongo", sub: "Valongo", p: [1022, 222], d: "A GNI das estradas e da serra: trânsito, o jipe, o canil e as operações stop." },
+      pji: { n: "Secção da PJI", z: "Bolhão", sub: "Bolhão", p: [642, 418], d: "A Judiciária investiga: o quadro com as fotografias da Família, o laboratório e a sala de interrogatórios." },
+      army: { n: "Quartel do Exército", z: "Gaia", sub: "Serra do Pilar", p: [652, 686], d: "O quartel da Serra do Pilar. Só saem quando a Invicta chega às seis estrelas." },
+    };
+  }
+  function fqKeys() {
+    return ["psi", "gni", "pji", "army"];
+  }
+  function fqIs(k) {
+    return fqKeys().includes(k);
+  }
+  function fqEmo(k) {
+    return k === "army" ? "🎖️" : POLF[k].e;
+  }
+  /* sítios do mapa (o arrumar dos negócios afasta-se deles) */
+  function fqPosL() {
+    const F = fqDefs();
+    return fqKeys().map((k) => F[k].p);
+  }
+  /* as cartas da força, das mais raras para as mais comuns */
+  function fqCards(k) {
+    const R = { Mítica: 0, Lendária: 1, Épica: 2, Rara: 3, Comum: 4 };
+    return D.filter((c) => !c.kind && forceOf(c) === k).sort((a, b) => (R[a.r] ?? 5) - (R[b.r] ?? 5) || a.i - b.i);
+  }
+  function fqHave(k) {
+    return fqCards(k).filter((c) => cnt[c.i]);
+  }
+  function fqPc(k) {
+    return pcL().find((p) => p.ag === k) || null;
+  }
+  /* a lista de cartas (as descobertas abrem-se; as outras ficam por descobrir) */
+  function fqListHTML(k, w2) {
+    return `<div class="w2pl fqpl">${fqCards(k)
+      .map((c) =>
+        cnt[c.i]
+          ? `<button class="w2pi" ${w2 ? `data-w2a="carta:${c.i}"` : `data-cv="${c.i}"`} aria-label="${esc(c.nm)}">${pic(c)}<small>${esc(c.nk || c.nm)}</small></button>`
+          : `<span class="w2pi w2nx"><i>❔</i><small>Por descobrir</small></span>`,
+      )
+      .join("")}</div>`;
+  }
+  function fqInfTxt(k) {
+    const p = fqPc(k);
+    if (!p || !pcStaff(p).length) return "";
+    const f = Math.max(0, pcNeed(p) - pcHave(p));
+    return `${pcOwn(p) ? "✅ Tens informador" : `Faltam ${f} ${f === 1 ? "carta" : "cartas"}`} · ${pcBonusTxt(p)}`;
+  }
+  /* painel do sítio no mapa */
+  function fqPanel(k) {
+    const F = fqDefs()[k],
+      f = POLF[k],
+      L = fqCards(k),
+      h = fqHave(k).length;
+    return `<div class="pk">${esc(f.full)} · ${esc(F.sub)}</div><h3>${fqEmo(k)} ${esc(F.n)}</h3><p class="zd">${esc(F.d)}</p><ul class="bfacts"><li><span>🃏 Cartas</span><b>${h} de ${L.length} descobertas</b></li></ul>${fqInfTxt(k) ? `<p class="zd">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` : ""}${fqListHTML(k)}<div class="bact"><button class="bb col" data-w2go="fq:${k}">🚪 Entrar ${k === "psi" ? "na esquadra" : k === "gni" ? "no posto" : k === "pji" ? "na secção" : "no quartel"}</button>${k === "psi" && leiOn() ? `<button class="bb" data-mqa="lei">📂 Casos</button>` : ""}</div>`;
+  }
+  function fqSpots() {
+    const F = fqDefs();
+    return fqKeys().map((k) => ({ v: "fq:" + k, e: fqEmo(k), n: F[k].n, p: F[k].p, fq: k }));
+  }
+
+  /* ---------- interiores ---------- */
+  /* põe as cartas descobertas nos seus postos (as mais raras nos melhores) e, se faltar gente, alguém de serviço */
+  function fqPeople(S, k, spots, extra) {
+    const L = fqHave(k);
+    spots.forEach(([x, y, d, z], q) => {
+      const c = L[q];
+      if (c) S.ch.push(w2Ch({ k: "fq", x, y, d, hx: x, hy: y, hd: d, lk: w2LookC(c), nm: c.nm, ro: c.role, c, sp: 1.2, ai: w2AiStaff, zone: z || [x, y, x, y] }));
+    });
+    if (L.length < 2 && extra) S.ch.push(w2Ch(Object.assign({ k: "rc", ai: w2AiStaff, ro: "De serviço" }, extra)));
+  }
+  function w2Fq(k, de) {
+    const F = fqDefs()[k],
+      f = POLF[k],
+      S = w2New("fq", { i: k, nm: F.n, lk: { em: fqEmo(k), col: f.col } }, 12),
+      A = (o) => w2Add(S, Object.assign({ ac: "deco" }, o)),
+      uni = (s) => Object.assign(w2LookR(s), { o: f.col });
+    S.kd = "fq";
+    S.fq = k;
+    S.ti = `${fqEmo(k)} ${F.n}`;
+    S.su = `📍 ${F.sub} · ${fqHave(k).length} de ${fqCards(k).length} cartas`;
+    S.door = [4, 5];
+    S.fach = true;
+    let lamps = [],
+      spots = [];
+    if (k === "gni") {
+      S.th = { fl: "mosaico", f1: "#dcd8ca", f2: "#d0cbbb", wl: "#ece6d6", wb: "#2e6b3f", dark: 0.08 };
+      w2Mat(S);
+      /* gabinete do comandante do posto */
+      w2WH(S, 3, 0, 2, { gap: [2], lb: "COMANDANTE" });
+      w2WV(S, 3, 0, 2);
+      w2FZ(S, 0, 0, 2, 2, "alcatifa", "#23402c", "#203a28");
+      w2WZ(S, 0, 2, "#5b4a32", "madeira");
+      A({ x: 0, y: 1, w: 2, h: 1, hz: 14, dr: w2dSecr, c1: "#5b3a22", ic: "🎖️", nm: "Secretária do comandante", fala: "Aqui decide-se onde fica a operação stop." });
+      S.wall.push({ t: "quadro", x: 0, w: 2, ic: "🇵🇹", c: "#23402c" });
+      /* rádio e trânsito */
+      S.wall.push({ t: "painel", x: 3, w: 4, L: ["OPERAÇÃO STOP: A41", "PATRULHA: SERRA DE VALONGO", "TRÂNSITO: A4 LENTA"] });
+      A({ x: 4, y: 0, w: 2, h: 1, hz: 14, dr: w2dCx, c1: "#3a4150", c2: "#262a33", ic: ["📻", "🗺️"], nm: "Rádio e central", fala: "Posto de Valongo, escuto." });
+      /* armaria */
+      w2WH(S, 3, 7, 9, { gap: [7], lb: "ARMARIA" });
+      w2WV(S, 7, 0, 2);
+      w2FZ(S, 7, 0, 9, 2, "borracha", "#3b404b", "#353a44");
+      A({ x: 8, y: 0, w: 2, h: 1, hz: 30, dr: w2dCacifo, nm: "Armaria", fala: "Tudo contado e assinado." });
+      A({ x: 9, y: 2, hz: 16, dr: w2dCx, c1: "#c8c2a8", c2: "#8a8468", ic: ["🦺"], nm: "Coletes refletores", fala: "Para as operações à noite." });
+      /* secretárias dos guardas */
+      [
+        [1, 4],
+        [6, 4],
+        [1, 6],
+        [6, 6],
+      ].forEach(([x, y]) => A({ x, y, w: 2, h: 1, hz: 14, dr: w2dSecr, c1: "#8a6a4a", ic: "📝", scr: true, nm: "Secretária", fala: "Autos de contraordenação. Muitos." }));
+      /* garagem com o jipe */
+      w2WV(S, 3, 8, 11, { gap: [9] });
+      w2WH(S, 8, 0, 2, { lb: "GARAGEM" });
+      w2FZ(S, 0, 8, 2, 11, "cimento", "#8f9298", "#83868c");
+      A({ x: 0, y: 9, w: 2, h: 2, dr: w2dCarro, c1: "#2e6b3f", nm: "Jipe da GNI", fala: "Sobe a serra sem pedir licença." });
+      A({ x: 0, y: 8, hz: 18, dr: w2dCx, c1: "#c0392b", c2: "#7a2418", ic: ["🚧"], nm: "Cones e barreiras", fala: "Uma operação stop monta-se em três minutos." });
+      /* canil */
+      w2WV(S, 7, 8, 11, { gap: [9] });
+      w2WH(S, 8, 7, 9, { lb: "CANIL" });
+      w2FZ(S, 7, 8, 9, 11, "cimento", "#7d786e", "#746f66");
+      A({ x: 9, y: 11, hz: 12, dr: w2dCx, c1: "#8a5a32", c2: "#5b3a22", ic: ["🦴"], nm: "Casota", fala: "O cão da GNI fareja tudo, até o almoço." });
+      S.ch.push(w2Cao({ x: 8, y: 10, d: 0, hx: 8, hy: 10, nm: "Cão da GNI", ro: "Brigada cinotécnica", zone: [7, 9, 9, 10] }));
+      /* atendimento */
+      A({ x: 5, y: 8, w: 2, h: 1, hz: 17, dr: w2dCx, c1: "#2e6b3f", c2: "#1d4a2a", fd: "painel", ic: ["", "🛎️"], nm: "Balcão de atendimento", fala: "Perdidos e achados, queixas e autos." });
+      A({ x: 6, y: 11, dr: w2dPlanta, c1: "#2f7d32", nm: "Planta", fala: "Regada pelo guarda de serviço." });
+      spots = [
+        [1, 2, 3, [0, 2, 2, 2]],
+        [4, 1, 3, [3, 1, 6, 1]],
+        [2, 5, 3],
+        [6, 5, 3],
+        [2, 7, 3],
+        [6, 7, 3],
+        [8, 1, 3, [7, 1, 9, 1]],
+        [6, 9, 3, [5, 9, 6, 10]],
+      ];
+      lamps = [
+        [1, 1],
+        [5, 1],
+        [8, 1],
+        [2, 5],
+        [7, 5],
+        [1, 9],
+        [8, 9],
+        [5, 10],
+      ];
+      fqPeople(S, k, spots, { x: 6, y: 9, d: 3, lk: uni(31), nm: "Guarda de serviço" });
+    } else if (k === "pji") {
+      S.th = { fl: "alcatifa", f1: "#3a3d4a", f2: "#353844", wl: "#d9d6cf", wb: "#2b2d42", dark: 0.18 };
+      w2Mat(S);
+      /* gabinete da inspetora-chefe */
+      w2WH(S, 3, 0, 2, { gap: [2], lb: "CHEFIA" });
+      w2WV(S, 3, 0, 2);
+      w2FZ(S, 0, 0, 2, 2, "madeira", "#6b4a32", "#5f422c");
+      A({ x: 0, y: 1, w: 2, h: 1, hz: 14, dr: w2dSecr, c1: "#3b2414", ic: "📁", nm: "Secretária da chefia", fala: "Mais um processo com o nome Venera." });
+      S.wall.push({ t: "quadro", x: 0, w: 2, ic: "⚖️", c: "#2b2d42" });
+      /* o quadro das investigações */
+      S.wall.push({ t: "painel", x: 3, w: 4, L: ["ALVO: FAMÍLIA VENERA", `PROVAS: ${Math.min(99, (ST.win || 0) * 2)}`, `PROCURADO: ${"*".repeat(Math.max(1, Math.min(6, wanted || 0)))}`] });
+      A({ x: 3, y: 0, w: 4, h: 1, hz: 18, dr: w2dCx, c1: "#b08a5e", c2: "#7a5a3c", ic: ["📷", "📌", "🧵", "📷"], nm: "Quadro das investigações", fala: "Fotografias, fios vermelhos e muitos pontos de interrogação." });
+      /* sala de interrogatórios */
+      w2WH(S, 3, 7, 9, { gap: [7], lb: "INTERROGATÓRIOS" });
+      w2WV(S, 7, 0, 2);
+      w2FZ(S, 7, 0, 9, 2, "cimento", "#6f6a62", "#67625b");
+      A({ x: 8, y: 1, w: 2, h: 1, hz: 12, dr: w2dCx, c1: "#8a8f99", c2: "#5d626b", ic: ["💡"], nm: "Mesa de interrogatório", fala: "Quem se senta aqui acaba sempre por falar." });
+      S.wall.push({ t: "icone", x: 9, w: 1, ic: "🪞" });
+      /* secretárias dos inspetores */
+      [
+        [1, 4],
+        [6, 4],
+        [1, 6],
+        [6, 6],
+      ].forEach(([x, y], q) => A({ x, y, w: 2, h: 1, hz: 14, dr: w2dSecr, c1: "#4a4f58", ic: q === 1 ? "💻" : "🖥️", scr: true, nm: "Secretária", fala: q === 1 ? "Cibercrime: o telemóvel diz sempre a verdade." : "Escutas para ouvir. Relatórios para fazer." }));
+      /* laboratório */
+      w2WV(S, 3, 8, 11, { gap: [9] });
+      w2WH(S, 8, 0, 2, { lb: "LABORATÓRIO" });
+      w2FZ(S, 0, 8, 2, 11, "mosaico", "#e9edf1", "#dde2e8");
+      A({ x: 0, y: 9, w: 2, h: 1, hz: 16, dr: w2dCx, c1: "#f3f5f7", c2: "#9aa6b2", fd: "painel", ic: ["🔬", "🧪"], nm: "Bancada do laboratório", fala: "Uma impressão digital chega para uma rusga." });
+      A({ x: 0, y: 11, hz: 18, dr: w2dCx, c1: "#e9edf1", c2: "#7d8a96", ic: ["🧬"], nm: "Análises", fala: "Os resultados demoram. A paciência também." });
+      /* arquivo */
+      w2WV(S, 7, 8, 11, { gap: [9] });
+      w2WH(S, 8, 7, 9, { lb: "ARQUIVO" });
+      w2FZ(S, 7, 8, 9, 11, "madeira", "#8a6a4a", "#7d5f42");
+      A({ x: 8, y: 9, w: 2, h: 1, hz: 24, dr: w2dCx, c1: "#6b4a2b", c2: "#4a321c", fd: "gav", ic: ["🗂️", "📁"], nm: "Arquivo", fala: "Processos desde 1945. E o vosso tem três pastas." });
+      A({ x: 9, y: 11, hz: 20, dr: w2dCx, c1: "#c8a165", c2: "#9a7444", ic: ["📦"], nm: "Provas apreendidas", fala: "Cada caixa tem uma etiqueta e um segredo." });
+      A({ x: 5, y: 9, hz: 22, dr: w2dCx, c1: "#2b2f36", c2: "#111", ic: ["☕"], nm: "Máquina do café", fala: "Combustível da Judiciária." });
+      spots = [
+        [1, 2, 3, [0, 2, 2, 2]],
+        [4, 1, 3, [3, 1, 6, 1]],
+        [2, 5, 3],
+        [6, 5, 3],
+        [2, 7, 3],
+        [6, 7, 3],
+      ];
+      lamps = [
+        [1, 1],
+        [5, 1],
+        [8, 1],
+        [2, 5],
+        [7, 5],
+        [1, 9],
+        [8, 9],
+      ];
+      fqPeople(S, k, spots, { x: 5, y: 7, d: 3, lk: Object.assign(w2LookR(53), { o: "#2b2d42" }), nm: "Inspetor de serviço" });
+    } else {
+      /* quartel do exército */
+      S.th = { fl: "cimento", f1: "#a39f8f", f2: "#989484", wl: "#d8d2bd", wb: "#4b5320", dark: 0.1 };
+      w2Mat(S);
+      /* gabinete do coronel */
+      w2WH(S, 3, 0, 2, { gap: [2], lb: "COMANDO" });
+      w2WV(S, 3, 0, 2);
+      w2FZ(S, 0, 0, 2, 2, "alcatifa", "#3d4420", "#373d1d");
+      A({ x: 0, y: 1, w: 2, h: 1, hz: 14, dr: w2dSecr, c1: "#5b3a22", ic: "🎖️", nm: "Secretária do coronel", fala: "Seis estrelas e saímos. Nem uma a menos." });
+      S.wall.push({ t: "quadro", x: 0, w: 2, ic: "🇵🇹", c: "#4b5320" });
+      /* sala de operações */
+      S.wall.push({ t: "painel", x: 3, w: 4, L: ["PRONTIDÃO: " + ((wanted || 0) >= 6 ? "MÁXIMA" : "NORMAL"), "HELI: PRONTO", "VIATURAS: 3"] });
+      A({ x: 3, y: 0, w: 4, h: 1, hz: 15, dr: w2dCx, c1: "#5d6535", c2: "#3d4420", ic: ["🗺️", "📡", "📻", "🧭"], nm: "Sala de operações", fala: "Mapas da Invicta com alfinetes por todo o lado." });
+      /* paiol */
+      w2WH(S, 3, 7, 9, { gap: [7], lb: "PAIOL" });
+      w2WV(S, 7, 0, 2);
+      w2FZ(S, 7, 0, 9, 2, "borracha", "#3b404b", "#353a44");
+      A({ x: 8, y: 0, w: 2, h: 1, hz: 30, dr: w2dCacifo, nm: "Paiol", fala: "Fechado a sete chaves. Literalmente." });
+      A({ x: 9, y: 2, hz: 16, dr: w2dCx, c1: "#5d6535", c2: "#3d4420", ic: ["🧰"], nm: "Caixas de material", fala: "Rações de combate para um mês." });
+      /* a parada, com a bandeira */
+      w2FZ(S, 3, 4, 6, 7, "cimento", "#b7b3a3", "#aeaa9a");
+      A({ x: 4, y: 5, hz: 34, dr: w2dCx, c1: "#8a8f99", c2: "#5d626b", ic: ["🇵🇹"], isz: 16, nm: "Mastro da bandeira", fala: "Hasteada todas as manhãs às oito." });
+      /* camarata */
+      w2WV(S, 3, 8, 11, { gap: [9] });
+      w2WH(S, 8, 0, 2, { lb: "CAMARATA" });
+      w2FZ(S, 0, 8, 2, 11, "madeira", "#8a6a4a", "#7d5f42");
+      [9, 11].forEach((y) => A({ x: 0, y, w: 2, h: 1, hz: 12, dr: w2dCx, c1: "#5d6535", c2: "#3d4420", ic: ["🛏️", "🛏️"], nm: "Beliches", fala: "Camas feitas ao milímetro." }));
+      /* garagem: viatura e o helicóptero lá fora */
+      w2WV(S, 7, 8, 11, { gap: [9] });
+      w2WH(S, 8, 7, 9, { lb: "VIATURAS" });
+      w2FZ(S, 7, 8, 9, 11, "cimento", "#8f9298", "#83868c");
+      A({ x: 8, y: 9, w: 2, h: 2, dr: w2dCarro, c1: "#4b5320", nm: "Viatura militar", fala: "Blindada, verde e sem pressa." });
+      S.wall.push({ t: "icone", x: 8, w: 2, ic: "🚁" });
+      A({ x: 0, y: 4, w: 2, h: 1, hz: 15, dr: w2dCx, c1: "#6b4a2b", c2: "#4a321c", ic: ["🍽️", "☕"], nm: "Refeitório", fala: "Feijoada à quinta-feira." });
+      A({ x: 8, y: 5, w: 2, h: 1, hz: 12, dr: w2dCx, c1: "#4a4f58", c2: "#2b2f36", ic: ["🏋️"], nm: "Ginásio", fala: "Cem flexões antes do pequeno-almoço." });
+      spots = [
+        [1, 2, 3, [0, 2, 2, 2]],
+        [5, 1, 3, [3, 1, 6, 1]],
+        [8, 8, 0, [7, 8, 9, 8]],
+      ];
+      lamps = [
+        [1, 1],
+        [5, 1],
+        [8, 1],
+        [1, 5],
+        [8, 6],
+        [1, 9],
+        [8, 9],
+      ];
+      fqPeople(S, k, spots);
+      /* soldados a marchar na parada (não são cartas: são os recrutas) */
+      [3, 6].forEach((x, q) => S.ch.push(w2Ch({ k: "rc", x, y: 6, d: 0, hx: x, hy: 6, hd: 0, lk: uni(90 + q * 7), nm: "Recruta", ro: "Instrução na parada", ai: w2AiStaff, zone: [3, 4, 6, 7] })));
+    }
+    lamps.forEach(([x, y]) => w2Lamp(S, x, y, 110, k === "pji" ? "255,236,200" : "245,245,235"));
+    let me;
+    if (de === "fica") me = w2Me(4, 10);
+    else {
+      me = w2Me(4.5, S.H + 0.6);
+      me.p = [
+        [4, S.H - 1],
+        [4, 10],
+      ];
+      me.d = 3;
+    }
+    S.me = me;
+    S.ch.push(me);
+    S.glow = (x, t) => w2GlowStd(S, x, t);
+    S.home = () => w2HomeFq(S);
+    S.info = (o) => w2InfoFq(S, o);
+    S.act = (o) => w2ActFq(S, o);
+    S.btn = (a) => w2BtnFq(S, a);
+    return S;
+  }
+  function w2HomeFq(S) {
+    const k = S.fq,
+      f = POLF[k],
+      L = fqCards(k),
+      h = fqHave(k).length;
+    return `<div class="w2ph"><span class="w2pe" style="--bc:${f.col}">${fqEmo(k)}</span><div><b>${esc(fqDefs()[k].n)}</b><small>${esc(f.full)} · 🃏 ${h} de ${L.length} cartas descobertas</small></div></div>
+${h ? "" : `<p class="w2hint">Ainda não descobriste ninguém daqui. Abre pacotes: as cartas da ${esc(f.n)} que te saírem passam a andar por aqui.</p>`}
+${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` : ""}${fqListHTML(k, 1)}`;
+  }
+  function fqInfoCard(o) {
+    const c = o.c,
+      f = POLF[forceOf(c)];
+    return `<div class="w2ph"><span class="w2pc">${pic(c)}</span><div><b>${esc(o.nm)}</b><small>${f ? esc(f.e + " " + f.n) + " · " : ""}${esc(c.role || "")} · ${esc(c.r)}${leiAg(c) ? " · " + esc(agTxt(c)) : ""}</small></div></div><div class="w2pb"><button class="bb" data-w2a="carta:${c.i}">🃏 Ver a carta</button></div>`;
+  }
+  function w2InfoFq(S, o) {
+    if (o.k === "fq" && o.c) return fqInfoCard(o);
+    if (o.k === "cao") return `<div class="w2ph"><span class="w2pe">🐕</span><div><b>${esc(o.nm)}</b><small>${esc(o.ro || "")}</small></div></div>`;
+    if (o.k) return w2InfoCh(o);
+    return `<p class="w2pt">${esc(o.nm || "")}</p>`;
+  }
+  function w2ActFq(S, o) {
+    const k = S.fq;
+    if (o.k === "fq") {
+      w2Say(
+        o,
+        w2Rnd(
+          k === "gni"
+            ? ["Documentos da viatura, se faz favor.", "Hoje há operação stop na A41.", "A serra está calma. Demasiado calma."]
+            : k === "pji"
+              ? ["Isto não é um interrogatório. Ainda.", "Os Venera deixam sempre uma pista.", "Já viu o quadro? Está lá a sua cara."]
+              : ["Sentido!", "Seis estrelas e saímos.", "O helicóptero está pronto."],
+        ),
+        2.6,
+      );
+      return w2Info(o);
+    }
+    if (o.k === "cao") {
+      w2Say(o, "Au! Au!", 1.6);
+      return w2Info(o);
+    }
+    if (o.k === "rc") {
+      w2Say(o, w2Rnd(k === "army" ? ["Um, dois! Um, dois!", "Sim, meu sargento!"] : ["Bom dia. Em que posso ajudar?", "Aguarde, por favor."]), 2.2);
+      return w2Info(o);
+    }
+    if (o.k) return w2Info(o);
+    if (o.fala) w2Say(S.me, o.fala, 2.4);
+    return w2Info(o);
+  }
+  function w2BtnFq(S, a) {
+    if (a.startsWith("carta:")) return fqView(+a.slice(6));
+  }
+  function fqView(i) {
+    if (!D[i] || !cnt[i]) return;
+    view(i);
+  }
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
     if (PH.size) {

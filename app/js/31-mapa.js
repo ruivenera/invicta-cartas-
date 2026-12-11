@@ -149,7 +149,8 @@
     });
     const F = Z.map((z) => [z[1], z[2], 34])
       .concat(Object.values(GPOS).map((p) => [p[0], p[1], 30]))
-      .concat(POI.map((p) => [p[2], p[3], 24]));
+      .concat(POI.map((p) => [p[2], p[3], 24]))
+      .concat(fqPosL().map((p) => [p[0], p[1], 30]));
     for (let it = 0; it < 150; it++) {
       const dry = it % 5 === 4 || it === 149;
       for (let a = 0; a < M.length; a++) {
@@ -375,10 +376,10 @@
     const st = $("mpSt"),
       rd = $("mpRd"),
       key = Z.length;
-    if (!st || !rd || mpInit.k === key + ":3") return;
-    mpInit.k = key + ":3";
-    st.innerHTML = mpStreetsSVG();
-    rd.innerHTML = mpRoadsSVG();
+    if (!st || !rd || mpInit.k === key + ":5") return;
+    mpInit.k = key + ":5";
+    /* Invicta 16.5: estradas a sério em vez das linhas entre zonas */
+    rdInit();
   }
   /* mapa em ecrã inteiro */
   function mpFull(on) {

@@ -17037,3 +17037,297 @@ html.lite .mqfx,
   font-size: 15px;
   white-space: nowrap;
 }
+/* ================= Invicta 16.5: estradas como num mapa a sério ================= */
+/* larguras em píxeis do ecrã (não crescem com o mapa), contorno + enchimento, cores de mapa de estrada */
+.map .rdc {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.map .rdurb {
+  fill: #e3dccd;
+  stroke: #d8cfbd;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.map .rd-st {
+  stroke: #fffdf8;
+  stroke-width: 1.2;
+}
+.map .rd-stc {
+  stroke: #d3c9b6;
+  stroke-width: 2.4;
+}
+.map .rdmin {
+  display: none;
+}
+.map.z3 .rdmin {
+  display: inline;
+}
+.map:not(.z2) .rd-stc,
+.map:not(.z2) .rd-st {
+  stroke-width: 0.7;
+}
+.map:not(.z2) .rd-stc {
+  display: none;
+}
+.map.z3 .rd-st {
+  stroke-width: 2.2;
+}
+.map.z3 .rd-stc {
+  stroke-width: 3.8;
+}
+.map.z5 .rd-st {
+  stroke-width: 3.4;
+}
+.map.z5 .rd-stc {
+  stroke-width: 5.4;
+}
+/* avenidas */
+.map .rd-prc {
+  stroke: #c9bea8;
+  stroke-width: 3.6;
+}
+.map .rd-pr {
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+.map.z2 .rd-prc {
+  stroke-width: 5;
+}
+.map.z2 .rd-pr {
+  stroke-width: 3.4;
+}
+.map.z3 .rd-prc {
+  stroke-width: 7;
+}
+.map.z3 .rd-pr {
+  stroke-width: 5;
+}
+.map.z5 .rd-prc {
+  stroke-width: 10;
+}
+.map.z5 .rd-pr {
+  stroke-width: 7.5;
+}
+/* nacionais */
+.map .rd-trc {
+  stroke: #d6a43a;
+  stroke-width: 4;
+}
+.map .rd-tr {
+  stroke: #fde49a;
+  stroke-width: 2.6;
+}
+.map.z2 .rd-trc {
+  stroke-width: 5.6;
+}
+.map.z2 .rd-tr {
+  stroke-width: 3.8;
+}
+.map.z3 .rd-trc {
+  stroke-width: 8;
+}
+.map.z3 .rd-tr {
+  stroke-width: 5.8;
+}
+.map.z5 .rd-trc {
+  stroke-width: 11;
+}
+.map.z5 .rd-tr {
+  stroke-width: 8.4;
+}
+/* autoestradas */
+.map .rd-mwc {
+  stroke: #c9701a;
+  stroke-width: 5;
+}
+.map .rd-mw {
+  stroke: #f7a43a;
+  stroke-width: 3.3;
+}
+.map.z2 .rd-mwc {
+  stroke-width: 7;
+}
+.map.z2 .rd-mw {
+  stroke-width: 4.8;
+}
+.map.z3 .rd-mwc {
+  stroke-width: 10;
+}
+.map.z3 .rd-mw {
+  stroke-width: 7.2;
+}
+.map.z5 .rd-mwc {
+  stroke-width: 14;
+}
+.map.z5 .rd-mw {
+  stroke-width: 10.5;
+}
+/* pontes: contorno escuro por cima do rio */
+.map .rd-bc {
+  stroke: #5f5a52;
+  stroke-linecap: butt;
+}
+.map .rd-bcpr {
+  stroke-width: 4.6;
+}
+.map .rd-bctr {
+  stroke-width: 5;
+}
+.map .rd-bcmw {
+  stroke-width: 6;
+}
+.map .rd-bcrail {
+  stroke-width: 4;
+}
+.map.z2 .rd-bcpr {
+  stroke-width: 6;
+}
+.map.z2 .rd-bctr {
+  stroke-width: 6.6;
+}
+.map.z2 .rd-bcmw {
+  stroke-width: 8;
+}
+.map.z3 .rd-bcpr {
+  stroke-width: 8;
+}
+.map.z3 .rd-bctr {
+  stroke-width: 9;
+}
+.map.z3 .rd-bcmw {
+  stroke-width: 11.5;
+}
+.map.z5 .rd-bcpr {
+  stroke-width: 11.5;
+}
+.map.z5 .rd-bctr {
+  stroke-width: 12.5;
+}
+.map.z5 .rd-bcmw {
+  stroke-width: 16;
+}
+/* comboio: cinzento com travessas; metro às cores das linhas, só de perto */
+.map .rd-railc {
+  stroke: #7c808a;
+  stroke-width: 2.6;
+  stroke-linecap: butt;
+}
+.map .rd-rail {
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: butt;
+}
+.map .rd-bcrail + .rd-rail {
+  stroke: #7c808a;
+  stroke-width: 2.4;
+  stroke-dasharray: none;
+}
+.map:not(.z2) .rd-rail {
+  display: none;
+}
+.map:not(.z2) .rd-railc {
+  stroke-width: 1.6;
+}
+.map .rd-metro {
+  stroke-width: 2.2;
+  stroke-dasharray: 1 0;
+  opacity: 0.9;
+  display: none;
+}
+.map.z3 .rd-metro {
+  display: inline;
+}
+.map.z5 .rd-metro {
+  stroke-width: 3.2;
+}
+/* nomes ao longo das estradas e placas */
+.map .rdl text {
+  font: 700 9.5px system-ui, -apple-system, sans-serif;
+  fill: #5d564b;
+  stroke: #fffdf6;
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.map .rdl-mw text {
+  fill: #8a4a0c;
+}
+.map .rdl-tr text {
+  fill: #7a5a12;
+}
+.map .rdsh {
+  pointer-events: none;
+}
+.map .rdsh rect {
+  fill: #1f5fae;
+  stroke: #fff;
+  stroke-width: 1.5px;
+}
+.map .rdsh text {
+  font: 800 10px system-ui, -apple-system, sans-serif;
+  fill: #fff;
+}
+.map .rdsh.tr rect {
+  fill: #fff;
+  stroke: #3b3b3b;
+}
+.map .rdsh.tr text {
+  fill: #222;
+}
+/* modo satélite: estradas mais discretas, sem manchas */
+.map.sat .rdurb {
+  display: none;
+}
+.map.sat .rd-pr,
+.map.sat .rd-st {
+  stroke: #e6e2d8;
+  opacity: 0.75;
+}
+.map.sat .rd-prc,
+.map.sat .rd-stc {
+  display: none;
+}
+/* 16.5: a Barrinha é uma lagoa (sem ondas: o mar fica na costa) */
+.map .lagoal {
+  font-size: 8px;
+  font-style: italic;
+  font-weight: 700;
+  fill: #2f7fa3;
+  stroke: #e8f5fa;
+  stroke-width: 2.5px;
+  paint-order: stroke;
+}
+.map.sat .lagoa {
+  fill: #2f6f86;
+}
+/* 16.5: os quatro sítios das forças */
+.fqpl {
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+}
+.fqpl .w2pi > svg,
+.fqpl .w2pi > img,
+.fqpl .w2pi > i {
+  width: 48px;
+  height: 58px;
+}
+.fqpl .w2pi small {
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+}
+.rf .fqgo {
+  margin: 8px 0 4px;
+}
+#mpanel .fqpl .w2pi small {
+  color: inherit;
+  opacity: 0.8;
+}
+#mpanel .fqpl .w2pi > i {
+  background: #d9d2c3;
+  color: #6b6152;
+}

@@ -231,7 +231,12 @@ def test_esquadra_em_2d_com_agentes_e_celas(app):
     _abre(app)
     app.ev("D.filter(c=>leiAg(c)).slice(0,5).forEach(c=>cnt[c.i]=1);LE.ok=6;w2Open('esq',null,'porta')")
     app.page.wait_for_timeout(300)
-    assert app.ev("W2.S.ch.filter(h=>h.k==='ag').length") == 4
+    # 16.5: na esquadra da PSI só andam as cartas da PSI que descobriste
+    assert app.ev("W2.S.ch.filter(h=>h.k==='ag').length") == app.ev("fqHave('psi').length")
+    assert app.ev("W2.S.ch.filter(h=>h.k==='ag').every(h=>forceOf(h.c)==='psi')")
+    app.ev("w2Close();fqCards('psi').slice(0,5).forEach(c=>cnt[c.i]=1);w2Open('esq',null,'porta')")
+    app.page.wait_for_timeout(300)
+    assert app.ev("W2.S.ch.filter(h=>h.k==='ag').length") == 5
     assert app.ev("W2.S.ch.filter(h=>h.k==='pr').length") == 3
     bad = app.ev("""(()=>{const S=W2.S,out=[];S.objs.filter(o=>o.ac&&o.ac!=='deco').forEach(o=>{const d=w2Near(o);if(!d||!w2Path(S,4,10,d[0],d[1]))out.push(o.id||o.nm)});return out})()""")
     assert bad == []

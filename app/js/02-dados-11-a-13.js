@@ -648,7 +648,7 @@
     const i = D.length;
     D.push({ i, no: String(i + 1).padStart(2, "0"), nm: "Caravana do Joost", nk: "Casa com Rodas", f: "car", kind: "car", r: "Rara", role: "Caravana", bio: "Uma caravana holandesa de 1998, branca e laranja, com cortinas aos quadrados. Anda devagar, mas cabe lá a equipa inteira e ninguém manda parar uma caravana de turistas.", st: [3, 8, 9, 9], br: "🚐 Caravana", lk: { body: "caravan", col: "#f4a300" } });
   }
-  POI.push(["🏖️", "Praia de Esmoriz", 146, 1500]);
+  POI.push(["🏖️", "Praia de Esmoriz", 157, 1494]);
   [
     [["Rita da Padaria", "Avó Glória do Pão de Ló"], "A padaria de Esmoriz", 3, "Glória: “Rita, o pão de ló está pronto.” Rita: “Então vai na caixa de baixo. A de cima é para a encomenda.”"],
     [["Zé dos Cachorros", "Fernanda das Tripas"], "As rulotes de Esmoriz", 3, "Fernanda: “Doce ou salgado?” Zé: “Primeiro o cachorro, depois a tripa. É a lei da praia.”"],

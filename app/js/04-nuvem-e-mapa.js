@@ -561,8 +561,8 @@
   ];
   const GPOS = {
     g1: [606, 438],
-    g2: [566, 632],
-    g3: [92, 306],
+    g2: [600, 578],
+    g3: [172, 284],
     g4: [574, 668],
     g5: [296, 236],
     g6: [478, 546],
@@ -636,6 +636,7 @@
         }
         return `<g class="pin ${on ? "on" : ""} ${LB.has(n) || on ? "" : "nl"}" data-z="${esc(n)}" transform="translate(${x} ${y}) scale(${k})" tabindex="0" role="button" aria-label="${esc(n)}">${znPinHTML(n)}<circle class="o" r="${on ? 10 : 8}"/><circle class="c" r="3"/><text class="zl" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text></g>`;
       }).join("");
+    if ($("rdLab")) $("rdLab").innerHTML = rdLabSVG(+k);
     $("mk").innerHTML = mqImp(+k) + eggMk(k) + gqTerrSVG(k) + (layers.l !== false ? poiSVG(k) : "") + obMapSVG(k) + s + ngSVG(k) + gqSVG(k) + qgSVG(k) + pcSVG(k) + patrolSVG(k) + mqLive(+k);
   }
   function panel() {
@@ -704,6 +705,7 @@
     svg.style.width = zoom * 100 + "%";
     svg.classList.toggle("z2", zoom >= 1.9);
     svg.classList.toggle("z3", zoom >= 3.2);
+    svg.classList.toggle("z5", zoom >= 5);
     const r = svg.getBoundingClientRect();
     box.scrollLeft = fx * r.width - box.clientWidth / 2;
     box.scrollTop = fy * r.height - box.clientHeight / 2;
@@ -1011,8 +1013,8 @@
   Object.assign(GPOS, {
     g12: [586, 512],
     g13: [1046, 168],
-    g14: [110, 214],
-    g15: [626, 646],
+    g14: [152, 212],
+    g15: [642, 649],
     g16: [548, 560],
     g17: [430, 514],
     g18: [666, 926],
@@ -1214,7 +1216,7 @@
     ["Baltar", 1104, 326, "l", "🏁", "Kartódromo, armazéns e estradas nacionais. Terreno da GNI."],
   );
   ZPOL["Baltar"] = "gni";
-  Object.assign(GPOS, { g23: [286, -918], g24: [206, -652], g25: [352, 302], g26: [238, 318], g27: [398, 252], g28: [1082, 362] });
+  Object.assign(GPOS, { g23: [286, -918], g24: [262, -674], g25: [352, 302], g26: [238, 318], g27: [398, 252], g28: [1082, 362] });
   GO.splice(
     GO.findIndex((g) => g.id === "g6"),
     0,
@@ -1309,7 +1311,7 @@
   GO.find((g) => g.id === "g24").ag = "gni";
   /* ---------- Invicta 8.0: golpes novos ---------- */
   ZPOL["Paranhos"] = ZPOL["Paranhos"] || "psi";
-  Object.assign(GPOS, { g29: [528, 430], g30: [612, 304] });
+  Object.assign(GPOS, { g29: [528, 430], g30: [634, 320] });
   GO.splice(
     GO.findIndex((g) => g.id === "g6"),
     0,

@@ -13,9 +13,9 @@
       { k: "avt", e: "🏞️", n: "Parque Biológico de Avintes", z: "Avintes", d: "Trilhos no meio do mato, longe de tudo. Bom para esconder o que não se quer encontrado.", b: 4 },
       { k: "leca", e: "⛪", n: "Mosteiro de Leça do Balio", z: "Leça do Balio", d: "Os monges guardam segredos há oito séculos. A cripta guarda o resto.", b: 4 },
       { k: "cris", e: "🦚", n: "Jardins do Palácio de Cristal", z: "Palácio de Cristal", d: "Entre pavões e turistas, um banco de jardim é o melhor sítio para combinar um golpe.", b: 3 },
-      { k: "psi", e: "🚓", n: "Esquadra dos Aliados", z: "Baixa", d: "A PSI do Porto sai daqui. Com gente lá dentro, sabes antes deles por onde vão.", ag: "psi", b: 4 },
-      { k: "gni", e: "🪖", n: "Posto da GNI de Valongo", z: "Valongo", d: "A GNI das estradas e da serra. Com amigos no posto, as operações stop chegam tarde.", ag: "gni", b: 4 },
-      { k: "pji", e: "🕵️", n: "Sede da Judiciária", z: "Baixa", d: "Os quadros com as fotografias da Família estão aqui. Com um informador, sabes o que eles sabem.", ag: "pji", b: 4 },
+      { k: "psi", e: "🚓", n: "Esquadra da PSI", z: "Baixa", d: "A PSI do Porto sai daqui. Com gente lá dentro, sabes antes deles por onde vão.", ag: "psi", b: 4 },
+      { k: "gni", e: "🪖", n: "Posto da GNI", z: "Valongo", d: "A GNI das estradas e da serra. Com amigos no posto, as operações stop chegam tarde.", ag: "gni", b: 4 },
+      { k: "pji", e: "🕵️", n: "Secção da PJI", z: "Baixa", d: "Os quadros com as fotografias da Família estão aqui. Com um informador, sabes o que eles sabem.", ag: "pji", b: 4 },
       { k: "cus", e: "⛓️", n: "Prisão de Custoias", z: "Matosinhos", d: "Os guardas certos fazem a diferença quando alguém da Família lá vai parar.", ag: "cus", b: 3 },
       { k: "army", e: "🎖️", n: "Quartel do Exército", z: "Gaia", d: "Só saem quando a Invicta chega às seis estrelas. Mas saber quando é meio caminho.", ag: "army", b: 3 },
     ];
@@ -98,7 +98,7 @@
     return pcL()
       .map((p) => {
         const z = Z.find((x) => x[0] === p.z);
-        if (!z || !pcStaff(p).length) return "";
+        if (!z || !pcStaff(p).length || fqIs(p.ag)) return "";
         const P = (mpLayout.pc && mpLayout.pc[p.k]) || [z[1] + 36, z[2] - 30],
           own = pcOwn(p),
           on = sel.t === "pc" && sel.v === p.k;

@@ -51,7 +51,7 @@
       if (S.k === "cave") th = "cave";
       else if (S.k === "base") th = "base";
       else if (S.k === "qg") th = "qg";
-      else if (S.k === "esq") th = "esq";
+      else if (S.k === "esq" || S.k === "fq") th = "esq";
       else if (S.k === "neg") th = S.N && (S.N.lo === "noite" || S.N.lo === "jogo") ? "bar" : "lounge";
       else th = { cafe: "cafe", rest: "rest", bar: "bar", vinho: "cafe", loja: "lounge", garagem: "base", estacao: "lounge", gin: "bar", fora: "rua", escr: "lounge" }[S.kd] || "lounge";
     }
