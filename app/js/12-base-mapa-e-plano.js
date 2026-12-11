@@ -34,7 +34,7 @@
         })
         .join("")}</g>`;
     s += `<ellipse cx="100" cy="206" rx="62" ry="8" fill="#000" opacity=".35"/>`;
-    s += k === "lux" && LUXI[L.ic] ? LUXI[L.ic](L, u) : `<text x="100" y="152" text-anchor="middle" font-size="90">${L.ic}</text>`;
+    s += k === "lux" && LUXI[L.ic] ? LUXI[L.ic](L, u) : L.ic === "🗼" ? stClerigos() : `<text x="100" y="152" text-anchor="middle" font-size="90">${L.ic}</text>`;
     return s + "</svg>";
   }
   /* --- bónus --- */

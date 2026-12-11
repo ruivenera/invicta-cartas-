@@ -103,10 +103,13 @@
   }
   /* Invicta 15.5: o Porto ao fundo das cartas de pessoas (ponte, Clérigos, Sé e casario), com três variações */
   function skylineP_(col, i) {
-    const v = i % 3;
-    if (v === 2) return skyline(col);
+    const v = i % 3,
+      far = `<path d="M0 176V150h10v-6h8v-8h10v10h12v-16l6-4 6 4v16h10v-10h14v14h8V128h3v-6h2v6h3v22h12v-8h10v10h14v-20l7-5 7 5v20h10v-12h12v14h8v-6h12v32Z" fill="${shade(col, 1.6)}" opacity=".45"/>`,
+      win = (pts) => `<g fill="#ffcf7a" opacity=".85">${pts.map(([x, y]) => `<rect x="${x}" y="${y}" width="3" height="4" rx=".6"/>`).join("")}</g>`;
+    if (v === 2) return far + skyline(col) + win([[6, 150], [16, 144], [30, 152], [36, 140], [110, 156], [120, 150], [137, 152], [150, 146], [167, 158], [178, 150], [189, 160]]);
     const g = `<g fill="${col}"><path d="M0 141h80v4H0Z"/><path d="M3 176V139h7v37ZM71 176V139h7v37Z"/><path d="M7 176Q40 112 74 176" stroke="${col}" stroke-width="4" fill="none"/><path d="M15 141v14M25 141v-0.5V132M35 141v-14M45 141v-14M55 141v-0.5V132M65 141v14" stroke="${col}" stroke-width="1.4"/><path d="M0 160h80v2.6H0Z"/><path d="M84 176v-22h10v-6l6-5 6 5v6h9v-12l7-6 7 6v12h6v22Z"/><path d="M133 176V122h4v-8h3v-14h3v-8l1.6-6 1.6 6v8h3v14h3v8h4v54Z"/><path d="M144.6 80v-7M142 76h5.2" stroke="${col}" stroke-width="1.2"/><path d="M160 176v-26h8v-6h6v6h4v-20h9v-4h4v4h9v46Z"/><path d="M178 124v-8l4-3 4 3v8ZM191 124v-8l4-3 4 3v8Z"/></g>`;
-    return v === 1 ? `<g transform="translate(200 0) scale(-1 1)">${g}</g>` : g;
+    const gw = g + win([[88, 160], [97, 158], [113, 162], [120, 150], [139, 132], [164, 156], [172, 158], [182, 140], [193, 140]]);
+    return far + (v === 1 ? `<g transform="translate(200 0) scale(-1 1)">${gw}</g>` : gw);
   }
   /* detalhes de roupa por grupo: emblemas das gangues, crachás da polícia, costuras e tatuagens */
   function artBody_(c, L, u, o) {
@@ -115,7 +118,7 @@
     let s = "";
     const crow = (x, y, k, col) =>
       `<g transform="translate(${x} ${y}) scale(${k})" fill="${col}"><path d="M-7 1Q-2-4 4-3L8-5L6-2Q9 0 6 2Q2 5-4 4L-9 7Z"/><circle cx="5" cy="-3.2" r="1.8"/><path d="M6.6-3.4l3 .4-3 1.2Z"/></g>`;
-    if (!L.suit && !L.shirt && !L.tank && !L.scoop && !L.p) {
+    if (!L.suit && !L.shirt && !L.tank && !L.scoop && !L.p && !ofKind(c)) {
       s += `<path d="M100 206V240" stroke="${shade(o, 0.55)}" stroke-width="1.6" opacity=".7"/><path d="M98 212h4M98 220h4M98 228h4M98 236h4" stroke="${shade(o, 1.45)}" stroke-width=".8" opacity=".6"/><path d="M42 194Q52 186 62 184M158 194Q148 186 138 184" stroke="${shade(o, 0.6)}" stroke-width="1.3" fill="none" opacity=".55"/><path d="M118 214h22l-1 6h-20Z" fill="${shade(o, 0.8)}" opacity=".7"/>`;
     }
     if (f === "R")
@@ -281,13 +284,13 @@
   }
   function art(c) {
     if (c.lk && c.lk.img) return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${c.lk.img}" width="200" height="240" preserveAspectRatio="xMidYMid slice"/></svg>`;
-    if (c.lk && c.lk.xm) return xmasArt(c, "a" + uid++);
-    if (c.lk && c.lk.t1) return t1Art(c, "a" + uid++);
+    if (c.lk && c.lk.xm) return stObj(xmasArt(c, "a" + uid++));
+    if (c.lk && c.lk.t1) return stObj(t1Art(c, "a" + uid++));
     if (c.kind) {
       const u = "a" + uid++;
-      if (c.kind === "dog") return dogArt(c, u);
-      if (c.kind === "cat") return catArt(c, u);
-      return c.kind === "car"
+      if (c.kind === "dog") return stObj(dogArt(c, u));
+      if (c.kind === "cat") return stObj(catArt(c, u));
+      return stObj(c.kind === "car"
         ? carArt(c, u)
         : c.kind === "brand"
           ? brandArt(c, u)
@@ -301,7 +304,7 @@
                   ? trofArt(c, u)
                   : ["lux", "base", "cave", "opc", "plc"].includes(c.kind)
                     ? art12(c, u)
-                    : iconArt(c, u);
+                    : iconArt(c, u));
     }
     const L = c.lk,
       f = F[c.f],
@@ -332,6 +335,7 @@
   <linearGradient id="${u}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset=".5" stop-color="#0d0f14"/><stop offset="1" stop-color="#262a33"/></linearGradient>
   <linearGradient id="${u}au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7514"/><stop offset=".5" stop-color="#ffe38a"/><stop offset="1" stop-color="#b98a1c"/></linearGradient>
   </defs><rect width="200" height="240" fill="url(#${u}g)"/>${bokeh(u, f, c.i * 13 + 5)}${skylineP(shade(f.c[2], 0.55), c.i)}<rect y="174" width="200" height="66" fill="${shade(f.c[2], 0.5)}" opacity=".6"/>`;
+    const fig0 = s.length;
     if (A.includes("cape")) s += capeSVG(L);
     if (L.h === "long")
       s += `<path d="M56 100C50 58 76 46 100 46C124 46 150 58 144 100L154 192C130 202 70 202 46 192Z" fill="url(#${u}h)"/><path d="M60 120Q56 160 52 188M140 120Q144 160 148 188" stroke="${shade(hc, 1.5)}" stroke-width="1.5" fill="none" opacity=".4"/>`;
@@ -351,6 +355,7 @@
       s += `<path d="M8 240C12 204 40 184 80 174L100 184L120 174C160 184 188 204 192 240Z" fill="url(#${u}s)"/><path d="M8 240C12 204 40 184 80 174" stroke="${acc}" stroke-width="2.5" fill="none" opacity=".7"/><path d="M42 240C44 222 54 212 66 206Q100 230 134 206C146 212 156 222 158 240Z" fill="${o}"/><path d="M66 206L74 184M134 206L126 184" stroke="${o}" stroke-width="4"/><path d="M70 212Q100 234 130 212" stroke="#2c2c2c" stroke-width="1.4" fill="none"/>`;
     else if (L.scoop)
       s += `<path d="M78 174Q100 214 122 174Z" fill="${shade(sk, 0.9)}"/><path d="M78 175Q100 216 122 175" stroke="${shade(o, 1.25)}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+    else if (ofKind(c)) s += ofSVG(c, ofKind(c), u, o, acc, skD);
     else
       s += `<path d="M80 174L100 206L120 174L112 171L100 194L88 171Z" fill="${shade(o, 1.25)}"/><path d="M88 174L100 196L112 174Z" fill="${skD}"/>`;
     if (L.p)
@@ -369,7 +374,7 @@
     if (L.tilt) s += `<g transform="rotate(${L.tilt} 100 152)">`;
     s += `<ellipse cx="64" cy="113" rx="7.5" ry="11" fill="${skD}"/><ellipse cx="136" cy="113" rx="7.5" ry="11" fill="${skD}"/><path d="M62 108q3-4 4 2q-1 6-3 2M138 108q-3-4-4 2q1 6 3 2" stroke="${skDD}" stroke-width="1.4" fill="none"/>`;
     s += `<path d="${L.round ? "M62 104C60 70 82 60 100 60C118 60 140 70 138 104C138 133 124 154 100 156C76 154 62 133 62 104Z" : L.yng ? "M64 104C62 70 82 60 100 60C118 60 138 70 136 104C136 128 123 150 100 152C77 150 64 128 64 104Z" : "M64 104C62 70 82 60 100 60C118 60 138 70 136 104C135 132 122 156 100 158C78 156 65 132 64 104Z"}" fill="url(#${u}s)"/>`;
-    s += `<path d="M118 70C132 80 138 96 136 112C134 136 120 154 100 158C114 148 124 128 124 104C124 88 122 76 118 70Z" fill="${skDD}" opacity=".35"/>${L.h === "part" ? "" : `<path d="M66 96C66 120 74 140 88 152" stroke="${acc}" stroke-width="2" fill="none" opacity=".5"/>`}`;
+    s += `<path d="M118 70C132 80 138 96 136 112C134 136 120 154 100 158C114 148 124 128 124 104C124 88 122 76 118 70Z" fill="${skDD}" opacity=".35"/>`;
     s += `<ellipse cx="78" cy="125" rx="9" ry="4.5" fill="#e0606a" opacity="${fem ? 0.26 : 0.14}"/><ellipse cx="122" cy="125" rx="9" ry="4.5" fill="#e0606a" opacity="${fem ? 0.26 : 0.14}"/>`;
     if (L.b === "boxed")
       s += `<defs><linearGradient id="${u}bd" gradientUnits="userSpaceOnUse" x1="0" y1="98" x2="0" y2="126"><stop offset="0" stop-color="${hc}" stop-opacity="0"/><stop offset=".45" stop-color="${hc}" stop-opacity=".72"/><stop offset="1" stop-color="${hc}"/></linearGradient></defs><path d="M65.5 108C67 118 72 125 80 129L84 136.5C80 135 72 129 68 122C66 118 65 113 65.5 108ZM134.5 108C133 118 128 125 120 129L116 136.5C120 135 128 129 132 122C134 118 135 113 134.5 108Z" fill="${hc}" opacity=".16"/><path d="M64.5 102C64.5 136 78 161 100 166.5C122 161 135.5 136 135.5 102C134.5 116 130 126 123 131.5C120 134 117.5 135.5 116 137.2C114 131.6 108 128.6 100 129.2C92 128.6 86 131.6 84 137.2C82.5 135.5 80 134 77 131.5C70 126 65.5 116 64.5 102Z" fill="url(#${u}bd)"/><path d="M135.5 102C134.5 116 130 126 123 131.5C120 134 117.5 135.5 116 137.2M84 137.2C82.5 135.5 80 134 77 131.5C70 126 65.5 116 64.5 102" stroke="${hc}" stroke-width="2" fill="none" opacity=".3"/><g fill="none" stroke-linecap="round"><path d="M74 134q5 12 14 20M126 134q-5 12-14 20M88 150q12 6 24 0M94 157q6 3 12 0" stroke="${shade(hc, 3)}" stroke-width=".9" opacity=".3"/><path d="M90 131q-3 2-4 5M110 131q3 2 4 5M96 130.5l-1 3M104 130.5l1 3" stroke="${shade(hc, 3)}" stroke-width=".8" opacity=".3"/></g>`;
@@ -401,7 +406,7 @@
       lb = sq ? 110.6 : 114.5;
     const eyeG = (cx, flip) => {
       const d = flip ? -1 : 1;
-      if (L.eyeH) {
+      if (L.eyeH || stHeavy(c, L, fem)) {
         const lb = L.bad ? 112.6 : 114,
           pb = L.bad ? 109.6 : 110.1,
           pc = L.bad ? 111.0 : 111.89;
@@ -413,10 +418,11 @@
     if (A.includes("mask")) s += maskSVG(L);
     if (A.includes("glasses")) s += glassesSVG(L);
     const raise = L.m === "smirk" ? -3 : 0,
-      bw = L.brow || (fem ? 2.4 : 3.4);
-    if (L.browB && L.bad)
+      bw = L.brow || (fem ? 2.9 : 3.4);
+    const bB = L.browB || stHeavy(c, L, fem);
+    if (bB && L.bad)
       s += `<path d="M96 99C90 96.4 86 94.6 81 94.6C77 94.6 73.5 96.2 71.2 98.2C75 97.4 78.5 97.4 82 97.9C86.5 98.6 91 100.4 95.6 103Z" fill="${brow}"/><path d="M104.2 98.6C110 95.4 114 92.4 119 92C123 91.8 126.5 93.4 128.8 95.8C125 95 121.5 95.2 118 95.8C113.5 96.6 109 98.8 104.6 102.8Z" fill="${brow}"/><path d="M78.6 94.2l-.9 4.6M81.6 94.1l-.9 4.6" stroke="url(#${u}sf)" stroke-width="1.15"/><path d="M90 97.6l-4-1.8M110 96.4l4-2.2M116 94.6l4-.4" stroke="${shade(brow, 2.4)}" stroke-width=".6" opacity=".35"/><path d="M96.5 102.5q1.6 2.6 1.2 5.2M103.5 102.6q-1.6 2.6-1.2 5" stroke="${skDD}" stroke-width=".9" fill="none" opacity=".5"/>`;
-    else if (L.browB)
+    else if (bB)
       s += `<path d="M95.5 97C90 95 86 93.8 81 94C77 94.2 73.5 96 71.2 98.2C75 97.2 78.5 97.1 82 97.5C86.5 98 91 99.4 95.2 101.8Z" fill="${brow}"/><path d="M104.5 97C110 95 114 93.8 119 94C123 94.2 126.5 96 128.8 98.2C125 97.2 121.5 97.1 118 97.5C113.5 98 109 99.4 104.8 101.8Z" fill="${brow}"/><path d="M90 96.4l-4-1.6M84 95.4l-4 .2M110 96.4l4-1.6M116 95.4l4 .2" stroke="${shade(brow, 2.4)}" stroke-width=".6" opacity=".35"/>`;
     else
       s += `<path d="M73 ${97 + raise}Q83 ${90 + raise} 95 ${95 + raise}" stroke="${brow}" stroke-width="${bw}" fill="none" stroke-linecap="round"/><path d="M105 95Q117 90 127 97" stroke="${brow}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
@@ -429,7 +435,7 @@
         slick: `<path d="M62 102C58 66 78 52 102 52C128 52 142 70 138 100C132 82 118 72 100 72C86 72 72 80 62 102Z" fill="url(#${u}h)"/><path d="M70 84Q92 60 132 74M76 74Q100 56 128 64M66 94Q84 70 112 66" ${hs}/>`,
         buzz: `<path d="M64 100C62 70 78 60 100 60C122 60 138 70 136 100C130 82 116 74 100 74C84 74 70 82 64 100Z" fill="url(#${u}h)" opacity=".92"/>`,
         long: `<path d="M60 114C58 66 80 52 100 52C120 52 142 66 140 114C134 88 120 70 100 70C88 74 72 86 60 114Z" fill="url(#${u}h)"/><path d="M98 54Q84 66 72 96M104 56Q122 70 132 100" ${hs}/>`,
-        braids: `<path d="M63 102C60 62 140 62 137 102C132 84 118 76 100 76C82 76 68 84 63 102Z" fill="url(#${u}h)"/><g ${hs}>${[80, 92, 104, 116].map((x) => `<path d="M${x} 66q2 14 -4 30"/>`).join("")}</g>`,
+        braids: `<path d="M63 102C60 62 140 62 137 102C132 84 118 76 100 76C82 76 68 84 63 102Z" fill="url(#${u}h)"/><g ${hs}>${[80, 92, 104, 116].map((x) => `<path d="M${x} 66q1.4 6 -2.6 10"/>`).join("")}</g>`,
         pony: `<path d="M63 100C60 66 78 56 100 56C122 56 140 66 137 100C131 84 119 75 100 75C81 75 69 84 63 100Z" fill="url(#${u}h)"/><path d="M96 57Q90 66 84 78M104 57Q114 64 122 76M80 64Q72 76 68 92" stroke="${shade(hc, 1.25)}" stroke-width="1.3" fill="none" opacity=".55"/>`,
         bun: `<circle cx="100" cy="52" r="16" fill="url(#${u}h)"/><path d="M90 46q10-6 20 0" ${hs}/><path d="M63 100C60 68 78 58 100 58C122 58 140 68 137 100C130 84 118 76 100 76C82 76 70 84 63 100Z" fill="url(#${u}h)"/><path d="M74 72Q100 62 126 72" ${hs}/>`,
         fluffy: `<g fill="url(#${u}h)">${Array.from({ length: 11 }, (_, k) => {
@@ -439,7 +445,7 @@
           return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17"/>`;
         }).join(
           "",
-        )}<ellipse cx="100" cy="64" rx="42" ry="24"/><path d="M62 104C62 70 138 70 138 104C126 84 74 84 62 104Z"/></g><g ${hs} opacity=".55">${[76, 90, 104, 118].map((x) => `<path d="M${x} 48q8 10 2 24"/>`).join("")}</g>`,
+        )}<ellipse cx="100" cy="64" rx="42" ry="24"/><path d="M62 104C62 70 138 70 138 104C126 84 74 84 62 104Z"/></g><g stroke="${shade(hc, 1.6)}" stroke-width="1.3" fill="none" opacity=".55">${[76, 90, 104, 118].map((x) => `<path d="M${x} 48q8 10 2 24"/>`).join("")}</g>`,
         liso: `<path d="M100 49C77 49 60 63 59 93C58 112 60 132 62 152L67 152C66 128 67 106 72 92C74 84 78 79 84 77C98 80 116 76 128 82C132 100 134 126 133 152L138 152C140 132 142 112 141 93C140 63 123 49 100 49Z" fill="url(#${u}h)"/><path d="M84 60Q104 64 124 80M76 70Q92 72 106 76M66 100Q64 126 66 148M134 100Q136 126 134 148" ${hs}/>`,
         curly: `<g fill="url(#${u}h)">${Array.from({ length: 12 }, (_, k) => {
           const a = Math.PI * (1.0 + k * 0.09),
@@ -484,6 +490,7 @@
           .join("")}</g><path d="M71.6 70.2L68.8 81M128.4 70.2L131.2 81" stroke="${shade(hc, 0.6)}" stroke-width=".9"/>`,
         slickfade: `<defs><linearGradient id="${u}fd" gradientUnits="userSpaceOnUse" x1="0" y1="74" x2="0" y2="112"><stop offset="0" stop-color="${hc}" stop-opacity=".95"/><stop offset=".55" stop-color="${hc}" stop-opacity=".45"/><stop offset="1" stop-color="${hc}" stop-opacity="0"/></linearGradient><linearGradient id="${u}tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hc, 1.9)}"/><stop offset=".35" stop-color="${hc}"/><stop offset="1" stop-color="${shade(hc, 0.6)}"/></linearGradient></defs><path d="M61.5 106C60 92 62 82 68 74L76 76C71 86 69.5 96 70 110ZM138.5 106C140 92 138 82 132 74L124 76C129 86 130.5 96 130 110Z" fill="url(#${u}fd)"/><path d="M64.5 95C58 62 74 34 100 32.5C126 31 143 60 135.5 95C133.5 84 129.5 76 124.5 71.5C118 66 110 64 104 65L100 68.5L96 65C90 64 82 66 75.5 71.5C70.5 76 66.5 84 64.5 95Z" fill="url(#${u}tp)"/><path d="M73 76Q86 58 100 60.5Q114 58 127 76Q114 65 100 67Q86 65 73 76Z" fill="#fff" opacity=".13"/><g fill="none" stroke-linecap="round"><path d="M70 82Q67 62 84 44M79 74Q80 54 95 40M92 66.5Q94 50 104 38M108 66.5Q110 52 118 42M121 71Q127 58 126 46M129.5 80Q133 68 131 56" stroke="${shade(hc, 0.35)}" stroke-width="1.3" opacity=".7"/><path d="M73 81Q72 58 89 42M85 69Q88 50 100 39M100 67Q103 50 111 40M114 68Q119 54 122 44" stroke="${shade(hc, 3)}" stroke-width=".9" opacity=".35"/><path d="M84 50Q90 42 98 38M104 44Q109 39 114 37M76 62Q78 54 83 48" stroke="#fff" stroke-width="1.8" opacity=".2"/></g><path d="M67.5 90Q67 64 83 45" stroke="${skL}" stroke-width="1.1" fill="none" opacity=".7"/>`,
       }[L.h] || "";
+    s += stHair(L.h, hc);
     if (L.h === "part")
       s += `<path d="M60 122C57 154 56 186 59 216L74 220C70 190 70 156 70 132Z" fill="url(#${u}h)"/><path d="M140 122C143 154 144 186 141 216L126 220C130 190 130 156 130 132Z" fill="url(#${u}h)"/><path d="M64 140Q62 180 66 214M136 140Q138 180 134 214" stroke="${shade(hc, 2.4)}" stroke-width="1" fill="none" opacity=".35"/>`;
     if (A.includes("shades"))
@@ -545,7 +552,8 @@
         santa: `<path d="M63 86C60 56 84 42 106 45C130 49 151 71 158 110L146 106C140 80 124 64 104 62C88 62 74 70 70 86Z" fill="url(#${u}t)"/><path d="M106 45C130 49 151 71 158 110" stroke="#fff" stroke-width="2" fill="none" opacity=".18"/><rect x="57" y="76" width="86" height="15" rx="7.5" fill="#f8f8f6"/><path d="M62 80q38-6 76 0" stroke="#e3e3df" stroke-width="2" fill="none"/><circle cx="154" cy="113" r="9.5" fill="#f8f8f6"/>`,
         chef: `<rect x="66" y="58" width="68" height="30" rx="4" fill="#fbfbfb"/><g fill="#fbfbfb"><circle cx="76" cy="52" r="14"/><circle cx="100" cy="44" r="17"/><circle cx="124" cy="52" r="14"/></g><path d="M66 80h68M84 60v20M100 58v22M116 60v20" stroke="#ddd" stroke-width="1.6"/>`,
       }[L.t] || "");
-    return s + (L.tilt ? "</g>" : "") + `<rect width="200" height="240" fill="url(#${u}v)"/></svg>`;
+    s += L.tilt ? "</g>" : "";
+    return s.slice(0, fig0) + inkFig(s.slice(fig0)) + `<rect width="200" height="240" fill="url(#${u}v)"/></svg>`;
   }
 
   function pic(c) {

@@ -6,7 +6,7 @@
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.8";
+  const APPV = "16.9";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -814,7 +814,7 @@
     let s = `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a36"/><stop offset="1" stop-color="#3c4a80"/></linearGradient><radialGradient id="${u}l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><linearGradient id="${u}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(col, 1.35)}"/><stop offset=".45" stop-color="${col}"/><stop offset="1" stop-color="${shade(col, 0.58)}"/></linearGradient><linearGradient id="${u}bm" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff7c2" stop-opacity=".55"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/></linearGradient></defs>
   <rect width="200" height="240" fill="url(#${u}n)"/><circle cx="40" cy="40" r="14" fill="#f4f1de" opacity=".9"/>
   <g fill="#0f1430" opacity=".9"><path d="M0 150V112h18v-10l9-7 9 7v10h14V92l10-8 10 8v58Z"/><path d="M120 150V104h14V84h6V70h4v14h6v20h16v-8l9-7 9 7v58Z"/></g>
-  <circle cx="172" cy="96" r="30" fill="url(#${u}l)"/><path d="M172 98v62" stroke="#0b0f22" stroke-width="3"/><path d="M164 96h16" stroke="#0b0f22" stroke-width="4" stroke-linecap="round"/>`;
+  <circle data-nk="1" cx="172" cy="96" r="30" fill="url(#${u}l)"/><path d="M172 98v62" stroke="#0b0f22" stroke-width="3"/><path d="M164 96h16" stroke="#0b0f22" stroke-width="4" stroke-linecap="round"/>`;
     s += water
       ? `<rect y="168" width="200" height="72" fill="#1b5b86"/><path d="M0 184q25-6 50 0t50 0 50 0 50 0M0 206q25-6 50 0t50 0 50 0 50 0" stroke="#7cc6e0" stroke-width="2" fill="none" opacity=".5"/>`
       : `<rect y="190" width="200" height="50" fill="#262a35"/><path d="M0 214h200" stroke="#f2c94c" stroke-width="3" stroke-dasharray="16 12"/><rect y="186" width="200" height="5" fill="#4a4f5e"/>`;
@@ -849,7 +849,7 @@
       vespa: () =>
         `${wheel(58, 198, 14)}${wheel(146, 198, 14)}<path d="M40 196Q38 160 70 156H112Q132 156 138 176L150 196Z" fill="url(#${u}p)"/><path d="M62 156Q66 140 92 140H112Q118 140 116 156Z" fill="#6b3e26"/><path d="M128 176L142 112" stroke="url(#${u}p)" stroke-width="12" stroke-linecap="round"/><path d="M130 110H156" stroke="#2d3436" stroke-width="5" stroke-linecap="round"/><circle cx="152" cy="122" r="7" fill="#fff7c2" stroke="#c9ced8" stroke-width="2"/><path d="M44 182H140" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M128 176Q150 172 160 196H138Z" fill="url(#${u}p)"/>`,
     };
-    const beam = !water && !NOB.has(L.body) ? `<path d="M184 170L200 150V200Z" fill="url(#${u}bm)"/>` : "";
+    const beam = !water && !NOB.has(L.body) ? `<path data-nk="1" d="M184 170L200 150V200Z" fill="url(#${u}bm)"/>` : "";
     const shine =
       !water && !NOB.has(L.body)
         ? `<path d="M36 ${L.body === "sport" ? 182 : 172}Q100 ${L.body === "sport" ? 172 : 160} 176 ${L.body === "sport" ? 182 : 172}" stroke="#fff" stroke-width="2.2" opacity=".35" fill="none"/>`
