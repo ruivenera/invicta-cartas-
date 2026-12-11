@@ -177,7 +177,7 @@ def test_quatro_sitios_das_forcas(app):
         app.ev(f"w2Go('fq:{k}')")
         app.page.wait_for_timeout(400)
         assert app.ev("W2.S.ch.filter(c=>c.c&&forceOf(c.c)&&c.k!=='eu').every(c=>forceOf(c.c)==='" + k + "')")
-        assert app.ev("W2.S.ch.filter(c=>(c.k==='fq'||c.k==='ag')&&c.c).length") == app.ev(f"Math.min(fqHave('{k}').length,{'7' if k == 'psi' else '8'})")
+        assert app.ev("W2.S.ch.filter(c=>(c.k==='fq'||c.k==='ag')&&c.c).length") == app.ev(f"Math.min(fqHave('{k}').length,{'7' if k == 'psi' else '10' if k == 'army' else '8'})")
         app.ev("w2Close()")
     # na polícia, cada força tem o botão para entrar no seu sítio
     app.ev("rosterUI()")

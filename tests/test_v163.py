@@ -253,5 +253,6 @@ def test_entradas_dos_cenarios_nos_ecras(app):
     app.ev("const S=gqS();S.w=S.w||{};S.w.R=3;qgOpen('R')")
     assert app.ev("!!document.querySelector('#qgBox [data-w2go=\"qg:R\"]')")
     app.ev("$('dQG').close();D.filter(c=>leiAg(c)).slice(0,3).forEach(c=>cnt[c.i]=1);go('policia');psSet('ops')")
-    assert app.ev("!!document.querySelector('#opBox [data-w2go=esq]')")
+    # 16.8: na Polícia há as quatro entradas (PSI, GNI, PJI e Exército)
+    assert app.ev("document.querySelectorAll('#opBox [data-w2go^=\"fq:\"]').length") == 4
     assert app.errors == []

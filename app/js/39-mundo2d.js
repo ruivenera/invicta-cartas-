@@ -140,6 +140,7 @@
     if (k === "qg") return w2Qg(i, de);
     if (k === "esq") return w2Esq(de);
     if (k === "fq") return i === "psi" ? w2Esq(de) : w2Fq(i, de);
+    if (k === "gar") return w2Gar(i, de);
     return k === "cave" ? w2Cave(i, de) : k === "neg" ? w2Neg(i, de) : w2Biz(i, de);
   }
   function w2Load(k, i, de) {

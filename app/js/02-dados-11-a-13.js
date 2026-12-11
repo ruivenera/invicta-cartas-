@@ -758,3 +758,19 @@
     const nb = D.filter((c) => c.kind === "brand").length;
     F.brand.d = `Os ${nb} negócios da Invicta, do Porto a Esmoriz. Com a carta, podes comprar o negócio no mapa e recolher o rendimento. O primeiro negócio que te sair fica teu sem pagar.`;
   }
+  /* ================= Invicta 16.8: o Exército passa a ter dez cartas ================= */
+  /* Acrescentadas sempre no fim, para os números das cartas que já estão guardadas não mudarem. */
+  {
+    const X = (nm, nk, r, role, bio, st, pl, lk, fem) => {
+      const i = D.length;
+      D.push({ i, no: String(i + 1).padStart(2, "0"), nm, nk, f: "L", r, role, bio, st, pl, br: "🪖 Exército", lk: Object.assign({ o: "#4b5320", m: "flat", t: "beret", tc: "#3f4a1e", pol: "army" }, lk) });
+      if (fem) FEM12.push(nm);
+    };
+    X("Cabo Rebelo", "O Rádio", "Comum", "Cabo de transmissões do Exército", "Ouve todas as frequências da Invicta a partir da Serra do Pilar. Já apanhou o Bruno a encomendar francesinhas pelo rádio da polícia.", [8, 4, 5, 6], "Gaia", { s: 1, h: "buzz", hc: "#3b2414", a: ["glasses"] });
+    X("Soldado Pinto", "O Recruta", "Comum", "Soldado recruta", "Chegou ao quartel na semana passada e já faz a cama em trinta segundos. Ainda não sabe onde fica a Ribeira.", [4, 8, 6, 5], "Gaia", { s: 2, h: "buzz", hc: "#141414", m: "grin" });
+    X("Sargento Beatriz Lobo", "A Instrutora", "Rara", "Sargento instrutora da parada", "Põe os recrutas a correr à volta do mosteiro da Serra do Pilar às seis da manhã. Diz que a Família Venera não aguentava uma semana.", [6, 9, 6, 5], "Gaia", { s: 0, h: "bun", hc: "#5a3b22", a: ["badge"] }, 1);
+    X("Cabo Fonseca", "O Mecânico", "Rara", "Mecânico das viaturas militares", "Mantém o blindado a trabalhar com peças de um Toióta. Reconhece cada carrinha da Invicta só pelo barulho do motor.", [8, 7, 8, 3], "Campanhã", { s: 1, h: "short", hc: "#3b2414", b: "stub", m: "smirk", t: "cap" });
+    X("Tenente Gonçalo Leal", "Comandos", "Épica", "Tenente dos Comandos", "Desceu do helicóptero para o telhado da Alfândega sem desarrumar a boina. Quando ele chega, os golpes acabam.", [7, 10, 7, 5], "Ribeira", { s: 2, h: "buzz", hc: "#141414", o: "#3d4a24", tc: "#7a1c1c", a: ["shades"] });
+    X("Capitã Joana Vilar", "A Engenheira", "Épica", "Capitã de engenharia militar", "Montou uma ponte flutuante no Douro em duas horas, só para treinar. Sabe onde fica cada cofre da Baixa por causa das plantas dos edifícios.", [10, 6, 6, 7], "Gaia", { s: 0, h: "pony", hc: "#141414", m: "smile", a: ["glasses"] }, 1);
+    X("General Sá Pinheiro", "O General", "Lendária", "General do Exército no Norte", "Do gabinete na Serra do Pilar vê o Porto inteiro. Diz que as seis estrelas são um exercício. Para ele.", [10, 7, 6, 9], "Gaia", { s: 1, h: "slick", hc: "#d9d9d9", b: "must", o: "#3d4a24", t: "capt", tc: "#3d4a24", a: ["badge"] });
+  }

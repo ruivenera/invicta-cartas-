@@ -117,7 +117,7 @@
       w2WV(S, 3, 8, 11, { gap: [9] });
       w2WH(S, 8, 0, 2, { lb: "GARAGEM" });
       w2FZ(S, 0, 8, 2, 11, "cimento", "#8f9298", "#83868c");
-      A({ x: 0, y: 9, w: 2, h: 2, dr: w2dCarro, c1: "#2e6b3f", nm: "Jipe da GNI", fala: "Sobe a serra sem pedir licença." });
+      A({ x: 0, y: 9, w: 2, h: 2, dr: w2dPortao, lb: "FROTA", ac: "gar", nm: "Portão da garagem", fala: "A frota da GNI está lá dentro.", at: [[2, 9], [2, 10]] });
       A({ x: 0, y: 8, hz: 18, dr: w2dCx, c1: "#c0392b", c2: "#7a2418", ic: ["🚧"], nm: "Cones e barreiras", fala: "Uma operação stop monta-se em três minutos." });
       /* canil */
       w2WV(S, 7, 8, 11, { gap: [9] });
@@ -236,14 +236,21 @@
       w2WV(S, 7, 8, 11, { gap: [9] });
       w2WH(S, 8, 7, 9, { lb: "VIATURAS" });
       w2FZ(S, 7, 8, 9, 11, "cimento", "#8f9298", "#83868c");
-      A({ x: 8, y: 9, w: 2, h: 2, dr: w2dCarro, c1: "#4b5320", nm: "Viatura militar", fala: "Blindada, verde e sem pressa." });
+      A({ x: 8, y: 9, w: 2, h: 2, dr: w2dPortao, lb: "FROTA", ac: "gar", nm: "Portão da garagem e heliporto", fala: "O blindado e o helicóptero estão lá fora.", at: [[7, 9], [7, 10]] });
       S.wall.push({ t: "icone", x: 8, w: 2, ic: "🚁" });
       A({ x: 0, y: 4, w: 2, h: 1, hz: 15, dr: w2dCx, c1: "#6b4a2b", c2: "#4a321c", ic: ["🍽️", "☕"], nm: "Refeitório", fala: "Feijoada à quinta-feira." });
       A({ x: 8, y: 5, w: 2, h: 1, hz: 12, dr: w2dCx, c1: "#4a4f58", c2: "#2b2f36", ic: ["🏋️"], nm: "Ginásio", fala: "Cem flexões antes do pequeno-almoço." });
       spots = [
         [1, 2, 3, [0, 2, 2, 2]],
         [5, 1, 3, [3, 1, 6, 1]],
+        [3, 5, 2, [3, 4, 3, 7]],
+        [6, 6, 1, [6, 4, 6, 7]],
         [8, 8, 0, [7, 8, 9, 8]],
+        [1, 5, 0, [0, 5, 2, 6]],
+        [8, 6, 0, [7, 6, 9, 7]],
+        [9, 1, 2, [8, 1, 9, 1]],
+        [1, 10, 1, [0, 10, 2, 10]],
+        [5, 3, 0, [4, 2, 6, 3]],
       ];
       lamps = [
         [1, 1],
@@ -255,8 +262,8 @@
         [8, 9],
       ];
       fqPeople(S, k, spots);
-      /* soldados a marchar na parada (não são cartas: são os recrutas) */
-      [3, 6].forEach((x, q) => S.ch.push(w2Ch({ k: "rc", x, y: 6, d: 0, hx: x, hy: 6, hd: 0, lk: uni(90 + q * 7), nm: "Recruta", ro: "Instrução na parada", ai: w2AiStaff, zone: [3, 4, 6, 7] })));
+      /* soldados a marchar na parada (não são cartas: são os recrutas), enquanto houver poucas cartas */
+      (fqHave(k).length < 6 ? [4, 5] : []).forEach((x, q) => S.ch.push(w2Ch({ k: "rc", x, y: 6, d: 0, hx: x, hy: 6, hd: 0, lk: uni(90 + q * 7), nm: "Recruta", ro: "Instrução na parada", ai: w2AiStaff, zone: [3, 4, 6, 7] })));
     }
     lamps.forEach(([x, y]) => w2Lamp(S, x, y, 110, k === "pji" ? "255,236,200" : "245,245,235"));
     let me;
@@ -285,7 +292,7 @@
       h = fqHave(k).length;
     return `<div class="w2ph"><span class="w2pe" style="--bc:${f.col}">${fqEmo(k)}</span><div><b>${esc(fqDefs()[k].n)}</b><small>${esc(f.full)} · 🃏 ${h} de ${L.length} cartas descobertas</small></div></div>
 ${h ? "" : `<p class="w2hint">Ainda não descobriste ninguém daqui. Abre pacotes: as cartas da ${esc(f.n)} que te saírem passam a andar por aqui.</p>`}
-${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` : ""}${fqListHTML(k, 1)}`;
+${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` : ""}${fqListHTML(k, 1)}${vkHomeBtn(k)}`;
   }
   function fqInfoCard(o) {
     const c = o.c,
@@ -314,6 +321,7 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
       );
       return w2Info(o);
     }
+    if (o.ac === "gar") return vkGo(k);
     if (o.k === "cao") {
       w2Say(o, "Au! Au!", 1.6);
       return w2Info(o);
@@ -328,8 +336,19 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
   }
   function w2BtnFq(S, a) {
     if (a.startsWith("carta:")) return fqView(+a.slice(6));
+    if (a === "gar") return vkGo(S.fq);
   }
   function fqView(i) {
     if (!D[i] || !cnt[i]) return;
     view(i);
+  }
+  /* 16.8: na Polícia, as quatro entradas em vez de uma só "esquadra" */
+  function fqGridHTML() {
+    const F = fqDefs();
+    return `<div class="fqgrid" aria-label="Entrar nos sítios das forças">${fqKeys()
+      .map(
+        (k) =>
+          `<button class="fqtile" data-w2go="fq:${k}" style="--fc:${POLF[k].col}"><em>${fqEmo(k)}</em><b>${esc(F[k].n)}</b><small>📍 ${esc(F[k].sub)}</small><small>🃏 ${fqHave(k).length} de ${fqCards(k).length} cartas${k === "psi" && leiOn() ? " · casos" : ""}</small></button>`,
+      )
+      .join("")}</div>`;
   }

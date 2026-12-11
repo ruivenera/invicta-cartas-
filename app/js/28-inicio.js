@@ -90,7 +90,7 @@
     if (PB.day.n < DAY_MAX) add(50, "⚡", "Fazer uma atividade da Rotina", `${PB.day.n} de ${DAY_MAX} pacotes ganhos hoje`, 'data-td="rotina"');
     if (gk < 0 || hxLeft()) {
       const rp = Math.max(0, HXR - hxRep().length);
-      if (rp && GO.some((g) => done[g.id]) && !hxLeft(true)) add(40, "🔁", "Repetir um golpe", `Restam ${rp} esta semana · ganha estrelas ⭐`, 'data-td="golpe"');
+      if (rp && GO.some((g) => done[g.id]) && !hxLeft(true)) add(40, "🔁", "Repetir um golpe", `Restam ${rp} hoje · ganha estrelas ⭐`, 'data-td="golpe"');
     }
     return L.sort((a, b) => b.pr - a.pr).slice(0, 4);
   }
@@ -119,7 +119,7 @@
       "colecao:album": "🎴 Todas as cartas. Toca numa para a ver, melhorar e equipar.",
       "colecao:bairros": "🗺️ Cada carta é de uma zona. Junta as de um bairro para ganhares medalhas e bónus.",
       "colecao:com": "💬 O bairro comenta os golpes e aparecem candidatos à equipa.",
-      "golpes:golpes": "🎯 Escolhe um golpe, vê a equipa e a % de sucesso. Um golpe novo por semana e 3 repetições. Cada golpe dá até 3 ⭐.",
+      "golpes:golpes": "🎯 Escolhe um golpe, vê a equipa e a % de sucesso. Todos os dias: um golpe novo e 3 repetições. Cada golpe dá até 3 ⭐.",
       "golpes:plan": "📋 Escolhe quem entra em cada papel, o equipamento e as táticas antes do golpe.",
       "golpes:gym": "🏋️ As cartas treinam em tempo real e ganham +1 para sempre numa estatística.",
       "golpes:equipa": "👥 A Velha Guarda, as equipas guardadas (até 8 pessoas) e os laços entre cartas.",

@@ -119,7 +119,7 @@ def test_escola_todos_os_minijogos_abrem(app):
     assert app.errors == []
 
 
-def test_golpes_novos_e_repetidos_por_semana(app):
+def test_golpes_novos_e_repetidos_por_dia(app):
     app.open(NOVO)
     app.ev("D.forEach((c,i)=>{if(i%2===0)cnt[c.i]=1});done.g1=true;ST.hx=Date.now()-864e5;save()")
     for _ in range(3):
@@ -159,10 +159,9 @@ def test_filtros_da_colecao_e_favoritas(app):
     assert app.page.inner_text("[data-asrch]") == "🔎 2"
     app.ev("afClear()")
     assert app.ev("document.querySelectorAll('#album .card').length") == app.ev("D.length")
+    # 16.8: as cartas já não têm favorita nem "pôr retrato"
     app.ev("view(4)")
-    app.page.click("#favB")
-    assert app.ev("favHas(4)")
+    assert not app.page.is_visible("#favB") and not app.page.is_visible("#phB")
     app.ev("$('dView').close()")
-    app.page.click("[data-afx='fav']")
-    assert app.ev("[...document.querySelectorAll('#album .card')].map(b=>+b.dataset.i)") == [4]
+    assert app.ev("!document.querySelector(\"[data-afx='fav']\") && !document.querySelector(\"[data-afx='ph']\")")
     assert app.errors == []

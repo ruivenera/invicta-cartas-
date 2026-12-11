@@ -81,7 +81,7 @@
   }
   function albumCard(c) {
     const h = front(c, packs && !cnt[c.i] ? "no" : "");
-    return favHas(c.i) ? h.replace(/<\/button>$/, `<i class="favh" aria-label="Favorita">❤️</i></button>`) : h;
+    return h; /* 16.8: sem favoritas */
   }
   function albumFill(el) {
     if (!el.isConnected || !el.classList.contains("ph")) return;

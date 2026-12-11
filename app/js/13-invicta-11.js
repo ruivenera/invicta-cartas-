@@ -1,14 +1,21 @@
   /* ================= Invicta 11 ================= */
-  /* --- golpe semanal: a polícia anda à procura --- */
-  /* golpes novos: 1 por semana; golpes repetidos: 3 por semana, com contagem à parte */
+  /* --- golpes diários (16.8): a contagem recomeça todos os dias à meia-noite --- */
+  /* golpes novos: 1 por dia; golpes repetidos: 3 por dia, com contagem à parte */
+  function hxDay0() {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+  function hxDay1() {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+  }
   function hxRep() {
-    const now = Date.now();
-    return (ST.hr || []).filter((t) => t > now - 7 * 864e5).sort((a, b) => a - b);
+    const t0 = hxDay0();
+    return (ST.hr || []).filter((t) => t >= t0).sort((a, b) => a - b);
   }
   function hxNext(rep) {
-    if (!rep) return (ST.hx || 0) + 7 * 864e5;
-    const l = hxRep();
-    return l.length < HXR ? 0 : l[l.length - HXR] + 7 * 864e5;
+    if (!rep) return (ST.hx || 0) >= hxDay0() ? hxDay1() : 0;
+    return hxRep().length < HXR ? 0 : hxDay1();
   }
   function hxLeft(rep) {
     return Math.max(0, hxNext(rep) - Date.now());
@@ -34,8 +41,8 @@
     sfx("click");
     toast(
       rep
-        ? `🚨 Já repetiram ${HXR} golpes esta semana e a polícia está atenta. A próxima repetição só é possível ${hxWhen(true)} (daqui a ${hxShort(true)}).`
-        : `🚨 Não podem fazer um golpe novo ainda. Há muita polícia à vossa procura. O próximo golpe novo só é possível ${hxWhen()} (daqui a ${hxShort()}). Os golpes já feitos podem repetir-se ${HXR} vezes por semana.`,
+        ? `🚨 Já repetiram ${HXR} golpes hoje e a polícia está atenta. Amanhã há mais (daqui a ${hxShort(true)}).`
+        : `🚨 Já fizeram o golpe novo de hoje. Há polícia à vossa procura: o próximo golpe novo é amanhã (daqui a ${hxShort()}). Hoje ainda podem repetir golpes já feitos, até ${HXR} vezes.`,
     );
   }
   function hxBanner() {
@@ -43,8 +50,8 @@
       rl = hxLeft(true),
       rn = Math.max(0, HXR - hxRep().length);
     const nw = nl ? `🚨 Golpe novo daqui a ${hxShort()}` : "🟢 Golpe novo disponível",
-      rp = rl ? `🔁 Repetições daqui a ${hxShort(true)}` : `🔁 ${rn} repetiç${rn === 1 ? "ão" : "ões"} esta semana`;
-    return `<div class="hxb ${nl ? "" : "ok"}"><em>${nl ? "🚨" : "🟢"}</em><div><strong>${nw} · ${rp}</strong><small>1 golpe novo por semana e até ${HXR} repetições de golpes já feitos, cada um com a sua contagem.${nl ? ` Próximo golpe novo: ${esc(hxWhen())}.` : " Escolham bem o golpe novo."}</small></div></div>`;
+      rp = rl ? `🔁 Repetições daqui a ${hxShort(true)}` : `🔁 ${rn} repetiç${rn === 1 ? "ão" : "ões"} hoje`;
+    return `<div class="hxb ${nl ? "" : "ok"}"><em>${nl ? "🚨" : "🟢"}</em><div><strong>${nw} · ${rp}</strong><small>Todos os dias: 1 golpe novo e até ${HXR} repetições de golpes já feitos. A contagem recomeça à meia-noite.${nl ? " O próximo golpe novo é amanhã." : " Escolham bem o golpe novo de hoje."}</small></div></div>`;
   }
   /* --- atualizar só o que mudou (evita saltos no ecrã) --- */
   function patchKids(a, b) {

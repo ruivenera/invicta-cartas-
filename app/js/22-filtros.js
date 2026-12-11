@@ -7,7 +7,7 @@
         v = JSON.parse(localStorage.getItem("invictaFiltros") || "null");
       } catch (e) {}
       v = v && typeof v === "object" ? v : {};
-      afGet.v = { r: Array.isArray(v.r) ? v.r : [], k: Array.isArray(v.k) ? v.k : [], x: Array.isArray(v.x) ? v.x : [], z: typeof v.z === "string" ? v.z : "" };
+      afGet.v = { r: Array.isArray(v.r) ? v.r : [], k: Array.isArray(v.k) ? v.k : [], x: Array.isArray(v.x) ? v.x.filter((k) => k !== "fav" && k !== "ph") : [], z: typeof v.z === "string" ? v.z : "" };
     }
     return afGet.v;
   }
@@ -51,14 +51,12 @@
   }
   function afXs() {
     return [
-      ["fav", "❤️ Favoritas", (c) => favHas(c.i)],
       ["dup", "🔁 Repetidas", (c) => (cnt[c.i] || 0) >= 2],
       ["troca", "🔄 Para trocar", (c) => (cnt[c.i] || 0) >= 2 && famTradable(c)],
       ["up", "⬆️ Melhoradas", (c) => !!cnt[c.i] && lvl(c) > 1],
       ["holo", "🌈 Holográficas", (c) => !!c.holo],
       ["t1", "🏆 Temporada 1", (c) => !!c.t1],
       ["natal", "🎄 Natal", (c) => c.ed === "natal"],
-      ["ph", "📷 Com retrato", (c) => PH.has(c.i)],
     ];
   }
   function afZones() {

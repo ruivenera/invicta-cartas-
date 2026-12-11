@@ -18551,3 +18551,49 @@ button.hxcur {
 .gpnx .gpbt {
   grid-template-columns: 1fr 1fr;
 }
+/* 16.8: as cartas já não têm "favorita" nem "pôr retrato" (o "tirar retrato" fica para quem já tinha um) */
+#favB,
+#phB {
+  display: none !important;
+}
+/* 16.8: as quatro entradas da Polícia */
+.fqgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.fqtile {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--fc) 60%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fc) 22%, var(--panel)), var(--panel));
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.fqtile em {
+  font-style: normal;
+  font-size: 24px;
+}
+.fqtile b {
+  font-size: 14px;
+  line-height: 1.15;
+}
+.fqtile small {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.w2gar {
+  display: grid;
+  gap: 1px;
+}
+.w2gar small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
