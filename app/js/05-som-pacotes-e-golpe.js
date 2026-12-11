@@ -120,7 +120,7 @@
   function sndBtn() {
     const b = $("sndBtn");
     if (b) {
-      b.textContent = sndOn ? "🔊" : "🔇";
+      b.innerHTML = ico(sndOn ? "som" : "semsom");
       b.setAttribute("aria-label", sndOn ? "Som ligado" : "Som desligado");
       b.setAttribute("aria-pressed", sndOn);
     }

@@ -191,7 +191,7 @@
     const L = MS.l.slice().sort((a, b) => (a.c ? 1 : 0) - (b.c ? 1 : 0)),
       left = 7 - ((new Date().getDay() + 6) % 7),
       done = MS.l.filter((m) => m.c || m.p >= m.n).length;
-    return `<button class="hxc hxmi" data-hx="mis"><span class="hxch"><em>📋</em><b>Missões da semana</b><i>›</i></span><span class="hxml">${L.slice(0, 3)
+    return `<button class="hxc hxmi" data-hx="mis"><span class="hxch"><em>${ico("missoes")}</em><b>Missões da semana</b><i>›</i></span><span class="hxml">${L.slice(0, 3)
       .map((m) => {
         const ok = m.c || m.p >= m.n;
         return `<span class="hxmr ${ok ? "ok" : ""}"><i>${ok ? "✓" : ""}</i><span>${esc(MISP[m.k].t(m.n, m.z))}</span><b>+${eur(m.rw)}</b></span>`;
@@ -204,7 +204,7 @@
       nx = f ? null : fsNext(),
       e = f || nx;
     if (!e) return "";
-    return `<button class="hxc hxev" data-hx="fs"><span class="hxch"><em>📅</em><b>${f ? "Festa a decorrer" : "Próxima festa"}</b></span><span class="hxei">${hxFestSVG(e)}<span class="hxen"><b>${e.e} ${esc(e.n)}</b><span class="hxct">🕑 ${f ? "acaba em " + hxTempo(f.b - now) : "começa em " + hxTempo(e.a - now)}</span></span></span></button>`;
+    return `<button class="hxc hxev" data-hx="fs"><span class="hxch"><em>${ico("festa")}</em><b>${f ? "Festa a decorrer" : "Próxima festa"}</b></span><span class="hxei">${hxFestSVG(e)}<span class="hxen"><b>${e.e} ${esc(e.n)}</b><span class="hxct">🕑 ${f ? "acaba em " + hxTempo(f.b - now) : "começa em " + hxTempo(e.a - now)}</span></span></span></button>`;
   }
   /* ---------- desenhar ---------- */
   function hxInit() {
@@ -250,4 +250,41 @@
     $("hxCp").style.width = Math.max(p, own ? 2 : 0) + "%";
     $("hxCpt").textContent = p + "%";
     $("hxNb").textContent = `${BIZ.filter((c) => biz[c.i]).length} / ${BIZ.length}`;
+  }
+  /* ---------- ícones de traço (dourados no Início, na barra de baixo e nos botões do topo) ---------- */
+  function icoD() {
+    return {
+      casa: '<path d="M3 10.6L12 3.2l9 7.4"/><path d="M5.2 9v11h4.9v-5.8h3.8V20h4.9V9"/>',
+      cartas: '<rect x="3.6" y="5.2" width="10.6" height="14.6" rx="2" transform="rotate(-11 8.9 12.5)"/><rect x="9.6" y="4.2" width="10.6" height="14.6" rx="2" transform="rotate(8 14.9 11.5)"/><path d="M14.9 9.2l1.7 2.3-1.7 2.3-1.7-2.3z"/>',
+      golpes: '<circle cx="10.5" cy="13.5" r="7.5"/><circle cx="10.5" cy="13.5" r="4"/><circle cx="10.5" cy="13.5" r="1" fill="currentColor"/><path d="M10.5 13.5L19 5"/><path d="M16.6 3.6L19 5l1.4 2.4"/>',
+      policia: '<path d="M12 2.8l7.4 3v5.4c0 4.9-3.1 8.6-7.4 10.2-4.3-1.6-7.4-5.3-7.4-10.2V5.8z"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>',
+      loja2: '<path d="M3.2 9.2L4.8 4h14.4l1.6 5.2"/><path d="M3.2 9.2a2.2 2.2 0 0 0 4.4 0a2.2 2.2 0 0 0 4.4 0a2.2 2.2 0 0 0 4.4 0a2.2 2.2 0 0 0 4.4 0"/><path d="M4.8 11.6V20h14.4v-8.4"/><path d="M10 20v-4.8h4V20"/>',
+      mapa: '<path d="M12 20.6s-6.2-5.6-6.2-10.6a6.2 6.2 0 0 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="10" r="2.3"/><path d="M6.5 21h11"/>',
+      carrinho: '<path d="M2.8 4h2.6l2.3 10.6h10.4l2.1-7.6H6.3"/><circle cx="9.3" cy="19" r="1.5"/><circle cx="16.8" cy="19" r="1.5"/>',
+      calendario: '<rect x="3.6" y="5.2" width="16.8" height="15" rx="2.6"/><path d="M3.6 10h16.8M8.2 3v4.2M15.8 3v4.2"/><path d="M8 14h2.4M13.6 14H16M8 17.2h2.4"/>',
+      raio: '<path d="M13.4 2.6L5.4 13.4h6l-1.2 8 8.4-11.2h-6z"/>',
+      familia: '<circle cx="8.6" cy="8" r="3"/><circle cx="16.6" cy="9.2" r="2.4"/><path d="M3.2 20c.6-4 2.8-6 5.4-6s4.8 2 5.4 6"/><path d="M14.6 14.4c2.6-.6 5.4 1 6 5"/>',
+      trofeu: '<path d="M7.2 4h9.6v5a4.8 4.8 0 0 1-9.6 0z"/><path d="M7.2 6H4.2c0 3 1.6 4.6 3.6 4.6M16.8 6h3c0 3-1.6 4.6-3.6 4.6"/><path d="M12 13.8v3.2M8.6 20.6h6.8M9.6 17h4.8v3.6H9.6z"/>',
+      livro: '<path d="M12 6.6C10 5 7 4.6 3.4 5v13.2c3.6-.5 6.6 0 8.6 1.6 2-1.6 5-2.1 8.6-1.6V5C17 4.6 14 5 12 6.6z"/><path d="M12 6.6v13.2"/>',
+      engrenagem: '<path d="M18.7 10L21 10.3v3.4l-2.3.3-.5 1.3 1.4 1.9-2.4 2.4-1.9-1.4-1.3.5-.3 2.3h-3.4l-.3-2.3-1.3-.5-1.9 1.4-2.4-2.4 1.4-1.9-.5-1.3L3 13.7v-3.4l2.3-.3.5-1.3-1.4-1.9 2.4-2.4 1.9 1.4 1.3-.5.3-2.3h3.4l.3 2.3 1.3.5 1.9-1.4 2.4 2.4-1.4 1.9z"/><circle cx="12" cy="12" r="3.1"/>',
+      telemovel: '<rect x="6.8" y="2.6" width="10.4" height="18.8" rx="2.6"/><path d="M10.4 18.4h3.2M10.6 5.2h2.8"/>',
+      som: '<path d="M4 9.4h3.6L12.2 5.6v12.8l-4.6-3.8H4z"/><path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2"/>',
+      semsom: '<path d="M4 9.4h3.6L12.2 5.6v12.8l-4.6-3.8H4z"/><path d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/>',
+      missoes: '<path d="M9 3.6h6v3H9z"/><path d="M7.2 5H5.4v15.6h13.2V5h-1.8"/><path d="M8 11.2l1.4 1.4 2.4-2.6M8 16.2l1.4 1.4 2.4-2.6M14.2 11.6h2.6M14.2 16.6h2.6"/>',
+      festa: '<rect x="3.6" y="5.2" width="16.8" height="15" rx="2.6"/><path d="M3.6 10h16.8M8.2 3v4.2M15.8 3v4.2"/><path d="M12 11.8l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"/>',
+      moedas: '<ellipse cx="9.4" cy="7" rx="5.4" ry="2.4"/><path d="M4 7v3.6c0 1.3 2.4 2.4 5.4 2.4s5.4-1.1 5.4-2.4V7"/><path d="M9.2 14.8v2.8c0 1.3 2.4 2.4 5.4 2.4s5.4-1.1 5.4-2.4v-4.8c0-1.3-2.4-2.4-5.4-2.4-.8 0-1.6.1-2.2.2"/><path d="M9.2 15.2c0 1.3 2.4 2.4 5.4 2.4s5.4-1.1 5.4-2.4"/>',
+      pasta: '<rect x="3" y="7.4" width="18" height="12.6" rx="2.2"/><path d="M9 7.4V5.4h6v2M3 12.6h18M10.6 12.6v1.8h2.8v-1.8"/>',
+    };
+  }
+  function ico(n, cls) {
+    const p = icoD()[n];
+    return p ? `<svg class="ico${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : "";
+  }
+  /* troca os emojis marcados com data-ico pelos ícones de traço */
+  function icoFill() {
+    document.querySelectorAll("[data-ico]").forEach((el) => {
+      if (el.dataset.icoOk) return;
+      el.dataset.icoOk = 1;
+      el.innerHTML = ico(el.dataset.ico);
+    });
   }

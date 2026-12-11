@@ -68,3 +68,24 @@ def test_os_cartoes_levam_aos_sitios(app):
     app.page.wait_for_timeout(500)
     assert app.ev("ISUB") == "hoje"
     assert app.errors == []
+
+
+def test_azul_em_toda_a_aba_e_icones_de_traco(app):
+    _inicio(app)
+    # o fundo azul-noite continua por baixo do topo, até ao fim da aba
+    assert app.ev("getComputedStyle(document.body).backgroundColor") == "rgb(12, 18, 48)"
+    app.ev("siSet('cfg')")
+    assert app.ev("getComputedStyle(document.body).backgroundColor") == "rgb(12, 18, 48)"
+    # noutras abas volta o fundo de sempre
+    app.ev("go('colecao')")
+    app.page.wait_for_timeout(200)
+    assert app.ev("getComputedStyle(document.body).backgroundColor") != "rgb(12, 18, 48)"
+    app.ev("go('inicio')")
+    # ícones de traço na barra de baixo, no menu do Início e nos botões do topo
+    assert app.ev("document.querySelectorAll('#tabs a > span > svg.ico').length") == 7
+    assert app.ev("document.querySelectorAll('.isub .gsw button > span > svg.ico').length") == 6
+    for b in ("cfgBtn", "phoneBtn", "sndBtn"):
+        assert app.ev(f"!!$('{b}').querySelector('svg.ico')"), b
+    # o botão do som troca de ícone
+    app.page.click("#sndBtn")
+    assert app.ev("$('sndBtn').innerHTML.includes('M16 9.6') || $('sndBtn').innerHTML.includes('M15.6 9')")

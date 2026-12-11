@@ -351,6 +351,7 @@
   ach();
   ficha();
   dailyBtn();
+  icoFill();
   sndBtn();
   route();
   try {

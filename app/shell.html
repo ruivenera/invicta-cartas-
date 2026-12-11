@@ -29,7 +29,7 @@
 <body>
 <div id="opening" class="opening" hidden aria-label="Abertura da Invicta"><svg class="opstars" id="opStars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="opsky" id="opSky" viewBox="0 0 400 300" aria-hidden="true"></svg><div class="opbeam l"></div><div class="opbeam r"></div><div class="opin"><div class="oplogo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#141a3a" stroke="#ffd38a" stroke-width="3"/><path d="M12 44C16 24 48 24 52 44" fill="none" stroke="#ffd38a" stroke-width="3.2"/><path d="M10 44H54M20 44V34M32 44V27M44 44V34" stroke="#ffd38a" stroke-width="2.4"/><path d="M8 50Q20 46 32 50T56 50" stroke="#5aa9e6" stroke-width="2.4" fill="none"/></svg></div><h1 class="optit" aria-label="Invicta"><span>I</span><span>N</span><span>V</span><span>I</span><span>C</span><span>T</span><span>A</span></h1><p class="opsub">Cartas colecionáveis · Porto</p><div class="opvw"><div class="opvault"><div class="opreels" id="opReels"></div></div><div class="opcards"><i></i><i></i><i></i></div></div><p class="opmsg" id="opMsg" aria-live="polite">Para os três rolos e abre o cofre da Invicta.</p><button class="opbtn" id="opBtn">🎰 Parar o rolo 1</button><p class="opstat" id="opStat"></p></div><button class="opskip" id="opSkip">Saltar ⏭</button></div>
 
-<nav class="tabs" id="tabs" aria-label="Secções"><a href="#inicio" data-t="inicio"><span>🏠</span>Início</a><a href="#colecao" data-t="colecao"><span>🎴</span>Coleção</a><a href="#golpes" data-t="golpes"><span>🎯</span>Golpes</a><a href="#policia" data-t="policia"><span>🚓</span>Polícia</a><a href="#negocios" data-t="negocios"><span>🏪</span>Negócios<i class="tbdot" id="negDot" hidden></i></a><a href="#mapa" data-t="mapa"><span>🗺️</span>Mapa</a><a href="#loja" data-t="loja"><span>🛒</span>Loja</a><div class="thud"><b id="tE">0 €</b><b id="tS" class="tsj">0 €</b><b id="tW">☆☆☆☆☆</b></div></nav>
+<nav class="tabs" id="tabs" aria-label="Secções"><a href="#inicio" data-t="inicio"><span data-ico="casa"></span>Início</a><a href="#colecao" data-t="colecao"><span data-ico="cartas"></span>Coleção</a><a href="#golpes" data-t="golpes"><span data-ico="golpes"></span>Golpes</a><a href="#policia" data-t="policia"><span data-ico="policia"></span>Polícia</a><a href="#negocios" data-t="negocios"><span data-ico="loja2"></span>Negócios<i class="tbdot" id="negDot" hidden></i></a><a href="#mapa" data-t="mapa"><span data-ico="mapa"></span>Mapa</a><a href="#loja" data-t="loja"><span data-ico="carrinho"></span>Loja</a><div class="thud"><b id="tE">0 €</b><b id="tS" class="tsj">0 €</b><b id="tW">☆☆☆☆☆</b></div></nav>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="bub" id="bub" role="status"></div>
 <div class="armyb" role="status">🪖 Seis estrelas: o exército está na rua. Os golpes ficam muito mais difíceis até as estrelas baixarem.</div>
@@ -45,7 +45,7 @@
       <div class="hxmo">
         <span class="hxcur" title="Dinheiro limpo"><em class="hxcoin">€</em><b id="hE">0 €</b></span>
         <span class="hxcur sj" title="Dinheiro sujo"><em class="hxnote">€</em><b id="hS">0 €</b></span>
-        <div class="hutil hxut"><button class="hic" id="cfgBtn" aria-label="Definições">⚙️<i class="cfgdot" id="cfgDot" hidden></i></button><button class="hic" id="phoneBtn" aria-label="Telemóvel">📱</button><button class="hic" id="sndBtn" aria-pressed="true" aria-label="Som">🔊</button></div>
+        <div class="hutil hxut"><button class="hic" id="cfgBtn" aria-label="Definições"><span data-ico="engrenagem"></span><i class="cfgdot" id="cfgDot" hidden></i></button><button class="hic" id="phoneBtn" aria-label="Telemóvel"><span data-ico="telemovel"></span></button><button class="hic" id="sndBtn" aria-pressed="true" aria-label="Som">🔊</button></div>
       </div>
     </div>
     <div class="hxlogo"><span id="hxEmb"></span><div class="hxwm"><span id="hxL1"></span><h1>INVICTA</h1><span id="hxL2"></span></div><p>Cartas colecionáveis · Porto</p></div>
@@ -62,10 +62,10 @@
     <button class="hxc hxex" data-hx="mapa"><span class="hxmap" id="hxMap"></span><span class="hxet"><b>Explorar o Porto</b><small>Negócios, golpes, gangues e festas por toda a cidade.</small></span><span class="hxplay"><i>▶</i>Jogar</span></button>
     <div class="hxg">
       <div id="hxMis"></div>
-      <div class="hxc hxco" data-hx="colecao" role="button" tabindex="0"><span class="hxch"><em>🎴</em><b>A minha coleção</b><i>›</i></span><span class="hxfan"><span class="fan" id="fan"></span></span><span class="hxcn"><b id="hN">0</b> / <span id="hT">0</span></span><span class="hxpr"><i class="hxbar thin"><s id="hxCp"></s></i><small id="hxCpt">0%</small></span></div>
+      <div class="hxc hxco" data-hx="colecao" role="button" tabindex="0"><span class="hxch"><em data-ico="cartas"></em><b>A minha coleção</b><i>›</i></span><span class="hxfan"><span class="fan" id="fan"></span></span><span class="hxcn"><b id="hN">0</b> / <span id="hT">0</span></span><span class="hxpr"><i class="hxbar thin"><s id="hxCp"></s></i><small id="hxCpt">0%</small></span></div>
     </div>
     <div class="hxg">
-      <div class="hxc hxim"><button class="hxch" data-hx="negocios"><em>🏪</em><b>O meu império</b><i>›</i></button><span class="hxir"><em>🪙</em><span><small>Rendimento</small><b class="hxgr" id="hInc">0 €/h</b></span></span><span class="hxir"><em>💼</em><span><small>Negócios teus</small><b id="hxNb">0</b></span></span><button class="hxcol" id="hCol"><b id="hPend">0 €</b><small>tocar para recolher</small></button></div>
+      <div class="hxc hxim"><button class="hxch" data-hx="negocios"><em data-ico="loja2"></em><b>O meu império</b><i>›</i></button><span class="hxir"><em data-ico="moedas"></em><span><small>Rendimento</small><b class="hxgr" id="hInc">0 €/h</b></span></span><span class="hxir"><em data-ico="pasta"></em><span><small>Negócios teus</small><b id="hxNb">0</b></span></span><button class="hxcol" id="hCol"><b id="hPend">0 €</b><small>tocar para recolher</small></button></div>
       <div id="hxEv"></div>
     </div>
   </div>
@@ -74,7 +74,7 @@
 
 
 
-<nav class="gsub isub gsub5 gsub6" data-view="inicio" aria-label="Início"><div class="wrap gsw"><button data-is="hoje" aria-pressed="true"><span>📅</span>Hoje</button><button data-is="rotina" aria-pressed="false"><span>⚡</span>Rotina</button><button data-is="fam" aria-pressed="false"><span>👨‍👩‍👧</span>Família</button><button data-is="conq" aria-pressed="false"><span>🏆</span>Conquistas</button><button data-is="historia" aria-pressed="false"><span>📖</span>Guia</button><button data-is="cfg" aria-pressed="false"><span>⚙️</span>Definições</button></div></nav>
+<nav class="gsub isub gsub5 gsub6" data-view="inicio" aria-label="Início"><div class="wrap gsw"><button data-is="hoje" aria-pressed="true"><span data-ico="calendario"></span>Hoje</button><button data-is="rotina" aria-pressed="false"><span data-ico="raio"></span>Rotina</button><button data-is="fam" aria-pressed="false"><span data-ico="familia"></span>Família</button><button data-is="conq" aria-pressed="false"><span data-ico="trofeu"></span>Conquistas</button><button data-is="historia" aria-pressed="false"><span data-ico="livro"></span>Guia</button><button data-is="cfg" aria-pressed="false"><span data-ico="engrenagem"></span>Definições</button></div></nav>
 <section class="rot" id="rotina" data-view="inicio" data-si="rotina"><div class="wrap">
   <div class="roth"><div><h2>⚡ Rotina Venera</h2><p class="lede">Cada pacote aqui vem de uma coisa real: ler, criar, estudar, treinar, trabalhar com foco ou os teus próprios hábitos. Cada atividade dá 1 pacote por dia, até seis, mais prémios pela sequência de dias e pela semana produtiva.</p></div><div class="rinv"><b id="pbN">0</b><span>🎴 por abrir</span><b id="pbG">0</b><span>🏆 dourados</span></div></div>
   <div id="rtimer"></div>
