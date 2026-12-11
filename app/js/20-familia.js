@@ -284,6 +284,7 @@
     famMu.t = setTimeout(() => famSync(true), 4000);
   }
   function famMuCards(got, isNew, shy) {
+    if (admOn()) return; /* testes em modo admin não vão para o mural */
     got.forEach((c, k) => {
       if (shy && shy[k]) famMu("brilho", `tirou ${c.nm} ✨ brilhante.`);
       else if (isNew[k] && (["Lendária", "Mítica", "Secreta"].includes(c.r) || c.holo)) famMu("carta", `abriu a carta ${c.r} ${c.nm}.`);

@@ -564,30 +564,37 @@
     try {
       ptyShop();
     } catch (e) {}
-    const n = PB.n,
+    const inf = admInf(),
+      n = inf ? Infinity : PB.n,
       g = PB.g;
-    $("openBtn").innerHTML = n ? `🎴 Abrir pacote <b class="pkn">${n}</b>` : "🎴 Ganhar pacotes";
+    $("openBtn").innerHTML = inf ? `🎴 Abrir pacote <b class="pkn">∞</b>` : n ? `🎴 Abrir pacote <b class="pkn">${n}</b>` : "🎴 Ganhar pacotes";
     limDay();
-    $("goldBtn").textContent = g ? `🏆 Dourado (${g})` : LIM.gn >= 1 ? "🏆 Dourado · amanhã" : "🏆 Dourado · 2 500 €";
-    $("goldBtn").disabled = !g && (euros < GOLD || LIM.gn >= 1);
+    $("goldBtn").textContent = inf ? "🏆 Dourado · ∞" : g ? `🏆 Dourado (${g})` : LIM.gn >= 1 ? "🏆 Dourado · amanhã" : "🏆 Dourado · 2 500 €";
+    $("goldBtn").disabled = !inf && !g && (euros < GOLD || LIM.gn >= 1);
     if ($("pbN")) {
-      $("pbN").textContent = n;
+      $("pbN").textContent = inf ? "∞" : n;
       $("pbG").textContent = g;
     }
     const np = document.querySelector('[data-pk="normal"]');
     if (np) {
-      np.textContent = n ? `Abrir · tens ${n}` : "Sem pacotes";
+      np.textContent = inf ? "Abrir · ∞" : n ? `Abrir · tens ${n}` : "Sem pacotes";
       np.disabled = !n;
     }
     const gp = document.querySelector('[data-pk="gold"]');
     if (gp) {
-      gp.textContent = g ? `Abrir · tens ${g}` : LIM.gn >= 1 ? "✅ Comprado hoje" : "Abrir · 2 500 €";
-      gp.disabled = !g && (euros < GOLD || LIM.gn >= 1);
+      gp.textContent = inf ? "Abrir · ∞" : g ? `Abrir · tens ${g}` : LIM.gn >= 1 ? "✅ Comprado hoje" : "Abrir · 2 500 €";
+      gp.disabled = !inf && !g && (euros < GOLD || LIM.gn >= 1);
     }
     rotGrid();
   }
   function useNormal() {
     pbDay();
+    /* modo admin: pacotes infinitos */
+    if (admInf()) {
+      openPack(false);
+      pbUI();
+      return;
+    }
     if (PB.n < 1) {
       if ($("dPack").open) $("dPack").close();
       toast("🎴 Não tens pacotes. Ganha mais na ⚡ Rotina: lê, cria, estuda, treina ou faz uma sessão de foco.");
@@ -605,6 +612,11 @@
     pbUI();
   }
   function useGold() {
+    if (admInf()) {
+      openPack(true);
+      pbUI();
+      return;
+    }
     if (PB.g > 0) {
       PB.g--;
       save();

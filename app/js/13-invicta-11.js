@@ -119,6 +119,9 @@
   /* --- definições --- */
   function cfgUI() {
     if (!$("cfgAp")) return;
+    try {
+      admUI();
+    } catch (e) {}
     $("cfgAp").innerHTML = APO.map(
       ([k, e, n, d]) => `<button class="cfgb ${CFG.ap === k ? "on" : ""}" data-cfgap="${k}" aria-pressed="${CFG.ap === k}"><em>${e}</em><b>${n}</b><small>${d}</small></button>`,
     ).join("");

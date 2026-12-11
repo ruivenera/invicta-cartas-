@@ -43,6 +43,7 @@
   }
   function ulOk(k) {
     ulInit();
+    if (admUl()) return true;
     if (ST.ul[k]) return true;
     const u = ulDef()[k];
     if (!u) return true;

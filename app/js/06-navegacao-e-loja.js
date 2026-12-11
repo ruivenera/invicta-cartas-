@@ -352,6 +352,9 @@
   ficha();
   dailyBtn();
   icoFill();
+  admBind();
+  gpBind();
+  admApply();
   sndBtn();
   route();
   try {

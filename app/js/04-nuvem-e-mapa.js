@@ -1505,7 +1505,22 @@
     score.b = null;
     try {
       goScale();
-      gl.innerHTML = goBanner() + prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+      if ($("gpTop")) {
+        $("gpTop").innerHTML = gpTopUI();
+        lzScan($("gpTop"));
+      }
+      /* 16.7: os golpes por desbloquear (menos o próximo) ficam recolhidos */
+      const lk1 = GO.findIndex((g, k) => !unlocked(k)),
+        vis = [],
+        hid = [];
+      GO.forEach((g, k) => (unlocked(k) || k === lk1 ? vis : hid).push(gCard(k)));
+      gl.innerHTML =
+        goBanner() +
+        prBanner() +
+        hxBanner() +
+        insLine() +
+        vis.join("") +
+        (hid.length ? `<details class="gplk"><summary>🔒 Mais ${hid.length} golpes por desbloquear</summary>${hid.join("")}</details>` : "");
     } finally {
       score.m = null;
       score.b = null;

@@ -41,10 +41,10 @@
   <div id="hxDefs"></div>
   <div class="hxw0">
     <div class="hxtop">
-      <button class="hxme" data-hx="golpes" aria-label="A tua ficha"><span class="hxav" id="hxAv"></span><span class="hxid"><b>Rui Venera</b><span class="hxlv"><em id="hxLv">Nv. 1</em><small id="hxRk"></small></span><span class="hxwt" id="hW">☆☆☆☆☆</span></span></button>
+      <button class="hxme" data-hx="golpes" aria-label="A tua ficha"><span class="hxav" id="hxAv"></span><span class="hxid"><b>Rui Venera <em class="hxadm" id="hxAdm" hidden>🛠️ Admin</em></b><span class="hxlv"><em id="hxLv">Nv. 1</em><small id="hxRk"></small></span><span class="hxwt" id="hW">☆☆☆☆☆</span></span></button>
       <div class="hxmo">
-        <span class="hxcur" title="Dinheiro limpo"><em class="hxcoin">€</em><b id="hE">0 €</b></span>
-        <span class="hxcur sj" title="Dinheiro sujo"><em class="hxnote">€</em><b id="hS">0 €</b></span>
+        <span class="hxcur"><em class="hxcoin">€</em><span class="hxcv"><small>Limpo</small><b id="hE">0 €</b></span></span>
+        <button class="hxcur sj" data-hx="sujo" aria-label="Dinheiro sujo: lava-o nos negócios"><em class="hxnote">€</em><span class="hxcv"><small>Sujo</small><b id="hS">0 €</b></span></button>
         <div class="hutil hxut"><button class="hic" id="cfgBtn" aria-label="Definições"><span data-ico="engrenagem"></span><i class="cfgdot" id="cfgDot" hidden></i></button><button class="hic" id="phoneBtn" aria-label="Telemóvel"><span data-ico="telemovel"></span></button><button class="hic" id="sndBtn" aria-pressed="true" aria-label="Som">🔊</button></div>
       </div>
     </div>
@@ -171,6 +171,13 @@
 
 
 <nav class="gsub gsub5" data-view="golpes" aria-label="Golpes"><div class="wrap gsw"><button data-gs="golpes" aria-pressed="true"><span>🎯</span>Golpes</button><button data-gs="plan" aria-pressed="false"><span>📋</span>Plano</button><button data-gs="gym" aria-pressed="false"><span>🏋️</span>Ginásio</button><button data-gs="equipa" aria-pressed="false"><span>💰</span>Equipa</button><button data-gs="rivais" aria-pressed="false"><span>⚔️</span>Rivais<i class="rvdot" id="rvDot" hidden></i></button></div></nav>
+<section class="golpes" id="golpesSec" data-view="golpes" data-sub="golpes"><div class="wrap">
+  <h2>🎯 Os teus golpes na Invicta</h2>
+  <p class="lede">Escolhe um golpe, junta a equipa e entra. O dinheiro que trazes é sujo: lava-o nos negócios. Cada golpe dá reputação e estrelas de procurado.</p>
+  <div id="gpTop"></div>
+  <div id="gsBar"></div>
+  <div class="gl" id="gl"></div>
+</div></section>
 <section class="ficha" id="ficha" data-view="golpes" data-sub="golpes"><div class="wrap fg">
   <div class="poster"><h3>PROCURADOS</h3><div class="pp"><div id="pRui"></div><div id="pWad"></div></div><div class="nm">A Família Venera</div><div class="stx" id="fStars">☆☆☆☆☆</div><div class="rw">Recompensa<b id="fReward">0 €</b></div></div>
   <div><h2 style="font-size:clamp(28px,4vw,40px)">🗂️ Ficha criminal</h2><div class="rk" style="margin-top:14px"><small>Nível de reputação</small><h3 id="fRank">Carteirista</h3><div class="rbar"><i id="fBar"></i></div><small id="fNext"></small><div class="ranks"><span data-rk="0">Carteirista</span><span data-rk="1">Batedor</span><span data-rk="2">Assaltante</span><span data-rk="3">Profissional</span><span data-rk="4">Mestre do Cofre</span><span data-rk="5">Lenda da Invicta</span></div></div><div class="fstats" id="fStats"></div></div>
@@ -184,12 +191,7 @@
 <section class="crewsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>👥 Especialistas e laços</h2><p class="lede">Cada pessoa tem uma especialidade. Quanto mais rara a carta, mais ajuda no golpe. Quem se conhece trabalha melhor junto.</p><div id="crewBox"></div><h3 class="hq">💬 Grupo da equipa</h3><div class="chat" id="chat2"></div></div></section>
 <section class="rivsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>⚔️ Rivais: as três gangues</h2><p class="lede">Os Corvos, os Lobos da Lota e a Confraria das Pipas revezam-se: uma vez por semana, num dia diferente, uma delas ataca um negócio teu. Escolhe quem defende, paga proteção ou arrisca perder a receita. Duas defesas seguidas abrem o contra-ataque ao esconderijo dos Corvos.</p><div id="rivBox"></div></div></section>
 <section class="gqsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>🗡️ Gangues do Porto</h2><p class="lede">Os Corvos, a Confraria das Pipas e os Lobos da Lota mandam em zonas da cidade. Os negócios dessas zonas que ainda não são teus são deles, com uma operação escondida na cave. Embosca as carrinhas deles na rua, assalta a caixa dos negócios ou esvazia as caves. Tudo carta a carta, como no duelo. Mas cuidado: eles vingam-se.</p><div id="gqBox"></div></div></section>
-<section class="golpes" id="golpesSec" data-view="golpes" data-sub="golpes"><div class="wrap">
-  <h2>🎯 Os teus golpes na Invicta</h2>
-  <p class="lede">30 golpes, do Bolhão ao Banco Central: os primeiros abrem por ordem e os outros pelo caminho. Até os desbloqueares, aparecem com ❓. A equipa é escolhida entre as tuas melhores cartas, mas podes trocar qualquer membro no plano. O saque chega em dinheiro sujo: lava-o nos negócios.</p>
-  <div id="gsBar"></div>
-  <div class="gl" id="gl"></div>
-</div></section>
+
 <nav class="gsub psub" data-view="policia" aria-label="Polícia"><div class="wrap gsw g3"><button data-pss="ops" aria-pressed="false"><span>🚔</span>Modo Lei</button><button data-pss="piquete" aria-pressed="false"><span>🚨</span>Piquete</button><button data-pss="efetivos" aria-pressed="false"><span>👮</span>Efetivos</button></div></nav>
 <section class="opssec" data-view="policia" data-ps="ops"><div class="wrap"><h2>🚔 Modo Lei</h2><p class="lede">Do outro lado da lei: escolhe os agentes, lê as pistas, descobre o suspeito e monta o cerco antes de ele chegar ao esconderijo. Três casos por dia.</p><div id="opBox"></div></div></section>
 <section class="pqsec" data-view="policia" data-ps="piquete"><div class="wrap"><h2>🚨 Piquete de serviço</h2><p class="lede">Há sempre uma dupla de serviço a patrulhar uma zona. O turno muda de três em três horas.</p><div id="pqBox"></div></div></section>
@@ -297,6 +299,7 @@
   <div class="cfgc" id="diagC"><h3>🧰 Diagnóstico e cópias locais</h3><p class="cfgn" id="diagN"></p><div class="bkrow"><button class="bkb" data-diag="copy">📋 Copiar relatório</button><button class="bkb" data-diag="clear">🧹 Limpar erros</button></div><div id="snapL"></div></div>
   <div class="cfgc cfgd"><h3>🗑️ Recomeçar do zero</h3><p class="cfgn">Apaga a coleção, o dinheiro e todo o progresso deste aparelho. A cópia na nuvem não é apagada.</p><button id="reset" class="bkb">Recomeçar coleção</button></div>
   </div>
+  <div class="cfgc admbox" id="admBox" hidden></div>
   <p class="cfgv" id="cfgV"></p>
 </div></section>
 <section class="famsec" data-view="inicio" data-si="fam"><div class="wrap"><div id="famBox"></div></div></section>

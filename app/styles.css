@@ -18117,3 +18117,437 @@ body[data-v="inicio"] .isub .gsw button {
   border-color: #8a5a12;
   color: #2a1a00;
 }
+/* ================= Invicta 16.7: dinheiro limpo e sujo com nome; modo admin ================= */
+.hxcur {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+button.hxcur {
+  font: inherit;
+  color: #fff;
+  cursor: pointer;
+}
+.hxcv {
+  display: grid;
+  justify-items: end;
+  line-height: 1.05;
+}
+.hxcv small {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e7c56a;
+}
+.hxcur.sj .hxcv small {
+  color: #7fdc92;
+}
+.hxcur.sj b {
+  color: #c9f5d2;
+}
+.hxadm {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  vertical-align: 2px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: #2a1a00;
+  background: #f2c14e;
+}
+.admd {
+  border: 1.5px solid rgba(232, 186, 92, 0.6);
+  border-radius: 18px;
+  background: #111839;
+  color: #fff;
+  padding: 18px;
+  width: min(92vw, 360px);
+}
+.admd::backdrop {
+  background: rgba(4, 6, 20, 0.7);
+}
+.admf h3 {
+  margin: 0 0 4px;
+}
+.admf p {
+  margin: 0 0 10px;
+  color: #c7cbe0;
+  font-size: 14px;
+}
+#admIn {
+  width: 100%;
+  box-sizing: border-box;
+  font: 700 20px/1.2 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(232, 186, 92, 0.6);
+  background: #0a0f2a;
+  color: #fff;
+}
+.admerr {
+  min-height: 18px;
+  color: #ff8a8a !important;
+  margin-top: 6px !important;
+}
+.admbt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.admbox h3 small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-left: 6px;
+}
+.admp {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--mut);
+}
+.admh {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.admg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.admt {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+.admt small {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.admt[aria-pressed="true"] {
+  border-color: #d99a22;
+  box-shadow: inset 0 0 0 1px #d99a22, 0 0 14px -6px rgba(242, 193, 78, 0.8);
+}
+.admr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.admr .bb {
+  flex: 1 1 auto;
+  min-height: 40px;
+}
+.adms .bb {
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 0;
+}
+.adms .bb[aria-pressed="true"] {
+  background: #f2c14e;
+  color: #2a1a00;
+}
+.admsel {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  padding: 0 10px;
+}
+.admoff {
+  width: 100%;
+  margin-top: 14px;
+}
+/* ================= Invicta 16.7: golpes com o conceito à vista ================= */
+.gpsp {
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1a2350 0%, #111839 100%);
+  border: 1.5px solid rgba(232, 186, 92, 0.6);
+  box-shadow: 0 14px 30px -16px #000;
+  color: #fff;
+  margin: 6px 0 14px;
+}
+.gpsh {
+  padding: 10px 14px 0;
+  position: absolute;
+  z-index: 1;
+}
+.gpsp {
+  position: relative;
+}
+.gpsh small {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #2a1a00;
+  background: #f2c14e;
+}
+.gpart {
+  display: block;
+  width: 100%;
+  height: 130px;
+}
+.gpsb {
+  padding: 12px 14px 14px;
+  display: grid;
+  gap: 10px;
+}
+.gpsb h3 {
+  margin: 0;
+  font-size: 21px;
+}
+.gpsm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 12.5px;
+}
+.gpsm span:first-child {
+  color: #c7cbe0;
+}
+.gpsi {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #d6d9ea;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gpst {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gpst span {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: rgba(8, 12, 34, 0.6);
+  border: 1px solid rgba(232, 186, 92, 0.3);
+}
+.gpst em {
+  font-style: normal;
+  font-size: 18px;
+}
+.gpst b {
+  font-size: 15px;
+}
+.gpst small {
+  font-size: 11px;
+  color: #b9bfd8;
+}
+.gpch {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.gpch i {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(4, 8, 26, 0.8);
+  overflow: hidden;
+}
+.gpch s {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #4cc06a;
+}
+.gpch.md s {
+  background: #f2c14e;
+}
+.gpch.hi s {
+  background: #ef8a3c;
+}
+.gpch.xx s {
+  background: #e04848;
+}
+.gpch b {
+  font-size: 13px;
+}
+.gpteam {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.gpm {
+  flex: none;
+  width: 62px;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  text-align: center;
+}
+.gpm .im {
+  width: 58px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  border: 1.5px solid rgba(232, 186, 92, 0.5);
+}
+.gpm .im > svg,
+.gpm .im > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.gpm small {
+  font-size: 10.5px;
+  line-height: 1.15;
+  color: #d6d9ea;
+  max-width: 62px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gpx i {
+  width: 58px;
+  height: 70px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ffb3a0;
+  border: 1.5px dashed #ef8a3c;
+  background: repeating-linear-gradient(45deg, rgba(239, 138, 60, 0.12) 0 6px, transparent 6px 12px);
+}
+.gpx small {
+  white-space: normal;
+  color: #ffcfae;
+}
+.gphint {
+  margin: 0;
+  font-size: 13px;
+  color: #ffd9b8;
+}
+.gpbt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.gpsp .gpbt .go {
+  min-height: 50px;
+  font-size: 16px;
+}
+.gploop {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 4px 14px;
+  margin: 0 0 14px;
+}
+.gploop summary {
+  cursor: pointer;
+  font-weight: 800;
+  padding: 10px 0;
+}
+.gploop ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.gploop li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.gploop li em {
+  font-style: normal;
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(242, 193, 78, 0.14);
+}
+.gploop li div {
+  display: grid;
+}
+.gploop li small {
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.gpgoal {
+  margin: 12px 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(242, 193, 78, 0.12);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.gplk {
+  margin-top: 8px;
+}
+.gplk > summary {
+  cursor: pointer;
+  font-weight: 800;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  text-align: center;
+  color: var(--mut);
+  list-style: none;
+}
+.gplk > summary::-webkit-details-marker {
+  display: none;
+}
+.gplk[open] > summary {
+  margin-bottom: 10px;
+}
+/* o fim do golpe */
+.gpnx {
+  margin: 12px 0 6px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 186, 92, 0.35);
+  text-align: left;
+}
+.gpnx p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.gpnx .gpnt {
+  font-weight: 800;
+  color: #ffd76a;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gpnx .gpbt {
+  grid-template-columns: 1fr 1fr;
+}

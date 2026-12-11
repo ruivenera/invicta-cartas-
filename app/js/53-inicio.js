@@ -230,6 +230,15 @@
     if (v === "mapa" || v === "colecao" || v === "negocios") return go(v);
     if (v === "golpes") return go("golpes");
     if (v === "fs") return fsOpen();
+    /* dinheiro sujo: vai para onde se lava (os negócios, ou a lavandaria do primo na Loja) */
+    if (v === "sujo") {
+      if (ulOk("neg")) return go("negocios");
+      if (ulOk("serv")) {
+        LSUB = "sv";
+        return go("loja");
+      }
+      return toast("💵 O dinheiro sujo vem dos golpes. Depois lava-se nos negócios ou na lavandaria do primo, na Loja.");
+    }
     if (v === "mis") {
       siSet("hoje");
       const m = $("misBox");
@@ -241,6 +250,7 @@
     hxInit();
     const k = rank();
     $("hxLv").textContent = `Nv. ${k + 1}`;
+    $("hxAdm").hidden = !admOn();
     $("hxRk").textContent = RANKS[k][1];
     $("hxSea").innerHTML = hxSeason();
     $("hxMis").innerHTML = hxMissions();

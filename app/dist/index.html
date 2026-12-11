@@ -18142,6 +18142,440 @@ body[data-v="inicio"] .isub .gsw button {
   border-color: #8a5a12;
   color: #2a1a00;
 }
+/* ================= Invicta 16.7: dinheiro limpo e sujo com nome; modo admin ================= */
+.hxcur {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+button.hxcur {
+  font: inherit;
+  color: #fff;
+  cursor: pointer;
+}
+.hxcv {
+  display: grid;
+  justify-items: end;
+  line-height: 1.05;
+}
+.hxcv small {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e7c56a;
+}
+.hxcur.sj .hxcv small {
+  color: #7fdc92;
+}
+.hxcur.sj b {
+  color: #c9f5d2;
+}
+.hxadm {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  vertical-align: 2px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: #2a1a00;
+  background: #f2c14e;
+}
+.admd {
+  border: 1.5px solid rgba(232, 186, 92, 0.6);
+  border-radius: 18px;
+  background: #111839;
+  color: #fff;
+  padding: 18px;
+  width: min(92vw, 360px);
+}
+.admd::backdrop {
+  background: rgba(4, 6, 20, 0.7);
+}
+.admf h3 {
+  margin: 0 0 4px;
+}
+.admf p {
+  margin: 0 0 10px;
+  color: #c7cbe0;
+  font-size: 14px;
+}
+#admIn {
+  width: 100%;
+  box-sizing: border-box;
+  font: 700 20px/1.2 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(232, 186, 92, 0.6);
+  background: #0a0f2a;
+  color: #fff;
+}
+.admerr {
+  min-height: 18px;
+  color: #ff8a8a !important;
+  margin-top: 6px !important;
+}
+.admbt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.admbox h3 small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-left: 6px;
+}
+.admp {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--mut);
+}
+.admh {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.admg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.admt {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+.admt small {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.admt[aria-pressed="true"] {
+  border-color: #d99a22;
+  box-shadow: inset 0 0 0 1px #d99a22, 0 0 14px -6px rgba(242, 193, 78, 0.8);
+}
+.admr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.admr .bb {
+  flex: 1 1 auto;
+  min-height: 40px;
+}
+.adms .bb {
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 0;
+}
+.adms .bb[aria-pressed="true"] {
+  background: #f2c14e;
+  color: #2a1a00;
+}
+.admsel {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  padding: 0 10px;
+}
+.admoff {
+  width: 100%;
+  margin-top: 14px;
+}
+/* ================= Invicta 16.7: golpes com o conceito à vista ================= */
+.gpsp {
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1a2350 0%, #111839 100%);
+  border: 1.5px solid rgba(232, 186, 92, 0.6);
+  box-shadow: 0 14px 30px -16px #000;
+  color: #fff;
+  margin: 6px 0 14px;
+}
+.gpsh {
+  padding: 10px 14px 0;
+  position: absolute;
+  z-index: 1;
+}
+.gpsp {
+  position: relative;
+}
+.gpsh small {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #2a1a00;
+  background: #f2c14e;
+}
+.gpart {
+  display: block;
+  width: 100%;
+  height: 130px;
+}
+.gpsb {
+  padding: 12px 14px 14px;
+  display: grid;
+  gap: 10px;
+}
+.gpsb h3 {
+  margin: 0;
+  font-size: 21px;
+}
+.gpsm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 12.5px;
+}
+.gpsm span:first-child {
+  color: #c7cbe0;
+}
+.gpsi {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #d6d9ea;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gpst {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gpst span {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: rgba(8, 12, 34, 0.6);
+  border: 1px solid rgba(232, 186, 92, 0.3);
+}
+.gpst em {
+  font-style: normal;
+  font-size: 18px;
+}
+.gpst b {
+  font-size: 15px;
+}
+.gpst small {
+  font-size: 11px;
+  color: #b9bfd8;
+}
+.gpch {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.gpch i {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(4, 8, 26, 0.8);
+  overflow: hidden;
+}
+.gpch s {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #4cc06a;
+}
+.gpch.md s {
+  background: #f2c14e;
+}
+.gpch.hi s {
+  background: #ef8a3c;
+}
+.gpch.xx s {
+  background: #e04848;
+}
+.gpch b {
+  font-size: 13px;
+}
+.gpteam {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.gpm {
+  flex: none;
+  width: 62px;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  text-align: center;
+}
+.gpm .im {
+  width: 58px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  border: 1.5px solid rgba(232, 186, 92, 0.5);
+}
+.gpm .im > svg,
+.gpm .im > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.gpm small {
+  font-size: 10.5px;
+  line-height: 1.15;
+  color: #d6d9ea;
+  max-width: 62px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gpx i {
+  width: 58px;
+  height: 70px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ffb3a0;
+  border: 1.5px dashed #ef8a3c;
+  background: repeating-linear-gradient(45deg, rgba(239, 138, 60, 0.12) 0 6px, transparent 6px 12px);
+}
+.gpx small {
+  white-space: normal;
+  color: #ffcfae;
+}
+.gphint {
+  margin: 0;
+  font-size: 13px;
+  color: #ffd9b8;
+}
+.gpbt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.gpsp .gpbt .go {
+  min-height: 50px;
+  font-size: 16px;
+}
+.gploop {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 4px 14px;
+  margin: 0 0 14px;
+}
+.gploop summary {
+  cursor: pointer;
+  font-weight: 800;
+  padding: 10px 0;
+}
+.gploop ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.gploop li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.gploop li em {
+  font-style: normal;
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(242, 193, 78, 0.14);
+}
+.gploop li div {
+  display: grid;
+}
+.gploop li small {
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.gpgoal {
+  margin: 12px 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(242, 193, 78, 0.12);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.gplk {
+  margin-top: 8px;
+}
+.gplk > summary {
+  cursor: pointer;
+  font-weight: 800;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  text-align: center;
+  color: var(--mut);
+  list-style: none;
+}
+.gplk > summary::-webkit-details-marker {
+  display: none;
+}
+.gplk[open] > summary {
+  margin-bottom: 10px;
+}
+/* o fim do golpe */
+.gpnx {
+  margin: 12px 0 6px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 186, 92, 0.35);
+  text-align: left;
+}
+.gpnx p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.gpnx .gpnt {
+  font-weight: 800;
+  color: #ffd76a;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gpnx .gpbt {
+  grid-template-columns: 1fr 1fr;
+}
 
 </style>
 </head>
@@ -18160,10 +18594,10 @@ body[data-v="inicio"] .isub .gsw button {
   <div id="hxDefs"></div>
   <div class="hxw0">
     <div class="hxtop">
-      <button class="hxme" data-hx="golpes" aria-label="A tua ficha"><span class="hxav" id="hxAv"></span><span class="hxid"><b>Rui Venera</b><span class="hxlv"><em id="hxLv">Nv. 1</em><small id="hxRk"></small></span><span class="hxwt" id="hW">☆☆☆☆☆</span></span></button>
+      <button class="hxme" data-hx="golpes" aria-label="A tua ficha"><span class="hxav" id="hxAv"></span><span class="hxid"><b>Rui Venera <em class="hxadm" id="hxAdm" hidden>🛠️ Admin</em></b><span class="hxlv"><em id="hxLv">Nv. 1</em><small id="hxRk"></small></span><span class="hxwt" id="hW">☆☆☆☆☆</span></span></button>
       <div class="hxmo">
-        <span class="hxcur" title="Dinheiro limpo"><em class="hxcoin">€</em><b id="hE">0 €</b></span>
-        <span class="hxcur sj" title="Dinheiro sujo"><em class="hxnote">€</em><b id="hS">0 €</b></span>
+        <span class="hxcur"><em class="hxcoin">€</em><span class="hxcv"><small>Limpo</small><b id="hE">0 €</b></span></span>
+        <button class="hxcur sj" data-hx="sujo" aria-label="Dinheiro sujo: lava-o nos negócios"><em class="hxnote">€</em><span class="hxcv"><small>Sujo</small><b id="hS">0 €</b></span></button>
         <div class="hutil hxut"><button class="hic" id="cfgBtn" aria-label="Definições"><span data-ico="engrenagem"></span><i class="cfgdot" id="cfgDot" hidden></i></button><button class="hic" id="phoneBtn" aria-label="Telemóvel"><span data-ico="telemovel"></span></button><button class="hic" id="sndBtn" aria-pressed="true" aria-label="Som">🔊</button></div>
       </div>
     </div>
@@ -18290,6 +18724,13 @@ body[data-v="inicio"] .isub .gsw button {
 
 
 <nav class="gsub gsub5" data-view="golpes" aria-label="Golpes"><div class="wrap gsw"><button data-gs="golpes" aria-pressed="true"><span>🎯</span>Golpes</button><button data-gs="plan" aria-pressed="false"><span>📋</span>Plano</button><button data-gs="gym" aria-pressed="false"><span>🏋️</span>Ginásio</button><button data-gs="equipa" aria-pressed="false"><span>💰</span>Equipa</button><button data-gs="rivais" aria-pressed="false"><span>⚔️</span>Rivais<i class="rvdot" id="rvDot" hidden></i></button></div></nav>
+<section class="golpes" id="golpesSec" data-view="golpes" data-sub="golpes"><div class="wrap">
+  <h2>🎯 Os teus golpes na Invicta</h2>
+  <p class="lede">Escolhe um golpe, junta a equipa e entra. O dinheiro que trazes é sujo: lava-o nos negócios. Cada golpe dá reputação e estrelas de procurado.</p>
+  <div id="gpTop"></div>
+  <div id="gsBar"></div>
+  <div class="gl" id="gl"></div>
+</div></section>
 <section class="ficha" id="ficha" data-view="golpes" data-sub="golpes"><div class="wrap fg">
   <div class="poster"><h3>PROCURADOS</h3><div class="pp"><div id="pRui"></div><div id="pWad"></div></div><div class="nm">A Família Venera</div><div class="stx" id="fStars">☆☆☆☆☆</div><div class="rw">Recompensa<b id="fReward">0 €</b></div></div>
   <div><h2 style="font-size:clamp(28px,4vw,40px)">🗂️ Ficha criminal</h2><div class="rk" style="margin-top:14px"><small>Nível de reputação</small><h3 id="fRank">Carteirista</h3><div class="rbar"><i id="fBar"></i></div><small id="fNext"></small><div class="ranks"><span data-rk="0">Carteirista</span><span data-rk="1">Batedor</span><span data-rk="2">Assaltante</span><span data-rk="3">Profissional</span><span data-rk="4">Mestre do Cofre</span><span data-rk="5">Lenda da Invicta</span></div></div><div class="fstats" id="fStats"></div></div>
@@ -18303,12 +18744,7 @@ body[data-v="inicio"] .isub .gsw button {
 <section class="crewsec" data-view="golpes" data-sub="equipa"><div class="wrap"><h2>👥 Especialistas e laços</h2><p class="lede">Cada pessoa tem uma especialidade. Quanto mais rara a carta, mais ajuda no golpe. Quem se conhece trabalha melhor junto.</p><div id="crewBox"></div><h3 class="hq">💬 Grupo da equipa</h3><div class="chat" id="chat2"></div></div></section>
 <section class="rivsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>⚔️ Rivais: as três gangues</h2><p class="lede">Os Corvos, os Lobos da Lota e a Confraria das Pipas revezam-se: uma vez por semana, num dia diferente, uma delas ataca um negócio teu. Escolhe quem defende, paga proteção ou arrisca perder a receita. Duas defesas seguidas abrem o contra-ataque ao esconderijo dos Corvos.</p><div id="rivBox"></div></div></section>
 <section class="gqsec" data-view="golpes" data-sub="rivais"><div class="wrap"><h2>🗡️ Gangues do Porto</h2><p class="lede">Os Corvos, a Confraria das Pipas e os Lobos da Lota mandam em zonas da cidade. Os negócios dessas zonas que ainda não são teus são deles, com uma operação escondida na cave. Embosca as carrinhas deles na rua, assalta a caixa dos negócios ou esvazia as caves. Tudo carta a carta, como no duelo. Mas cuidado: eles vingam-se.</p><div id="gqBox"></div></div></section>
-<section class="golpes" id="golpesSec" data-view="golpes" data-sub="golpes"><div class="wrap">
-  <h2>🎯 Os teus golpes na Invicta</h2>
-  <p class="lede">30 golpes, do Bolhão ao Banco Central: os primeiros abrem por ordem e os outros pelo caminho. Até os desbloqueares, aparecem com ❓. A equipa é escolhida entre as tuas melhores cartas, mas podes trocar qualquer membro no plano. O saque chega em dinheiro sujo: lava-o nos negócios.</p>
-  <div id="gsBar"></div>
-  <div class="gl" id="gl"></div>
-</div></section>
+
 <nav class="gsub psub" data-view="policia" aria-label="Polícia"><div class="wrap gsw g3"><button data-pss="ops" aria-pressed="false"><span>🚔</span>Modo Lei</button><button data-pss="piquete" aria-pressed="false"><span>🚨</span>Piquete</button><button data-pss="efetivos" aria-pressed="false"><span>👮</span>Efetivos</button></div></nav>
 <section class="opssec" data-view="policia" data-ps="ops"><div class="wrap"><h2>🚔 Modo Lei</h2><p class="lede">Do outro lado da lei: escolhe os agentes, lê as pistas, descobre o suspeito e monta o cerco antes de ele chegar ao esconderijo. Três casos por dia.</p><div id="opBox"></div></div></section>
 <section class="pqsec" data-view="policia" data-ps="piquete"><div class="wrap"><h2>🚨 Piquete de serviço</h2><p class="lede">Há sempre uma dupla de serviço a patrulhar uma zona. O turno muda de três em três horas.</p><div id="pqBox"></div></div></section>
@@ -18416,6 +18852,7 @@ body[data-v="inicio"] .isub .gsw button {
   <div class="cfgc" id="diagC"><h3>🧰 Diagnóstico e cópias locais</h3><p class="cfgn" id="diagN"></p><div class="bkrow"><button class="bkb" data-diag="copy">📋 Copiar relatório</button><button class="bkb" data-diag="clear">🧹 Limpar erros</button></div><div id="snapL"></div></div>
   <div class="cfgc cfgd"><h3>🗑️ Recomeçar do zero</h3><p class="cfgn">Apaga a coleção, o dinheiro e todo o progresso deste aparelho. A cópia na nuvem não é apagada.</p><button id="reset" class="bkb">Recomeçar coleção</button></div>
   </div>
+  <div class="cfgc admbox" id="admBox" hidden></div>
   <p class="cfgv" id="cfgV"></p>
 </div></section>
 <section class="famsec" data-view="inicio" data-si="fam"><div class="wrap"><div id="famBox"></div></div></section>
@@ -18506,7 +18943,7 @@ body[data-v="inicio"] .isub .gsw button {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.6";
+  const APPV = "16.7";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -28353,7 +28790,22 @@ body[data-v="inicio"] .isub .gsw button {
     score.b = null;
     try {
       goScale();
-      gl.innerHTML = goBanner() + prBanner() + hxBanner() + insLine() + GO.map((g, k) => gCard(k)).join("");
+      if ($("gpTop")) {
+        $("gpTop").innerHTML = gpTopUI();
+        lzScan($("gpTop"));
+      }
+      /* 16.7: os golpes por desbloquear (menos o próximo) ficam recolhidos */
+      const lk1 = GO.findIndex((g, k) => !unlocked(k)),
+        vis = [],
+        hid = [];
+      GO.forEach((g, k) => (unlocked(k) || k === lk1 ? vis : hid).push(gCard(k)));
+      gl.innerHTML =
+        goBanner() +
+        prBanner() +
+        hxBanner() +
+        insLine() +
+        vis.join("") +
+        (hid.length ? `<details class="gplk"><summary>🔒 Mais ${hid.length} golpes por desbloquear</summary>${hid.join("")}</details>` : "");
     } finally {
       score.m = null;
       score.b = null;
@@ -29796,7 +30248,7 @@ body[data-v="inicio"] .isub .gsw button {
     const up = rank() > r0;
     H.done = true;
     $("hbox").innerHTML =
-      `<div class="cine res ${win ? "w" : "l"}"><div class="lbx t"></div>${sceneSVG(win ? "win" : "lose")}<div class="lbx b"></div><div class="stamp">${head}</div></div><strong class="hsub">${g.e} ${esc(g.n)}</strong>${teamStrip()}<p class="hp">${esc(txt)}</p><p class="hdelta" id="hDelta">${win ? "+0 €" : delta}</p>${win ? `<p class="hbase">+${rp} reputação</p>` : ""}${extra.map((x) => `<p class="hbase">${x}</p>`).join("")}${H.log.length ? `<details class="hlog"><summary>📋 Relatório do golpe</summary><ul>${H.log.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details>` : ""}${tg.length ? `<div class="trw"><div>${tg.map((c) => `<span class="im">${pic(c)}</span>`).join("")}</div><p>🏆 Ganhaste ${tg.map((c) => esc(c.nm)).join(" e ")}!</p></div>` : ""}<p class="hbase">${pa.join(" · ")}</p><p class="hbase">Procurado: <b style="color:#ffd38a">${stars(wanted)}</b></p>${up ? `<p class="rankup">⭐ Subiste de nível: ${RANKS[rank()][1]}!</p>` : ""}<button class="hgo" data-hclose>Continuar</button>`;
+      `<div class="cine res ${win ? "w" : "l"}"><div class="lbx t"></div>${sceneSVG(win ? "win" : "lose")}<div class="lbx b"></div><div class="stamp">${head}</div></div><strong class="hsub">${g.e} ${esc(g.n)}</strong>${teamStrip()}<p class="hp">${esc(txt)}</p><p class="hdelta" id="hDelta">${win ? "+0 €" : delta}</p>${win ? `<p class="hbase">+${rp} reputação</p>` : ""}${extra.map((x) => `<p class="hbase">${x}</p>`).join("")}${H.log.length ? `<details class="hlog"><summary>📋 Relatório do golpe</summary><ul>${H.log.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details>` : ""}${tg.length ? `<div class="trw"><div>${tg.map((c) => `<span class="im">${pic(c)}</span>`).join("")}</div><p>🏆 Ganhaste ${tg.map((c) => esc(c.nm)).join(" e ")}!</p></div>` : ""}<p class="hbase">${pa.join(" · ")}</p><p class="hbase">Procurado: <b style="color:#ffd38a">${stars(wanted)}</b></p>${up ? `<p class="rankup">⭐ Subiste de nível: ${RANKS[rank()][1]}!</p>` : ""}${gpNextHTML(win, gain)}<button class="hgo" data-hclose>Continuar</button>`;
     if (win) {
       countUp($("hDelta"), gain, " sujos");
       moneyRain();
@@ -30338,6 +30790,9 @@ body[data-v="inicio"] .isub .gsw button {
   ficha();
   dailyBtn();
   icoFill();
+  admBind();
+  gpBind();
+  admApply();
   sndBtn();
   route();
   try {
@@ -30925,30 +31380,37 @@ body[data-v="inicio"] .isub .gsw button {
     try {
       ptyShop();
     } catch (e) {}
-    const n = PB.n,
+    const inf = admInf(),
+      n = inf ? Infinity : PB.n,
       g = PB.g;
-    $("openBtn").innerHTML = n ? `🎴 Abrir pacote <b class="pkn">${n}</b>` : "🎴 Ganhar pacotes";
+    $("openBtn").innerHTML = inf ? `🎴 Abrir pacote <b class="pkn">∞</b>` : n ? `🎴 Abrir pacote <b class="pkn">${n}</b>` : "🎴 Ganhar pacotes";
     limDay();
-    $("goldBtn").textContent = g ? `🏆 Dourado (${g})` : LIM.gn >= 1 ? "🏆 Dourado · amanhã" : "🏆 Dourado · 2 500 €";
-    $("goldBtn").disabled = !g && (euros < GOLD || LIM.gn >= 1);
+    $("goldBtn").textContent = inf ? "🏆 Dourado · ∞" : g ? `🏆 Dourado (${g})` : LIM.gn >= 1 ? "🏆 Dourado · amanhã" : "🏆 Dourado · 2 500 €";
+    $("goldBtn").disabled = !inf && !g && (euros < GOLD || LIM.gn >= 1);
     if ($("pbN")) {
-      $("pbN").textContent = n;
+      $("pbN").textContent = inf ? "∞" : n;
       $("pbG").textContent = g;
     }
     const np = document.querySelector('[data-pk="normal"]');
     if (np) {
-      np.textContent = n ? `Abrir · tens ${n}` : "Sem pacotes";
+      np.textContent = inf ? "Abrir · ∞" : n ? `Abrir · tens ${n}` : "Sem pacotes";
       np.disabled = !n;
     }
     const gp = document.querySelector('[data-pk="gold"]');
     if (gp) {
-      gp.textContent = g ? `Abrir · tens ${g}` : LIM.gn >= 1 ? "✅ Comprado hoje" : "Abrir · 2 500 €";
-      gp.disabled = !g && (euros < GOLD || LIM.gn >= 1);
+      gp.textContent = inf ? "Abrir · ∞" : g ? `Abrir · tens ${g}` : LIM.gn >= 1 ? "✅ Comprado hoje" : "Abrir · 2 500 €";
+      gp.disabled = !inf && !g && (euros < GOLD || LIM.gn >= 1);
     }
     rotGrid();
   }
   function useNormal() {
     pbDay();
+    /* modo admin: pacotes infinitos */
+    if (admInf()) {
+      openPack(false);
+      pbUI();
+      return;
+    }
     if (PB.n < 1) {
       if ($("dPack").open) $("dPack").close();
       toast("🎴 Não tens pacotes. Ganha mais na ⚡ Rotina: lê, cria, estuda, treina ou faz uma sessão de foco.");
@@ -30966,6 +31428,11 @@ body[data-v="inicio"] .isub .gsw button {
     pbUI();
   }
   function useGold() {
+    if (admInf()) {
+      openPack(true);
+      pbUI();
+      return;
+    }
     if (PB.g > 0) {
       PB.g--;
       save();
@@ -35665,6 +36132,9 @@ body[data-v="inicio"] .isub .gsw button {
   /* --- definições --- */
   function cfgUI() {
     if (!$("cfgAp")) return;
+    try {
+      admUI();
+    } catch (e) {}
     $("cfgAp").innerHTML = APO.map(
       ([k, e, n, d]) => `<button class="cfgb ${CFG.ap === k ? "on" : ""}" data-cfgap="${k}" aria-pressed="${CFG.ap === k}"><em>${e}</em><b>${n}</b><small>${d}</small></button>`,
     ).join("");
@@ -39105,6 +39575,7 @@ body[data-v="inicio"] .isub .gsw button {
   }
   function ulOk(k) {
     ulInit();
+    if (admUl()) return true;
     if (ST.ul[k]) return true;
     const u = ulDef()[k];
     if (!u) return true;
@@ -40030,6 +40501,7 @@ body[data-v="inicio"] .isub .gsw button {
     famMu.t = setTimeout(() => famSync(true), 4000);
   }
   function famMuCards(got, isNew, shy) {
+    if (admOn()) return; /* testes em modo admin não vão para o mural */
     got.forEach((c, k) => {
       if (shy && shy[k]) famMu("brilho", `tirou ${c.nm} ✨ brilhante.`);
       else if (isNew[k] && (["Lendária", "Mítica", "Secreta"].includes(c.r) || c.holo)) famMu("carta", `abriu a carta ${c.r} ${c.nm}.`);
@@ -55035,6 +55507,15 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
     if (v === "mapa" || v === "colecao" || v === "negocios") return go(v);
     if (v === "golpes") return go("golpes");
     if (v === "fs") return fsOpen();
+    /* dinheiro sujo: vai para onde se lava (os negócios, ou a lavandaria do primo na Loja) */
+    if (v === "sujo") {
+      if (ulOk("neg")) return go("negocios");
+      if (ulOk("serv")) {
+        LSUB = "sv";
+        return go("loja");
+      }
+      return toast("💵 O dinheiro sujo vem dos golpes. Depois lava-se nos negócios ou na lavandaria do primo, na Loja.");
+    }
     if (v === "mis") {
       siSet("hoje");
       const m = $("misBox");
@@ -55046,6 +55527,7 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
     hxInit();
     const k = rank();
     $("hxLv").textContent = `Nv. ${k + 1}`;
+    $("hxAdm").hidden = !admOn();
     $("hxRk").textContent = RANKS[k][1];
     $("hxSea").innerHTML = hxSeason();
     $("hxMis").innerHTML = hxMissions();
@@ -55091,6 +55573,287 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
       if (el.dataset.icoOk) return;
       el.dataset.icoOk = 1;
       el.innerHTML = ico(el.dataset.ico);
+    });
+  }
+  /* ================= Invicta 16.7: modo admin (só na conta de quem tem o código) ================= */
+  /* Para testar tudo: pacotes infinitos, dinheiro, estrelas, desbloqueios, XP e festas. Liga-se tocando 7 vezes na
+     versão, nas Definições, e escrevendo o código. O código não está aqui: só o resumo (SHA-256), que não deixa
+     chegar ao código. Fica guardado no estado desta conta (ST.adm). As cartas abertas em modo admin não vão para o
+     mural da família. Só funções aqui. */
+  function admHashOk() {
+    return "2c53fe8a77ea1686ae34fc6ac9274ec070a4354d849ee52349cd9e58abf307d7";
+  }
+  function admNorm(s) {
+    const t = String(s || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "");
+    return t.length === 12 ? t.match(/.{4}/g).join("-") : t;
+  }
+  async function admHash(code) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("invicta-adm:" + admNorm(code)));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  function admOn() {
+    return !!(ST && ST.adm && ST.adm.on);
+  }
+  function admInf() {
+    return admOn() && ST.adm.inf !== 0;
+  }
+  function admUl() {
+    return admOn() && !!ST.adm.ul;
+  }
+  /* aplica o que fica guardado (a festa forçada) */
+  function admApply() {
+    if (admOn() && ST.adm.fsx) FSX = ST.adm.fsx;
+  }
+  /* 7 toques na versão abrem o pedido do código */
+  function admTap() {
+    const t = Date.now();
+    admTap.n = t - (admTap.t || 0) < 1500 ? (admTap.n || 0) + 1 : 1;
+    admTap.t = t;
+    if (admTap.n >= 7) {
+      admTap.n = 0;
+      admOn() ? (siSet("cfg"), $("admBox") && $("admBox").scrollIntoView({ behavior: "smooth", block: "start" })) : admLogin();
+    }
+  }
+  function admLogin() {
+    let d = $("dAdm");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.id = "dAdm";
+      d.className = "admd";
+      d.innerHTML = `<form method="dialog" class="admf"><h3>🛠️ Modo admin</h3><p>Escreve o código de admin desta conta.</p><input id="admIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20"><p class="admerr" id="admErr" role="alert"></p><div class="admbt"><button type="button" class="bb" data-close>Cancelar</button><button type="submit" class="bb col" id="admGo">Entrar</button></div></form>`;
+      document.body.appendChild(d);
+      d.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        admTry($("admIn").value);
+      });
+    }
+    $("admIn").value = "";
+    $("admErr").textContent = "";
+    d.showModal();
+  }
+  async function admTry(v) {
+    const L = (ST.admT = ST.admT || { n: 0, t: 0 });
+    if (L.n >= 5 && Date.now() - L.t < 10 * 60e3) {
+      $("admErr").textContent = "Demasiadas tentativas. Espera 10 minutos.";
+      return false;
+    }
+    let ok = false;
+    try {
+      ok = (await admHash(v)) === admHashOk();
+    } catch (e) {
+      ok = false;
+    }
+    if (!ok) {
+      L.n = Date.now() - L.t > 10 * 60e3 ? 1 : L.n + 1;
+      L.t = Date.now();
+      save();
+      $("admErr").textContent = "Código errado.";
+      return false;
+    }
+    delete ST.admT;
+    ST.adm = { on: 1, inf: 1, ul: 0 };
+    save();
+    if ($("dAdm") && $("dAdm").open) $("dAdm").close();
+    toast("🛠️ Modo admin ligado nesta conta: pacotes infinitos e ferramentas de teste nas Definições.", "ok");
+    admUI();
+    hud();
+    return true;
+  }
+  /* abre vários pacotes de seguida e diz quantas cartas novas saíram */
+  function admBulk(n) {
+    const own0 = D.filter((c) => cnt[c.i]).length;
+    for (let k = 0; k < n; k++) openPack(false);
+    const nv = D.filter((c) => cnt[c.i]).length - own0;
+    toast(`🛠️ ${n} pacotes abertos · ${nv} ${nv === 1 ? "carta nova" : "cartas novas"}.`, "ok");
+    pbUI();
+  }
+  function admAct(a) {
+    if (!admOn()) return;
+    const A = ST.adm;
+    if (a === "inf") A.inf = A.inf === 0 ? 1 : 0;
+    else if (a === "ul") {
+      A.ul = A.ul ? 0 : 1;
+      ulUI();
+    } else if (a === "b10") return admBulk(10);
+    else if (a === "gold") {
+      openPack(true);
+      pbUI();
+    } else if (a === "lend") openPack("legend");
+    else if (a === "eur") euros += 10000;
+    else if (a === "sujo") sujo += 10000;
+    else if (a === "xp") sxAdd(1000, "admin");
+    else if (a.startsWith("w")) {
+      wanted = Math.max(0, Math.min(6, +a.slice(1)));
+      WT = Date.now();
+    } else if (a === "off") {
+      ST.adm = { on: 0 };
+      FSX = undefined;
+      toast("🛠️ Modo admin desligado. Para voltar: 7 toques na versão e o código.");
+    }
+    save();
+    hud();
+    admUI();
+    if (document.body.dataset.v === "golpes") golpes();
+  }
+  function admFs(k) {
+    if (!admOn()) return;
+    ST.adm.fsx = k || "";
+    FSX = k || undefined;
+    save();
+    hud();
+    admUI();
+  }
+  function admUI() {
+    const b = $("admBox");
+    if (!b) return;
+    if (!admOn()) {
+      b.innerHTML = "";
+      b.hidden = true;
+      return;
+    }
+    const A = ST.adm,
+      F = fsYear(new Date().getFullYear()),
+      on = (v) => (v ? "aria-pressed=\"true\"" : "aria-pressed=\"false\"");
+    b.hidden = false;
+    b.innerHTML = `<h3>🛠️ Modo admin <small>só nesta conta</small></h3>
+<p class="admp">Para testares tudo. As cartas que abres aqui não aparecem no mural da família.</p>
+<div class="admg"><button class="admt" data-adm="inf" ${on(A.inf !== 0)}><b>🎴 Pacotes infinitos</b><small>${A.inf !== 0 ? "Ligado: abrir não gasta pacotes" : "Desligado"}</small></button>
+<button class="admt" data-adm="ul" ${on(A.ul)}><b>🔓 Tudo desbloqueado</b><small>${A.ul ? "Ligado: todas as abas e secções" : "Desligado"}</small></button></div>
+<p class="admh">Pacotes</p><div class="admr"><button class="bb" data-adm="b10">🎴 Abrir 10</button><button class="bb" data-adm="gold">🏆 Dourado</button><button class="bb" data-adm="lend">🌟 Lendário</button></div>
+<p class="admh">Dinheiro e temporada</p><div class="admr"><button class="bb" data-adm="eur">💶 +10 000 € limpo</button><button class="bb" data-adm="sujo">💵 +10 000 € sujo</button><button class="bb" data-adm="xp">⭐ +1 000 XP</button></div>
+<p class="admh">Estrelas de procurado</p><div class="admr adms">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<button class="bb" data-adm="w${n}" ${on(wanted === n)}>${n}★</button>`).join("")}</div>
+<p class="admh">Festa</p><select id="admFs" class="admsel"><option value="">Calendário normal</option><option value="-" ${A.fsx === "-" ? "selected" : ""}>Nenhuma festa</option>${F.map((f) => `<option value="${f.k}" ${A.fsx === f.k ? "selected" : ""}>${f.e} ${esc(f.n)}</option>`).join("")}</select>
+<button class="bb admoff" data-adm="off">Desligar o modo admin</button>`;
+  }
+  function admBind() {
+    if (admBind.k) return;
+    admBind.k = 1;
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#cfgV")) return admTap();
+      const t = e.target.closest("[data-adm]");
+      if (t) admAct(t.dataset.adm);
+    });
+    document.addEventListener("change", (e) => {
+      if (e.target.id === "admFs") admFs(e.target.value);
+    });
+  }
+  /* ================= Invicta 16.7: golpes com o conceito à vista ================= */
+  /* No topo dos Golpes: o próximo golpe (o que ganhas, o que arriscas, quem vai e o que falta) e o jogo em quatro
+     passos com os teus números. No fim de cada golpe: o que fazer a seguir. Só funções aqui. */
+  function gpPick() {
+    const L = GO.map((g, k) => ({ g, k })).filter((o) => unlocked(o.k));
+    if (!L.length) return 0;
+    const info = (o) => {
+      const t = planTeam(o.g) || team(o.g);
+      return Object.assign(o, { t, ok: t.every((x) => x.c), dn: !!done[o.g.id], ch: chance(o.g, t) });
+    };
+    L.forEach(info);
+    const nw = L.filter((o) => !o.dn);
+    const pick =
+      nw.find((o) => o.ok && hxLeft(false) <= 0) ||
+      nw.find((o) => o.ok) ||
+      nw[0] ||
+      L.filter((o) => o.ok && hxLeft(true) <= 0).sort((a, b) => b.ch - a.ch || b.g.rw - a.g.rw)[0] ||
+      L[L.length - 1];
+    return pick.k;
+  }
+  function gpChTxt(ch) {
+    return ch >= 75 ? ["Fácil", "ok"] : ch >= 50 ? ["Equilibrado", "md"] : ch >= 30 ? ["Arriscado", "hi"] : ["Muito arriscado", "xx"];
+  }
+  function gpMiss(sl) {
+    return sl === "car" || sl === "gun" || sl === "gear" ? "sai nos pacotes 🎴" : sl === "myth" ? "uma carta Mítica" : "mais uma pessoa";
+  }
+  function gpArt(g) {
+    const r = hxRng(g.id.length * 131 + g.diff),
+      col = (POLF[g.ag] || POLF.psi).col;
+    let b = "";
+    for (let x = 0; x < 360; x += 18 + Math.floor(r() * 12)) {
+      const h = 30 + r() * 46,
+        w = 14 + r() * 12;
+      b += `<rect x="${x}" y="${(120 - h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#141a3a"/>`;
+      for (let y = 126 - h; y < 112; y += 9) if (r() < 0.5) b += `<rect x="${(x + 4).toFixed(0)}" y="${y.toFixed(0)}" width="3" height="4" fill="#ffd77a" opacity=".8"/>`;
+    }
+    return `<svg class="gpart" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gpS${g.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="${col}"/></linearGradient></defs><rect width="360" height="130" fill="url(#gpS${g.id})"/><circle cx="300" cy="28" r="12" fill="#f6efd0" opacity=".85"/>${b}<rect y="118" width="360" height="12" fill="#0b0f26"/><circle cx="180" cy="62" r="34" fill="#0b1030" stroke="#f2c14e" stroke-width="3"/><text x="180" y="76" text-anchor="middle" font-size="38">${g.e}</text></svg>`;
+  }
+  function gpSpot() {
+    const k = gpPick(),
+      g = GO[k];
+    if (!g) return "";
+    const t = planTeam(g) || team(g),
+      ok = t.every((x) => x.c),
+      dn = !!done[g.id],
+      ch = chance(g, t),
+      [cl, cc] = gpChTxt(ch),
+      wait = hxLeft(dn),
+      gain = Math.round(dn ? g.rw * 0.4 : g.rw),
+      miss = t.filter((x) => !x.c),
+      canPk = admInf() || PB.n > 0;
+    return `<article class="gpsp" aria-label="Próximo golpe"><div class="gpsh"><small>${dn ? "🔁 Repetir um golpe" : "🎯 O teu próximo golpe"}</small></div>${gpArt(g)}<div class="gpsb"><h3>${g.e} ${esc(g.n)}</h3><p class="gpsm"><span>📍 ${esc(g.pl)}</span><span class="pfc2" style="--pc:${POLF[g.ag].col}">${POLF[g.ag].e} ${POLF[g.ag].n}</span></p><p class="gpsi">${esc(g.intro)}</p>
+<div class="gpst"><span><em>💵</em><b>~${eur(gain)}</b><small>sujos</small></span><span><em>⭐</em><b>+${g.diff * 10}</b><small>reputação</small></span><span><em>🚨</em><b>0 a 2</b><small>estrelas</small></span></div>
+<div class="gpch ${cc}"><i><s style="width:${ok ? ch : 0}%"></s></i><b>${ok ? `${ch}% · ${cl}` : "Equipa incompleta"}</b></div>
+<div class="gpteam">${t.map((x) => (x.c ? `<span class="gpm">${lzPic(x.c)}<small>${esc(x.c.nk || x.c.nm.split(" ")[0])}</small></span>` : `<span class="gpm gpx"><i>${SLN[x.sl]}</i><small>${gpMiss(x.sl)}</small></span>`)).join("")}</div>
+${miss.length ? `<p class="gphint">Falta ${miss.map((x) => SLN[x.sl].toLowerCase()).join(" e ")}. ${miss.some((x) => ["car", "gun", "gear"].includes(x.sl)) ? "Veículos, armas e equipamento saem nos pacotes." : "As pessoas saem nos pacotes."}</p><div class="gpbt"><button class="go" data-gpa="${canPk ? "pacote" : "rotina"}">${canPk ? "🎴 Abrir um pacote" : "⚡ Ganhar pacotes na Rotina"}</button><button class="bb plb" data-plan="${g.id}">📋 Planear</button></div>` : `<div class="gpbt"><button class="go ${wait > 0 ? "hxw" : ""}" data-g="${k}">${wait > 0 ? `🚨 Daqui a ${hxShort(dn)}` : "🎯 Fazer o golpe"}</button><button class="bb plb" data-plan="${g.id}">📋 Planear</button></div>`}</div></article>`;
+  }
+  function gpLoop() {
+    const own = (kd) => D.filter((c) => cnt[c.i] && (kd ? c.kind === kd : !c.kind)).length,
+      k = rank(),
+      nx = RANKS[k + 1],
+      falta = nx ? Math.max(0, nx[0] - ST.rep) : 0,
+      gm = GO[gpPick()],
+      pg = gm ? gm.diff * 10 : 300;
+    return `<details class="gploop" ${(ST.att || 0) < 3 ? "open" : ""}><summary>🧭 Como funciona o jogo</summary><ol>
+<li><em>🎴</em><div><b>Junta a equipa</b><small>As cartas são a tua equipa: ${own()} pessoas, ${own("car")} veículos, ${own("gun")} armas e ${own("gear")} equipamentos. Saem nos pacotes.</small></div></li>
+<li><em>🎯</em><div><b>Faz golpes</b><small>Entrar, abrir o cofre e fugir: três minijogos. Planear antes dá mais hipóteses.</small></div></li>
+<li><em>💵</em><div><b>Lava o dinheiro sujo</b><small>Tens ${eur(Math.floor(sujo))} sujos. Lava-os nos negócios para os poderes gastar.</small></div></li>
+<li><em>🚨</em><div><b>Foge da polícia</b><small>Tens ${wanted} de 6 estrelas. Cada golpe dá estrelas; esconde-te para as baixar. Com 6, sai o exército.</small></div></li></ol>
+<p class="gpgoal">🏆 <b>Objetivo:</b> subir de ${RANKS[0][1]} a ${RANKS[RANKS.length - 1][1]}. ${nx ? `Estás em <b>${RANKS[k][1]}</b>; faltam <b>${falta}</b> de reputação para <b>${nx[1]}</b> (cerca de ${Math.max(1, Math.ceil(falta / pg))} ${Math.ceil(falta / pg) === 1 ? "golpe" : "golpes"}).` : "Chegaste ao topo."}</p></details>`;
+  }
+  function gpTopUI() {
+    try {
+      return gpSpot() + gpLoop();
+    } catch (e) {
+      errLog("gpTopUI: " + e.message, e.stack);
+      return "";
+    }
+  }
+  /* o fim do golpe: o que fazer a seguir */
+  function gpNextHTML(win, gain) {
+    const lav = ulOk("neg") || ulOk("serv");
+    return `<div class="gpnx"><p class="gpnt">E agora?</p>${
+      win
+        ? `<p>💵 Os ${eur(gain)} são dinheiro <b>sujo</b>. ${lav ? "Lava-o para o poderes gastar." : "Assim que tiveres um negócio, lava-o lá."}</p>`
+        : `<p>🚓 Correu mal. Melhora a equipa ou planeia o golpe antes de tentares outra vez.</p>`
+    }${wanted >= 3 ? `<p>🚨 Tens ${wanted} estrelas: a polícia está atenta. Esconder-te baixa uma estrela.</p>` : ""}<div class="gpbt">${win && lav ? `<button class="bb" data-gpa="lavar">🧺 Lavar dinheiro</button>` : ""}<button class="bb" data-gpa="prox">🎯 Próximo golpe</button></div></div>`;
+  }
+  function gpAct(a) {
+    if (a === "pacote") return useNormal();
+    if (a === "rotina") {
+      ISUB = "rotina";
+      return go("inicio");
+    }
+    if (a === "lavar" || a === "prox") {
+      if ($("dHeist").open) $("dHeist").close();
+      if (a === "lavar") {
+        if (ulOk("neg")) return go("negocios");
+        LSUB = "sv";
+        return go("loja");
+      }
+      go("golpes");
+      gsSet("golpes");
+      setTimeout(() => {
+        const s = document.querySelector(".gpsp");
+        if (s) s.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 200);
+    }
+  }
+  function gpBind() {
+    if (gpBind.k) return;
+    gpBind.k = 1;
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-gpa]");
+      if (t) gpAct(t.dataset.gpa);
     });
   }
   leveCheck(performance.now() - INIT_T0);
