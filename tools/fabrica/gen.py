@@ -85,6 +85,13 @@ XTRA_M = ["a gap between the front teeth", "big ears", "dimples", "deep laugh li
 XTRA_F = ["dimples", "a beauty mark", "rosy cheeks", "full lips", "thin lips", "a gap between the front teeth", "laugh lines", "freckles across the nose",
           "a sharp winged eyeliner", "a cleft chin", "a wide bright smile", "strong cheekbones"]
 BUILD = ["heavy-set build", "skinny build", "broad muscular shoulders", "average build", "stocky build", "wiry build", "slight build"]
+POSE = ["hands out of frame, shoulders square to the viewer", "hands out of frame, body turned slightly to the left", "arms crossed over the chest",
+        "hands out of frame, head tilted slightly", "one hand on the chin, thinking", "hands out of frame, leaning slightly forward",
+        "holding a prop that fits the role in one hand", "hands out of frame, looking slightly off to the side", "thumb pointing at the chest, proud",
+        "hands out of frame, chin raised"]
+def pose(i):
+    return random.Random(7000 + i).choice(POSE)
+
 def face(i, fem):
     r = random.Random(1000 + i)
     xs = XTRA_F if fem else XTRA_M
@@ -117,6 +124,7 @@ def pdesc(c):
     if ac: p.append(", ".join(ac))
     p.append(EX.get(L.get('m'), "confident look"))
     p.append("distinctive face: " + face(c['i'], fem))
+    p.append("pose: " + pose(c['i']))
     if c['f'] in FL: p.append(FL[c['f']])
     s = "; ".join(p) + f". Role: {c['role']} ({c['fn']}, Porto)."
     b = first(c['bio'])
