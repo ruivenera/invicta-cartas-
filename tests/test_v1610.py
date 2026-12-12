@@ -101,3 +101,28 @@ def test_imagens_dos_cenarios_ficam_fora_do_worker():
 def test_versao(app):
     _abre(app)
     assert app.ev("APPV") == "16.10"
+
+
+def test_menu_das_cartas_sobe_e_desce(app):
+    _abre(app)
+    app.ev("w2Go('fq:pji')")
+    app.page.wait_for_timeout(300)
+    # fechado: só a pega à vista, a imagem fica com o espaço todo
+    assert app.ev("$('scP').classList.contains('min')")
+    assert "abrir" in app.ev("$('scGt').textContent")
+    vis = app.ev("(()=>{const b=$('scP').getBoundingClientRect();return innerHeight-b.top})()")
+    assert vis < 90, vis
+    # tocar na pega abre a lista; tocar outra vez fecha
+    app.ev("document.querySelector('.scgrab').click()")
+    app.page.wait_for_timeout(400)
+    assert not app.ev("$('scP').classList.contains('min')")
+    assert app.ev("!!$('scPc').querySelector('.w2pl')")
+    app.ev("document.querySelector('.scgrab').click()")
+    assert app.ev("$('scP').classList.contains('min')")
+    # tocar numa sala abre o menu com o que tocaste; o ✕ volta a fechar
+    app.ev("document.querySelector('#scOv [data-sca=\"hot:lab\"]').click()")
+    assert not app.ev("$('scP').classList.contains('min')")
+    assert "Laboratório" in app.ev("$('scPc').textContent")
+    app.ev("document.querySelector('#scPc [data-sca=\"casa\"]').click()")
+    assert app.ev("$('scP').classList.contains('min')")
+    app.ev("scClose()")

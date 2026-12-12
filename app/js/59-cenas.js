@@ -83,13 +83,24 @@
     d.id = "dSc";
     d.className = "w2d scd";
     d.setAttribute("aria-labelledby", "scTi");
-    d.innerHTML = `<div class="w2 sc"><header class="w2h"><button class="w2x" data-sca="sair" aria-label="Sair">‹</button><div class="w2t"><b id="scTi"></b><small id="scSu"></small></div><button class="w2x scz" data-sca="zoom" aria-label="Aproximar ou afastar" aria-pressed="false">🔍</button></header><nav class="scn" id="scNav"></nav><div class="scw" id="scW"><div class="scst" id="scSt"><img id="scImg" alt="" draggable="false"><div class="scov" id="scOv"></div></div></div><section class="scp" id="scP" aria-live="polite"></section></div>`;
+    d.innerHTML = `<div class="w2 sc"><header class="w2h"><button class="w2x" data-sca="sair" aria-label="Sair">‹</button><div class="w2t"><b id="scTi"></b><small id="scSu"></small></div><button class="w2x scz" data-sca="zoom" aria-label="Aproximar ou afastar" aria-pressed="false">🔍</button></header><nav class="scn" id="scNav"></nav><div class="scw" id="scW"><div class="scst" id="scSt"><img id="scImg" alt="" draggable="false"><div class="scov" id="scOv"></div></div></div><section class="scp min" id="scP"><button class="scgrab" data-sca="sheet" aria-expanded="false" aria-controls="scPc"><i aria-hidden="true"></i><span id="scGt"></span></button><div class="scpc" id="scPc" aria-live="polite"></div></section></div>`;
     document.body.appendChild(d);
     d.addEventListener("cancel", (e) => {
       e.preventDefault();
       scClose();
     });
     d.addEventListener("click", scClick);
+    /* puxar a pega para cima abre, para baixo fecha */
+    const g = d.querySelector(".scgrab");
+    g.addEventListener("pointerdown", (e) => (scSheet.y0 = e.clientY));
+    g.addEventListener("pointerup", (e) => {
+      const dy = e.clientY - (scSheet.y0 ?? e.clientY);
+      scSheet.y0 = null;
+      if (Math.abs(dy) > 24) {
+        scSheet.skip = Date.now() + 400;
+        scSheet(dy < 0);
+      }
+    });
     return d;
   }
   function scOpen(k) {
@@ -126,7 +137,8 @@
     $("scSt").style.setProperty("--rw", String(S.w / S.h));
     $("scNav").innerHTML = (S.nav || []).map(([v, n]) => `<button class="${v === k ? "on" : ""}" data-sca="go:${v}" ${v === k ? 'aria-current="page"' : ""}>${esc(n)}</button>`).join("");
     $("scOv").innerHTML = scOverlay(S);
-    $("scP").innerHTML = scHome(S);
+    $("scPc").innerHTML = scHome(S);
+    scSheet(false);
     $("scW").scrollTop = 0;
   }
   function scClose() {
@@ -212,7 +224,21 @@
     return `<div class="w2ph"><span class="w2pe" style="--bc:${f ? f.col : "#2b2d42"}">${f ? f.e : "📍"}</span><div><b>${esc(S.ti)}</b><small>🃏 ${h} de ${L.length} cartas descobertas daqui</small></div></div><p class="w2hint">Toca nas salas, nas pessoas e nos carros. As cartas que já tens aparecem no seu lugar; as outras ficam com ❔ até te saírem num pacote.</p>${scList(L)}`;
   }
   function scPanel(h) {
-    $("scP").innerHTML = h + `<button class="w2pk" data-sca="casa" aria-label="Fechar">✕</button>`;
+    $("scPc").innerHTML = h + `<button class="w2pk" data-sca="casa" aria-label="Fechar">✕</button>`;
+    scSheet(true);
+  }
+  /* o menu de baixo sobe e desce: fechado só mostra a pega, aberto mostra as cartas ou o que tocaste */
+  function scSheet(open) {
+    const p = $("scP"),
+      b = p && p.querySelector(".scgrab"),
+      S = scDefs()[scGo.k];
+    if (!p || !S) return;
+    p.classList.toggle("min", !open);
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    const L = scCards(S),
+      h = L.filter((c) => cnt[c.i]).length;
+    $("scGt").textContent = open ? "Fechar ▾" : `🃏 ${h} de ${L.length} cartas daqui · abrir ▴`;
+    if (open) $("scPc").scrollTop = 0;
   }
   function scCardPanel(c, txt) {
     if (!c) return scPanel(`<p class="w2pt">${esc(txt || "")}</p>`);
@@ -246,7 +272,16 @@
       sfx("click");
     } catch (er) {}
     if (a === "sair") return scClose();
-    if (a === "casa") return ($("scP").innerHTML = scHome(S));
+    if (a === "casa") {
+      $("scPc").innerHTML = scHome(S);
+      return scSheet(false);
+    }
+    if (a === "sheet") {
+      if (Date.now() < (scSheet.skip || 0)) return;
+      const open = $("scP").classList.contains("min");
+      if (open && !$("scPc").querySelector(".w2pl")) $("scPc").innerHTML = scHome(S);
+      return scSheet(open);
+    }
     if (a === "zoom") {
       const on = $("scW").classList.toggle("zm");
       b.setAttribute("aria-pressed", on ? "true" : "false");
