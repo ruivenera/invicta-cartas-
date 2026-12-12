@@ -116,6 +116,8 @@ const REFO = "Use the attached image only as a style reference for the drawing s
 const FOTO = "Use the attached photo of the real person for the face: keep the face, features and skin tone recognisable, and draw it in the style described below. ";
 function prompt(c) {
   const ref = $("ref").checked;
+  if (c.t === "v")
+    return (ref ? REFO : "") + "Flat 2D vector illustration for a mobile game collectible card, in exactly the same style as the cartoon character portraits: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients on the vehicle, no painterly texture, no realism, clean vector shapes, lots of small details drawn with lines (panel gaps, lights, wheels, rivets, stickers without text). Vertical 5:6 format. Vehicle: " + c.d + " Background: flat " + c.b + " night sky with a few large soft white bokeh circles and a flat darker silhouette of the Porto skyline (iron arch bridge, a baroque bell tower, rows of old houses). Invented design: no real brand badges or logos, no readable number plates, no text, no letters, no numbers, no border, no frame.";
   if (c.t === "o")
     return (ref ? REFO : "") + "Flat 2D vector illustration for a mobile game collectible card, in the same style as cartoon character cards: thick uniform dark brown outlines, flat solid colours with exactly one hard-edged darker shadow tone, no gradients, no painterly texture, no realism, clean vector shapes, lots of small details. Vertical 5:6 format. Subject, centered and filling most of the frame: " + c.d + " Background: " + c.b + ", flat colours, a few soft bokeh lights. No text, no letters, no numbers, no real brands or logos, no border, no frame.";
   return (c.t === "x" ? FOTO : "") + (ref ? REF : "") + "Flat 2D vector illustration, cartoon avatar style like a mobile game character card. Front-facing bust portrait from the chest up, centered, slightly oversized head, vertical 5:6 format. Character: " + c.d + " Rendering: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients on the character, no painterly texture, no realism, clean vector shapes, lots of small details drawn with lines (seams, stitching, buckles, pockets, jewellery). Background: flat " + c.b + " sky with a few large soft white bokeh circles and a flat darker silhouette of the Porto skyline behind the shoulders (iron arch bridge, a baroque bell tower, rows of old houses)." + (c.t === "x" ? "" : " Original character.") + " No text, no letters, no numbers, no logos, no border, no frame.";
@@ -123,7 +125,8 @@ function prompt(c) {
 
 const SEC = [
   ["p", "Pessoas", "Personagens inventadas, das Míticas às Comuns. Começa por aqui: são as que mais se notam."],
-  ["o", "Objetos e lugares", "Carros, armas, negócios, comida, eventos, troféus, animais. Desenhados já ficam razoáveis, por isso vêm depois."],
+  ["v", "Veículos", "Carros, motas, barcos, helicópteros, o elétrico e o funicular, no mesmo estilo dos retratos: de três quartos, à noite, com o Porto atrás."],
+  ["o", "Objetos e lugares", "Armas, negócios, comida, eventos, troféus, animais. Desenhados já ficam razoáveis, por isso vêm depois."],
   ["x", "Pessoas reais", "A família e a Velha Guarda. Para estas precisas de uma foto de cada pessoa (anexa-a junto com a referência) e da autorização dela."],
 ];
 let LOTES = [];

@@ -137,16 +137,47 @@ def odesc(c):
     if b: s += f" {b}"
     return s
 
+VB = {"hatch": "small hatchback car", "sedan": "four-door saloon car", "suv": "large SUV", "sport": "low two-door sports car",
+      "van": "delivery van", "vanp": "boxy minibus van", "police": "police patrol car", "tuk": "tuk-tuk (three-wheeled taxi)",
+      "tram": "vintage wooden Porto tram car on rails", "funi": "small funicular cabin on a steep rail track", "vespa": "vintage scooter",
+      "scoot": "small delivery scooter", "bike": "big motorbike", "moto": "motorbike", "quad": "quad bike", "heli": "helicopter",
+      "boat": "traditional wooden boat", "speed": "speedboat", "jet": "jet ski", "apc": "eight-wheeled armoured personnel carrier",
+      "caravan": "old camper van"}
+LIV = {"gni": "white with green-and-red stripes and a blue light bar (fictional rural police livery)",
+       "psi": "white with blue-and-yellow checkered stripes and a blue light bar (fictional city police livery)",
+       "pji": "unmarked dark grey with a hidden blue light on the dashboard", "army": "matte olive-drab military paint"}
+VBG = {"Comum": "deep blue", "Rara": "teal", "Épica": "purple", "Lendária": "warm orange dusk", "Mítica": "golden"}
+def vscene(b):
+    if b in ("boat", "speed", "jet"): return "on the Douro river at night, with reflections on the water"
+    if b == "heli": return "flying above the river at night"
+    if b in ("tram", "funi"): return "on its rails on a steep Porto street at night"
+    return "on a wet cobblestone Porto street at night, with reflections"
+def vdesc(c):
+    L = c['lk']; b = L.get('body') or ''
+    kind = VB.get(b, "vehicle")
+    if b == "scoot" and "Bicicleta" in c['nm']: kind = "cargo delivery bicycle"
+    if b == "vanp" and L.get('surf'): kind = "classic split-window camper van with a surfboard on the roof"
+    col = LIV.get(L.get('liv')) or (f"{cname(L['col'])} paint" if L.get('col') else "")
+    if L.get('law') and not L.get('liv') and b != "apc": col += ", police light bar"
+    s = f"{c['nm']}, a {kind}" + (f" in {col}" if col else "") + f", shown large in three-quarter front view, centered, filling the lower two-thirds of the frame, {vscene(b)}"
+    s += f". Role in the game: {c['role']}."
+    bb = first(c['bio'], 200)
+    if bb: s += f" Story: {bb}"
+    return s
+
 REALI = {5, 20, 126, 179, 180, 181, 483, 484, 485, 486, 487, 488}
 out = []
 pes = [c for c in d if not c['kind'] and not c['lk'].get('img') and c['i'] not in REALI]
 pes.sort(key=lambda c: (RO.index(c['r']) if c['r'] in RO else 9, c['i']))
-obj = [c for c in d if c['kind'] and not c['lk'].get('img')]
+veh = [c for c in d if c['kind'] == 'car' and not c['lk'].get('img')]
+veh.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
+obj = [c for c in d if c['kind'] and c['kind'] != 'car' and not c['lk'].get('img')]
 obj.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
 real = [c for c in d if not c['kind'] and not c['lk'].get('img') and c['i'] in REALI]
 import glob, os
 JOGO = {int(os.path.basename(f)[1:-5]) for f in glob.glob('/home/claude/invicta-cartas-/app/static/img/c*.webp') if os.path.basename(f)[1:-5].isdigit()}
 for c in pes: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "p", "d": pdesc(c), "b": BG.get(c['f'], "deep blue")})
+for c in veh: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role'], "t": "v", "d": vdesc(c), "b": VBG.get(c['r'], "deep blue")})
 for c in obj: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "o", "d": odesc(c), "b": SC.get(c['kind'], "a dark backdrop with soft lights")})
 for c in real: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "x", "d": pdesc(c), "b": BG.get(c['f'], "deep blue")})
 for o in out:
