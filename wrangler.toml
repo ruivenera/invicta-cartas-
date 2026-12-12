@@ -3,6 +3,10 @@ main = "src/index.js"
 compatibility_date = "2025-09-01"
 workers_dev = true
 
+# retratos das cartas: servidos pelo Cloudflare como ficheiros estáticos (/img/...)
+[assets]
+directory = "./app/static"
+
 [[kv_namespaces]]
 binding = "BK"
 id = "b5dbce96990642a0a91001f25aca132a"

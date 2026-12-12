@@ -8,6 +8,8 @@
   sw.js        service worker da PWA (__VERSAO__ é trocado pela versão)
   worker.js    código do Worker do Cloudflare (app e API)
   icons/       ícones da app
+  static/img/  retratos das cartas (webp 400x480). O Cloudflare serve esta pasta como ficheiros estáticos
+               (wrangler.toml, [assets]); c<N>.webp é o retrato da carta número N e entra sozinho no jogo
 
 Gera:
   dist/index.html   a página completa (para o artefacto ou para abrir no browser)
@@ -21,6 +23,15 @@ D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(D)
 rd = lambda p: open(os.path.join(D, p), encoding="utf-8").read()
 
+# retratos c<N>.webp: gera a lista para o jogo (módulo 58) antes de juntar os módulos
+RIMG = os.path.join(D, "static", "img")
+rnum = sorted(int(os.path.basename(f)[1:-5]) for f in glob.glob(os.path.join(RIMG, "c*.webp")) if os.path.basename(f)[1:-5].isdigit())
+open(os.path.join(D, "js", "58-retratos.js"), "w", encoding="utf-8").write(
+    "  /* ================= Invicta 16.9.1: retratos em imagem (gerado por app/build.py, não editar) ================= */\n"
+    "  /* números das cartas com retrato em static/img/c<N>.webp */\n"
+    "  function rtList() {\n    return " + json.dumps(rnum) + ";\n  }\n"
+)
+
 shell, css = rd("shell.html"), rd("styles.css")
 mods = sorted(glob.glob(os.path.join(D, "js", "*.js")))
 assert mods, "faltam os módulos em app/js"
@@ -29,13 +40,15 @@ assert "/*@@STYLES@@*/" in shell and "/*@@SCRIPT@@*/" in shell
 html = shell.replace("/*@@STYLES@@*/", css).replace("/*@@SCRIPT@@*/", js)
 os.makedirs(D + "/dist", exist_ok=True)
 open(D + "/dist/index.html", "w", encoding="utf-8").write(html)
-# retratos das cartas (app/img/*.webp): vão para dist/img e para dentro do Worker
+# retratos das cartas (static/img/*.webp): copiados para dist/img (testes e artefacto). Os 13 primeiros também vão
+# dentro do Worker, como reserva; os c<N>.webp só são servidos como ficheiros estáticos, para o Worker não crescer
 imgs = {}
 os.makedirs(D + "/dist/img", exist_ok=True)
-for f in sorted(glob.glob(os.path.join(D, "img", "*.webp"))):
+for f in sorted(glob.glob(os.path.join(RIMG, "*.webp"))):
     b = open(f, "rb").read()
     open(os.path.join(D, "dist", "img", os.path.basename(f)), "wb").write(b)
-    imgs["/img/" + os.path.basename(f)] = base64.b64encode(b).decode()
+    if not os.path.basename(f)[1:-5].isdigit():
+        imgs["/img/" + os.path.basename(f)] = base64.b64encode(b).decode()
 
 h = html
 def rep(a, b):
@@ -67,4 +80,4 @@ const IMGS = {json.dumps(imgs)};
 """ + rd("worker.js").split("\n", 2)[2]
 os.makedirs(ROOT + "/src", exist_ok=True)
 open(ROOT + "/src/index.js", "w", encoding="utf-8").write(worker)
-print("retratos", len(imgs), "·", "versão", ver, "· index.html", len(html), "· worker", len(worker), "·", len(mods), "módulos")
+print("retratos", len(imgs), "+", len(rnum), "estáticos", "·", "versão", ver, "· index.html", len(html), "· worker", len(worker), "·", len(mods), "módulos")

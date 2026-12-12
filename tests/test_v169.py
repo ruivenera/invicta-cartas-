@@ -90,4 +90,54 @@ def test_emojis_grandes_com_contorno(app):
 
 def test_versao(app):
     _abre(app)
-    assert app.ev("APPV") == "16.9"
+    assert app.ev("APPV") == "16.9.1"
+
+
+# ---- 16.9.1: retratos como ficheiros estáticos, um por carta ----
+import os, sys, glob, json
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def test_retratos_servidos_como_ficheiros_estaticos():
+    t = open(os.path.join(ROOT, "wrangler.toml")).read()
+    assert "[assets]" in t and 'directory = "./app/static"' in t
+    fs = sorted(os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "app", "static", "img", "*.webp")))
+    assert "r-vitor.webp" in fs and len(fs) >= 13
+    # só imagens na pasta servida: nada de código nem segredos
+    assert all(f.endswith(".webp") for f in os.listdir(os.path.join(ROOT, "app", "static", "img")))
+    assert os.listdir(os.path.join(ROOT, "app", "static")) == ["img"]
+    # o Worker só leva os 13 originais (reserva); os c<N>.webp ficam de fora para ele não crescer
+    w = open(os.path.join(ROOT, "src", "index.js"), encoding="utf-8").read()
+    assert '"/img/r-vitor.webp"' in w and not re.search(r'"/img/c\d+\.webp"', w)
+
+
+def test_lista_de_retratos_bate_com_os_ficheiros():
+    m = open(os.path.join(ROOT, "app", "js", "58-retratos.js"), encoding="utf-8").read()
+    n = json.loads(m.split("return ", 1)[1].split(";", 1)[0])
+    fs = sorted(int(os.path.basename(f)[1:-5]) for f in glob.glob(os.path.join(ROOT, "app", "static", "img", "c*.webp")) if os.path.basename(f)[1:-5].isdigit())
+    assert n == fs
+
+
+def test_retrato_cN_entra_na_carta(app):
+    _abre(app)
+    # simula um retrato novo: a carta passa a mostrar a imagem em vez do desenho
+    app.ev("(()=>{const c=D.find(x=>!x.kind&&!x.lk.img);window.__rt=c.i;c.lk.img='img/c'+c.i+'.webp';return 1})()")
+    i = app.ev("window.__rt")
+    assert f'img/c{i}.webp' in app.ev(f"art(D[{i}])")
+    assert f'img/c{i}.webp' in app.ev(f"pic(D[{i}])")
+    app.ev(f"delete D[{i}].lk.img")
+
+
+def test_ferramenta_corta_para_400x480(tmp_path):
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import retratos
+    from PIL import Image
+
+    for wh in [(1024, 1280), (1024, 1536), (1536, 1024), (500, 600)]:
+        src = tmp_path / f"in{wh[0]}x{wh[1]}.png"
+        Image.new("RGB", wh, (30, 60, 120)).save(src)
+        d = retratos.retrato(str(src), 626, str(tmp_path / "out"))
+        assert os.path.basename(d) == "c626.webp"
+        im = Image.open(d)
+        assert im.size == (400, 480) and im.format == "WEBP"

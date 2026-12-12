@@ -744,6 +744,10 @@
       const c = D.find((x) => x.nm === n && !x.kind);
       if (c) c.lk.img = "img/" + f + ".webp";
     });
+    /* 16.9.1: retratos novos, um ficheiro por carta (static/img/c<N>.webp, lista feita pelo build) */
+    rtList().forEach((i) => {
+      if (D[i] && !D[i].lk.img) D[i].lk.img = "img/c" + i + ".webp";
+    });
   }
   /* ================= Invicta 15.4: gangues no seu próprio grupo e números certos ================= */
   {

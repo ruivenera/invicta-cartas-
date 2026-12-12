@@ -18989,7 +18989,7 @@ button.hxcur {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.9";
+  const APPV = "16.9.1";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -26283,6 +26283,10 @@ button.hxcur {
     }).forEach(([n, f]) => {
       const c = D.find((x) => x.nm === n && !x.kind);
       if (c) c.lk.img = "img/" + f + ".webp";
+    });
+    /* 16.9.1: retratos novos, um ficheiro por carta (static/img/c<N>.webp, lista feita pelo build) */
+    rtList().forEach((i) => {
+      if (D[i] && !D[i].lk.img) D[i].lk.img = "img/c" + i + ".webp";
     });
   }
   /* ================= Invicta 15.4: gangues no seu próprio grupo e números certos ================= */
@@ -56457,6 +56461,11 @@ ${miss.length ? `<p class="gphint">Falta ${miss.map((x) => SLN[x.sl].toLowerCase
     ]
       .map(([x, y]) => `<path d="M${x} ${y + 16}v-12a4 4 0 0 1 8 0v12Z" fill="${dk}"/>`)
       .join("")}<path d="M95 106v-10a5 5 0 0 1 10 0v10Z" fill="${dk}"/><circle cx="100" cy="88" r="4.2" fill="#fbf6e8"/><path d="M100 85.6V88l1.8 1.2" stroke="${dk}" stroke-width=".9" fill="none"/><path d="M93 202v-16a7 7 0 0 1 14 0v16Z" fill="${dk}"/><path d="M80 150v52M120 150v52M84 114v34M116 114v34M88 82v26M112 82v26" stroke="${sd}" stroke-width="1.6"/><path d="M83 158h8v10h-8ZM109 158h8v10h-8Z" fill="${dk}" opacity=".85"/></g>`;
+  }
+  /* ================= Invicta 16.9.1: retratos em imagem (gerado por app/build.py, não editar) ================= */
+  /* números das cartas com retrato em static/img/c<N>.webp */
+  function rtList() {
+    return [];
   }
   leveCheck(performance.now() - INIT_T0);
   loadPH().then(() => {
