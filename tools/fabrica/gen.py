@@ -145,7 +145,7 @@ VB = {"hatch": "small hatchback car", "sedan": "four-door saloon car", "suv": "l
       "caravan": "old camper van"}
 LIV = {"gni": "white with green-and-red stripes and a blue light bar (fictional rural police livery)",
        "psi": "white with blue-and-yellow checkered stripes and a blue light bar (fictional city police livery)",
-       "pji": "unmarked dark grey with a hidden blue light on the dashboard", "army": "matte olive-drab military paint"}
+       "pji": "glossy black, completely unmarked like a civilian car (no police colours, stripes or light bar), only a tiny hidden blue light behind the grille", "army": "matte olive-drab military paint"}
 VBG = {"Comum": "deep blue", "Rara": "teal", "Épica": "purple", "Lendária": "warm orange dusk", "Mítica": "golden"}
 def vscene(b):
     if b in ("boat", "speed", "jet"): return "on the Douro river at night, with reflections on the water"
@@ -165,15 +165,20 @@ def vdesc(c):
     if bb: s += f" Story: {bb}"
     return s
 
+def semimg(c):
+    # as 13 primeiras imagens ficam de fora; as novas (img/cN.webp) continuam na lista, marcadas "no jogo"
+    g = c['lk'].get('img')
+    return not g or bool(re.match(r'img/c\d+\.webp$', g))
+
 REALI = {5, 20, 126, 179, 180, 181, 483, 484, 485, 486, 487, 488}
 out = []
-pes = [c for c in d if not c['kind'] and not c['lk'].get('img') and c['i'] not in REALI]
+pes = [c for c in d if not c['kind'] and semimg(c) and c['i'] not in REALI]
 pes.sort(key=lambda c: (RO.index(c['r']) if c['r'] in RO else 9, c['i']))
-veh = [c for c in d if c['kind'] == 'car' and not c['lk'].get('img')]
+veh = [c for c in d if c['kind'] == 'car' and semimg(c)]
 veh.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
-obj = [c for c in d if c['kind'] and c['kind'] != 'car' and not c['lk'].get('img')]
+obj = [c for c in d if c['kind'] and c['kind'] != 'car' and semimg(c)]
 obj.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
-real = [c for c in d if not c['kind'] and not c['lk'].get('img') and c['i'] in REALI]
+real = [c for c in d if not c['kind'] and semimg(c) and c['i'] in REALI]
 import glob, os
 JOGO = {int(os.path.basename(f)[1:-5]) for f in glob.glob('/home/claude/invicta-cartas-/app/static/img/c*.webp') if os.path.basename(f)[1:-5].isdigit()}
 for c in pes: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "p", "d": pdesc(c), "b": BG.get(c['f'], "deep blue")})

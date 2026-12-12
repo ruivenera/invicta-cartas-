@@ -9,7 +9,8 @@
   worker.js    código do Worker do Cloudflare (app e API)
   icons/       ícones da app
   static/img/  retratos das cartas (webp 400x480 os 13 primeiros, 600x720 os novos). O Cloudflare serve esta pasta como ficheiros estáticos
-               (wrangler.toml, [assets]); c<N>.webp é o retrato da carta número N e entra sozinho no jogo
+               (wrangler.toml, [assets]); c<N>.webp é o retrato da carta número N e entra sozinho no jogo;
+               sc-*.webp são os cenários desenhados (módulo 59)
 
 Gera:
   dist/index.html   a página completa (para o artefacto ou para abrir no browser)
@@ -47,7 +48,7 @@ os.makedirs(D + "/dist/img", exist_ok=True)
 for f in sorted(glob.glob(os.path.join(RIMG, "*.webp"))):
     b = open(f, "rb").read()
     open(os.path.join(D, "dist", "img", os.path.basename(f)), "wb").write(b)
-    if not os.path.basename(f)[1:-5].isdigit():
+    if not os.path.basename(f)[1:-5].isdigit() and not os.path.basename(f).startswith("sc-"):
         imgs["/img/" + os.path.basename(f)] = base64.b64encode(b).decode()
 
 h = html

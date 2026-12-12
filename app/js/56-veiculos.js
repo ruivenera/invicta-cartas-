@@ -30,6 +30,7 @@
     return `<div class="w2pb"><button class="bb w2gar" data-w2a="gar">🚗 Garagem e heliporto<small>${n ? `${n} ${n === 1 ? "veículo" : "veículos"}` : "ainda vazia"}</small></button></div>`;
   }
   function vkGo(ow) {
+    if (ow === "pji") return scOpen("pji-gar");
     w2Fade(() => w2Load("gar", ow, "porta"));
   }
   /* ---------- desenho ---------- */

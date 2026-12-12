@@ -897,10 +897,10 @@
       "car",
       "Épica",
       "Carro da Judiciária",
-      "Cinzento, sem marcas, com uma luz azul escondida no tablier. Se o vês duas vezes no mesmo dia, foge.",
+      "Preto, sem marcas, com uma luz azul escondida no tablier. Se o vês duas vezes no mesmo dia, foge.",
       [8, 7, 9, 5],
       "🕵️ PJI",
-      { body: "sedan", col: "#4a4f5e", law: 1, liv: "pji" },
+      { body: "sedan", col: "#15171c", law: 1, liv: "pji" },
     ],
     [
       "Blindado Pandúrio 8x8",

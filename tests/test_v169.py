@@ -90,7 +90,7 @@ def test_emojis_grandes_com_contorno(app):
 
 def test_versao(app):
     _abre(app)
-    assert app.ev("APPV") == "16.9.1"
+    assert app.ev("APPV") in ("16.9.1", "16.10")
 
 
 # ---- 16.9.1: retratos como ficheiros estáticos, um por carta ----

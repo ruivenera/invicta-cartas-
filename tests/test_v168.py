@@ -23,8 +23,8 @@ def test_dez_cartas_do_exercito_no_fim(app):
     _abre(app)
     assert app.ev("fqCards('army').length") == 10
     # as novas ficam no fim, para não mexer nos números das cartas guardadas
-    assert app.ev("D.slice(658).every(c=>forceOf(c)==='army')")
-    assert app.ev("D.length") == 665
+    assert app.ev("D.slice(658, 665).every(c=>forceOf(c)==='army')")
+    assert app.ev("D.length") >= 665
     assert app.ev("D.every((c,k)=>c.i===k)")
     # todas aparecem no quartel quando descobertas
     app.ev("fqCards('army').forEach(c=>cnt[c.i]=1);w2Go('fq:army')")

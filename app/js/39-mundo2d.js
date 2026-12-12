@@ -47,6 +47,8 @@
   /* abre uma sala: k = "biz", "cave" ou "neg" (loja de um negociante, i = índice do negociante);
      de = por onde se entra (porta, alcapao, escada, tunel:i) */
   function w2Open(k, i, de) {
+    /* 16.10: a PJI tem cenário desenhado (59-cenas.js) */
+    if ((k === "fq" || k === "gar") && i === "pji") return scOpen(k === "gar" ? "pji-gar" : "pji");
     if (k === "neg") {
       const N = ngL()[i];
       if (!N) return;

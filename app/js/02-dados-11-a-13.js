@@ -778,3 +778,19 @@
     X("Capitã Joana Vilar", "A Engenheira", "Épica", "Capitã de engenharia militar", "Montou uma ponte flutuante no Douro em duas horas, só para treinar. Sabe onde fica cada cofre da Baixa por causa das plantas dos edifícios.", [10, 6, 6, 7], "Gaia", { s: 0, h: "pony", hc: "#141414", m: "smile", a: ["glasses"] }, 1);
     X("General Sá Pinheiro", "O General", "Lendária", "General do Exército no Norte", "Do gabinete na Serra do Pilar vê o Porto inteiro. Diz que as seis estrelas são um exercício. Para ele.", [10, 7, 6, 9], "Gaia", { s: 1, h: "slick", hc: "#d9d9d9", b: "must", o: "#3d4a24", t: "capt", tc: "#3d4a24", a: ["badge"] });
   }
+  /* ================= Invicta 16.10: a PJI ganha o Max e uma frota descaracterizada ================= */
+  /* Acrescentadas no fim, para os números das cartas guardadas não mudarem. Os carros da PJI são pretos e sem marcas. */
+  {
+    const no = (i) => String(i + 1).padStart(2, "0");
+    let i = D.length;
+    D.push({ i, no: no(i), nm: "Max", nk: "O Cão da Judiciária", f: "dog", kind: "dog", r: "Épica", role: "Pastor alemão · cão da PJI", bio: "Vive no canil da garagem da Judiciária e já farejou três cofres da Família. Dizem que, se alguém o apanhar, muda de lado por um bom osso.", st: [9, 7, 6, 8], br: "🕵️ PJI", lk: { fur: "#c27a38", fur2: "#1d1712", mask: 1, ear: "up", sn: 1.25, sz: 1.08, eye: "#5a3410", col: "#15171c", bg: ["#cfd8ea", "#1b2238"] } });
+    [
+      ["Vôlvo XC Noventa da PJI", "XC", "Rara", "Jipe das buscas da Judiciária", "Preto, vidros fumados e sete lugares, para levar a equipa toda às buscas das seis da manhã.", [6, 8, 7, 5], "suv"],
+      ["BMV Série 5 Descaracterizado", "Série 5", "Épica", "Carro de perseguição da PJI", "Parece o carro de um gestor da Boavista. Até acender as luzes azuis escondidas na grelha.", [8, 6, 9, 6], "sedan"],
+      ["Range Rôver Sombra", "Sombra", "Lendária", "Carro da inspetora-chefe", "Só sai da garagem quando o caso é grande. Se o vês parado à porta de um banco, a Família foi descoberta.", [8, 8, 9, 8], "suv"],
+      ["Vôlvo Carrinha de Vigilância", "Vigia", "Rara", "Carrinha de escutas da PJI", "Por fora, um carro de família com cadeirinha de bebé. Por dentro, antenas, ecrãs e dois agentes a ouvir tudo.", [6, 6, 5, 9], "suv"],
+    ].forEach((x) => {
+      i = D.length;
+      D.push({ i, no: no(i), nm: x[0], nk: x[1], f: "car", kind: "car", r: x[2], role: x[3], bio: x[4], st: x[5], br: "🕵️ PJI", lk: { body: x[6], col: "#15171c", law: 1, liv: "pji" } });
+    });
+  }

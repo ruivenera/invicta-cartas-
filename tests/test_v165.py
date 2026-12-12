@@ -172,7 +172,8 @@ def test_quatro_sitios_das_forcas(app):
     assert app.ev("W2.S.k") == "fq" and app.ev("W2.S.fq") == "gni"
     app.ev("w2Close()")
     # os outros três abrem e cada um só tem as cartas da sua força
-    for k in ("pji", "army", "psi"):
+    # (a PJI tem cenário desenhado desde a 16.10: test_v1610)
+    for k in ("army", "psi"):
         app.ev(f"fqCards('{k}').slice(0,1).forEach(c=>cnt[c.i]=1)")
         app.ev(f"w2Go('fq:{k}')")
         app.page.wait_for_timeout(400)
