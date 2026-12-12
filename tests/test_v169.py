@@ -129,7 +129,7 @@ def test_retrato_cN_entra_na_carta(app):
     app.ev(f"delete D[{i}].lk.img")
 
 
-def test_ferramenta_corta_para_400x480(tmp_path):
+def test_ferramenta_corta_para_600x720(tmp_path):
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import retratos
     from PIL import Image
@@ -140,4 +140,4 @@ def test_ferramenta_corta_para_400x480(tmp_path):
         d = retratos.retrato(str(src), 626, str(tmp_path / "out"))
         assert os.path.basename(d) == "c626.webp"
         im = Image.open(d)
-        assert im.size == (400, 480) and im.format == "WEBP"
+        assert im.size == (600, 720) and im.format == "WEBP"

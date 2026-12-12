@@ -8,7 +8,7 @@
   sw.js        service worker da PWA (__VERSAO__ é trocado pela versão)
   worker.js    código do Worker do Cloudflare (app e API)
   icons/       ícones da app
-  static/img/  retratos das cartas (webp 400x480). O Cloudflare serve esta pasta como ficheiros estáticos
+  static/img/  retratos das cartas (webp 400x480 os 13 primeiros, 600x720 os novos). O Cloudflare serve esta pasta como ficheiros estáticos
                (wrangler.toml, [assets]); c<N>.webp é o retrato da carta número N e entra sozinho no jogo
 
 Gera:

@@ -2,7 +2,7 @@
 """Invicta Cartas: põe retratos novos no jogo.
 
 Cada imagem (PNG, JPG ou WebP, de qualquer tamanho) é cortada para 5:6 sem cortar a cabeça,
-reduzida para 400x480 e gravada em app/static/img/c<N>.webp, em que N é o número da carta (o índice em D).
+reduzida para 600x720 e gravada em app/static/img/c<N>.webp, em que N é o número da carta (o índice em D).
 Depois basta correr python3 app/build.py: o retrato entra sozinho na carta.
 
 Uso: python3 tools/retratos.py N=caminho/para/imagem.png [N=outra.jpg ...]
@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "app", "static", "img")
-W, H = 400, 480
+W, H = 600, 720
 
 
 def retrato(src, n, out=OUT):

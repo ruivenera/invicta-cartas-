@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fábrica de retratos</title>
+<meta name="claude:search" content="Lista de trabalho para criar retratos ilustrados das cartas de um jogo de cartas colecionáveis. Cada carta tem um prompt pronto a copiar para um gerador de imagens, organizado por lotes de dez e por raridade, com caixas para marcar as feitas. Fundo azul-noite com dourado e três retratos de exemplo no topo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10142c;--card:#1a2042;--line:#2c3566;--ink:#f4efe2;--mut:#a9b0d4;--gold:#e8b94a;--ok:#5fd39a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{padding:22px 0 10px;background:radial-gradient(120% 90% at 80% 0,#24306a 0,var(--bg) 70%)}
+.hero .w{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.hero h1{font-size:clamp(34px,8vw,52px);font-weight:800}
+.hero p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.refs figure{margin:0}
+.refs img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:12px;border:2px solid var(--gold);display:block}
+.refs figcaption{font-size:13px;color:var(--mut);margin-top:4px;text-align:center}
+@media(min-width:760px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
+</style>
+<header class="hero"><div class="w">
+  <div>
+    <h1>Fábrica de retratos</h1>
+    <p>As cartas que ainda são desenho, cada uma com o prompt pronto a copiar para o gerador de imagens, no estilo destes retratos. Vão por lotes de dez, das mais raras para as comuns.</p>
+  </div>
+  <div class="refs">
+    <figure><img src="img/r-vitor.webp" alt="Retrato de exemplo: Vítor Corvo"><figcaption>Corvos</figcaption></figure>
+    <figure><img src="img/r-sandra.webp" alt="Retrato de exemplo: Sandra Navalha"><figcaption>Corvos</figcaption></figure>
+    <figure><img src="img/cp-amavel.webp" alt="Retrato de exemplo: Comendador Amável Pipa"><figcaption>Confraria</figcaption></figure>
+  </div>
+</div></header>
+
+<style>
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:18px 0}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps b{color:var(--gold);display:block;font-family:"Inter Tight",sans-serif;font-size:18px}
+.steps span{color:var(--mut);font-size:15px}
+</style>
+<section class="w"><div class="steps">
+  <div><b>1 · Guarda a referência</b><span>Toca sem largar num dos retratos acima e guarda-o nas Fotos. É o que faz as imagens saírem no mesmo estilo.</span></div>
+  <div><b>2 · Copia e gera</b><span>Em cada carta, carrega em “Copiar prompt”. No ChatGPT, anexa a referência e cola o prompt.</span></div>
+  <div><b>3 · Manda-me o lote</b><span>Quando tiveres as dez imagens de um lote, manda-mas no chat e diz “lote N”. Eu ponho-as no jogo.</span></div>
+</div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(16,20,44,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar input[type=search]{flex:1 1 180px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
+.bar label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;color:var(--mut)}
+.bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.prog{flex:1 1 100%;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--card);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<div class="bar"><div class="w">
+  <input type="search" id="q" placeholder="Procurar carta ou número" aria-label="Procurar carta">
+  <label><input type="checkbox" id="ref" checked> Anexei a referência</label>
+  <label><input type="checkbox" id="pend"> Só as por fazer</label>
+  <div class="prog"><span id="pt">A carregar as cartas…</span><i><b id="pb"></b></i></div>
+</div></div>
+
+<style>
+main{padding:10px 0 60px}
+main h2{font-size:clamp(26px,5vw,34px);margin:26px 0 4px}
+main h2+p{margin:0 0 10px;color:var(--mut)}
+details.lt{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0}
+details.lt>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 14px;font-weight:600}
+details.lt>summary::-webkit-details-marker{display:none}
+summary .n{font-family:"Inter Tight",sans-serif;font-size:19px}
+summary .s{color:var(--mut);font-weight:400;font-size:14px;flex:1}
+summary .c{font-size:14px;color:var(--gold)}
+summary .c.done{color:var(--ok)}
+.cd{border-top:1px solid var(--line);padding:12px 14px;display:grid;gap:8px}
+.cd.f{opacity:.55}
+.hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hd b{font-size:17px}
+.hd small{color:var(--mut);font-size:13px}
+.rr{font-size:13px;border-radius:99px;padding:1px 9px;background:#2c3566;color:var(--ink)}
+.rr.Mítica{background:#7c3aed}.rr.Lendária{background:#b8860b}.rr.Épica{background:#8e1b3a}.rr.Rara{background:#1f6f8b}.rr.Secreta{background:#111;border:1px solid var(--gold)}
+.ac{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ac button{min-height:44px;border-radius:12px;border:0;background:var(--gold);color:#1b1404;font-weight:600;padding:0 16px;cursor:pointer}
+.ac button.ok{background:var(--ok)}
+.ac label{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--mut);font-size:15px}
+.ac input{width:22px;height:22px;accent-color:var(--ok)}
+.cd details summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
+.cd textarea{width:100%;min-height:170px;border-radius:10px;border:1px solid var(--line);background:#0c1024;color:var(--ink);padding:10px;font:14px/1.45 Inter,sans-serif}
+.jg{color:var(--ok);font-weight:600;font-size:15px}
+.foto{font-size:14px;color:#ffd08a;background:#3a2a05;border-radius:10px;padding:8px 10px}
+</style>
+<main class="w" id="m" aria-live="polite"></main>
+
+<script>
+{
+const $ = (s) => document.getElementById(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const KEY = "fabrica-feitas";
+let C = [], done = new Set();
+const isDone = (c) => !!c.j || done.has(c.i);
+try { done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+
+const REF = "Use the attached image ONLY as a style reference: copy its drawing style, outline weight, flat colours, framing and background treatment. Do NOT copy its face, eyes, nose, hairstyle or expression: this is a completely different person with their own clearly distinctive face, described below. ";
+const REFO = "Use the attached image only as a style reference for the drawing style (outlines, flat colours, shading), but draw the subject described below. ";
+const FOTO = "Use the attached photo of the real person for the face: keep the face, features and skin tone recognisable, and draw it in the style described below. ";
+function prompt(c) {
+  const ref = $("ref").checked;
+  if (c.t === "o")
+    return (ref ? REFO : "") + "Flat 2D vector illustration for a mobile game collectible card, in the same style as cartoon character cards: thick uniform dark brown outlines, flat solid colours with exactly one hard-edged darker shadow tone, no gradients, no painterly texture, no realism, clean vector shapes, lots of small details. Vertical 5:6 format. Subject, centered and filling most of the frame: " + c.d + " Background: " + c.b + ", flat colours, a few soft bokeh lights. No text, no letters, no numbers, no real brands or logos, no border, no frame.";
+  return (c.t === "x" ? FOTO : "") + (ref ? REF : "") + "Flat 2D vector illustration, cartoon avatar style like a mobile game character card. Front-facing bust portrait from the chest up, centered, slightly oversized head, vertical 5:6 format. Character: " + c.d + " Rendering: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients on the character, no painterly texture, no realism, clean vector shapes, lots of small details drawn with lines (seams, stitching, buckles, pockets, jewellery). Background: flat " + c.b + " sky with a few large soft white bokeh circles and a flat darker silhouette of the Porto skyline behind the shoulders (iron arch bridge, a baroque bell tower, rows of old houses)." + (c.t === "x" ? "" : " Original character.") + " No text, no letters, no numbers, no logos, no border, no frame.";
+}
+
+const SEC = [
+  ["p", "Pessoas", "Personagens inventadas, das Míticas às Comuns. Começa por aqui: são as que mais se notam."],
+  ["o", "Objetos e lugares", "Carros, armas, negócios, comida, eventos, troféus, animais. Desenhados já ficam razoáveis, por isso vêm depois."],
+  ["x", "Pessoas reais", "A família e a Velha Guarda. Para estas precisas de uma foto de cada pessoa (anexa-a junto com a referência) e da autorização dela."],
+];
+let LOTES = [];
+function lotes() {
+  LOTES = [];
+  let n = 0;
+  SEC.forEach(([t]) => {
+    const xs = C.filter((c) => c.t === t);
+    for (let k = 0; k < xs.length; k += 10) LOTES.push({ n: ++n, t, cs: xs.slice(k, k + 10) });
+  });
+}
+function vis(c) {
+  const q = $("q").value.trim().toLowerCase();
+  if ($("pend").checked && isDone(c)) return false;
+  if (q && !(c.n.toLowerCase().includes(q) || String(c.i) === q.replace("#", ""))) return false;
+  return true;
+}
+function cardHTML(c) {
+  return `<div class="cd${isDone(c) ? " f" : ""}" data-i="${c.i}"><div class="hd"><b>${esc(c.n)}</b><span class="rr ${esc(c.r)}">${esc(c.r)}</span><small>#${c.i} · ${esc(c.g)}</small></div>${c.t === "x" ? '<div class="foto">Anexa também uma foto da pessoa.</div>' : ""}<div class="ac"><button type="button" data-cp="${c.i}">${c.j ? "Copiar para refazer" : "Copiar prompt"}</button>${c.j ? '<span class="jg">No jogo ✓</span>' : `<label><input type="checkbox" data-ok="${c.i}"${done.has(c.i) ? " checked" : ""}> Feita</label>`}</div><details data-pv="${c.i}"><summary>Ver o prompt</summary></details></div>`;
+}
+function head(L) {
+  const f = L.cs.filter(isDone).length;
+  const a = L.cs[0], b = L.cs[L.cs.length - 1];
+  return `<span class="n">Lote ${L.n}</span><span class="s">${esc(a.r === b.r ? a.r : a.r + " a " + b.r)} · ${L.cs.length} cartas</span><span class="c${f === L.cs.length ? " done" : ""}">${f}/${L.cs.length}</span>`;
+}
+function draw() {
+  const filt = $("q").value.trim() || $("pend").checked;
+  const first = LOTES.find((L) => L.cs.some((c) => !isDone(c)));
+  $("m").innerHTML = SEC.map(([t, h, p]) => {
+    const ls = LOTES.filter((L) => L.t === t && L.cs.some(vis));
+    if (!ls.length) return "";
+    return `<h2>${h}</h2><p>${p}</p>` + ls.map((L) => {
+      const open = filt || L === first;
+      return `<details class="lt" data-l="${L.n}"${open ? " open" : ""}><summary>${head(L)}</summary>${open ? L.cs.filter(vis).map(cardHTML).join("") : ""}</details>`;
+    }).join("");
+  }).join("") || "<p>Nenhuma carta com esse nome.</p>";
+  stat();
+}
+function stat() {
+  const n = C.filter(isDone).length;
+  $("pt").textContent = `${n} de ${C.length} retratos feitos`;
+  $("pb").style.width = (C.length ? (100 * n) / C.length : 0) + "%";
+}
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try {
+    const a = document.createElement("textarea");
+    a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+    const ok = document.execCommand("copy"); a.remove(); return ok;
+  } catch (e) { return false; }
+}
+const byI = (i) => C.find((c) => c.i === +i);
+
+$("m").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-cp]");
+  if (!b) return;
+  const c = byI(b.dataset.cp), t = prompt(c);
+  const ok = await copy(t);
+  if (ok) { const t0 = b.textContent; b.textContent = "Copiado ✓"; b.classList.add("ok"); setTimeout(() => { b.textContent = t0; b.classList.remove("ok"); }, 2200); }
+  else {
+    const d = b.closest(".cd").querySelector("details");
+    d.open = true;
+    const ta = d.querySelector("textarea"); if (ta) { ta.focus(); ta.select(); }
+    b.textContent = "Seleciona e copia em baixo";
+  }
+});
+$("m").addEventListener("change", (e) => {
+  const k = e.target.closest("[data-ok]");
+  if (!k) return;
+  const i = +k.dataset.ok;
+  k.checked ? done.add(i) : done.delete(i);
+  keep();
+  k.closest(".cd").classList.toggle("f", k.checked);
+  const L = LOTES.find((L) => L.cs.some((c) => c.i === i));
+  const s = document.querySelector(`details.lt[data-l="${L.n}"]>summary`);
+  if (s) s.innerHTML = head(L);
+  stat();
+});
+$("m").addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (d.matches("details.lt") && d.open && !d.querySelector(".cd")) {
+    const L = LOTES.find((L) => L.n === +d.dataset.l);
+    d.insertAdjacentHTML("beforeend", L.cs.filter(vis).map(cardHTML).join(""));
+  }
+  if (d.matches("[data-pv]") && d.open && !d.querySelector("textarea")) {
+    d.insertAdjacentHTML("beforeend", `<textarea readonly aria-label="Prompt">${esc(prompt(byI(d.dataset.pv)))}</textarea>`);
+  }
+}, true);
+$("ref").addEventListener("change", () => document.querySelectorAll("[data-pv] textarea").forEach((t) => (t.value = prompt(byI(t.closest("[data-pv]").dataset.pv)))));
+let tq;
+$("q").addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(draw, 200); });
+$("pend").addEventListener("change", draw);
+
+fetch("cartas.json").then((r) => r.json()).then((d) => { C = d; lotes(); draw(); })
+  .catch(() => { $("pt").textContent = "Não consegui carregar a lista de cartas. Recarrega a página."; });
+}
+</script>
+</body>
+</html>
