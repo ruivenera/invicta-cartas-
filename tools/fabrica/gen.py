@@ -68,7 +68,7 @@ RO = ["Mítica", "Lendária", "Épica", "Rara", "Comum"]
 RO2 = ["Secreta", "Mítica", "Lendária", "Épica", "Rara", "Comum"]
 
 def first(s, n=170):
-    s = re.split(r"(?<=[.!?])\s", s or "")[0]
+    s = re.split(r"(?<!\b[A-Z]\.)(?<!\bSr\.)(?<!\bDr\.)(?<!\bSra\.)(?<!\bSto\.)(?<=[.!?])\s", s or "")[0]
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "…"
 
 import random
@@ -165,6 +165,86 @@ def vdesc(c):
     if bb: s += f" Story: {bb}"
     return s
 
+# ---------- animais: retrato de frente, como as pessoas ----------
+ANIM = {
+    436: ("fluffy medium-sized black guard dog", "spiked red collar, amber eyes, tough look but secretly friendly"),
+    437: ("tiny black Chihuahua with huge pointy ears", "blue collar, oversized head, fierce barking face as if it were a big dog"),
+    438: ("German Shepherd, tan with a black saddle and black muzzle", "dark blue collar with an old police tag, clever knowing look"),
+    439: ("long low dachshund, reddish-brown", "green collar, a little dirt on the nose from digging tunnels"),
+    440: ("scruffy mixed-breed street dog, sandy beige with a cream chest", "worn brown collar, friendly street-smart look"),
+    441: ("slim greyhound, pale cream", "yellow collar, long narrow snout, ears folded back for speed"),
+    442: ("big Rottweiler, black with rust-tan markings", "grey spiked collar, heavy jaw, tough guard look"),
+    443: ("Boxer dog, fawn with a white chest and a dark muzzle", "red collar, energetic open-mouth grin"),
+    444: ("curly-coated Portuguese water dog, dark brown", "turquoise collar, wet curly fur with river droplets"),
+    445: ("huge fluffy Estrela mountain dog, cream-fawn with a dark face mask", "purple collar, calm gentle-giant look"),
+    446: ("Portuguese Podengo, golden with a cream chest", "green collar, big upright pointy ears, alert sniffing nose"),
+    447: ("small white lapdog with orange-brown spots", "pink collar, floppy ears, nosy curious look"),
+    448: ("grey tabby street cat with a white chest", "red collar, green eyes, sly listening look"),
+    449: ("fat lazy orange tabby cat with a cream chest", "green collar, half-closed lazy green eyes"),
+    450: ("fluffy white long-haired cat with a pink nose", "pink collar, blue eyes, snobbish raised chin"),
+    451: ("calico cat, dark brown with golden patches", "yellow collar, golden eyes, alert rooftop acrobat"),
+    452: ("sleek black cat", "purple collar, glowing golden eyes, mysterious spy look"),
+    453: ("big fluffy orange tabby cat with a cream chest", "gold collar and a small gold crown, green eyes, proud boss look"),
+    665: ("German Shepherd, tan with a black saddle and black muzzle", "plain black K9 harness vest with no markings, ears up, alert detective look"),
+    670: ("Belgian Malinois, fawn with a black muzzle mask", "dark green K9 harness vest, ears up, serious working-dog look"),
+    671: ("female German Shepherd, tan and black", "navy blue K9 harness vest, ears up, calm confident look"),
+    672: ("big German Shepherd, tan with a black saddle", "olive-drab military K9 harness vest, ears up, brave look"),
+}
+def adesc(c):
+    br, ex = ANIM.get(c['i'], (("cat" if c['kind'] == 'cat' else "dog"), "collar"))
+    s = f"{c['nm']}, a {br}; {ex}. Role: {c['role']}."
+    b = first(c['bio'])
+    if b: s += f" Story: {b}"
+    return s
+def abg(c):
+    bg = c['lk'].get('bg') or []
+    return cname(bg[1]) if len(bg) > 1 else "deep blue"
+
+# ---------- comidas: o prato em grande, a mesa da tasca atrás ----------
+TASCA = "a rustic wooden tasca table with blue-and-white azulejo tiles on the wall behind"
+NATAL = "a Christmas table with a red tablecloth, candles and fairy lights"
+FOOD = {
+    156: ("a cold red soda can with condensation drops next to a glass of dark fizzy cola with ice cubes and a lemon slice", None),
+    157: ("a tall cardboard tube of stacked saddle-shaped potato crisps, lid off, a few identical crisps stacked in front", None),
+    158: ("a short Portuguese espresso in a small thick white porcelain cup on a saucer, rich golden crema, a wisp of steam, a sugar packet and a tiny spoon", "a café counter with a chrome espresso machine behind"),
+    159: ("a small frosty 20 cl brown glass beer bottle next to a small glass of golden lager with a foam head", None),
+    160: ("a small glass bottle of fizzy orange soda with visible pulp bits and a straw, orange slices beside it", None),
+    161: ("a soft round sweet bun cut open with a thick chocolate cream filling, in an open plastic wrapper, crumbs on the table", None),
+    162: ("Porto's francesinha: a tall layered sandwich of bread, ham, sausage and steak, covered in melted cheese with a fried egg on top, sitting in a deep plate of spicy orange-red sauce, with a side of french fries, steam rising", None),
+    163: ("two Portuguese custard tarts with flaky crisp pastry cups and caramelised blistered custard tops, cinnamon sprinkled, on a small plate", "a Baixa pastry-shop counter with a glass display"),
+    164: ("a slim tall energy-drink can in blue and silver with an invented abstract bull-horn motif, condensation, small lightning sparks around it", "a neon-lit night street"),
+    165: ("a small bottle of golden herbal liqueur next to an ice-cold frosted shot glass, a sprig of mountain herbs beside it", None),
+    166: ("a small ceramic bowl of shiny yellow lupini beans with salt crystals, a few empty skins beside it, a small glass of beer behind", "a tasca bar counter with blue-and-white azulejo tiles behind"),
+    167: ("a dusty old bottle of vintage port wine with a red wax-sealed cork and an aged parchment label without text, beside a crystal glass of deep ruby port", "a port wine cellar with oak barrels and candlelight"),
+    168: ("a cone ice cream with a hard chocolate coating and one bite missing, in a paper wrapper", "a sunny beach with sand and the sea"),
+    169: ("a Portuguese bifana: thin slices of garlic-marinated pork in a crusty bread roll, dripping with spicy red sauce, a red chilli pepper and a mustard bottle beside it", "a busy market food stall"),
+    170: ("a green glass bottle of sparkling mineral water with bubbles, a glass with ice and a lemon slice", None),
+    270: ("a large sugar-dusted Portuguese doughnut cut open with a thick yellow custard filling, on a paper napkin", "a sunny beach with sand and the sea"),
+    271: ("a big red-and-white striped bucket overflowing with sweet caramel popcorn", "a dark cinema with red velvet seats and the glow of a screen"),
+    272: ("a grilled sardine with charred skin lying on a thick slice of rustic bread, coarse salt crystals", "a São João street party at night with colourful paper bunting and a small pot of basil with a paper flag"),
+    273: ("a dark clay bowl of caldo verde: creamy potato soup with thin ribbons of green kale, a slice of chouriço sausage on top, a drizzle of olive oil, a slice of cornbread beside it", None),
+    274: ("a Porto cachorrinho: a thin crispy toasted baguette with sausage and melted cheese inside, cut into four pieces and drizzled with spicy orange sauce", None),
+    275: ("a tall plastic cup of shaved lemon slush ice with a straw and lemon slices", "a riverside promenade on a sunny day"),
+    344: ("a golden sweet bread with four pointed towers on top like a castle crown, dusted with sugar", "a country fair with bunting"),
+    345: ("a clay baking dish of shredded salt cod with sliced potatoes and onions, topped with sliced hard-boiled eggs, black olives and chopped parsley, glistening olive oil", None),
+    346: ("a Portuguese king cake: a ring-shaped sweet bread topped with colourful candied fruits, nuts and powdered sugar", NATAL),
+    347: ("a clear plastic cup of beer with foam, raised high in a toast", "a student festival at night with colourful lights and ribbons"),
+    464: ("a big black iron pot of Porto-style tripe and white bean stew with chunks of sausage and carrots, steam rising, a wooden ladle, a plate of rice beside it", None),
+    465: ("a fast-food meal on a tray: a tall burger, a carton of fries and a soft-drink cup, all with invented plain packaging", "an ornate old café hall with a grand chandelier and stained-glass windows"),
+    493: ("a Christmas Eve plate of boiled salt cod, boiled potatoes, Portuguese cabbage and a boiled egg, drizzled with olive oil and sliced garlic", NATAL),
+    494: ("a plate of golden Portuguese French toast slices soaked in syrup and dusted with cinnamon sugar", NATAL),
+    495: ("a slice of king cake with candied fruit, a small dried broad bean peeking out of it", NATAL),
+}
+def fdesc(c):
+    v = FOOD.get(c['i'])
+    s = f"{c['nm']}: " + (v[0] if v else c['role'].lower()) + "."
+    b = first(c['bio'])
+    if b: s += f" Story: {b}"
+    return s
+def fbg(c):
+    v = FOOD.get(c['i'])
+    return (v and v[1]) or TASCA
+
 def semimg(c):
     # as 13 primeiras imagens ficam de fora; as novas (img/cN.webp) continuam na lista, marcadas "no jogo"
     g = c['lk'].get('img')
@@ -176,18 +256,26 @@ pes = [c for c in d if not c['kind'] and semimg(c) and c['i'] not in REALI]
 pes.sort(key=lambda c: (RO.index(c['r']) if c['r'] in RO else 9, c['i']))
 veh = [c for c in d if c['kind'] == 'car' and semimg(c)]
 veh.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
-obj = [c for c in d if c['kind'] and c['kind'] != 'car' and semimg(c)]
+ani = [c for c in d if c['kind'] in ('dog', 'cat') and semimg(c)]
+ani.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
+com = [c for c in d if c['kind'] == 'food' and semimg(c)]
+com.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
+obj = [c for c in d if c['kind'] and c['kind'] not in ('car', 'dog', 'cat', 'food') and semimg(c)]
 obj.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
 real = [c for c in d if not c['kind'] and semimg(c) and c['i'] in REALI]
 import glob, os
 JOGO = {int(os.path.basename(f)[1:-5]) for f in glob.glob('/home/claude/invicta-cartas-/app/static/img/c*.webp') if os.path.basename(f)[1:-5].isdigit()}
 for c in pes: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "p", "d": pdesc(c), "b": BG.get(c['f'], "deep blue")})
 for c in veh: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role'], "t": "v", "d": vdesc(c), "b": VBG.get(c['r'], "deep blue")})
+for c in ani: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role'], "t": "a", "d": adesc(c), "b": abg(c)})
+for c in com: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role'], "t": "f", "d": fdesc(c), "b": fbg(c)})
 for c in obj: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "o", "d": odesc(c), "b": SC.get(c['kind'], "a dark backdrop with soft lights")})
 for c in real: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "x", "d": pdesc(c), "b": BG.get(c['f'], "deep blue")})
+NOVAS = 665  # cartas acrescentadas na 16.10 e na 16.11 (Max, carros pretos da PJI, cães das forças)
 for o in out:
     if o['i'] in JOGO: o['j'] = 1
+    if o['i'] >= NOVAS: o['nv'] = 1
 json.dump(out, open('cartas.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(pes), len(obj), len(real), len(out))
+print(len(pes), len(veh), len(ani), len(com), len(obj), len(real), len(out), 'novas:', [o['n'] for o in out if o.get('nv')])
 import os; print(os.path.getsize('cartas.json') // 1024, 'KB')
-for k in [0, 1, 40, 120, 300, 640, len(out) - 1]: print(out[k]['n'], '::', out[k]['d'], '::', out[k]['b'])
+for t in 'pvafox': k = next(i for i, o in enumerate(out) if o['t'] == t); print(t, out[k]['n'], '::', out[k]['d'], '::', out[k]['b'])
