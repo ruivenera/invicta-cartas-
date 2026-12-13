@@ -153,33 +153,30 @@ def test_quatro_sitios_das_forcas(app):
     t = app.ev("$('mpanel').textContent")
     assert "Posto da GNI" in t and "Entrar no posto" in t
     assert app.ev("!!document.querySelector('#mpanel [data-w2go=\"fq:gni\"]')")
-    # duas cartas da GNI descobertas: andam as duas lá dentro, e mais nenhuma da GNI
-    app.ev("fqCards('gni').forEach(c=>delete cnt[c.i]);fqCards('gni').slice(0,2).forEach(c=>cnt[c.i]=1)")
+    # duas cartas da GNI descobertas: aparecem as duas no posto desenhado (16.11), e mais nenhuma da GNI
+    app.ev("SCFAST=1;fqCards('gni').forEach(c=>delete cnt[c.i]);fqCards('gni').slice(0,2).forEach(c=>cnt[c.i]=1)")
     app.ev("w2Go('fq:gni')")
-    app.page.wait_for_timeout(500)
-    assert "Posto da GNI" in app.ev("W2.S.ti")
-    ids = app.ev("W2.S.ch.filter(c=>c.k==='fq').map(c=>c.c.i).sort((a,b)=>a-b)")
+    app.page.wait_for_timeout(300)
+    assert app.ev("$('scTi').textContent") == "Posto da GNI"
+    ids = app.ev("[...document.querySelectorAll('#scOv .scb[data-sca^=\"c:\"]:not(.scq)')].map(b=>+b.dataset.sca.slice(2)).sort((a,b)=>a-b)")
     assert ids == app.ev("fqCards('gni').slice(0,2).map(c=>c.i).sort((a,b)=>a-b)")
-    assert "2 de " in app.ev("$('w2Su').textContent")
+    assert "2 de " in app.ev("$('scGt').textContent")
     # tocar numa pessoa mostra a carta
-    app.ev("w2Info(W2.S.ch.find(c=>c.k==='fq'))")
-    assert "Ver a carta" in app.ev("$('w2P').textContent")
-    app.ev("W2.S.btn('carta:'+W2.S.ch.find(c=>c.k==='fq').c.i)")
+    i = ids[0]
+    app.ev(f"document.querySelector('#scOv [data-sca=\"c:{i}\"]').click()")
+    assert "Ver a carta" in app.ev("$('scPc').textContent")
+    app.ev(f"document.querySelector('#scPc [data-sca=\"v:{i}\"]').click()")
     assert app.ev("$('dView').open")
-    app.ev("$('dView').close()")
-    # voltar a montar a sala não perde nada
-    app.ev("w2Again()")
-    assert app.ev("W2.S.k") == "fq" and app.ev("W2.S.fq") == "gni"
-    app.ev("w2Close()")
-    # os outros três abrem e cada um só tem as cartas da sua força
+    app.ev("$('dView').close();scClose()")
+    # os outros abrem e cada um só tem as cartas da sua força, todas com lugar
     # (a PJI tem cenário desenhado desde a 16.10: test_v1610)
-    for k in ("army", "psi"):
+    for k, ti in (("army", "Quartel do Exército"), ("psi", "Esquadra da PSI")):
         app.ev(f"fqCards('{k}').slice(0,1).forEach(c=>cnt[c.i]=1)")
         app.ev(f"w2Go('fq:{k}')")
-        app.page.wait_for_timeout(400)
-        assert app.ev("W2.S.ch.filter(c=>c.c&&forceOf(c.c)&&c.k!=='eu').every(c=>forceOf(c.c)==='" + k + "')")
-        assert app.ev("W2.S.ch.filter(c=>(c.k==='fq'||c.k==='ag')&&c.c).length") == app.ev(f"Math.min(fqHave('{k}').length,{'7' if k == 'psi' else '10' if k == 'army' else '8'})")
-        app.ev("w2Close()")
+        assert app.ev("$('scTi').textContent") == ti
+        assert app.ev("[...document.querySelectorAll('#scOv .scb[data-sca^=\"c:\"]')].every(b=>forceOf(D[+b.dataset.sca.slice(2)])==='" + k + "')")
+        assert app.ev("document.querySelectorAll('#scOv .scb[data-sca^=\"c:\"]').length") == app.ev(f"fqCards('{k}').length")
+        app.ev("scClose()")
     # na polícia, cada força tem o botão para entrar no seu sítio
     app.ev("rosterUI()")
     assert app.ev("document.querySelectorAll('#rosterBox [data-w2go^=\"fq:\"]').length") == 4

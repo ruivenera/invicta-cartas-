@@ -170,7 +170,7 @@ def test_musica_toca_notas_sem_erros(app):
 def test_base_em_2d_com_salas_alcancaveis_e_melhorias(app):
     _abre(app)
     app.ev("BS.lv={cmd:1,rad:1,cof:3,ars:2,lab:0,gar:3,gym:1};euros=50000;sujo=2000;D.filter(c=>c.f==='VG').slice(0,3).forEach(c=>cnt[c.i]=1)")
-    app.ev("w2Open('base',null,'porta')")
+    app.ev("w2Open('base',null,'classica')")
     app.page.wait_for_timeout(300)
     bad = app.ev("""(()=>{const S=W2.S,out=[];S.objs.filter(o=>o.ac).forEach(o=>{const d=w2Near(o);if(!d)out.push('acesso '+(o.id||o.nm));else if(!w2Path(S,4,10,d[0],d[1]))out.push('caminho '+(o.id||o.nm))});return out})()""")
     assert bad == []

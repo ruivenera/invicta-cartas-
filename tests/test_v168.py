@@ -27,10 +27,10 @@ def test_dez_cartas_do_exercito_no_fim(app):
     assert app.ev("D.length") >= 665
     assert app.ev("D.every((c,k)=>c.i===k)")
     # todas aparecem no quartel quando descobertas
-    app.ev("fqCards('army').forEach(c=>cnt[c.i]=1);w2Go('fq:army')")
-    app.page.wait_for_timeout(500)
-    assert app.ev("W2.S.ch.filter(c=>c.k==='fq').length") == 10
-    app.ev("w2Close()")
+    app.ev("SCFAST=1;fqCards('army').forEach(c=>cnt[c.i]=1);w2Go('fq:army')")
+    app.page.wait_for_timeout(300)
+    assert app.ev("document.querySelectorAll('#scOv .scb[data-sca^=\"c:\"]:not(.scq)').length") == 10
+    app.ev("scClose()")
 
 
 def test_policia_tem_as_quatro_entradas(app):
@@ -45,16 +45,16 @@ def test_policia_tem_as_quatro_entradas(app):
 def test_garagens_heliporto_e_doca(app):
     _abre(app)
     app.ev("D.forEach(c=>{if(c.kind==='car')cnt[c.i]=1})")
-    # a frota da GNI: carros na garagem e a lancha na doca
-    app.ev("w2Go('fq:gni')")
-    app.page.wait_for_timeout(400)
-    assert "Garagem" in app.ev("$('w2P').textContent")
-    app.ev("W2.S.btn('gar')")
-    app.page.wait_for_timeout(900)
-    assert app.ev("W2.S.k") == "gar"
-    v = app.ev("W2.S.objs.filter(o=>o.vc).map(o=>[o.vc.nm,o.dr.name])")
-    assert ["Lancha Costeira da GNI", "w2dBarco"] in v
-    assert any(n == "w2dCarro" for _, n in v)
+    # a frota da GNI no cenário desenhado (16.11): carros na garagem e a lancha no cais
+    app.ev("SCFAST=1;w2Go('fq:gni')")
+    app.ev("document.querySelector('#scNav [data-sca=\"go:gni-gar\"]').click()")
+    assert app.ev("$('scTi').textContent") == "Garagem da GNI"
+    v = app.ev("[...document.querySelectorAll('#scOv .sccar.on')].map(b=>b.getAttribute('aria-label'))")
+    assert "Lancha Costeira da GNI" in v and "Nissã Patrulha da GNI" in v
+    app.ev("scClose()")
+    # as garagens antigas (canvas) continuam por dentro: a da Família e a do Exército
+    app.ev("w2Open('base',null,'classica')")
+    app.page.wait_for_timeout(300)
     # o Exército: o helicóptero vai para o heliporto
     app.ev("w2Load('gar','army','porta')")
     assert ["Helicóptero Militar", "w2dHeli"] in app.ev("W2.S.objs.filter(o=>o.vc).map(o=>[o.vc.nm,o.dr.name])")

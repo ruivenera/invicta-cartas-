@@ -18900,3 +18900,157 @@ button.hxcur {
   overflow: visible;
   text-overflow: clip;
 }
+/* ================= 16.11: andar dentro dos cenários ================= */
+.scav {
+  width: 8.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);
+  border-radius: 50%;
+  background: #0c1a24 !important;
+  box-shadow:
+    0 0 0 0.5cqw #5ad1ff,
+    0 0.8cqw 1.8cqw rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+.scav::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1.5cqw;
+  border: 0.9cqw solid transparent;
+  border-top-color: #5ad1ff;
+  transform: translateX(-50%);
+}
+.scav > b {
+  position: absolute;
+  left: 50%;
+  top: -0.6cqw;
+  transform: translate(-50%, -100%);
+  padding: 0.25cqw 1cqw;
+  border-radius: 99px;
+  background: #5ad1ff;
+  color: #04121b;
+  font: 800 clamp(8px, 1.9cqw, 12px) / 1.2 Inter, system-ui, sans-serif;
+  pointer-events: none;
+}
+.scav.walk {
+  animation: scstep 0.34s ease-in-out infinite;
+}
+@keyframes scstep {
+  0%,
+  100% {
+    transform: translate(-50%, -100%) rotate(-4deg);
+  }
+  50% {
+    transform: translate(-50%, -108%) rotate(4deg);
+  }
+}
+.scb.scnpc {
+  z-index: 2;
+  width: 8.5%;
+}
+.sctg {
+  position: absolute;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #5ad1ff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: sctg 0.7s ease-out forwards;
+}
+@keyframes sctg {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scav.walk,
+  .sctg {
+    animation: none;
+  }
+}
+/* imagens deitadas (piso −1): no telemóvel de pé, a imagem fica maior e arrasta-se para o lado */
+@media (orientation: portrait) and (max-width: 899px) {
+  .scw.wide:not(.zm) {
+    justify-items: start;
+  }
+  .scw.wide:not(.zm) .scst {
+    width: min(calc(100cqh * var(--rw, 1.5)), 175cqw);
+  }
+}
+.scbio {
+  margin: 6px 0 2px;
+  font: italic 500 13px/1.45 Inter, system-ui, sans-serif;
+  color: #cfd4e6;
+}
+.scroom {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 214, 90, 0.25);
+}
+.scroom > b {
+  display: block;
+  font: 800 14px/1.3 Inter, system-ui, sans-serif;
+  color: #ffe9a8;
+}
+.scst3 {
+  color: #ffd65a;
+  letter-spacing: 1px;
+  margin-left: 4px;
+}
+.scfx {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.scfx li {
+  display: flex;
+  gap: 8px;
+  font: 500 13px/1.35 Inter, system-ui, sans-serif;
+  color: #e9ecf6;
+}
+.scfx em {
+  font-style: normal;
+}
+.scmon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.scmon > span {
+  display: grid;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 214, 90, 0.08);
+  border: 1px solid rgba(255, 214, 90, 0.3);
+  font: 500 12px/1.3 Inter, system-ui, sans-serif;
+  color: #cfd4e6;
+}
+.scmon b {
+  font: 800 17px/1.2 Inter, system-ui, sans-serif;
+  color: #ffe9a8;
+}
+.scpc .scsm {
+  display: block;
+  margin: 6px 0;
+  font: 500 13px/1.4 Inter, system-ui, sans-serif;
+  color: #cfd4e6;
+  white-space: normal;
+}
+.scw.wide .scb {
+  width: 7%;
+}
+.scw.wide .scav {
+  width: 6.5%;
+}

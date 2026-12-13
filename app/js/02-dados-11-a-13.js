@@ -794,3 +794,15 @@
       D.push({ i, no: no(i), nm: x[0], nk: x[1], f: "car", kind: "car", r: x[2], role: x[3], bio: x[4], st: x[5], br: "🕵️ PJI", lk: { body: x[6], col: "#15171c", law: 1, liv: "pji" } });
     });
   }
+  /* ================= Invicta 16.11: os cães das forças (GNI, PSI e Exército) ================= */
+  {
+    const no = (i) => String(i + 1).padStart(2, "0");
+    [
+      ["Trovão", "O Cão da GNI", "Pastor belga · cão da GNI", "Faz a ronda do posto de Valongo e já encontrou droga escondida num pneu suplente. Só obedece ao cabo Almeida.", [8, 7, 7, 8], { fur: "#c98b47", fur2: "#2a1d12", mask: 1, ear: "up", sn: 1.2, sz: 1.02, eye: "#5a3410", col: "#2f4a2c", bg: ["#d9e8cf", "#1f3320"] }],
+      ["Luna", "A Cadela da PSI", "Pastora alemã · cão da PSI", "Patrulha a Baixa com o Corpo de Intervenção. Nos jogos do Dragão, ninguém lhe passa à frente.", [7, 8, 7, 8], { fur: "#b9773a", fur2: "#16120e", mask: 1, ear: "up", sn: 1.22, sz: 1.0, eye: "#5a3410", col: "#1b2a4a", bg: ["#d5ddef", "#16213d"] }],
+      ["Bóris", "O Cão do Quartel", "Pastor alemão · cão do Exército", "Saltou de um helicóptero no exercício da Serra do Pilar e aterrou primeiro do que o tenente.", [8, 8, 6, 8], { fur: "#a8743f", fur2: "#1d1712", mask: 1, ear: "up", sn: 1.25, sz: 1.1, eye: "#5a3410", col: "#4b5320", bg: ["#e1e3c8", "#2c3018"] }],
+    ].forEach((x) => {
+      const i = D.length;
+      D.push({ i, no: no(i), nm: x[0], nk: x[1], f: "dog", kind: "dog", r: "Épica", role: x[2], bio: x[3], st: x[4], br: x[0] === "Trovão" ? "🟢 GNI" : x[0] === "Luna" ? "🔵 PSI" : "🎖️ Exército", lk: x[5] });
+    });
+  }

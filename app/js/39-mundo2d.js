@@ -47,8 +47,10 @@
   /* abre uma sala: k = "biz", "cave" ou "neg" (loja de um negociante, i = índice do negociante);
      de = por onde se entra (porta, alcapao, escada, tunel:i) */
   function w2Open(k, i, de) {
-    /* 16.10: a PJI tem cenário desenhado (59-cenas.js) */
-    if ((k === "fq" || k === "gar") && i === "pji") return scOpen(k === "gar" ? "pji-gar" : "pji");
+    /* 16.10–16.11: as forças e a base da Família têm cenário desenhado (59-cenas.js);
+       a base antiga continua para a defesa contra os Corvos e para quem a escolhe ("classica") */
+    if ((k === "fq" || k === "gar") && ["pji", "gni", "psi", "army"].includes(i)) return scOpen(k === "gar" ? i + "-gar" : i);
+    if (k === "base" && de !== "classica" && !dfBaseOn()) return scOpen("fam");
     if (k === "neg") {
       const N = ngL()[i];
       if (!N) return;
