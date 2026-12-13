@@ -806,3 +806,10 @@
       D.push({ i, no: no(i), nm: x[0], nk: x[1], f: "dog", kind: "dog", r: "Épica", role: x[2], bio: x[3], st: x[4], br: x[0] === "Trovão" ? "🟢 GNI" : x[0] === "Luna" ? "🔵 PSI" : "🎖️ Exército", lk: x[5] });
     });
   }
+  /* ================= os retratos ligam-se no fim, depois de existirem todas as cartas ================= */
+  /* (as do Exército, o Max e os cães das forças são criados depois do primeiro passo de 16.9.1) */
+  {
+    rtList().forEach((i) => {
+      if (D[i] && !D[i].lk.img) D[i].lk.img = "img/c" + i + ".webp";
+    });
+  }

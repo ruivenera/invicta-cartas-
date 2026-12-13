@@ -257,6 +257,13 @@ def test_cenarios_ajustam_se_ao_ecra(app):
     assert app.errors == []
 
 
+def test_todos_os_retratos_ligados_as_cartas(app):
+    _abre(app)
+    # cada static/img/c<N>.webp aparece na sua carta, mesmo nas cartas criadas no fim (Exército, cães)
+    assert app.ev("rtList().filter(i=>!D[i]||D[i].lk.img!=='img/c'+i+'.webp')") == []
+    assert app.ev("rtList().includes(664)")
+
+
 def test_versao(app):
     _abre(app)
     assert app.ev("APPV") == "16.11"
