@@ -119,7 +119,7 @@ def pdesc(c):
     elif L.get('scoop'): cl = f"{o} scoop-neck top"
     elif c['of'] in OF: cl = OF[c['of']].format(o=o)
     else: cl = f"{o} top"
-    p.append("wearing a " + cl)
+    p.append(("wearing an " if cl[0] in "aeiou" else "wearing a ") + cl)
     ac = [AC[a] for a in L.get('a', []) if a in AC]
     if ac: p.append(", ".join(ac))
     p.append(EX.get(L.get('m'), "confident look"))
@@ -159,10 +159,63 @@ def vdesc(c):
     if b == "vanp" and L.get('surf'): kind = "classic split-window camper van with a surfboard on the roof"
     col = LIV.get(L.get('liv')) or (f"{cname(L['col'])} paint" if L.get('col') else "")
     if L.get('law') and not L.get('liv') and b != "apc": col += ", police light bar"
-    s = f"{c['nm']}, a {kind}" + (f" in {col}" if col else "") + f", shown large in three-quarter front view, centered, filling the lower two-thirds of the frame, {vscene(b)}"
+    s = f"{c['nm']}, {'an' if kind[0] in 'aeiou' else 'a'} {kind}" + (f" in {col}" if col else "") + f", shown large in three-quarter front view, centered, filling the lower two-thirds of the frame, {vscene(b)}"
     s += f". Role in the game: {c['role']}."
     bb = first(c['bio'], 200)
     if bb: s += f" Story: {bb}"
+    return s
+
+# ---------- pessoas reais: só os detalhes que já têm no jogo, sem caras inventadas ----------
+# idade pelo papel na família: a Dupla e os amigos à volta dos 25, os aprendizes no início dos 20, os pais nos 50, os avós nos 70
+AGEX = {5: "mid-20s", 20: "mid-20s", 126: "mid-20s", 179: "mid-20s", 180: "early 20s", 181: "early 20s",
+        483: "70s", 484: "70s", 485: "50s", 486: "50s", 487: "50s", 488: "50s"}
+SKINX = {486: "fair"}  # a Alessandra é branca
+def skinx(L):
+    if not L.get('sk'): return skin(L)
+    r, g, b = rgb(L['sk']); y = .3 * r + .59 * g + .11 * b
+    return "fair" if y > 200 else "light olive" if y > 185 else "olive" if y > 160 else "light brown" if y > 140 else "warm brown" if y > 115 else "dark brown"
+def hairx(h):
+    try: r, g, b = [x / 255 for x in rgb(h)]
+    except Exception: return "dark"
+    hh, l, s = colorsys.rgb_to_hls(r, g, b)
+    if s < 0.18 and 0.22 < l <= 0.3: return "dark grey"
+    return hair(h)
+def rdesc(c):
+    L = c['lk']; fem = c['fem']; he = "woman" if fem else "man"; pr = "her" if fem else "his"
+    hc = hairx(L.get('hc', '#333'))
+    hcol = hc
+    grey = hc in ("white", "silver-grey", "grey", "dark grey")
+    m = re.search(r"\b(\d{2}) anos\b", c['bio'] or "")
+    age = f"{m.group(1)} years old" if m else f"in {pr} {AGEX.get(c['i'], '30s')}"
+    p = [f"Portuguese {he}, {age}, {SKINX.get(c['i']) or skinx(L)} skin"]
+    p.append((HS.get(L.get('h'), "{c} hair").format(c=hcol) if L.get('h') != 'bald' else "bald head") + (f", with darker {hairx(L['hr'])} roots" if L.get('hr') else ""))
+    if L.get('strand'): p.append("a loose strand of hair framing the face")
+    if L.get('b') in BD: p.append(BD[L['b']].format(c=hc if not grey or hc == "dark grey" else "grey"))
+    if L.get('t') in HT: p.append(HT[L['t']].format(c=cname(L.get('tc', '#333'))))
+    face = []
+    if L.get('round'): face.append("round face")
+    if L.get('eye'): face.append(f"{cname(L['eye'])} eyes")
+    if L.get('eyeH'): face.append("heavy-lidded eyes")
+    if L.get('browB') or (L.get('brow') or 0) >= 3.2: face.append("thick bold eyebrows")
+    if L.get('wing'): face.append("sharp winged eyeliner")
+    if L.get('lips'): face.append("full lips")
+    if face: p.append(", ".join(face))
+    o = cname(L.get('o', '#333'))
+    if L.get('shirt'): cl = f"{o} shirt with an open collar"
+    elif L.get('tank'): cl = f"{o} tank top"
+    elif L.get('scoop'): cl = f"{o} scoop-neck top"
+    elif c['of'] == 'knit' and not fem: cl = f"{o} knit cardigan over a shirt"
+    elif c['of'] in OF: cl = OF[c['of']].format(o=o)
+    else: cl = f"{o} top"
+    p.append(("wearing an " if cl[0] in "aeiou" else "wearing a ") + cl)
+    ac = [("black-framed glasses" if a == "glasses" and L.get('gc') else AC[a]) for a in L.get('a', []) if a in AC]
+    if ac: p.append(", ".join(ac))
+    p.append(EX.get(L.get('m'), "confident look"))
+    if L.get('tilt'): p.append("head tilted slightly")
+    p.append("pose: " + pose(c['i']))
+    s = "; ".join(p) + f". Role: {c['role']} ({c['fn']}, Porto)."
+    b = first(c['bio'])
+    if b: s += f" Story: {b}"
     return s
 
 # ---------- animais: retrato de frente, como as pessoas ----------
@@ -270,7 +323,7 @@ for c in veh: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role']
 for c in ani: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role'], "t": "a", "d": adesc(c), "b": abg(c)})
 for c in com: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role'], "t": "f", "d": fdesc(c), "b": fbg(c)})
 for c in obj: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "o", "d": odesc(c), "b": SC.get(c['kind'], "a dark backdrop with soft lights")})
-for c in real: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "x", "d": pdesc(c), "b": BG.get(c['f'], "deep blue")})
+for c in real: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "x", "d": rdesc(c), "b": BG.get(c['f'], "deep blue")})
 NOVAS = 665  # cartas acrescentadas na 16.10 e na 16.11 (Max, carros pretos da PJI, cães das forças)
 for o in out:
     if o['i'] in JOGO: o['j'] = 1

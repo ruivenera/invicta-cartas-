@@ -114,7 +114,6 @@ const keep = () => { try { localStorage.setItem(KEY, JSON.stringify([...done]));
 
 const REF = "Use the attached image ONLY as a style reference: copy its drawing style, outline weight, flat colours, framing and background treatment. Do NOT copy its face, eyes, nose, hairstyle or expression: this is a completely different person with their own clearly distinctive face, described below. ";
 const REFO = "Use the attached image only as a style reference for the drawing style (outlines, flat colours, shading), but draw the subject described below. ";
-const FOTO = "Use the attached photo of the real person for the face: keep the face, features and skin tone recognisable, and draw it in the style described below. ";
 function prompt(c) {
   const ref = $("ref").checked;
   if (c.t === "v")
@@ -125,7 +124,7 @@ function prompt(c) {
     return (ref ? REFO : "") + "Flat 2D vector illustration for a mobile game collectible card, in exactly the same style as the cartoon character portraits: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients, no painterly texture, no realism, clean vector shapes, lots of small appetising details drawn with lines (crumbs, steam curls, sauce drips, bubbles, sugar grains). Vertical 5:6 format. Food, shown large in a slightly top-down three-quarter view, centered, filling the lower two-thirds of the frame: " + c.d + " Background: " + c.b + ", flat colours, a few large soft bokeh lights. Invented packaging and labels: no real brand names or logos, no text, no letters, no numbers, no border, no frame.";
   if (c.t === "o")
     return (ref ? REFO : "") + "Flat 2D vector illustration for a mobile game collectible card, in the same style as cartoon character cards: thick uniform dark brown outlines, flat solid colours with exactly one hard-edged darker shadow tone, no gradients, no painterly texture, no realism, clean vector shapes, lots of small details. Vertical 5:6 format. Subject, centered and filling most of the frame: " + c.d + " Background: " + c.b + ", flat colours, a few soft bokeh lights. No text, no letters, no numbers, no real brands or logos, no border, no frame.";
-  return (c.t === "x" ? FOTO : "") + (ref ? REF : "") + "Flat 2D vector illustration, cartoon avatar style like a mobile game character card. Front-facing bust portrait from the chest up, centered, slightly oversized head, vertical 5:6 format. Character: " + c.d + " Rendering: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients on the character, no painterly texture, no realism, clean vector shapes, lots of small details drawn with lines (seams, stitching, buckles, pockets, jewellery). Background: flat " + c.b + " sky with a few large soft white bokeh circles and a flat darker silhouette of the Porto skyline behind the shoulders (iron arch bridge, a baroque bell tower, rows of old houses)." + (c.t === "x" ? "" : " Original character.") + " No text, no letters, no numbers, no logos, no border, no frame.";
+  return (ref ? REF : "") + "Flat 2D vector illustration, cartoon avatar style like a mobile game character card. Front-facing bust portrait from the chest up, centered, slightly oversized head, vertical 5:6 format. Character: " + c.d + " Rendering: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients on the character, no painterly texture, no realism, clean vector shapes, lots of small details drawn with lines (seams, stitching, buckles, pockets, jewellery). Background: flat " + c.b + " sky with a few large soft white bokeh circles and a flat darker silhouette of the Porto skyline behind the shoulders (iron arch bridge, a baroque bell tower, rows of old houses)." + (c.t === "x" ? " Keep exactly the features described above: the same skin tone, hair, facial hair, clothes and accessories." : " Original character.") + " No text, no letters, no numbers, no logos, no border, no frame.";
 }
 
 const SEC = [
@@ -134,7 +133,7 @@ const SEC = [
   ["a", "Animais", "Os cães e os gatos, de frente e com o Porto atrás, como os retratos das pessoas. O Max e os cães da GNI, da PSI e do Exército são novos."],
   ["f", "Comidas", "Pratos do Porto, doces, petiscos e bebidas: o prato em grande, com a mesa da tasca (ou o sítio da comida) atrás. Rótulos inventados, sem marcas verdadeiras."],
   ["o", "Objetos e lugares", "Armas, negócios, eventos, troféus e lugares. Desenhados já ficam razoáveis, por isso vêm depois."],
-  ["x", "Pessoas reais", "A família e a Velha Guarda. Para estas precisas de uma foto de cada pessoa (anexa-a junto com a referência) e da autorização dela."],
+  ["x", "Pessoas reais", "A família, os amigos e a Velha Guarda, com os detalhes que já têm no jogo: tom de pele, cabelo, barba, roupa e acessórios. Não precisas de foto."],
 ];
 let LOTES = [];
 function lotes() {
@@ -152,7 +151,7 @@ function vis(c) {
   return true;
 }
 function cardHTML(c) {
-  return `<div class="cd${isDone(c) ? " f" : ""}" data-i="${c.i}"><div class="hd"><b>${esc(c.n)}</b><span class="rr ${esc(c.r)}">${esc(c.r)}</span>${c.nv ? '<span class="nv">Nova</span>' : ""}<small>#${c.i} · ${esc(c.g)}</small></div>${c.t === "x" ? '<div class="foto">Anexa também uma foto da pessoa.</div>' : ""}<div class="ac"><button type="button" data-cp="${c.i}">${c.j ? "Copiar para refazer" : "Copiar prompt"}</button>${c.j ? '<span class="jg">No jogo ✓</span>' : `<label><input type="checkbox" data-ok="${c.i}"${done.has(c.i) ? " checked" : ""}> Feita</label>`}</div><details data-pv="${c.i}"><summary>Ver o prompt</summary></details></div>`;
+  return `<div class="cd${isDone(c) ? " f" : ""}" data-i="${c.i}"><div class="hd"><b>${esc(c.n)}</b><span class="rr ${esc(c.r)}">${esc(c.r)}</span>${c.nv ? '<span class="nv">Nova</span>' : ""}<small>#${c.i} · ${esc(c.g)}</small></div><div class="ac"><button type="button" data-cp="${c.i}">${c.j ? "Copiar para refazer" : "Copiar prompt"}</button>${c.j ? '<span class="jg">No jogo ✓</span>' : `<label><input type="checkbox" data-ok="${c.i}"${done.has(c.i) ? " checked" : ""}> Feita</label>`}</div><details data-pv="${c.i}"><summary>Ver o prompt</summary></details></div>`;
 }
 function head(L) {
   const f = L.cs.filter(isDone).length;

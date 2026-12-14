@@ -258,7 +258,7 @@
       "Mãe da Wadilla. A experiência veio dos tempos do Brasil, de onde trouxe uma mala pequena e uma fama enorme: não há fechadura que lhe resista. Foi ela que ensinou a Wadilla a sorrir enquanto trabalha.",
       [10, 5, 6, 9],
       "Foz",
-      { sk: "#a8704a", h: "long", hc: "#2b1a12", o: "#009c3b", m: "smile", a: ["hoops"], sp: "cofre" },
+      { sk: "#f1c8a6", h: "long", hc: "#2b1a12", o: "#009c3b", m: "smile", a: ["hoops"], sp: "cofre" },
       1,
     ],
     [
