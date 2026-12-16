@@ -25,9 +25,76 @@
   function admUl() {
     return admOn() && !!ST.adm.ul;
   }
-  /* aplica o que fica guardado (a festa forçada) */
+  /* 16.12: todas as cartas desbloqueadas no modo admin. Ao ligar guarda o jogo verdadeiro (ST.adm.bk); ao desligar
+     repõe esse jogo tal como estava: cartas, dinheiro, medalhas e desbloqueios. Enquanto está ligado não se fala com
+     a família, para ninguém ver a coleção de teste. */
+  function admAllOn() {
+    return admOn() && !!ST.adm.all;
+  }
+  function admAllSet(on, quiet, keep) {
+    if (!ST || !ST.adm) return;
+    const A = ST.adm;
+    if (on) {
+      if (!admOn() || A.all) return;
+      save();
+      let s = "";
+      try {
+        s = localStorage.getItem("invictaCartas") || "";
+      } catch (e) {}
+      A.bk = s;
+      A.all = 1;
+      D.forEach((c) => {
+        if (!cnt[c.i]) cnt[c.i] = 1;
+      });
+      save();
+      if (quiet) return;
+      toast("🃏 Todas as cartas desbloqueadas. Quando desligares, volta a tua coleção verdadeira.", "ok");
+      setTimeout(() => location.reload(), 900);
+      return;
+    }
+    if (!A.all) return;
+    let o = null;
+    try {
+      o = A.bk ? JSON.parse(A.bk) : null;
+    } catch (e) {}
+    const k2 = keep || Object.assign({}, A, { all: 0 });
+    delete k2.bk;
+    if (!o || typeof o !== "object" || typeof o.c !== "object") {
+      /* sem a cópia não há como voltar atrás: só se desliga a marca */
+      Object.keys(A).forEach((k) => delete A[k]);
+      Object.assign(A, k2);
+      save();
+      return;
+    }
+    o.st = o.st || {};
+    o.st.adm = k2;
+    try {
+      localStorage.setItem("invictaCartas", JSON.stringify(o));
+      localStorage.setItem("invictaAdmMsg", k2.on ? "1" : "2");
+    } catch (e) {
+      toast("❌ Não deu para repor a tua coleção.");
+      return;
+    }
+    location.reload();
+  }
+  /* aplica o que fica guardado (a festa forçada, todas as cartas) */
   function admApply() {
     if (admOn() && ST.adm.fsx) FSX = ST.adm.fsx;
+    /* quem já era admin fica logo com todas as cartas (pode desligar nas Definições) */
+    if (admOn() && ST.adm.all === undefined) {
+      admAllSet(true, true);
+      try {
+        stats();
+        album();
+        hud();
+      } catch (e) {}
+    }
+    let m = "";
+    try {
+      m = localStorage.getItem("invictaAdmMsg") || "";
+      localStorage.removeItem("invictaAdmMsg");
+    } catch (e) {}
+    if (m) setTimeout(() => toast(m === "1" ? "🃏 Voltou a tua coleção verdadeira, tal como estava antes de ligares todas as cartas." : "🛠️ Modo admin desligado e a tua coleção verdadeira de volta.", "ok"), 600);
   }
   /* 7 toques na versão abrem o pedido do código */
   function admTap() {
@@ -79,9 +146,10 @@
     ST.adm = { on: 1, inf: 1, ul: 0 };
     save();
     if ($("dAdm") && $("dAdm").open) $("dAdm").close();
-    toast("🛠️ Modo admin ligado nesta conta: pacotes infinitos e ferramentas de teste nas Definições.", "ok");
+    toast("🛠️ Modo admin ligado nesta conta: pacotes infinitos, todas as cartas e ferramentas de teste nas Definições.", "ok");
     admUI();
     hud();
+    admAllSet(true);
     return true;
   }
   /* abre vários pacotes de seguida e diz quantas cartas novas saíram */
@@ -95,6 +163,7 @@
   function admAct(a) {
     if (!admOn()) return;
     const A = ST.adm;
+    if (a === "all") return admAllSet(!A.all);
     if (a === "inf") A.inf = A.inf === 0 ? 1 : 0;
     else if (a === "ul") {
       A.ul = A.ul ? 0 : 1;
@@ -111,6 +180,7 @@
       wanted = Math.max(0, Math.min(6, +a.slice(1)));
       WT = Date.now();
     } else if (a === "off") {
+      if (A.all) return admAllSet(false, false, { on: 0 });
       ST.adm = { on: 0 };
       FSX = undefined;
       toast("🛠️ Modo admin desligado. Para voltar: 7 toques na versão e o código.");
@@ -143,7 +213,8 @@
     b.innerHTML = `<h3>🛠️ Modo admin <small>só nesta conta</small></h3>
 <p class="admp">Para testares tudo. As cartas que abres aqui não aparecem no mural da família.</p>
 <div class="admg"><button class="admt" data-adm="inf" ${on(A.inf !== 0)}><b>🎴 Pacotes infinitos</b><small>${A.inf !== 0 ? "Ligado: abrir não gasta pacotes" : "Desligado"}</small></button>
-<button class="admt" data-adm="ul" ${on(A.ul)}><b>🔓 Tudo desbloqueado</b><small>${A.ul ? "Ligado: todas as abas e secções" : "Desligado"}</small></button></div>
+<button class="admt" data-adm="ul" ${on(A.ul)}><b>🔓 Tudo desbloqueado</b><small>${A.ul ? "Ligado: todas as abas e secções" : "Desligado"}</small></button>
+<button class="admt" data-adm="all" ${on(A.all)}><b>🃏 Todas as cartas</b><small>${A.all ? "Ligado: tens as " + D.length + " cartas. Ao desligar volta o teu jogo como estava" : "Desligado: a tua coleção verdadeira"}</small></button></div>
 <p class="admh">Pacotes</p><div class="admr"><button class="bb" data-adm="b10">🎴 Abrir 10</button><button class="bb" data-adm="gold">🏆 Dourado</button><button class="bb" data-adm="lend">🌟 Lendário</button></div>
 <p class="admh">Dinheiro e temporada</p><div class="admr"><button class="bb" data-adm="eur">💶 +10 000 € limpo</button><button class="bb" data-adm="sujo">💵 +10 000 € sujo</button><button class="bb" data-adm="xp">⭐ +1 000 XP</button></div>
 <p class="admh">Estrelas de procurado</p><div class="admr adms">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<button class="bb" data-adm="w${n}" ${on(wanted === n)}>${n}★</button>`).join("")}</div>

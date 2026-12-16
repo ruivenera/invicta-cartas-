@@ -100,7 +100,7 @@ def test_imagens_dos_cenarios_ficam_fora_do_worker():
 
 def test_versao(app):
     _abre(app)
-    assert app.ev("APPV") in ("16.10", "16.11")
+    assert app.ev("APPV") in ("16.10", "16.11", "16.12")
 
 
 def test_menu_das_cartas_sobe_e_desce(app):

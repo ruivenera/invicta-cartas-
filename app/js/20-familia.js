@@ -141,6 +141,7 @@
   }
   /* ---------- sincronizar e aplicar as trocas ---------- */
   async function famSync(quiet) {
+    if (admAllOn()) return false; /* coleção de teste do admin: a família continua a ver a verdadeira */
     const v = famLoad();
     if (!famOn() || !v.code || FAMBUSY) return false;
     FAMBUSY = true;
@@ -276,6 +277,7 @@
   /* ---------- mural da família ---------- */
   var MUALL = false;
   function famMu(k, tx) {
+    if (admAllOn()) return; /* coleção de teste do admin: nada para o mural */
     const v = famLoad();
     if (!v.code || !famOn()) return;
     v.mq = (v.mq || []).concat([{ k, tx: String(tx).slice(0, 140) }]).slice(-10);

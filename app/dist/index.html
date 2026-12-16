@@ -19446,7 +19446,7 @@ button.hxcur {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.11";
+  const APPV = "16.12";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -40931,6 +40931,7 @@ button.hxcur {
   }
   /* ---------- sincronizar e aplicar as trocas ---------- */
   async function famSync(quiet) {
+    if (admAllOn()) return false; /* coleção de teste do admin: a família continua a ver a verdadeira */
     const v = famLoad();
     if (!famOn() || !v.code || FAMBUSY) return false;
     FAMBUSY = true;
@@ -41066,6 +41067,7 @@ button.hxcur {
   /* ---------- mural da família ---------- */
   var MUALL = false;
   function famMu(k, tx) {
+    if (admAllOn()) return; /* coleção de teste do admin: nada para o mural */
     const v = famLoad();
     if (!v.code || !famOn()) return;
     v.mq = (v.mq || []).concat([{ k, tx: String(tx).slice(0, 140) }]).slice(-10);
@@ -56199,9 +56201,76 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
   function admUl() {
     return admOn() && !!ST.adm.ul;
   }
-  /* aplica o que fica guardado (a festa forçada) */
+  /* 16.12: todas as cartas desbloqueadas no modo admin. Ao ligar guarda o jogo verdadeiro (ST.adm.bk); ao desligar
+     repõe esse jogo tal como estava: cartas, dinheiro, medalhas e desbloqueios. Enquanto está ligado não se fala com
+     a família, para ninguém ver a coleção de teste. */
+  function admAllOn() {
+    return admOn() && !!ST.adm.all;
+  }
+  function admAllSet(on, quiet, keep) {
+    if (!ST || !ST.adm) return;
+    const A = ST.adm;
+    if (on) {
+      if (!admOn() || A.all) return;
+      save();
+      let s = "";
+      try {
+        s = localStorage.getItem("invictaCartas") || "";
+      } catch (e) {}
+      A.bk = s;
+      A.all = 1;
+      D.forEach((c) => {
+        if (!cnt[c.i]) cnt[c.i] = 1;
+      });
+      save();
+      if (quiet) return;
+      toast("🃏 Todas as cartas desbloqueadas. Quando desligares, volta a tua coleção verdadeira.", "ok");
+      setTimeout(() => location.reload(), 900);
+      return;
+    }
+    if (!A.all) return;
+    let o = null;
+    try {
+      o = A.bk ? JSON.parse(A.bk) : null;
+    } catch (e) {}
+    const k2 = keep || Object.assign({}, A, { all: 0 });
+    delete k2.bk;
+    if (!o || typeof o !== "object" || typeof o.c !== "object") {
+      /* sem a cópia não há como voltar atrás: só se desliga a marca */
+      Object.keys(A).forEach((k) => delete A[k]);
+      Object.assign(A, k2);
+      save();
+      return;
+    }
+    o.st = o.st || {};
+    o.st.adm = k2;
+    try {
+      localStorage.setItem("invictaCartas", JSON.stringify(o));
+      localStorage.setItem("invictaAdmMsg", k2.on ? "1" : "2");
+    } catch (e) {
+      toast("❌ Não deu para repor a tua coleção.");
+      return;
+    }
+    location.reload();
+  }
+  /* aplica o que fica guardado (a festa forçada, todas as cartas) */
   function admApply() {
     if (admOn() && ST.adm.fsx) FSX = ST.adm.fsx;
+    /* quem já era admin fica logo com todas as cartas (pode desligar nas Definições) */
+    if (admOn() && ST.adm.all === undefined) {
+      admAllSet(true, true);
+      try {
+        stats();
+        album();
+        hud();
+      } catch (e) {}
+    }
+    let m = "";
+    try {
+      m = localStorage.getItem("invictaAdmMsg") || "";
+      localStorage.removeItem("invictaAdmMsg");
+    } catch (e) {}
+    if (m) setTimeout(() => toast(m === "1" ? "🃏 Voltou a tua coleção verdadeira, tal como estava antes de ligares todas as cartas." : "🛠️ Modo admin desligado e a tua coleção verdadeira de volta.", "ok"), 600);
   }
   /* 7 toques na versão abrem o pedido do código */
   function admTap() {
@@ -56253,9 +56322,10 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
     ST.adm = { on: 1, inf: 1, ul: 0 };
     save();
     if ($("dAdm") && $("dAdm").open) $("dAdm").close();
-    toast("🛠️ Modo admin ligado nesta conta: pacotes infinitos e ferramentas de teste nas Definições.", "ok");
+    toast("🛠️ Modo admin ligado nesta conta: pacotes infinitos, todas as cartas e ferramentas de teste nas Definições.", "ok");
     admUI();
     hud();
+    admAllSet(true);
     return true;
   }
   /* abre vários pacotes de seguida e diz quantas cartas novas saíram */
@@ -56269,6 +56339,7 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
   function admAct(a) {
     if (!admOn()) return;
     const A = ST.adm;
+    if (a === "all") return admAllSet(!A.all);
     if (a === "inf") A.inf = A.inf === 0 ? 1 : 0;
     else if (a === "ul") {
       A.ul = A.ul ? 0 : 1;
@@ -56285,6 +56356,7 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
       wanted = Math.max(0, Math.min(6, +a.slice(1)));
       WT = Date.now();
     } else if (a === "off") {
+      if (A.all) return admAllSet(false, false, { on: 0 });
       ST.adm = { on: 0 };
       FSX = undefined;
       toast("🛠️ Modo admin desligado. Para voltar: 7 toques na versão e o código.");
@@ -56317,7 +56389,8 @@ ${fqInfTxt(k) ? `<p class="w2hint">🕵️ Informador: ${esc(fqInfTxt(k))}</p>` 
     b.innerHTML = `<h3>🛠️ Modo admin <small>só nesta conta</small></h3>
 <p class="admp">Para testares tudo. As cartas que abres aqui não aparecem no mural da família.</p>
 <div class="admg"><button class="admt" data-adm="inf" ${on(A.inf !== 0)}><b>🎴 Pacotes infinitos</b><small>${A.inf !== 0 ? "Ligado: abrir não gasta pacotes" : "Desligado"}</small></button>
-<button class="admt" data-adm="ul" ${on(A.ul)}><b>🔓 Tudo desbloqueado</b><small>${A.ul ? "Ligado: todas as abas e secções" : "Desligado"}</small></button></div>
+<button class="admt" data-adm="ul" ${on(A.ul)}><b>🔓 Tudo desbloqueado</b><small>${A.ul ? "Ligado: todas as abas e secções" : "Desligado"}</small></button>
+<button class="admt" data-adm="all" ${on(A.all)}><b>🃏 Todas as cartas</b><small>${A.all ? "Ligado: tens as " + D.length + " cartas. Ao desligar volta o teu jogo como estava" : "Desligado: a tua coleção verdadeira"}</small></button></div>
 <p class="admh">Pacotes</p><div class="admr"><button class="bb" data-adm="b10">🎴 Abrir 10</button><button class="bb" data-adm="gold">🏆 Dourado</button><button class="bb" data-adm="lend">🌟 Lendário</button></div>
 <p class="admh">Dinheiro e temporada</p><div class="admr"><button class="bb" data-adm="eur">💶 +10 000 € limpo</button><button class="bb" data-adm="sujo">💵 +10 000 € sujo</button><button class="bb" data-adm="xp">⭐ +1 000 XP</button></div>
 <p class="admh">Estrelas de procurado</p><div class="admr adms">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<button class="bb" data-adm="w${n}" ${on(wanted === n)}>${n}★</button>`).join("")}</div>
@@ -56962,7 +57035,7 @@ ${miss.length ? `<p class="gphint">Falta ${miss.map((x) => SLN[x.sl].toLowerCase
   /* ================= Invicta 16.9.1: retratos em imagem (gerado por app/build.py, não editar) ================= */
   /* números das cartas com retrato em static/img/c<N>.webp */
   function rtList() {
-    return [0, 1, 5, 6, 7, 10, 11, 15, 16, 20, 21, 22, 35, 36, 53, 54, 58, 104, 126, 127, 129, 130, 134, 135, 137, 140, 141, 142, 144, 147, 148, 153, 162, 167, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 217, 223, 225, 228, 229, 230, 231, 232, 234, 238, 249, 250, 306, 307, 311, 314, 317, 325, 436, 437, 438, 442, 445, 452, 453, 473, 474, 476, 478, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 513, 524, 527, 565, 573, 626, 664, 665, 668, 670, 671];
+    return [0, 1, 2, 5, 6, 7, 8, 10, 11, 12, 15, 16, 17, 20, 21, 22, 23, 35, 36, 53, 54, 55, 57, 58, 103, 104, 126, 127, 128, 129, 130, 131, 132, 134, 135, 136, 137, 138, 140, 141, 142, 143, 144, 145, 147, 148, 150, 152, 153, 155, 162, 167, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 193, 196, 199, 201, 203, 204, 211, 212, 213, 215, 217, 218, 220, 221, 222, 223, 225, 228, 229, 230, 231, 232, 234, 238, 249, 250, 303, 306, 307, 309, 311, 313, 314, 315, 317, 320, 324, 325, 330, 356, 357, 436, 437, 438, 442, 445, 452, 453, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 502, 505, 509, 513, 516, 517, 521, 524, 527, 548, 549, 552, 554, 556, 558, 559, 560, 561, 562, 565, 567, 569, 572, 573, 574, 576, 579, 580, 581, 582, 589, 592, 593, 595, 597, 599, 602, 603, 612, 614, 617, 626, 627, 628, 643, 653, 662, 663, 664, 665, 668, 670, 671];
   }
   /* ================= Invicta 16.10–16.11: cenários desenhados (imagem com zonas tocáveis, e tu a andar lá dentro) ================= */
   /* Um cenário é uma imagem (static/img/sc-*.webp) com zonas em percentagem: tudo se ajusta ao tamanho do ecrã.

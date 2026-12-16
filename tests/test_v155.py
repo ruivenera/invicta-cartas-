@@ -13,7 +13,7 @@ def test_alfacinhas_sao_dez_e_retratos_novos(app):
     assert "img/r-vitor.webp" in app.ev("(()=>{const c=D.find(x=>x.nm==='Vítor Corvo');cnt[c.i]=1;return front(c)})()")
     assert app.ev("fetch('img/r-vitor.webp').then(r=>r.status)") == 200
     # as cartas desenhadas ganham o Porto ao fundo e os emblemas das gangues
-    svg = app.ev("art(D.find(x=>x.nm==='Gordo Ferro'))")
+    svg = app.ev("art(D.find(x=>!x.kind&&x.lk&&!x.lk.img&&x.r==='Rara'))")
     assert "M7 176Q40 112 74 176" in svg or "M0 176V140" in svg
     assert app.errors == []
 
