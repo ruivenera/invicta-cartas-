@@ -66,7 +66,9 @@ assert i > 0
 h = h[:i] + '<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>\n' + h[i:]
 
 icons = {p: base64.b64encode(open(D + "/icons/" + n, "rb").read()).decode() for p, n in [("/icon-192.png", "icon-192.png"), ("/icon-512.png", "icon-512.png"), ("/apple-touch-icon.png", "apple-touch-icon.png")]}
-ver = hashlib.sha1((h + "".join(icons.values()) + "".join(imgs.values())).encode()).hexdigest()[:10]
+# as imagens servidas à parte (static/img) também entram na versão: trocar um retrato muda a cache do telemóvel
+stat = "".join(os.path.basename(f) + hashlib.sha1(open(f, "rb").read()).hexdigest() for f in sorted(glob.glob(D + "/static/img/*.webp")))
+ver = hashlib.sha1((h + "".join(icons.values()) + "".join(imgs.values()) + stat).encode()).hexdigest()[:10]
 manifest = json.dumps({"name": "Invicta Cartas", "short_name": "Invicta", "description": "Coleção de cartas da Invicta: A Dupla Venera, golpes, mapa do Porto e negócios.", "id": "/", "start_url": "/", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#121521", "theme_color": "#10142c", "lang": "pt-PT", "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False)
 sw = rd("sw.js").replace("__VERSAO__", ver)
 
