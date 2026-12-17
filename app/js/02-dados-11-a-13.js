@@ -742,7 +742,8 @@
       "Hugo Byte": "l-byte",
     }).forEach(([n, f]) => {
       const c = D.find((x) => x.nm === n && !x.kind);
-      if (c) c.lk.img = "img/" + f + ".webp";
+      /* 16.13: quando o original já foi refeito no estilo novo (img/c<N>.webp), fica o novo */
+      if (c && !rtList().includes(c.i)) c.lk.img = "img/" + f + ".webp";
     });
     /* 16.9.1: retratos novos, um ficheiro por carta (static/img/c<N>.webp, lista feita pelo build) */
     rtList().forEach((i) => {

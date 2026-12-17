@@ -335,6 +335,10 @@ ORIG = [
 ]
 NEG = {"Joaquim do Rabelo": (9001, "Negociante da Ribeira", "Leva a mercadoria rio acima, de noite, no barco rabelo.", "wine red"),
        "Dona Ermelinda da Lota": (9002, "Negociante da lota de Matosinhos", "Paga em notas molhadas, mas paga bem.", "deep teal")}
+# os originais já refeitos (img/c<N>.webp) ficam só nesta secção: os lotes numerados não mudam
+ORIGN = {n for n, f, desc in ORIG}
+pes = [c for c in pes if c['nm'] not in ORIGN]
+real = [c for c in real if c['nm'] not in ORIGN]
 orig = []
 for n, f, desc in ORIG:
     if n in NEG:
