@@ -35,9 +35,9 @@ button,input{font:inherit}
     <p>As cartas que ainda são desenho, cada uma com o prompt pronto a copiar para o gerador de imagens, no estilo destes retratos. Vão por lotes de dez, das mais raras para as comuns.</p>
   </div>
   <div class="refs">
-    <figure><img src="img/r-vitor.webp" alt="Retrato de exemplo: Vítor Corvo"><figcaption>Corvos</figcaption></figure>
-    <figure><img src="img/r-sandra.webp" alt="Retrato de exemplo: Sandra Navalha"><figcaption>Corvos</figcaption></figure>
-    <figure><img src="img/cp-amavel.webp" alt="Retrato de exemplo: Comendador Amável Pipa"><figcaption>Confraria</figcaption></figure>
+    <figure><img src="img/c211.webp" alt="Retrato de exemplo: Sr. Navalha"><figcaption>Sr. Navalha</figcaption></figure>
+    <figure><img src="img/c552.webp" alt="Retrato de exemplo: Capitão Silvério"><figcaption>Capitão Silvério</figcaption></figure>
+    <figure><img src="img/c3.webp" alt="Retrato de exemplo: Dona Glória"><figcaption>Dona Glória</figcaption></figure>
   </div>
 </div></header>
 
@@ -50,7 +50,7 @@ button,input{font:inherit}
 <section class="w"><div class="steps">
   <div><b>1 · Guarda a referência</b><span>Toca sem largar num dos retratos acima e guarda-o nas Fotos. É o que faz as imagens saírem no mesmo estilo.</span></div>
   <div><b>2 · Copia e gera</b><span>Em cada carta, carrega em “Copiar prompt”. No ChatGPT, anexa a referência e cola o prompt.</span></div>
-  <div><b>3 · Manda-me o lote</b><span>Quando tiveres as dez imagens de um lote, manda-mas no chat e diz “lote N”. Eu ponho-as no jogo.</span></div>
+  <div><b>3 · Manda-me o lote</b><span>Quando tiveres as dez imagens de um lote, manda-mas no chat e diz “lote N” (ou “os 13 originais”). Eu ponho-as no jogo.</span></div>
 </div></section>
 
 <style>
@@ -84,11 +84,12 @@ summary .c{font-size:14px;color:var(--gold)}
 summary .c.done{color:var(--ok)}
 .cd{border-top:1px solid var(--line);padding:12px 14px;display:grid;gap:8px}
 .cd.f{opacity:.55}
+.og{width:72px;aspect-ratio:5/6;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .hd b{font-size:17px}
 .hd small{color:var(--mut);font-size:13px}
 .rr{font-size:13px;border-radius:99px;padding:1px 9px;background:#2c3566;color:var(--ink)}
-.rr.Mítica{background:#7c3aed}.rr.Lendária{background:#b8860b}.rr.Épica{background:#8e1b3a}.rr.Rara{background:#1f6f8b}.rr.Secreta{background:#111;border:1px solid var(--gold)}
+.rr.Mítica{background:#7c3aed}.rr.Lendária{background:#b8860b}.rr.Épica{background:#8e1b3a}.rr.Rara{background:#1f6f8b}.rr.Secreta{background:#111;border:1px solid var(--gold)}.rr.Negociante{background:#2e6b4f}
 .ac{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ac button{min-height:44px;border-radius:12px;border:0;background:var(--gold);color:#1b1404;font-weight:600;padding:0 16px;cursor:pointer}
 .ac button.ok{background:var(--ok)}
@@ -124,10 +125,11 @@ function prompt(c) {
     return (ref ? REFO : "") + "Flat 2D vector illustration for a mobile game collectible card, in exactly the same style as the cartoon character portraits: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients, no painterly texture, no realism, clean vector shapes, lots of small appetising details drawn with lines (crumbs, steam curls, sauce drips, bubbles, sugar grains). Vertical 5:6 format. Food, shown large in a slightly top-down three-quarter view, centered, filling the lower two-thirds of the frame: " + c.d + " Background: " + c.b + ", flat colours, a few large soft bokeh lights. Invented packaging and labels: no real brand names or logos, no text, no letters, no numbers, no border, no frame.";
   if (c.t === "o")
     return (ref ? REFO : "") + "Flat 2D vector illustration for a mobile game collectible card, in the same style as cartoon character cards: thick uniform dark brown outlines, flat solid colours with exactly one hard-edged darker shadow tone, no gradients, no painterly texture, no realism, clean vector shapes, lots of small details. Vertical 5:6 format. Subject, centered and filling most of the frame: " + c.d + " Background: " + c.b + ", flat colours, a few soft bokeh lights. No text, no letters, no numbers, no real brands or logos, no border, no frame.";
-  return (ref ? REF : "") + "Flat 2D vector illustration, cartoon avatar style like a mobile game character card. Front-facing bust portrait from the chest up, centered, slightly oversized head, vertical 5:6 format. Character: " + c.d + " Rendering: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients on the character, no painterly texture, no realism, clean vector shapes, lots of small details drawn with lines (seams, stitching, buckles, pockets, jewellery). Background: flat " + c.b + " sky with a few large soft white bokeh circles and a flat darker silhouette of the Porto skyline behind the shoulders (iron arch bridge, a baroque bell tower, rows of old houses)." + (c.t === "x" ? " Keep exactly the features described above: the same skin tone, hair, facial hair, clothes and accessories." : " Original character.") + " No text, no letters, no numbers, no logos, no border, no frame.";
+  return (ref ? REF : "") + "Flat 2D vector illustration, cartoon avatar style like a mobile game character card. Front-facing bust portrait from the chest up, centered, slightly oversized head, vertical 5:6 format. Character: " + c.d + " Rendering: thick uniform dark brown outlines on every shape, flat solid colours, exactly one hard-edged darker shadow tone per colour, no gradients on the character, no painterly texture, no realism, clean vector shapes, lots of small details drawn with lines (seams, stitching, buckles, pockets, jewellery). Background: flat " + c.b + " sky with a few large soft white bokeh circles and a flat darker silhouette of the Porto skyline behind the shoulders (iron arch bridge, a baroque bell tower, rows of old houses)." + (c.t === "x" || c.t === "r" ? " Keep exactly the features described above: the same skin tone, hair, facial hair, clothes and accessories." : " Original character.") + " No text, no letters, no numbers, no logos, no border, no frame.";
 }
 
 const SEC = [
+  ["r", "Os 13 originais", "Os primeiros retratos do jogo, refeitos neste estilo novo. Cada um mantém a cara, o cabelo, a barba, a roupa e os acessórios que já tem. A imagem pequena é a original, para comparares."],
   ["p", "Pessoas", "Personagens inventadas, das Míticas às Comuns. Começa por aqui: são as que mais se notam."],
   ["v", "Veículos", "Carros, motas, barcos, helicópteros, o elétrico e o funicular, no mesmo estilo dos retratos: de três quartos, à noite, com o Porto atrás."],
   ["a", "Animais", "Os cães e os gatos, de frente e com o Porto atrás, como os retratos das pessoas. O Max e os cães da GNI, da PSI e do Exército são novos."],
@@ -141,6 +143,7 @@ function lotes() {
   let n = 0;
   SEC.forEach(([t]) => {
     const xs = C.filter((c) => c.t === t);
+    if (t === "r") { if (xs.length) LOTES.push({ n: 0, t, cs: xs }); return; }
     for (let k = 0; k < xs.length; k += 10) LOTES.push({ n: ++n, t, cs: xs.slice(k, k + 10) });
   });
 }
@@ -151,12 +154,12 @@ function vis(c) {
   return true;
 }
 function cardHTML(c) {
-  return `<div class="cd${isDone(c) ? " f" : ""}" data-i="${c.i}"><div class="hd"><b>${esc(c.n)}</b><span class="rr ${esc(c.r)}">${esc(c.r)}</span>${c.nv ? '<span class="nv">Nova</span>' : ""}<small>#${c.i} · ${esc(c.g)}</small></div><div class="ac"><button type="button" data-cp="${c.i}">${c.j ? "Copiar para refazer" : "Copiar prompt"}</button>${c.j ? '<span class="jg">No jogo ✓</span>' : `<label><input type="checkbox" data-ok="${c.i}"${done.has(c.i) ? " checked" : ""}> Feita</label>`}</div><details data-pv="${c.i}"><summary>Ver o prompt</summary></details></div>`;
+  return `<div class="cd${isDone(c) ? " f" : ""}" data-i="${c.i}"><div class="hd"><b>${esc(c.n)}</b><span class="rr ${esc(c.r)}">${esc(c.r)}</span>${c.nv ? '<span class="nv">Nova</span>' : ""}<small>${c.i < 9000 ? "#" + c.i + " · " : ""}${esc(c.g)}</small></div>${c.o ? `<img class="og" src="${esc(c.o)}" alt="Retrato original de ${esc(c.n)}" loading="lazy">` : ""}<div class="ac"><button type="button" data-cp="${c.i}">${c.j ? "Copiar para refazer" : "Copiar prompt"}</button>${c.j ? '<span class="jg">No jogo ✓</span>' : `<label><input type="checkbox" data-ok="${c.i}"${done.has(c.i) ? " checked" : ""}> Feita</label>`}</div><details data-pv="${c.i}"><summary>Ver o prompt</summary></details></div>`;
 }
 function head(L) {
   const f = L.cs.filter(isDone).length;
   const a = L.cs[0], b = L.cs[L.cs.length - 1];
-  return `<span class="n">Lote ${L.n}</span><span class="s">${esc(a.r === b.r ? a.r : a.r + " a " + b.r)} · ${L.cs.length} cartas${L.cs.some((c) => c.nv) ? ' · <span class="nv">com novas</span>' : ""}</span><span class="c${f === L.cs.length ? " done" : ""}">${f}/${L.cs.length}</span>`;
+  return `<span class="n">${L.n ? "Lote " + L.n : "Originais"}</span><span class="s">${L.n ? esc(a.r === b.r ? a.r : a.r + " a " + b.r) + " · " + L.cs.length + " cartas" : L.cs.length + " retratos para refazer"}${L.cs.some((c) => c.nv) ? ' · <span class="nv">com novas</span>' : ""}</span><span class="c${f === L.cs.length ? " done" : ""}">${f}/${L.cs.length}</span>`;
 }
 function draw() {
   const filt = $("q").value.trim() || $("pend").checked;

@@ -316,6 +316,35 @@ com.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
 obj = [c for c in d if c['kind'] and c['kind'] not in ('car', 'dog', 'cat', 'food') and semimg(c)]
 obj.sort(key=lambda c: (RO2.index(c['r']) if c['r'] in RO2 else 9, c['i']))
 real = [c for c in d if not c['kind'] and semimg(c) and c['i'] in REALI]
+
+# 16.13: os 13 retratos originais (img/r-*, l-*, cp-*, ll-*, ng-*), refeitos no estilo novo com os mesmos traços
+ORIG = [
+    ("Comendador Amável Pipa", "cp-amavel", "Portuguese man in his late 40s, light olive skin; swept-back wavy dark brown hair with grey streaks at the temples; neat dark brown beard and moustache with a grey patch on the chin; heavy-lidded, half-closed eyes and thick dark eyebrows; a small scar on the left cheek; wearing a burgundy velvet blazer over a gold waistcoat with a dark red floral pattern and a white open-collar shirt; gold bead necklace, a gold grape-bunch lapel pin and a gold pocket square; smug, self-satisfied look; pose: hands out of frame, chin raised."),
+    ("Mestre Teotónio do Rabelo", "cp-teotonio", "Portuguese man in his 50s, light olive skin; grey-streaked dark hair at the sides under a navy flat cap; short dark beard and moustache going grey on the chin; big round dark eyes and thick dark eyebrows; small gold hoop earring; a wooden pipe in the corner of his mouth with a curl of smoke; wearing a navy waistcoat over a cream shirt and a red neckerchief, a small rabelo-boat emblem on the waistcoat; a coil of thick rope over one shoulder; calm, knowing look."),
+    ("Bruto do Cais", "ll-bruto", "Portuguese man in his 30s, light olive skin; messy curly dark brown hair under a worn tan cap; full dark brown beard; heavy eyelids and frowning brows; a small anchor tattoo under the left eye and a wolf tattoo on the neck, tattooed forearms; gold hoop earring; wearing a stained mustard-yellow oilskin dockworker jacket with black braces and a round wolf emblem patch; chunky gold watch; a coil of thick rope over one shoulder; tough, unimpressed look; pose: arms crossed over the chest."),
+    ("Pipas", "r-pipas", "Portuguese man in his late 20s, light olive skin; black knit beanie pulled low over the forehead; short dark brown beard and moustache; narrowed eyes under flat thick eyebrows; small silver hoop earring; wearing a black hooded motorbike jacket with backpack straps and a small crow emblem; serious, watchful look; pose: hands out of frame, shoulders square to the viewer."),
+    ("Vítor Corvo", "r-vitor", "Portuguese man in his 30s, light olive skin; short dark brown hair, full on top with faded sides; full dark brown beard; a scar across the left eyebrow and cheek; silver hoop earrings; a black crow tattoo on the side of the neck; wearing a black leather biker vest over a black hoodie, a round crow-head emblem patch and a brass-knuckles patch on the vest, a heavy silver chain with a crow-skull pendant; cold, menacing glare; pose: hands out of frame, shoulders square to the viewer."),
+    ("Sandra Navalha", "r-sandra", "Portuguese woman in her 30s, light olive skin; long dark brown hair in a messy high bun with loose wavy strands; sharp dark eyebrows, winged eyeliner and dark lipstick; a scar on the left cheek; a nose ring and several silver ear piercings; a black crow tattoo on the side of the neck; wearing a black hoodie under tactical harness straps with a round crow-head emblem patch, a silver chain with a dog-tag pendant; hard, unflinching stare; pose: hands out of frame, shoulders square to the viewer."),
+    ("Coronel Brito", "l-brito", "Portuguese man in his 50s, light olive skin; short grey hair at the sides under an olive-green officer's peaked cap with a gold star badge, laurel leaves and a gold braid; short grey-and-dark beard; a scar across the left eyebrow; stern frowning brows; wearing an olive-green army dress uniform with gold epaulettes with stars, a gold braided aiguillette, collar insignia, rows of colourful medal ribbons and hanging medals, a white shirt and black tie; stern, commanding look."),
+    ("Brás Cardoso", "l-bras", "Portuguese man in his 40s, light olive skin; wavy dark brown hair swept back; full, neatly trimmed dark brown beard; heavy frowning brows; wearing a black tactical jacket over a white shirt and black tie, a gold judiciary police badge (shield with a crest) on a chain around the neck, a radio on the shoulder and a chest patch with a small golden bridge emblem; determined, relentless look."),
+    ("Sargento Cardoso", "l-cardoso", "Portuguese man in his 30s, light olive skin; short dark stubble beard; tan combat helmet with dark ballistic goggles pushed up on it and a headset microphone; wearing a camouflage combat uniform with a tan plate-carrier vest, pouches and a radio; calm, steady look with a slight smile."),
+    ("Vítor Teles", "l-teles", "Portuguese man in his 30s, light olive skin; short dark brown hair with a skin fade on the sides; short trimmed dark beard; serious frown; a coiled earpiece in one ear; wearing a black tactical jacket and vest with a radio, a gold judiciary police badge on a chain around the neck and a chest patch with a small golden bridge emblem; focused, suspicious look."),
+    ("Hugo Byte", "l-byte", "Portuguese man in his 30s, light olive skin; tousled dark brown hair; trimmed dark beard; black rectangular glasses; frowning brows; black over-ear headphones around the neck; wearing a black hoodie under a black tactical vest, a gold judiciary police badge on a chain around the neck and a chest patch with a small computer-monitor emblem; sharp, focused look."),
+    ("Joaquim do Rabelo", "ng-joaquim", "Portuguese man in his 50s, light olive skin; grey-streaked dark hair under a dark flat cap; full dark beard going grey on the chin; gold hoop earring; a wooden pipe in the mouth with a curl of smoke; wearing a black waistcoat over a cream shirt with rolled sleeves and a red neckerchief, a small gold sailboat pin; a gold watch and a ring with a dark stone; a coil of rope over one shoulder; relaxed, sly look."),
+    ("Dona Ermelinda da Lota", "ng-ermelinda", "Portuguese woman in her 60s, light olive skin; curly black-and-grey hair partly covered by a red-and-cream patterned headscarf; strong dark eyebrows, knowing half-closed eyes, red lipstick and a beauty mark; big gold hoop earrings and a thin gold necklace; wearing a black blouse with a cream lace-trimmed apron and a brown knitted shawl over the shoulders; proud, shrewd smile; pose: arms crossed over the chest."),
+]
+NEG = {"Joaquim do Rabelo": (9001, "Negociante da Ribeira", "Leva a mercadoria rio acima, de noite, no barco rabelo.", "wine red"),
+       "Dona Ermelinda da Lota": (9002, "Negociante da lota de Matosinhos", "Paga em notas molhadas, mas paga bem.", "deep teal")}
+orig = []
+for n, f, desc in ORIG:
+    if n in NEG:
+        i, role, st, bg = NEG[n]
+        orig.append({"i": i, "n": n, "r": "Negociante", "g": role, "t": "r", "o": "img/" + f + ".webp", "b": bg,
+                     "d": desc + " Role: " + role + " (Porto). Story: " + st})
+    else:
+        c = next(x for x in d if x['nm'] == n and not x['kind'])
+        orig.append({"i": c['i'], "n": n, "r": c['r'], "g": c['fn'], "t": "r", "o": "img/" + f + ".webp", "b": BG.get(c['f'], "deep blue"),
+                     "d": desc + " Role: " + c['role'] + " (" + c['fn'] + ", Porto). Story: " + first(c['bio'])})
 import glob, os
 JOGO = {int(os.path.basename(f)[1:-5]) for f in glob.glob('/home/claude/invicta-cartas-/app/static/img/c*.webp') if os.path.basename(f)[1:-5].isdigit()}
 for c in pes: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "p", "d": pdesc(c), "b": BG.get(c['f'], "deep blue")})
@@ -324,11 +353,12 @@ for c in ani: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role']
 for c in com: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['role'], "t": "f", "d": fdesc(c), "b": fbg(c)})
 for c in obj: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "o", "d": odesc(c), "b": SC.get(c['kind'], "a dark backdrop with soft lights")})
 for c in real: out.append({"i": c['i'], "n": c['nm'], "r": c['r'], "g": c['fn'], "t": "x", "d": rdesc(c), "b": BG.get(c['f'], "deep blue")})
+out += orig
 NOVAS = 665  # cartas acrescentadas na 16.10 e na 16.11 (Max, carros pretos da PJI, cães das forças)
 for o in out:
     if o['i'] in JOGO: o['j'] = 1
-    if o['i'] >= NOVAS: o['nv'] = 1
+    if NOVAS <= o['i'] < 9000: o['nv'] = 1
 json.dump(out, open('cartas.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(pes), len(veh), len(ani), len(com), len(obj), len(real), len(out), 'novas:', [o['n'] for o in out if o.get('nv')])
 import os; print(os.path.getsize('cartas.json') // 1024, 'KB')
-for t in 'pvafox': k = next(i for i, o in enumerate(out) if o['t'] == t); print(t, out[k]['n'], '::', out[k]['d'], '::', out[k]['b'])
+for t in 'pvafoxr': k = next(i for i, o in enumerate(out) if o['t'] == t); print(t, out[k]['n'], '::', out[k]['d'], '::', out[k]['b'])
