@@ -28,7 +28,8 @@ def test_loja_do_negociante(app):
     assert app.ev("$('dNeg').open") is True
     txt = app.page.inner_text("#ngBox")
     assert "Joaquim do Rabelo" in txt and "Vender" in txt and "Melhorias" in txt
-    assert app.ev("document.querySelector('#ngBox .ngpt img').getAttribute('src')") == "img/ng-joaquim.webp"
+    # 16.13: o Joaquim tem a cena larga feita à mão; os outros continuam com o retrato atrás do balcão
+    assert app.ev("document.querySelector('#ngBox .nghi').getAttribute('src')") == "img/ngh-joaquim.webp"
     # separadores
     for t in ("s", "m", "u"):
         app.page.click(f"[data-ngtab='{t}']")

@@ -90,7 +90,7 @@ def test_emojis_grandes_com_contorno(app):
 
 def test_versao(app):
     _abre(app)
-    assert app.ev("APPV") in ("16.9.1", "16.10", "16.11", "16.12")
+    assert app.ev("APPV") in ("16.9.1", "16.10", "16.11", "16.12", "16.13")
 
 
 # ---- 16.9.1: retratos como ficheiros estáticos, um por carta ----
@@ -110,6 +110,8 @@ def test_retratos_servidos_como_ficheiros_estaticos():
     # o Worker só leva os 13 originais (reserva); os c<N>.webp ficam de fora para ele não crescer
     w = open(os.path.join(ROOT, "src", "index.js"), encoding="utf-8").read()
     assert '"/img/r-vitor.webp"' in w and not re.search(r'"/img/c\d+\.webp"', w)
+    # 16.13: as cenas e as lojas desenhadas dos negociantes também ficam de fora
+    assert not re.search(r'"/img/(sc|ngh|ngs)-', w)
 
 
 def test_lista_de_retratos_bate_com_os_ficheiros():

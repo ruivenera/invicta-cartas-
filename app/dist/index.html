@@ -19080,6 +19080,217 @@ button.hxcur {
   width: 6.5%;
 }
 
+/* ================= 16.13: a loja do negociante mais elaborada ================= */
+/* cabeçalho: voltar, entrar na loja, nome; por baixo a confiança com louros e o dinheiro ao lado */
+.ngtop {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ngtt {
+  flex: 1;
+  min-width: 0;
+}
+.ngtt b {
+  font-size: 21px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.ngr2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 12px 10px;
+}
+.ngr2 .ngmn {
+  flex: 1;
+  padding: 0;
+  justify-content: flex-end;
+}
+.ngr2 .ngmn span {
+  border: 1.5px solid rgba(201, 138, 43, 0.6);
+  background: linear-gradient(rgba(50, 31, 14, 0.9), rgba(22, 13, 6, 0.9));
+  padding: 5px 11px;
+  font-size: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 150, 0.12);
+}
+.ngtr {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 6px 7px;
+  border-radius: 22px;
+  border: 2px solid #c98a2b;
+  background: radial-gradient(120% 120% at 50% 0%, rgba(90, 58, 22, 0.9), rgba(24, 14, 6, 0.95));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 14px rgba(255, 190, 80, 0.2);
+  text-align: center;
+}
+.ngtr > div {
+  min-width: 72px;
+}
+.ngtr b {
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 18px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.ngla svg {
+  display: block;
+  width: 15px;
+  height: 36px;
+}
+.ngla.r svg {
+  transform: scaleX(-1);
+}
+/* a cena: moldura dourada, imagem (larga, se houver) e a placa do nome com a frase */
+.ngbd {
+  padding-top: 2px;
+}
+.nghero {
+  position: relative;
+  margin: 0 0 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #c98a2b;
+  background: #1a0f07;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 190, 80, 0.16);
+}
+.nghero .ngsc {
+  margin: 0;
+  height: 226px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.nghero .ngpt {
+  height: 190px;
+  bottom: 34px;
+}
+.nghero .ngsc.ngwide {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #24160c;
+}
+.nghi {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ngIn 0.45s ease-out;
+}
+.ngplate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 1.5px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px 11px;
+  background: linear-gradient(rgba(34, 21, 9, 0.97), rgba(16, 10, 4, 0.98));
+  border-top: 1.5px solid #c98a2b;
+}
+.ngpn b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 17px;
+  line-height: 1.15;
+}
+.ngpn small {
+  color: #ffcc4d;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ngdv {
+  align-self: stretch;
+  background: rgba(255, 204, 77, 0.35);
+}
+.ngplate q {
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.3;
+  opacity: 0.92;
+}
+/* títulos das secções em dourado, com um traço */
+.ngh5 h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 19px;
+  color: #f3d28a;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.ngh5 h3 em {
+  font-style: normal;
+}
+.ngh5 h3::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, #c98a2b, rgba(201, 138, 43, 0));
+}
+.ngh5 p {
+  opacity: 0.9;
+  font-size: 14px;
+}
+.ngh5 p b {
+  color: #ffcc4d;
+}
+/* linhas: cartão escuro com moldura, o desenho da mercadoria por trás e o que ele adora a brilhar */
+.ngdlg .ngr {
+  position: relative;
+  overflow: hidden;
+  min-height: 70px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(52, 33, 15, 0.96), rgba(26, 16, 7, 0.96));
+  border: 1px solid rgba(201, 138, 43, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 150, 0.08);
+}
+.ngdlg .ngr.lo {
+  border: 1.5px solid #e7b44a;
+  box-shadow: 0 0 16px rgba(255, 190, 80, 0.24), inset 0 1px 0 rgba(255, 220, 150, 0.16);
+}
+.ngdlg .ngr.off {
+  opacity: 0.75;
+}
+.ngdlg .ngr > :not(.ngwm) {
+  position: relative;
+  z-index: 1;
+}
+.ngwm {
+  position: absolute;
+  right: 28%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-6deg);
+  font-size: 54px;
+  letter-spacing: -10px;
+  white-space: nowrap;
+  opacity: 0.12;
+  filter: sepia(0.8) saturate(0.7);
+  pointer-events: none;
+}
+.ngdlg .ngri {
+  font-size: 30px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+.ngdlg .ngrn b {
+  font-size: 16px;
+}
+.ngdlg .ngrp b {
+  font-size: 18px;
+}
+.ngdlg .ngst {
+  font-size: 24px;
+  text-shadow: 0 0 8px rgba(255, 190, 80, 0.5);
+}
+.ngtabs button {
+  border: 1.5px solid rgba(201, 138, 43, 0.55);
+  background: linear-gradient(rgba(52, 33, 15, 0.9), rgba(22, 13, 6, 0.9));
+}
+.ngplate q {
+  quotes: "“" "”";
+}
+
 </style>
 </head>
 <body>
@@ -19446,7 +19657,7 @@ button.hxcur {
     if (L.m === "on" || (L.m !== "off" && L.slow)) document.documentElement.classList.add("lite");
   } catch (e) {}
   /* ---------- versão da app e registo de erros (para os relatórios de quem joga noutros telemóveis) ---------- */
-  const APPV = "16.12";
+  const APPV = "16.13";
   let errShown = false;
   function errLog(m, st) {
     try {
@@ -45326,6 +45537,22 @@ button.hxcur {
   function ngImg(N) {
     return { "Joaquim do Rabelo": "img/ng-joaquim.webp", "Dona Ermelinda da Lota": "img/ng-ermelinda.webp" }[N.n] || "";
   }
+  /* 16.13: arte feita à mão para cada negociante: h = a cena larga da loja (3:2), s = a loja vista de cima (o espaço 2D,
+     com a mesma disposição do desenho de sempre, para as zonas de tocar caírem no sítio) */
+  function ngArt(N) {
+    return { "Joaquim do Rabelo": { h: "img/ngh-joaquim.webp", s: "img/ngs-joaquim.webp" } }[N && N.n] || {};
+  }
+  /* coroa de louros (um ramo; o outro é o mesmo, virado) */
+  function ngLaurel() {
+    if (ngLaurel.s) return ngLaurel.s;
+    const P = (t) => [(1 - t) * (1 - t) * 15 + 2 * (1 - t) * t * 2 + t * t * 11, (1 - t) * (1 - t) * 46 + 2 * (1 - t) * t * 26 + t * t * 4];
+    let lv = "";
+    [0.1, 0.26, 0.42, 0.58, 0.74, 0.9].forEach((t) => {
+      const [x, y] = P(t);
+      lv += `<ellipse cx="${(x - 3.6).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.4" transform="rotate(-38 ${(x - 3.6).toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(x + 3).toFixed(1)}" cy="${(y - 1.5).toFixed(1)}" rx="1.8" ry="3.8" transform="rotate(40 ${(x + 3).toFixed(1)} ${(y - 1.5).toFixed(1)})"/>`;
+    });
+    return (ngLaurel.s = `<svg viewBox="0 0 22 50" aria-hidden="true"><path d="M15 46Q2 26 11 4" fill="none" stroke="#b07c22" stroke-width="1.4"/><g fill="#e0ad45" stroke="#7a4f10" stroke-width=".5">${lv}</g></svg>`);
+  }
   function ngCard(N) {
     ngCard.c = ngCard.c || {};
     if (ngCard.c[N.k]) return ngCard.c[N.k];
@@ -45414,7 +45641,10 @@ button.hxcur {
     const c = ngCard(N),
       gc = gdCats(),
       goods = [N.lo, N.li].map((q) => gc[q][0]).join("");
-    return `<div class="ngsc"><div class="ngpt">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</div><svg class="ngct" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".18" stop-color="#5e3a1e"/><stop offset="1" stop-color="#2e1b0c"/></linearGradient></defs><path d="M0 18h400v72H0Z" fill="url(#ngw)"/><path d="M0 18h400v6H0Z" fill="#a8743f"/><path d="M0 40h400M0 62h400" stroke="#24140a" stroke-width="1.2" opacity=".45"/><path d="M40 24v66M140 24v66M260 24v66M360 24v66" stroke="#24140a" stroke-width="1" opacity=".35"/></svg><div class="nggd">${goods}<span>📦</span></div><div class="ngnp"><b>${N.e} ${esc(N.n)}</b><small>Negociante · ${esc(N.z)}</small></div><div class="ngq">“${esc(ngQuote(N))}”</div></div>`;
+    const A = ngArt(N),
+      plate = `<div class="ngplate"><div class="ngpn"><b>${N.e} ${esc(N.n)}</b><small>Negociante · ${esc(N.z)}</small></div><span class="ngdv"></span><q>${esc(ngQuote(N))}</q></div>`;
+    if (A.h) return `<div class="nghero"><div class="ngsc ngwide"><img class="nghi" src="${A.h}" alt="${esc(N.n)} na loja dele"></div>${plate}</div>`;
+    return `<div class="nghero"><div class="ngsc"><div class="ngpt">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</div><svg class="ngct" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".18" stop-color="#5e3a1e"/><stop offset="1" stop-color="#2e1b0c"/></linearGradient></defs><path d="M0 18h400v72H0Z" fill="url(#ngw)"/><path d="M0 18h400v6H0Z" fill="#a8743f"/><path d="M0 40h400M0 62h400" stroke="#24140a" stroke-width="1.2" opacity=".45"/><path d="M40 24v66M140 24v66M260 24v66M360 24v66" stroke="#24140a" stroke-width="1" opacity=".35"/></svg><div class="nggd">${goods}<span>📦</span></div></div>${plate}</div>`;
   }
   function ngUI_() {
     const box = $("ngBox"),
@@ -45433,19 +45663,19 @@ button.hxcur {
     if (NGP.tab === "v") {
       const S = ngStock(),
         cats = Object.keys(gc).sort((a, b) => ngMult(N, b) - ngMult(N, a));
-      body = `<div class="ngh5"><h3>💰 Vender mercadoria</h3><p>Hoje ainda compra até <b>${eur(ngCap(N))}</b>. Paga em dinheiro sujo.</p></div><div class="ngrl">${cats
+      body = `<div class="ngh5"><h3><em>💰</em> Vender mercadoria</h3><p>Hoje ainda compra até <b>${eur(ngCap(N))}</b>. Paga em dinheiro sujo.</p></div><div class="ngrl">${cats
         .map((cat) => {
           const m = ngMult(N, cat),
             pct = Math.round((m - 1) * 100),
             have = Math.floor(S[cat] || 0),
             tr = ngTr(N, cat),
             star = cat === N.lo ? "★" : cat === N.li ? "☆" : cat === N.ha ? "🚫" : "";
-          return `<div class="ngr ${have ? "" : "off"} ${cat === N.ha ? "ha" : ""}"><span class="ngri">${gc[cat][0]}</span><span class="ngrn"><b>${esc(gc[cat][1])}</b><small>${have ? `Tens ${eur(have)}` : "Não tens nas caves"}</small></span><span class="ngrp"><b>${eur(Math.round(100 * m))}</b><small>por cada 100 €</small><i class="${pct >= 0 ? "up" : "dn"}">${pct >= 0 ? "▲ +" : "▼ "}${pct}%</i></span><span class="ngst ${cat === N.lo ? "on" : ""}" title="${ngWhy(N, cat)}">${star}</span>${have ? `<button class="ngsell" data-ngcf="${cat}">🚐</button>` : ""}</div>${NGP.cf === cat ? ngConfirm(N, cat) : ""}`;
+          return `<div class="ngr ${have ? "" : "off"} ${cat === N.ha ? "ha" : ""} ${cat === N.lo ? "lo" : ""}"><span class="ngwm" aria-hidden="true">${ngWm(cat)}</span><span class="ngri">${gc[cat][0]}</span><span class="ngrn"><b>${esc(gc[cat][1])}</b><small>${have ? `Tens ${eur(have)}` : "Não tens nas caves"}</small></span><span class="ngrp"><b>${eur(Math.round(100 * m))}</b><small>por cada 100 €</small><i class="${pct >= 0 ? "up" : "dn"}">${pct >= 0 ? "▲ +" : "▼ "}${pct}%</i></span><span class="ngst ${cat === N.lo ? "on" : ""}" title="${ngWhy(N, cat)}">${star}</span>${have ? `<button class="ngsell" data-ngcf="${cat}">🚐</button>` : ""}</div>${NGP.cf === cat ? ngConfirm(N, cat) : ""}`;
         })
         .join("")}</div><p class="ngnote">★ adora (+45%) · ☆ gosta (+20%) · 🚫 não quer (−30%). Os preços mudam um pouco todos os dias${tr0(N)}.</p>`;
     } else if (NGP.tab === "s") {
       const cv = stkCaves();
-      body = `<div class="ngh5"><h3>📦 O teu stock</h3><p>O que as caves já produziram e quem paga mais por isso.</p></div>${
+      body = `<div class="ngh5"><h3><em>📦</em> O teu stock</h3><p>O que as caves já produziram e quem paga mais por isso.</p></div>${
         cv.length
           ? `<div class="ngrl">${cv
               .map((c) => {
@@ -45460,7 +45690,7 @@ button.hxcur {
       }`;
     } else if (NGP.tab === "m") {
       const kn = ngL().filter(ngKnown);
-      body = `<div class="ngh5"><h3>📈 Mercado de hoje</h3><p>Quem paga mais por cada coisa, entre os ${kn.length} negociantes que conheces.</p></div><div class="ngrl">${Object.keys(gc)
+      body = `<div class="ngh5"><h3><em>📈</em> Mercado de hoje</h3><p>Quem paga mais por cada coisa, entre os ${kn.length} negociantes que conheces.</p></div><div class="ngrl">${Object.keys(gc)
         .map((cat) => {
           const L = kn.map((M) => [M, ngMult(M, cat)]).sort((a, b) => b[1] - a[1]),
             b = L[0],
@@ -45475,13 +45705,17 @@ button.hxcur {
         ["pt", "🚪", "Porta das traseiras", "As carrinhas para aqui têm menos 5% de risco.", 6000, 3, !!U.pt],
         ["ex", "📜", "Exclusividade", "Paga-te mais 10% em tudo.", 20000, 6, !!U.ex],
       ];
-      body = `<div class="ngh5"><h3>🤝 Melhorias</h3><p>Cada entrega dá +1 de confiança. Com mais confiança, paga mais (+2% por nível) e compra mais por dia.</p></div><div class="ngrl">${ups
+      body = `<div class="ngh5"><h3><em>🤝</em> Melhorias</h3><p>Cada entrega dá +1 de confiança. Com mais confiança, paga mais (+2% por nível) e compra mais por dia.</p></div><div class="ngrl">${ups
         .map(([k, e, n, d, p, need, done]) => `<div class="ngr ${done ? "dn2" : ""}"><span class="ngri">${e}</span><span class="ngrn"><b>${n}</b><small>${d}${need && t < need ? ` · precisa de confiança ${need}` : ""}</small></span><span class="ngrp"><b>${done ? "✅" : eur(p)}</b><small>${done ? (k === "jd" ? "volta amanhã" : "já tens") : "limpo"}</small></span>${done ? "" : `<button class="ngsell" data-ngup="${k}" ${t < need || euros < p ? "disabled" : ""}>Comprar</button>`}</div>`)
         .join("")}</div>`;
     }
-    box.innerHTML = `<div class="ngtop"><button class="ngbk" data-ngclose aria-label="Voltar">←</button>${W2 && W2.on ? "" : `<button class="ngbk ng2d" data-w2neg="${N.k}" aria-label="Entrar na loja em 2D">🚪</button>`}<div class="ngtt"><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${S0(N)}</small></div><div class="ngtr"><small>🤝 Confiança</small><b>Nível ${t}</b><i><s style="width:${t * 10}%"></s></i></div></div><div class="ngmn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(sujo)}</span><span>🚐 ${vanMax() - vanRoad()}/${vanMax()} livres</span></div>${ngScene(N)}<div class="ngbd">${body}</div><nav class="ngtabs">${tabs
+    box.innerHTML = `<div class="ngtop"><button class="ngbk" data-ngclose aria-label="Voltar">←</button>${W2 && W2.on ? "" : `<button class="ngbk ng2d" data-w2neg="${N.k}" aria-label="Entrar na loja em 2D">🚪</button>`}<div class="ngtt"><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${S0(N)}</small></div></div><div class="ngr2"><div class="ngtr"><span class="ngla">${ngLaurel()}</span><div><small>🤝 Confiança</small><b>Nível ${t}</b><i><s style="width:${t * 10}%"></s></i></div><span class="ngla r">${ngLaurel()}</span></div><div class="ngmn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(sujo)}</span><span>🚐 ${vanMax() - vanRoad()}/${vanMax()} livres</span></div></div><div class="ngbd">${ngScene(N)}${body}</div><nav class="ngtabs">${tabs
       .map(([k, e, n, d]) => `<button class="${NGP.tab === k ? "on" : ""}" data-ngtab="${k}"><em>${e}</em><b>${n}</b><small>${d}</small></button>`)
       .join("")}</nav>`;
+  }
+  /* desenho por trás de cada linha, como nas pipas e caixotes da loja */
+  function ngWm(cat) {
+    return { comes: "🍇🛢️", carga: "🏗️📦", moda: "🧵👗", tech: "💻📡", jogo: "🎰🃏", noite: "🎶🍸" }[cat] || "📦";
   }
   function S0(N) {
     const n = ngS().n[N.k] || 0;
@@ -47136,6 +47370,13 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
     cv.height = W.cv.height;
     const x = cv.getContext("2d");
     x.setTransform(k, 0, 0, k, 0, 0);
+    /* 16.13: sala com imagem desenhada à mão, com a mesma disposição da grelha: a imagem é o fundo todo */
+    if (w2SkinOk(S)) {
+      x.drawImage(S.skin, 0, 0, S.LW, S.LH);
+      if (S.skinFx) S.skinFx(x);
+      S.bg = cv;
+      return;
+    }
     x.fillStyle = "#0b0d15";
     x.fillRect(0, 0, S.LW, S.LH);
     const th = S.th,
@@ -47732,19 +47973,27 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
     x.fillRect(0, 0, S.LW, S.LH);
     S.ov = cv;
   }
+  /* a imagem da sala já chegou? (até lá desenha-se como sempre) */
+  function w2SkinOk(S) {
+    return !!(S && S.skin && S.skin.complete && S.skin.naturalWidth);
+  }
   function w2Draw() {
     const W = W2,
       S = W && W.S;
     if (!S || !W.on) return;
     const x = W.cx,
       k = W.k,
-      t = W.t;
-    if (!S.bg) w2Bg();
-    if (!S.ov) w2Ov();
+      t = W.t,
+      sk = w2SkinOk(S);
+    if (!S.bg || (sk && !S.bgSk)) {
+      S.bgSk = sk;
+      w2Bg();
+    }
+    if (!S.ov && !sk) w2Ov();
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.drawImage(S.bg, 0, 0);
     x.setTransform(k, 0, 0, k, 0, 0);
-    for (const o of S.objs) if (o.fl && !o.st) o.dr(x, o, t);
+    if (!sk) for (const o of S.objs) if (o.fl && !o.st) o.dr(x, o, t);
     /* marca do toque */
     if (W.mk && t - W.mk.t < 0.7) {
       const a = 1 - (t - W.mk.t) / 0.7;
@@ -47756,7 +48005,8 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
     }
     const L = W.ds || (W.ds = []);
     L.length = 0;
-    for (const o of S.objs) if (!o.st && !o.fl) L.push(o);
+    /* com imagem, os móveis já estão pintados: só se desenham as pessoas */
+    if (!sk) for (const o of S.objs) if (!o.st && !o.fl) L.push(o);
     for (const ch of S.ch) if (!ch.hid) L.push(ch);
     L.sort((a, b) => (a.k ? (a.y + 0.62) * W2T : (a.y + a.h + (a.zk || 0)) * W2T) - (b.k ? (b.y + 0.62) * W2T : (b.y + b.h + (b.zk || 0)) * W2T));
     for (const e of L) {
@@ -47768,14 +48018,14 @@ ${nx ? `<h4 class="bs2nx">Próximo nível (${nx}):</h4>${list(bsFx(k, nx), "nx")
       }
     }
     /* luz e sombras */
-    if (S.ov) {
+    if (S.ov && !sk) {
       x.setTransform(1, 0, 0, 1, 0, 0);
       x.globalAlpha = S.fl ? 0.92 + Math.sin(t * 13) * 0.03 + (Math.sin(t * 3.1) > 0.97 ? 0.05 : 0) : 1;
       x.drawImage(S.ov, 0, 0, W.cv.width, W.cv.height);
       x.globalAlpha = 1;
       x.setTransform(k, 0, 0, k, 0, 0);
     }
-    if (S.glow) S.glow(x, t);
+    if (S.glow && !sk) S.glow(x, t);
     /* sinais por cima das coisas que dá para usar */
     for (const o of S.objs) {
       if (!o.bd) continue;
@@ -51810,7 +52060,62 @@ ${(ST.w2n || 0) < 4 || !op ? `<p class="w2hint">${op ? "A mercadoria junta-se na
     S.act = (o) => w2ActNeg(S, o);
     S.btn = (a) => w2BtnNeg(S, a);
     S.live = (q) => (q === "eta" ? w2NegEta(k) : q === "cap" ? eur(ngCap(N)) : null);
+    /* 16.13: loja desenhada à mão (a imagem tem a mesma disposição desta grelha) */
+    const art = ngArt(N);
+    if (art.s) w2NegSkin(S, art.s);
     return S;
+  }
+  /* com a imagem, quem está pintado nela não anda desenhado por cima (clientes, guarda, ajudante). O negociante
+     continua lá, invisível, no sítio onde está pintado: tocas-lhe e ele fala. O quadro mostra os preços de hoje
+     por cima dos pintados. As zonas de tocar, os sinais, o caminho e tu ficam iguais. */
+  function w2NegSkin(S, src) {
+    const im = new Image();
+    im.decoding = "async";
+    im.onload = () => {
+      if (W2 && W2.S === S) S.bg = null;
+    };
+    im.src = src;
+    S.skin = im;
+    const ng = S.ngCh;
+    S.ch = S.ch.filter((h) => h === S.me || h === ng);
+    S.cliN = 0;
+    S.glow = null;
+    if (ng) {
+      ng.x = ng.hx = 4.4;
+      ng.y = ng.hy = 3;
+      ng.d = ng.hd = 0;
+      ng.ai = null;
+      ng.drw = () => {};
+    }
+    const N = S.N,
+      gc = gdCats();
+    S.skinFx = (x) => {
+      /* quadro dos preços: por cima do que vem pintado, com os de hoje */
+      const L = Object.keys(gc)
+          .sort((a, b) => ngMult(N, b) - ngMult(N, a))
+          .slice(0, 4),
+        X = 136,
+        Y = 7,
+        w = 97,
+        h = 44;
+      x.fillStyle = "#141914";
+      w2RR(x, X, Y, w, h, 3);
+      x.fill();
+      L.forEach((q, i) => {
+        const v = Math.round((ngMult(N, q) - 1) * 100),
+          yy = Y + 7 + i * 10;
+        w2Em(x, gc[q][0], X + 9, yy, 7);
+        x.textAlign = "left";
+        x.fillStyle = "#f4ead2";
+        x.font = "700 6.4px Inter,system-ui,sans-serif";
+        x.textBaseline = "middle";
+        x.fillText(gc[q][1].split(" ")[0].toUpperCase().slice(0, 10), X + 17, yy + 0.5);
+        x.textAlign = "right";
+        x.fillStyle = v >= 0 ? "#7CFC9A" : "#ff8a7a";
+        x.fillText(`${v >= 0 ? "+" : ""}${v}%`, X + w - 6, yy + 0.5);
+      });
+      x.textAlign = "left";
+    };
   }
   function w2NegEta(k) {
     const r = w2NegRota(k);
@@ -57036,7 +57341,7 @@ ${miss.length ? `<p class="gphint">Falta ${miss.map((x) => SLN[x.sl].toLowerCase
   /* ================= Invicta 16.9.1: retratos em imagem (gerado por app/build.py, não editar) ================= */
   /* números das cartas com retrato em static/img/c<N>.webp */
   function rtList() {
-    return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 35, 36, 53, 54, 55, 56, 57, 58, 103, 104, 105, 106, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 162, 167, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 203, 204, 211, 212, 213, 215, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 234, 238, 249, 250, 303, 306, 307, 309, 311, 313, 314, 315, 317, 320, 324, 325, 330, 354, 355, 356, 357, 358, 436, 437, 438, 442, 445, 452, 453, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 502, 505, 509, 513, 516, 517, 521, 524, 527, 548, 549, 552, 554, 556, 558, 559, 560, 561, 562, 565, 567, 569, 572, 573, 574, 576, 579, 580, 581, 582, 589, 592, 593, 595, 597, 599, 602, 603, 608, 609, 612, 613, 614, 616, 617, 618, 619, 620, 621, 626, 627, 628, 629, 630, 631, 636, 639, 640, 641, 643, 652, 653, 654, 655, 660, 661, 662, 663, 664, 665, 668, 670, 671];
+    return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 35, 36, 53, 54, 55, 56, 57, 58, 103, 104, 105, 106, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 162, 167, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 234, 238, 249, 250, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 324, 325, 330, 334, 336, 354, 355, 356, 357, 358, 436, 437, 438, 442, 445, 452, 453, 456, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 502, 505, 509, 513, 516, 517, 519, 521, 524, 527, 548, 549, 552, 554, 556, 558, 559, 560, 561, 562, 565, 567, 569, 572, 573, 574, 576, 579, 580, 581, 582, 589, 592, 593, 595, 597, 599, 602, 603, 608, 609, 612, 613, 614, 616, 617, 618, 619, 620, 621, 626, 627, 628, 629, 630, 631, 636, 639, 640, 641, 643, 652, 653, 654, 655, 660, 661, 662, 663, 664, 665, 668, 670, 671];
   }
   /* ================= Invicta 16.10–16.11: cenários desenhados (imagem com zonas tocáveis, e tu a andar lá dentro) ================= */
   /* Um cenário é uma imagem (static/img/sc-*.webp) com zonas em percentagem: tudo se ajusta ao tamanho do ecrã.

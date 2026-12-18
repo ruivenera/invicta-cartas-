@@ -85,4 +85,4 @@ def test_desligar_o_admin_tambem_repoe(app):
 
 def test_versao(app):
     _abre(app)
-    assert app.ev("APPV") == "16.12"
+    assert app.ev("APPV") in ("16.12", "16.13")

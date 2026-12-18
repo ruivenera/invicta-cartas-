@@ -6,6 +6,22 @@
   function ngImg(N) {
     return { "Joaquim do Rabelo": "img/ng-joaquim.webp", "Dona Ermelinda da Lota": "img/ng-ermelinda.webp" }[N.n] || "";
   }
+  /* 16.13: arte feita à mão para cada negociante: h = a cena larga da loja (3:2), s = a loja vista de cima (o espaço 2D,
+     com a mesma disposição do desenho de sempre, para as zonas de tocar caírem no sítio) */
+  function ngArt(N) {
+    return { "Joaquim do Rabelo": { h: "img/ngh-joaquim.webp", s: "img/ngs-joaquim.webp" } }[N && N.n] || {};
+  }
+  /* coroa de louros (um ramo; o outro é o mesmo, virado) */
+  function ngLaurel() {
+    if (ngLaurel.s) return ngLaurel.s;
+    const P = (t) => [(1 - t) * (1 - t) * 15 + 2 * (1 - t) * t * 2 + t * t * 11, (1 - t) * (1 - t) * 46 + 2 * (1 - t) * t * 26 + t * t * 4];
+    let lv = "";
+    [0.1, 0.26, 0.42, 0.58, 0.74, 0.9].forEach((t) => {
+      const [x, y] = P(t);
+      lv += `<ellipse cx="${(x - 3.6).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.4" transform="rotate(-38 ${(x - 3.6).toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(x + 3).toFixed(1)}" cy="${(y - 1.5).toFixed(1)}" rx="1.8" ry="3.8" transform="rotate(40 ${(x + 3).toFixed(1)} ${(y - 1.5).toFixed(1)})"/>`;
+    });
+    return (ngLaurel.s = `<svg viewBox="0 0 22 50" aria-hidden="true"><path d="M15 46Q2 26 11 4" fill="none" stroke="#b07c22" stroke-width="1.4"/><g fill="#e0ad45" stroke="#7a4f10" stroke-width=".5">${lv}</g></svg>`);
+  }
   function ngCard(N) {
     ngCard.c = ngCard.c || {};
     if (ngCard.c[N.k]) return ngCard.c[N.k];
@@ -94,7 +110,10 @@
     const c = ngCard(N),
       gc = gdCats(),
       goods = [N.lo, N.li].map((q) => gc[q][0]).join("");
-    return `<div class="ngsc"><div class="ngpt">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</div><svg class="ngct" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".18" stop-color="#5e3a1e"/><stop offset="1" stop-color="#2e1b0c"/></linearGradient></defs><path d="M0 18h400v72H0Z" fill="url(#ngw)"/><path d="M0 18h400v6H0Z" fill="#a8743f"/><path d="M0 40h400M0 62h400" stroke="#24140a" stroke-width="1.2" opacity=".45"/><path d="M40 24v66M140 24v66M260 24v66M360 24v66" stroke="#24140a" stroke-width="1" opacity=".35"/></svg><div class="nggd">${goods}<span>📦</span></div><div class="ngnp"><b>${N.e} ${esc(N.n)}</b><small>Negociante · ${esc(N.z)}</small></div><div class="ngq">“${esc(ngQuote(N))}”</div></div>`;
+    const A = ngArt(N),
+      plate = `<div class="ngplate"><div class="ngpn"><b>${N.e} ${esc(N.n)}</b><small>Negociante · ${esc(N.z)}</small></div><span class="ngdv"></span><q>${esc(ngQuote(N))}</q></div>`;
+    if (A.h) return `<div class="nghero"><div class="ngsc ngwide"><img class="nghi" src="${A.h}" alt="${esc(N.n)} na loja dele"></div>${plate}</div>`;
+    return `<div class="nghero"><div class="ngsc"><div class="ngpt">${c.lk.img ? `<img src="${c.lk.img}" alt="">` : art(c)}</div><svg class="ngct" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".18" stop-color="#5e3a1e"/><stop offset="1" stop-color="#2e1b0c"/></linearGradient></defs><path d="M0 18h400v72H0Z" fill="url(#ngw)"/><path d="M0 18h400v6H0Z" fill="#a8743f"/><path d="M0 40h400M0 62h400" stroke="#24140a" stroke-width="1.2" opacity=".45"/><path d="M40 24v66M140 24v66M260 24v66M360 24v66" stroke="#24140a" stroke-width="1" opacity=".35"/></svg><div class="nggd">${goods}<span>📦</span></div></div>${plate}</div>`;
   }
   function ngUI_() {
     const box = $("ngBox"),
@@ -113,19 +132,19 @@
     if (NGP.tab === "v") {
       const S = ngStock(),
         cats = Object.keys(gc).sort((a, b) => ngMult(N, b) - ngMult(N, a));
-      body = `<div class="ngh5"><h3>💰 Vender mercadoria</h3><p>Hoje ainda compra até <b>${eur(ngCap(N))}</b>. Paga em dinheiro sujo.</p></div><div class="ngrl">${cats
+      body = `<div class="ngh5"><h3><em>💰</em> Vender mercadoria</h3><p>Hoje ainda compra até <b>${eur(ngCap(N))}</b>. Paga em dinheiro sujo.</p></div><div class="ngrl">${cats
         .map((cat) => {
           const m = ngMult(N, cat),
             pct = Math.round((m - 1) * 100),
             have = Math.floor(S[cat] || 0),
             tr = ngTr(N, cat),
             star = cat === N.lo ? "★" : cat === N.li ? "☆" : cat === N.ha ? "🚫" : "";
-          return `<div class="ngr ${have ? "" : "off"} ${cat === N.ha ? "ha" : ""}"><span class="ngri">${gc[cat][0]}</span><span class="ngrn"><b>${esc(gc[cat][1])}</b><small>${have ? `Tens ${eur(have)}` : "Não tens nas caves"}</small></span><span class="ngrp"><b>${eur(Math.round(100 * m))}</b><small>por cada 100 €</small><i class="${pct >= 0 ? "up" : "dn"}">${pct >= 0 ? "▲ +" : "▼ "}${pct}%</i></span><span class="ngst ${cat === N.lo ? "on" : ""}" title="${ngWhy(N, cat)}">${star}</span>${have ? `<button class="ngsell" data-ngcf="${cat}">🚐</button>` : ""}</div>${NGP.cf === cat ? ngConfirm(N, cat) : ""}`;
+          return `<div class="ngr ${have ? "" : "off"} ${cat === N.ha ? "ha" : ""} ${cat === N.lo ? "lo" : ""}"><span class="ngwm" aria-hidden="true">${ngWm(cat)}</span><span class="ngri">${gc[cat][0]}</span><span class="ngrn"><b>${esc(gc[cat][1])}</b><small>${have ? `Tens ${eur(have)}` : "Não tens nas caves"}</small></span><span class="ngrp"><b>${eur(Math.round(100 * m))}</b><small>por cada 100 €</small><i class="${pct >= 0 ? "up" : "dn"}">${pct >= 0 ? "▲ +" : "▼ "}${pct}%</i></span><span class="ngst ${cat === N.lo ? "on" : ""}" title="${ngWhy(N, cat)}">${star}</span>${have ? `<button class="ngsell" data-ngcf="${cat}">🚐</button>` : ""}</div>${NGP.cf === cat ? ngConfirm(N, cat) : ""}`;
         })
         .join("")}</div><p class="ngnote">★ adora (+45%) · ☆ gosta (+20%) · 🚫 não quer (−30%). Os preços mudam um pouco todos os dias${tr0(N)}.</p>`;
     } else if (NGP.tab === "s") {
       const cv = stkCaves();
-      body = `<div class="ngh5"><h3>📦 O teu stock</h3><p>O que as caves já produziram e quem paga mais por isso.</p></div>${
+      body = `<div class="ngh5"><h3><em>📦</em> O teu stock</h3><p>O que as caves já produziram e quem paga mais por isso.</p></div>${
         cv.length
           ? `<div class="ngrl">${cv
               .map((c) => {
@@ -140,7 +159,7 @@
       }`;
     } else if (NGP.tab === "m") {
       const kn = ngL().filter(ngKnown);
-      body = `<div class="ngh5"><h3>📈 Mercado de hoje</h3><p>Quem paga mais por cada coisa, entre os ${kn.length} negociantes que conheces.</p></div><div class="ngrl">${Object.keys(gc)
+      body = `<div class="ngh5"><h3><em>📈</em> Mercado de hoje</h3><p>Quem paga mais por cada coisa, entre os ${kn.length} negociantes que conheces.</p></div><div class="ngrl">${Object.keys(gc)
         .map((cat) => {
           const L = kn.map((M) => [M, ngMult(M, cat)]).sort((a, b) => b[1] - a[1]),
             b = L[0],
@@ -155,13 +174,17 @@
         ["pt", "🚪", "Porta das traseiras", "As carrinhas para aqui têm menos 5% de risco.", 6000, 3, !!U.pt],
         ["ex", "📜", "Exclusividade", "Paga-te mais 10% em tudo.", 20000, 6, !!U.ex],
       ];
-      body = `<div class="ngh5"><h3>🤝 Melhorias</h3><p>Cada entrega dá +1 de confiança. Com mais confiança, paga mais (+2% por nível) e compra mais por dia.</p></div><div class="ngrl">${ups
+      body = `<div class="ngh5"><h3><em>🤝</em> Melhorias</h3><p>Cada entrega dá +1 de confiança. Com mais confiança, paga mais (+2% por nível) e compra mais por dia.</p></div><div class="ngrl">${ups
         .map(([k, e, n, d, p, need, done]) => `<div class="ngr ${done ? "dn2" : ""}"><span class="ngri">${e}</span><span class="ngrn"><b>${n}</b><small>${d}${need && t < need ? ` · precisa de confiança ${need}` : ""}</small></span><span class="ngrp"><b>${done ? "✅" : eur(p)}</b><small>${done ? (k === "jd" ? "volta amanhã" : "já tens") : "limpo"}</small></span>${done ? "" : `<button class="ngsell" data-ngup="${k}" ${t < need || euros < p ? "disabled" : ""}>Comprar</button>`}</div>`)
         .join("")}</div>`;
     }
-    box.innerHTML = `<div class="ngtop"><button class="ngbk" data-ngclose aria-label="Voltar">←</button>${W2 && W2.on ? "" : `<button class="ngbk ng2d" data-w2neg="${N.k}" aria-label="Entrar na loja em 2D">🚪</button>`}<div class="ngtt"><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${S0(N)}</small></div><div class="ngtr"><small>🤝 Confiança</small><b>Nível ${t}</b><i><s style="width:${t * 10}%"></s></i></div></div><div class="ngmn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(sujo)}</span><span>🚐 ${vanMax() - vanRoad()}/${vanMax()} livres</span></div>${ngScene(N)}<div class="ngbd">${body}</div><nav class="ngtabs">${tabs
+    box.innerHTML = `<div class="ngtop"><button class="ngbk" data-ngclose aria-label="Voltar">←</button>${W2 && W2.on ? "" : `<button class="ngbk ng2d" data-w2neg="${N.k}" aria-label="Entrar na loja em 2D">🚪</button>`}<div class="ngtt"><b>${N.e} ${esc(N.n)}</b><small>📍 ${esc(N.z)} · ${S0(N)}</small></div></div><div class="ngr2"><div class="ngtr"><span class="ngla">${ngLaurel()}</span><div><small>🤝 Confiança</small><b>Nível ${t}</b><i><s style="width:${t * 10}%"></s></i></div><span class="ngla r">${ngLaurel()}</span></div><div class="ngmn"><span>💶 ${eur(euros)}</span><span>💵 ${eur(sujo)}</span><span>🚐 ${vanMax() - vanRoad()}/${vanMax()} livres</span></div></div><div class="ngbd">${ngScene(N)}${body}</div><nav class="ngtabs">${tabs
       .map(([k, e, n, d]) => `<button class="${NGP.tab === k ? "on" : ""}" data-ngtab="${k}"><em>${e}</em><b>${n}</b><small>${d}</small></button>`)
       .join("")}</nav>`;
+  }
+  /* desenho por trás de cada linha, como nas pipas e caixotes da loja */
+  function ngWm(cat) {
+    return { comes: "🍇🛢️", carga: "🏗️📦", moda: "🧵👗", tech: "💻📡", jogo: "🎰🃏", noite: "🎶🍸" }[cat] || "📦";
   }
   function S0(N) {
     const n = ngS().n[N.k] || 0;

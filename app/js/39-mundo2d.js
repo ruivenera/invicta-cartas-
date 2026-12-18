@@ -711,6 +711,13 @@
     cv.height = W.cv.height;
     const x = cv.getContext("2d");
     x.setTransform(k, 0, 0, k, 0, 0);
+    /* 16.13: sala com imagem desenhada à mão, com a mesma disposição da grelha: a imagem é o fundo todo */
+    if (w2SkinOk(S)) {
+      x.drawImage(S.skin, 0, 0, S.LW, S.LH);
+      if (S.skinFx) S.skinFx(x);
+      S.bg = cv;
+      return;
+    }
     x.fillStyle = "#0b0d15";
     x.fillRect(0, 0, S.LW, S.LH);
     const th = S.th,
@@ -1307,19 +1314,27 @@
     x.fillRect(0, 0, S.LW, S.LH);
     S.ov = cv;
   }
+  /* a imagem da sala já chegou? (até lá desenha-se como sempre) */
+  function w2SkinOk(S) {
+    return !!(S && S.skin && S.skin.complete && S.skin.naturalWidth);
+  }
   function w2Draw() {
     const W = W2,
       S = W && W.S;
     if (!S || !W.on) return;
     const x = W.cx,
       k = W.k,
-      t = W.t;
-    if (!S.bg) w2Bg();
-    if (!S.ov) w2Ov();
+      t = W.t,
+      sk = w2SkinOk(S);
+    if (!S.bg || (sk && !S.bgSk)) {
+      S.bgSk = sk;
+      w2Bg();
+    }
+    if (!S.ov && !sk) w2Ov();
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.drawImage(S.bg, 0, 0);
     x.setTransform(k, 0, 0, k, 0, 0);
-    for (const o of S.objs) if (o.fl && !o.st) o.dr(x, o, t);
+    if (!sk) for (const o of S.objs) if (o.fl && !o.st) o.dr(x, o, t);
     /* marca do toque */
     if (W.mk && t - W.mk.t < 0.7) {
       const a = 1 - (t - W.mk.t) / 0.7;
@@ -1331,7 +1346,8 @@
     }
     const L = W.ds || (W.ds = []);
     L.length = 0;
-    for (const o of S.objs) if (!o.st && !o.fl) L.push(o);
+    /* com imagem, os móveis já estão pintados: só se desenham as pessoas */
+    if (!sk) for (const o of S.objs) if (!o.st && !o.fl) L.push(o);
     for (const ch of S.ch) if (!ch.hid) L.push(ch);
     L.sort((a, b) => (a.k ? (a.y + 0.62) * W2T : (a.y + a.h + (a.zk || 0)) * W2T) - (b.k ? (b.y + 0.62) * W2T : (b.y + b.h + (b.zk || 0)) * W2T));
     for (const e of L) {
@@ -1343,14 +1359,14 @@
       }
     }
     /* luz e sombras */
-    if (S.ov) {
+    if (S.ov && !sk) {
       x.setTransform(1, 0, 0, 1, 0, 0);
       x.globalAlpha = S.fl ? 0.92 + Math.sin(t * 13) * 0.03 + (Math.sin(t * 3.1) > 0.97 ? 0.05 : 0) : 1;
       x.drawImage(S.ov, 0, 0, W.cv.width, W.cv.height);
       x.globalAlpha = 1;
       x.setTransform(k, 0, 0, k, 0, 0);
     }
-    if (S.glow) S.glow(x, t);
+    if (S.glow && !sk) S.glow(x, t);
     /* sinais por cima das coisas que dá para usar */
     for (const o of S.objs) {
       if (!o.bd) continue;

@@ -48,7 +48,8 @@ os.makedirs(D + "/dist/img", exist_ok=True)
 for f in sorted(glob.glob(os.path.join(RIMG, "*.webp"))):
     b = open(f, "rb").read()
     open(os.path.join(D, "dist", "img", os.path.basename(f)), "wb").write(b)
-    if not os.path.basename(f)[1:-5].isdigit() and not os.path.basename(f).startswith("sc-"):
+    # 16.13: as cenas e lojas desenhadas (sc-, ngh-, ngs-) também ficam só como ficheiros estáticos
+    if not os.path.basename(f)[1:-5].isdigit() and not os.path.basename(f).startswith(("sc-", "ngh-", "ngs-")):
         imgs["/img/" + os.path.basename(f)] = base64.b64encode(b).decode()
 
 h = html

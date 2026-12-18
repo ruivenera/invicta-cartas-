@@ -160,7 +160,62 @@
     S.act = (o) => w2ActNeg(S, o);
     S.btn = (a) => w2BtnNeg(S, a);
     S.live = (q) => (q === "eta" ? w2NegEta(k) : q === "cap" ? eur(ngCap(N)) : null);
+    /* 16.13: loja desenhada à mão (a imagem tem a mesma disposição desta grelha) */
+    const art = ngArt(N);
+    if (art.s) w2NegSkin(S, art.s);
     return S;
+  }
+  /* com a imagem, quem está pintado nela não anda desenhado por cima (clientes, guarda, ajudante). O negociante
+     continua lá, invisível, no sítio onde está pintado: tocas-lhe e ele fala. O quadro mostra os preços de hoje
+     por cima dos pintados. As zonas de tocar, os sinais, o caminho e tu ficam iguais. */
+  function w2NegSkin(S, src) {
+    const im = new Image();
+    im.decoding = "async";
+    im.onload = () => {
+      if (W2 && W2.S === S) S.bg = null;
+    };
+    im.src = src;
+    S.skin = im;
+    const ng = S.ngCh;
+    S.ch = S.ch.filter((h) => h === S.me || h === ng);
+    S.cliN = 0;
+    S.glow = null;
+    if (ng) {
+      ng.x = ng.hx = 4.4;
+      ng.y = ng.hy = 3;
+      ng.d = ng.hd = 0;
+      ng.ai = null;
+      ng.drw = () => {};
+    }
+    const N = S.N,
+      gc = gdCats();
+    S.skinFx = (x) => {
+      /* quadro dos preços: por cima do que vem pintado, com os de hoje */
+      const L = Object.keys(gc)
+          .sort((a, b) => ngMult(N, b) - ngMult(N, a))
+          .slice(0, 4),
+        X = 136,
+        Y = 7,
+        w = 97,
+        h = 44;
+      x.fillStyle = "#141914";
+      w2RR(x, X, Y, w, h, 3);
+      x.fill();
+      L.forEach((q, i) => {
+        const v = Math.round((ngMult(N, q) - 1) * 100),
+          yy = Y + 7 + i * 10;
+        w2Em(x, gc[q][0], X + 9, yy, 7);
+        x.textAlign = "left";
+        x.fillStyle = "#f4ead2";
+        x.font = "700 6.4px Inter,system-ui,sans-serif";
+        x.textBaseline = "middle";
+        x.fillText(gc[q][1].split(" ")[0].toUpperCase().slice(0, 10), X + 17, yy + 0.5);
+        x.textAlign = "right";
+        x.fillStyle = v >= 0 ? "#7CFC9A" : "#ff8a7a";
+        x.fillText(`${v >= 0 ? "+" : ""}${v}%`, X + w - 6, yy + 0.5);
+      });
+      x.textAlign = "left";
+    };
   }
   function w2NegEta(k) {
     const r = w2NegRota(k);

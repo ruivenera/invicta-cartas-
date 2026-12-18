@@ -19054,3 +19054,214 @@ button.hxcur {
 .scw.wide .scav {
   width: 6.5%;
 }
+
+/* ================= 16.13: a loja do negociante mais elaborada ================= */
+/* cabeçalho: voltar, entrar na loja, nome; por baixo a confiança com louros e o dinheiro ao lado */
+.ngtop {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ngtt {
+  flex: 1;
+  min-width: 0;
+}
+.ngtt b {
+  font-size: 21px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.ngr2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 12px 10px;
+}
+.ngr2 .ngmn {
+  flex: 1;
+  padding: 0;
+  justify-content: flex-end;
+}
+.ngr2 .ngmn span {
+  border: 1.5px solid rgba(201, 138, 43, 0.6);
+  background: linear-gradient(rgba(50, 31, 14, 0.9), rgba(22, 13, 6, 0.9));
+  padding: 5px 11px;
+  font-size: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 150, 0.12);
+}
+.ngtr {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 6px 7px;
+  border-radius: 22px;
+  border: 2px solid #c98a2b;
+  background: radial-gradient(120% 120% at 50% 0%, rgba(90, 58, 22, 0.9), rgba(24, 14, 6, 0.95));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 14px rgba(255, 190, 80, 0.2);
+  text-align: center;
+}
+.ngtr > div {
+  min-width: 72px;
+}
+.ngtr b {
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 18px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.ngla svg {
+  display: block;
+  width: 15px;
+  height: 36px;
+}
+.ngla.r svg {
+  transform: scaleX(-1);
+}
+/* a cena: moldura dourada, imagem (larga, se houver) e a placa do nome com a frase */
+.ngbd {
+  padding-top: 2px;
+}
+.nghero {
+  position: relative;
+  margin: 0 0 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #c98a2b;
+  background: #1a0f07;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 190, 80, 0.16);
+}
+.nghero .ngsc {
+  margin: 0;
+  height: 226px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.nghero .ngpt {
+  height: 190px;
+  bottom: 34px;
+}
+.nghero .ngsc.ngwide {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #24160c;
+}
+.nghi {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ngIn 0.45s ease-out;
+}
+.ngplate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 1.5px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px 11px;
+  background: linear-gradient(rgba(34, 21, 9, 0.97), rgba(16, 10, 4, 0.98));
+  border-top: 1.5px solid #c98a2b;
+}
+.ngpn b {
+  display: block;
+  font-family: Righteous, Inter, sans-serif;
+  font-size: 17px;
+  line-height: 1.15;
+}
+.ngpn small {
+  color: #ffcc4d;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ngdv {
+  align-self: stretch;
+  background: rgba(255, 204, 77, 0.35);
+}
+.ngplate q {
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.3;
+  opacity: 0.92;
+}
+/* títulos das secções em dourado, com um traço */
+.ngh5 h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 19px;
+  color: #f3d28a;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.ngh5 h3 em {
+  font-style: normal;
+}
+.ngh5 h3::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, #c98a2b, rgba(201, 138, 43, 0));
+}
+.ngh5 p {
+  opacity: 0.9;
+  font-size: 14px;
+}
+.ngh5 p b {
+  color: #ffcc4d;
+}
+/* linhas: cartão escuro com moldura, o desenho da mercadoria por trás e o que ele adora a brilhar */
+.ngdlg .ngr {
+  position: relative;
+  overflow: hidden;
+  min-height: 70px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(52, 33, 15, 0.96), rgba(26, 16, 7, 0.96));
+  border: 1px solid rgba(201, 138, 43, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 150, 0.08);
+}
+.ngdlg .ngr.lo {
+  border: 1.5px solid #e7b44a;
+  box-shadow: 0 0 16px rgba(255, 190, 80, 0.24), inset 0 1px 0 rgba(255, 220, 150, 0.16);
+}
+.ngdlg .ngr.off {
+  opacity: 0.75;
+}
+.ngdlg .ngr > :not(.ngwm) {
+  position: relative;
+  z-index: 1;
+}
+.ngwm {
+  position: absolute;
+  right: 28%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-6deg);
+  font-size: 54px;
+  letter-spacing: -10px;
+  white-space: nowrap;
+  opacity: 0.12;
+  filter: sepia(0.8) saturate(0.7);
+  pointer-events: none;
+}
+.ngdlg .ngri {
+  font-size: 30px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+.ngdlg .ngrn b {
+  font-size: 16px;
+}
+.ngdlg .ngrp b {
+  font-size: 18px;
+}
+.ngdlg .ngst {
+  font-size: 24px;
+  text-shadow: 0 0 8px rgba(255, 190, 80, 0.5);
+}
+.ngtabs button {
+  border: 1.5px solid rgba(201, 138, 43, 0.55);
+  background: linear-gradient(rgba(52, 33, 15, 0.9), rgba(22, 13, 6, 0.9));
+}
+.ngplate q {
+  quotes: "“" "”";
+}

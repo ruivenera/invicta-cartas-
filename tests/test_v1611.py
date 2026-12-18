@@ -266,4 +266,4 @@ def test_todos_os_retratos_ligados_as_cartas(app):
 
 def test_versao(app):
     _abre(app)
-    assert app.ev("APPV") in ("16.11", "16.12")
+    assert app.ev("APPV") in ("16.11", "16.12", "16.13")
