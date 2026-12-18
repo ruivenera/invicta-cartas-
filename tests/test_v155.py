@@ -10,7 +10,8 @@ def test_alfacinhas_sao_dez_e_retratos_novos(app):
     nomes = app.ev("D.filter(c=>c.lk&&c.lk.img&&!c.kind).map(c=>c.nm)")
     assert {"Vítor Corvo", "Hugo Byte", "Comendador Amável Pipa", "Coronel Brito"} <= set(nomes)
     # a carta usa o retrato e o ficheiro existe
-    assert "img/r-vitor.webp" in app.ev("(()=>{const c=D.find(x=>x.nm==='Vítor Corvo');cnt[c.i]=1;return front(c)})()")
+    # 16.13: o Vítor Corvo foi refeito no estilo novo (img/c354.webp); o original continua servido como reserva
+    assert "img/c354.webp" in app.ev("(()=>{const c=D.find(x=>x.nm==='Vítor Corvo');cnt[c.i]=1;return front(c)})()")
     assert app.ev("fetch('img/r-vitor.webp').then(r=>r.status)") == 200
     # as cartas desenhadas ganham o Porto ao fundo e os emblemas das gangues
     svg = app.ev("(()=>{const c=D.find(x=>x.nm==='Gordo Ferro'),s=c.lk.img;delete c.lk.img;const r=art(c);c.lk.img=s;return r})()")

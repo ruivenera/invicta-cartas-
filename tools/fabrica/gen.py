@@ -343,7 +343,7 @@ orig = []
 for n, f, desc in ORIG:
     if n in NEG:
         i, role, st, bg = NEG[n]
-        orig.append({"i": i, "n": n, "r": "Negociante", "g": role, "t": "r", "o": "img/" + f + ".webp", "b": bg,
+        orig.append({"i": i, "n": n, "r": "Negociante", "g": role, "t": "r", "o": "img/" + f + ".webp", "b": bg, "j": 1,  # refeitos a 18/12
                      "d": desc + " Role: " + role + " (Porto). Story: " + st})
     else:
         c = next(x for x in d if x['nm'] == n and not x['kind'])
