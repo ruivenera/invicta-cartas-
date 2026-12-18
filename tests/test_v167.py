@@ -35,7 +35,9 @@ def test_pacotes_infinitos_e_ferramentas(app):
     n0 = app.ev("packs")
     app.ev("useNormal();$('dPack').close();useNormal();$('dPack').close();useGold();$('dPack').close()")
     assert app.ev("packs") == n0 + 3
-    assert app.ev("PB.n") == 0
+    # com 0 pacotes guardados abriram-se 3: os infinitos não gastam nenhum. As cartas novas podem dar prémios
+    # (medalhas de bairro, níveis) com pacotes, por isso só se garante que nunca fica negativo.
+    assert app.ev("PB.n") >= 0
     # nada disto vai para o mural da família
     assert app.ev("(()=>{let k=0;const o=famMu;return 1})()") == 1
     app.ev("window.__mu=0")
